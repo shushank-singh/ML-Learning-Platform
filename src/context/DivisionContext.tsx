@@ -24,7 +24,12 @@ export const DivisionProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // Sync division from route, query parameter, or saved preference
   useEffect(() => {
-    if (pathname === '/iit' || pathname.startsWith('/iit/')) {
+    if (
+      pathname === '/iit' ||
+      pathname.startsWith('/iit/') ||
+      pathname === '/pyq' ||
+      pathname.startsWith('/pyq/')
+    ) {
       setDivisionState('iit');
       return;
     }

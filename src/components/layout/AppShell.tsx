@@ -51,8 +51,13 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     return <LandingLayout>{children}</LandingLayout>;
   }
 
-  // 2. IIT JEE Preparation Sub-Routes (and /iit uses IITLayout for full sidebar + dashboard)
-  if (pathname === '/iit' || pathname.startsWith('/iit/')) {
+  // 2. IIT JEE Preparation & PYQ Portal Sub-Routes (use IITLayout for full sidebar + dashboard)
+  if (
+    pathname === '/iit' ||
+    pathname.startsWith('/iit/') ||
+    pathname === '/pyq' ||
+    pathname.startsWith('/pyq/')
+  ) {
     return <IITLayout>{children}</IITLayout>;
   }
 

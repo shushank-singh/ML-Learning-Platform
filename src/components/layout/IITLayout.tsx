@@ -19,6 +19,8 @@ import {
   Cpu,
   Stethoscope,
   Flame,
+  FileText,
+  Upload,
 } from 'lucide-react';
 import { UserMenu } from '@/components/auth/UserMenu';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
@@ -34,10 +36,13 @@ const IIT_NAV_ITEMS = [
   { name: 'Complete Syllabus', href: '/iit/syllabus', icon: BookOpen },
   { name: 'Formula Vault', href: '/iit/formulas', icon: Calculator },
   { name: 'Practice & PYQs', href: '/iit/practice', icon: CheckSquare },
+  { name: 'PYQ Exam Portal', href: '/pyq', icon: FileText },
+  { name: 'PYQ Analytics', href: '/pyq/analytics', icon: BarChart3 },
   { name: 'CBT Mock Tests', href: '/iit/mock-tests', icon: Timer },
   { name: 'Revision & SM-2', href: '/iit/planner', icon: CalendarClock },
-  { name: 'Analytics', href: '/iit/analytics', icon: BarChart3 },
+  { name: 'IIT Analytics', href: '/iit/analytics', icon: BarChart3 },
   { name: 'IIT AI Tutor', href: '/iit/ai-tutor', icon: Sparkles },
+  { name: 'PYQ Admin Import', href: '/pyq/admin', icon: Upload },
 ];
 
 export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {

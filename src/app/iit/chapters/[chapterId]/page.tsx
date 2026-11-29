@@ -39,6 +39,15 @@ import { IITMarkdownMath } from '@/components/iit/IITMarkdownMath';
 import { MathBlock } from '@/components/math/Math';
 import { IITQuestionCard } from '@/components/iit/IITQuestionCard';
 import { IITTopicTutorWidget } from '@/components/iit/IITTopicTutorWidget';
+import { IITCallout } from '@/components/iit/visuals/IITCallout';
+import {
+  IITScientificDiagram,
+  pickDiagramForChapter,
+} from '@/components/iit/visuals/IITScientificDiagram';
+import {
+  IITInteractiveVisualizer,
+  pickAnimationForChapter,
+} from '@/components/iit/visuals/IITInteractiveVisualizer';
 import { IITUserProgress } from '@/types/iit';
 
 type ChapterTab = 'lessons' | 'revision' | 'formulas' | 'practice' | 'flashcards';
@@ -355,51 +364,45 @@ export default function IITChapterWorkspacePage() {
             </div>
 
             {/* Core Concept */}
-            <div className="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/60 space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                Core Principle
-              </span>
-              <p className="text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
-                <IITMarkdownMath content={activeLesson.coreConcept} />
-              </p>
-            </div>
+            <IITCallout
+              variant="intuition"
+              title="Core Principle & Physical Intuition"
+              content={activeLesson.coreConcept}
+            />
+
+            {/* Visual Scientific Diagram */}
+            <IITScientificDiagram kind={pickDiagramForChapter(chapter.id, chapter.subject)} />
+
+            {/* Interactive Parameter Lab */}
+            <IITInteractiveVisualizer kind={pickAnimationForChapter(chapter.id, chapter.subject)} />
 
             {/* Detailed Theory */}
-            <div className="space-y-2.5">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                Conceptual Theory &amp; Key Rules
-              </h3>
-              <ul className="space-y-2">
+            <IITCallout variant="definition" title="Conceptual Theory & Key Rules">
+              <ul className="space-y-2 pt-1">
                 {activeLesson.detailedTheory.map((pt, idx) => (
                   <li
                     key={idx}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
+                    className="p-3 rounded-xl bg-white/80 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed"
                   >
                     <IITMarkdownMath content={pt} />
                   </li>
                 ))}
               </ul>
-            </div>
+            </IITCallout>
 
             {/* Step-by-Step Derivations */}
             {activeLesson.derivations.length > 0 && (
               <div className="space-y-3">
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                  Step-by-Step Derivations
+                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <span aria-hidden="true">🧮</span> Step-by-Step Mathematical Derivations
                 </h3>
                 {activeLesson.derivations.map((der, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-2xl bg-indigo-50/40 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-900/50 space-y-2"
-                  >
-                    <h4 className="text-xs font-bold text-indigo-700 dark:text-indigo-300">
-                      {der.title}
-                    </h4>
+                  <IITCallout key={idx} variant="derivation" title={der.title}>
                     <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                       <IITMarkdownMath content={der.explanation} />
                     </p>
                     {der.latex && <MathBlock math={der.latex} />}
-                  </div>
+                  </IITCallout>
                 ))}
               </div>
             )}
@@ -448,10 +451,7 @@ export default function IITChapterWorkspacePage() {
 
             {/* Common Mistakes & Checkpoint */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
-                  <AlertTriangle className="w-3.5 h-3.5" /> Common JEE Traps
-                </h4>
+              <IITCallout variant="mistake" title="Common JEE Traps & Misconceptions">
                 <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
                   {activeLesson.commonMistakes.map((m, i) => (
                     <li key={i}>
@@ -459,22 +459,19 @@ export default function IITChapterWorkspacePage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </IITCallout>
 
-              <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50 space-y-2">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
-                  <HelpCircle className="w-3.5 h-3.5" /> Quick Concept Checkpoint
-                </h4>
+              <IITCallout variant="practice" title="Quick Concept Checkpoint">
                 <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                   <IITMarkdownMath content={activeLesson.checkpointQuestion.prompt} />
                 </p>
-                <details className="text-xs text-emerald-800 dark:text-emerald-300 cursor-pointer">
-                  <summary className="font-bold hover:underline">Reveal Answer</summary>
+                <details className="text-xs text-emerald-800 dark:text-emerald-300 cursor-pointer pt-1">
+                  <summary className="font-bold hover:underline">✅ Reveal Verified Answer</summary>
                   <p className="mt-1.5 leading-relaxed">
                     <IITMarkdownMath content={activeLesson.checkpointQuestion.answer} />
                   </p>
                 </details>
-              </div>
+              </IITCallout>
             </div>
           </div>
         </div>
@@ -505,42 +502,39 @@ export default function IITChapterWorkspacePage() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-200 dark:border-indigo-900/50 space-y-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-              High-Yield Core Idea
-            </span>
-            <p className="text-sm text-slate-800 dark:text-slate-100">
-              <IITMarkdownMath content={revisionNotes.twoMinuteHighYield.coreIdea} />
-            </p>
-          </div>
+          <IITCallout variant="insight" title="🧠 High-Yield Core Idea" content={revisionNotes.twoMinuteHighYield.coreIdea} />
+
+          <IITScientificDiagram kind={pickDiagramForChapter(chapter.id, chapter.subject)} />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                Key Laws &amp; Boundary Conditions
-              </h3>
+            <IITCallout variant="takeaway" title="✅ Key Laws & Boundary Conditions">
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 {revisionNotes.twoMinuteHighYield.keyLawsAndConditions.map((law, i) => (
-                  <li key={i} className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                  <li key={i} className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
                     <IITMarkdownMath content={law} />
                   </li>
                 ))}
               </ul>
-            </div>
+            </IITCallout>
 
-            <div className="space-y-2">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">
-                Exam Traps to Avoid
-              </h3>
+            <IITCallout variant="mistake" title="⚠️ Exam Traps & Exceptions to Avoid">
               <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
                 {revisionNotes.twoMinuteHighYield.examTraps.map((trap, i) => (
-                  <li key={i} className="p-2.5 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50">
+                  <li key={i} className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-950/70 border border-rose-200 dark:border-rose-900/50">
                     <IITMarkdownMath content={trap} />
                   </li>
                 ))}
               </ul>
-            </div>
+            </IITCallout>
           </div>
+
+          <IITCallout variant="tip" title="🎯 Last-Minute Revision Checklist">
+            <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 list-disc list-inside">
+              <li>Verify all units, sign conventions, and boundary conditions for {chapter.title}.</li>
+              <li>Review {formulas.length} key chapter formulas and {questions.length} solved PYQs.</li>
+              <li>Check JEE Main vs JEE Advanced scope differences before timed mock practice.</li>
+            </ul>
+          </IITCallout>
         </div>
       )}
 

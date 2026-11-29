@@ -182,6 +182,14 @@ export const IITDashboardHome: React.FC = () => {
           </Link>
 
           <Link
+            href="/pyq"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
+          >
+            <CheckSquare className="w-3.5 h-3.5" />
+            <span>PYQ Exam Portal (/pyq)</span>
+          </Link>
+
+          <Link
             href="/iit/ai-tutor"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-500/15 hover:bg-slate-800 text-white dark:text-amber-300 border border-slate-800 dark:border-amber-500/30 text-xs font-bold transition-colors"
           >
