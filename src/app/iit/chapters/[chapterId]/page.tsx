@@ -139,13 +139,16 @@ export default function IITChapterWorkspacePage() {
   const isChapterDone = Boolean(progress?.completedChapters?.[chapter.id]);
   const isBookmarked = Boolean(progress?.bookmarkedChapterIds?.includes(chapter.id));
   const completedLessonsCount = lessons.filter((l) => progress?.completedLessons?.[l.id]).length;
+  const allSolvedExamples = Array.from(
+    new Map(lessons.flatMap((l) => l.solvedExamples).map((ex) => [ex.id, ex])).values()
+  );
 
   const tabs: { id: ChapterTab; label: string; count?: number; icon: any }[] = [
     { id: 'overview', label: 'Overview', icon: Info },
     { id: 'notes', label: 'Complete Notes', count: lessons.length, icon: BookOpen },
     { id: 'formulas', label: 'Formula Sheet', count: formulas.length, icon: Calculator },
     { id: 'concepts', label: 'Important Concepts', icon: Lightbulb },
-    { id: 'examples', label: 'Solved Examples', count: activeLesson?.solvedExamples.length || 0, icon: Zap },
+    { id: 'examples', label: 'Solved Examples', count: allSolvedExamples.length, icon: Zap },
     { id: 'practice', label: 'Practice Questions', count: questions.length, icon: CheckSquare },
     { id: 'pyqs', label: 'PYQs', count: chapterPyqs.length, icon: Target },
     { id: 'mindmap', label: 'Mind Map', icon: Network },
@@ -352,9 +355,9 @@ export default function IITChapterWorkspacePage() {
               </button>
             </div>
 
-            <IITCallout variant="intuition" title="💡 Concept Intuition" content={activeLesson.coreConcept} />
+            <IITCallout variant="intuition" title="Concept Intuition" content={activeLesson.coreConcept} />
             <IITScientificDiagram kind={pickDiagramForChapter(chapter.id, chapter.subject)} />
-            <IITCallout variant="definition" title="📘 Detailed Theory">
+            <IITCallout variant="definition" title="Detailed Theory &amp; Key Rules">
               <ul className="space-y-2 pt-1">
                 {filteredTheory.map((pt, i) => (
                   <li key={i} className="text-xs sm:text-sm leading-relaxed">
@@ -363,6 +366,34 @@ export default function IITChapterWorkspacePage() {
                 ))}
               </ul>
             </IITCallout>
+
+            {activeLesson.derivations.length > 0 && (
+              <div className="space-y-3">
+                {activeLesson.derivations.map((der, i) => (
+                  <IITCallout key={i} variant="derivation" title={der.title}>
+                    <p className="text-xs sm:text-sm"><IITMarkdownMath content={der.explanation} /></p>
+                    {der.latex && <MathBlock math={der.latex} />}
+                  </IITCallout>
+                ))}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <IITCallout variant="mistake" title="Common JEE Traps">
+                <ul className="space-y-1.5 text-xs">
+                  {activeLesson.commonMistakes.map((m, i) => (
+                    <li key={i}>• <IITMarkdownMath content={m} /></li>
+                  ))}
+                </ul>
+              </IITCallout>
+              <IITCallout variant="practice" title="Quick Concept Checkpoint">
+                <p className="text-xs font-semibold"><IITMarkdownMath content={activeLesson.checkpointQuestion.prompt} /></p>
+                <details className="text-xs text-emerald-500 cursor-pointer pt-1">
+                  <summary className="font-bold hover:underline">Reveal Verified Answer</summary>
+                  <p className="mt-1.5"><IITMarkdownMath content={activeLesson.checkpointQuestion.answer} /></p>
+                </details>
+              </IITCallout>
+            </div>
           </div>
         </div>
       )}
@@ -393,14 +424,14 @@ export default function IITChapterWorkspacePage() {
         <div className="space-y-5">
           <IITInteractiveVisualizer kind={pickAnimationForChapter(chapter.id, chapter.subject)} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <IITCallout variant="takeaway" title="✅ High-Yield Summary">
+            <IITCallout variant="takeaway" title="High-Yield Summary">
               <ul className="space-y-1.5 text-xs">
                 {revisionNotes.sixtySecondSummary.map((s, i) => (
                   <li key={i}>• <IITMarkdownMath content={s} /></li>
                 ))}
               </ul>
             </IITCallout>
-            <IITCallout variant="mistake" title="⚠️ Common JEE Traps">
+            <IITCallout variant="mistake" title="Common JEE Traps">
               <ul className="space-y-1.5 text-xs">
                 {revisionNotes.twoMinuteHighYield.examTraps.map((t, i) => (
                   <li key={i}>• <IITMarkdownMath content={t} /></li>
@@ -420,12 +451,12 @@ export default function IITChapterWorkspacePage() {
               {der.latex && <MathBlock math={der.latex} />}
             </IITCallout>
           ))}
-          {activeLesson.solvedExamples.length === 0 ? (
+          {allSolvedExamples.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-8 text-center text-xs text-slate-500">
               No worked examples authored on this topic yet — ask the IIT AI Tutor below for step-by-step solved examples.
             </div>
           ) : (
-            activeLesson.solvedExamples.map((ex) => (
+            allSolvedExamples.map((ex) => (
               <div key={ex.id} className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-extrabold">{ex.title}</h3>

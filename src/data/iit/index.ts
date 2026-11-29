@@ -30,6 +30,9 @@ import {
   MATHS_REVISION_NOTES,
 } from './mathsContent';
 import { EXTRA_IIT_PRACTICE_QUESTIONS } from './extraPracticeContent';
+import { COMPLETE_PHYSICS_FORMULAS } from './completeFormulasPhysics';
+import { COMPLETE_CHEM_MATH_FORMULAS } from './completeFormulasChemMath';
+import { buildDeepLessonsForChapter } from './deepChapterEnricher';
 import { IIT_MOCK_TESTS } from './mockTests';
 
 export { IIT_COURSE_META, IIT_UNITS, IIT_CHAPTERS, IIT_MOCK_TESTS };
@@ -44,6 +47,8 @@ export const ALL_IIT_FORMULAS: IITFormula[] = [
   ...PHYSICS_FORMULAS,
   ...CHEMISTRY_FORMULAS,
   ...MATHS_FORMULAS,
+  ...COMPLETE_PHYSICS_FORMULAS,
+  ...COMPLETE_CHEM_MATH_FORMULAS,
 ];
 
 export const ALL_IIT_QUESTIONS: IITQuestion[] = [
@@ -111,46 +116,16 @@ export function getFlashcardsForChapter(chapterId: string): IITFlashcard[] {
 }
 
 export function getLessonsForChapter(chapterId: string): IITLesson[] {
-  const direct = ALL_IIT_LESSONS.filter((l) => l.chapterId === chapterId).sort(
-    (a, b) => a.order - b.order
-  );
-  if (direct.length > 0) return direct;
-
   const chapter = getChapterById(chapterId);
   if (!chapter) return [];
 
-  // Fallback syllabus-grounded conceptual guide if a chapter is mapped
-  return chapter.topics.map((topic, idx) => ({
-    id: topic.lessonIds[0] || `${chapterId}-guide-${idx + 1}`,
-    chapterId: chapter.id,
-    topicId: topic.id,
-    order: idx + 1,
-    title: topic.title,
-    estimatedMinutes: 20,
-    examTags:
-      chapter.examApplicability === 'jee_main_only'
-        ? ['JEE Main']
-        : chapter.examApplicability === 'jee_advanced_only'
-        ? ['JEE Advanced']
-        : ['JEE Main', 'JEE Advanced'],
-    coreConcept: `${chapter.title} — ${chapter.subtitle}`,
-    detailedTheory: [
-      `JEE Main Scope: ${chapter.jeeMainNotes}`,
-      `JEE Advanced Scope: ${chapter.jeeAdvancedNotes}`,
-      ...(chapter.excludedFromJeeMain?.length
-        ? [`Syllabus Difference: ${chapter.excludedFromJeeMain.join('; ')}`]
-        : []),
-    ],
-    derivations: [],
-    solvedExamples: [],
-    commonMistakes: [
-      'Use the IIT AI Tutor panel on the right to generate step-by-step solved examples and derivations for this topic.',
-    ],
-    checkpointQuestion: {
-      prompt: `What is the key syllabus distinction for ${chapter.title} between JEE Main and JEE Advanced?`,
-      answer: `${chapter.jeeMainNotes} | Advanced: ${chapter.jeeAdvancedNotes}`,
-    },
-  }));
+  const direct = ALL_IIT_LESSONS.filter((l) => l.chapterId === chapterId).sort(
+    (a, b) => a.order - b.order
+  );
+  const formulas = getFormulasForChapter(chapterId);
+  const questions = getQuestionsForChapter(chapterId);
+
+  return buildDeepLessonsForChapter(chapter, direct, formulas, questions);
 }
 
 export function getRevisionNotesForChapter(chapterId: string): IITChapterRevisionNotes {

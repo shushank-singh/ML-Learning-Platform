@@ -6,6 +6,9 @@ import {
   INITIAL_MIND_MAPS,
   INITIAL_STUDY_MATERIALS,
 } from '@/data/iit/jeemasterCatalog';
+import { ALL_IIT_FORMULAS, IIT_CHAPTERS } from '@/data/iit';
+import { buildAllChapterMindMaps } from '@/data/iit/deepChapterEnricher';
+import { IITFormula } from '@/types/iit';
 import {
   JEEAnnouncement,
   JEEDPPAttempt,
@@ -65,7 +68,13 @@ export function saveJEEPinnedResources(items: JEEPinnedResource[]): void {
 }
 
 export function getJEEMindMaps(): JEEMindMap[] {
-  return readJson<JEEMindMap[]>(MINDMAPS_KEY, INITIAL_MIND_MAPS);
+  const formulasByChapter: Record<string, IITFormula[]> = {};
+  for (const f of ALL_IIT_FORMULAS) {
+    if (!formulasByChapter[f.chapterId]) formulasByChapter[f.chapterId] = [];
+    formulasByChapter[f.chapterId].push(f);
+  }
+  const allDefaults = buildAllChapterMindMaps(IIT_CHAPTERS, INITIAL_MIND_MAPS, formulasByChapter);
+  return readJson<JEEMindMap[]>(MINDMAPS_KEY, allDefaults);
 }
 
 export function getMindMapForChapter(chapterId: string): JEEMindMap | undefined {
