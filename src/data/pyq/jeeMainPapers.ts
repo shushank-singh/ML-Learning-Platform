@@ -75,6 +75,8 @@ const JEE_MAIN_SHIFT_SEEDS: MainShiftSeed[] = [
 
   // 2019 Jan & April (90Q SCQ only, 360 Marks)
   { year: 2019, date: '2019-01-09', sessionLabel: 'January Session', shiftLabel: 'Shift 1', slug: '2019-01-09-shift-1' },
+  { year: 2019, date: '2019-01-10', sessionLabel: 'January Session', shiftLabel: 'Shift 1', slug: '2019-01-10-shift-1' },
+  { year: 2019, date: '2019-01-11', sessionLabel: 'January Session', shiftLabel: 'Shift 1', slug: '2019-01-11-shift-1' },
   { year: 2019, date: '2019-04-08', sessionLabel: 'April Session', shiftLabel: 'Shift 1', slug: '2019-04-08-shift-1' },
 
   // 2002–2018 Single Paper Archives (JEE Main Offline 2013–2018 & AIEEE 2002–2012)

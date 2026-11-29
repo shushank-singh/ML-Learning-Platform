@@ -1,4 +1,7 @@
 import { PYQQuestion } from '@/types/pyq';
+import { JM_2019_JAN_09_S1_QUESTIONS } from './jm2019Jan09';
+import { JM_2019_JAN_10_S1_QUESTIONS } from './jm2019Jan10';
+import { JM_2019_JAN_11_S1_QUESTIONS } from './jm2019Jan11';
 
 /**
  * Verified PYQ Records with authentic provenance (exam, year, date, shift/paper, original Q#).
@@ -344,4 +347,7 @@ export const VERIFIED_PYQ_QUESTIONS: PYQQuestion[] = [
     sourceHash: 'ja-2024-p1-q38',
     verificationStatus: 'published',
   },
+  ...JM_2019_JAN_09_S1_QUESTIONS,
+  ...JM_2019_JAN_10_S1_QUESTIONS,
+  ...JM_2019_JAN_11_S1_QUESTIONS,
 ];
