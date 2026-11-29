@@ -76,6 +76,18 @@ const JEE_MAIN_SHIFT_SEEDS: MainShiftSeed[] = [
   // 2019 Jan & April (90Q SCQ only, 360 Marks)
   { year: 2019, date: '2019-01-09', sessionLabel: 'January Session', shiftLabel: 'Shift 1', slug: '2019-01-09-shift-1' },
   { year: 2019, date: '2019-04-08', sessionLabel: 'April Session', shiftLabel: 'Shift 1', slug: '2019-04-08-shift-1' },
+
+  // 2002–2018 Single Paper Archives (JEE Main Offline 2013–2018 & AIEEE 2002–2012)
+  ...Array.from({ length: 17 }, (_, i) => {
+    const yr = 2018 - i;
+    return {
+      year: yr,
+      date: `${yr}-04-08`,
+      sessionLabel: yr >= 2013 ? 'Single Offline Paper' : 'AIEEE Single Paper',
+      shiftLabel: 'Single Paper',
+      slug: `${yr}-single-paper`,
+    };
+  }),
 ];
 
 function buildMainSections(paperId: string, year: number): {
@@ -89,7 +101,7 @@ function buildMainSections(paperId: string, year: number): {
 } {
   const subjects: ('physics' | 'chemistry' | 'mathematics')[] = ['physics', 'chemistry', 'mathematics'];
 
-  if (year === 2019) {
+  if (year <= 2019) {
     return {
       expectedQuestions: 90,
       subjectAllocation: { physics: 30, chemistry: 30, mathematics: 30 },
