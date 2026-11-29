@@ -29,6 +29,7 @@ import {
   MATHS_QUESTIONS,
   MATHS_REVISION_NOTES,
 } from './mathsContent';
+import { EXTRA_IIT_PRACTICE_QUESTIONS } from './extraPracticeContent';
 import { IIT_MOCK_TESTS } from './mockTests';
 
 export { IIT_COURSE_META, IIT_UNITS, IIT_CHAPTERS, IIT_MOCK_TESTS };
@@ -49,6 +50,7 @@ export const ALL_IIT_QUESTIONS: IITQuestion[] = [
   ...PHYSICS_QUESTIONS,
   ...CHEMISTRY_QUESTIONS,
   ...MATHS_QUESTIONS,
+  ...EXTRA_IIT_PRACTICE_QUESTIONS,
 ];
 
 export const ALL_IIT_FLASHCARDS: IITFlashcard[] = [

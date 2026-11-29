@@ -28,6 +28,47 @@
     --muted-foreground: #94a3b8;
     --secondary-accent: #38bdf8;
   }
+
+  /* JEE MASTER Cosmic Design Tokens */
+  :root {
+    --jee-bg: #f8faff;
+    --jee-surface: #ffffff;
+    --jee-elevated: #f1f5ff;
+    --jee-border: rgba(79, 140, 255, 0.18);
+    --jee-blue: #4f8cff;
+    --jee-purple: #a66bff;
+    --jee-text: #0b1020;
+    --jee-muted: #52607a;
+  }
+
+  .dark {
+    --jee-bg: #070910;
+    --jee-surface: #10121f;
+    --jee-elevated: #171a2a;
+    --jee-border: rgba(166, 107, 255, 0.18);
+    --jee-blue: #4f8cff;
+    --jee-purple: #a66bff;
+    --jee-text: #f5f7ff;
+    --jee-muted: #9aa6bf;
+  }
+}
+
+.jee-cosmic-bg {
+  background-color: var(--jee-bg);
+  color: var(--jee-text);
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% -6%, rgba(79, 140, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 35% at 85% 15%, rgba(166, 107, 255, 0.12), transparent 65%);
+}
+
+.jee-card {
+  background-color: var(--jee-surface);
+  border-color: var(--jee-border);
+}
+
+.jee-card-elevated {
+  background-color: var(--jee-elevated);
+  border-color: var(--jee-border);
 }
 
 body {

@@ -2,55 +2,157 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-} from 'recharts';
-import {
-  GraduationCap,
-  Flame,
-  BookOpen,
-  Calculator,
-  CheckSquare,
-  ClipboardCheck,
-  CalendarClock,
-  Sparkles,
-  ArrowRight,
-  AlertTriangle,
-  Play,
+  Atom,
+  Trophy,
+  FileText,
+  Network,
+  Zap,
   Target,
-  TrendingUp,
+  BookOpen,
+  GraduationCap,
+  ArrowRight,
+  ExternalLink,
+  BookMarked,
+  Flame,
+  Play,
+  Sparkles,
+  CheckCircle2,
+  ShieldCheck,
+  RefreshCw,
 } from 'lucide-react';
 import { IIT_CURRICULUM_STATS } from '@/data/iit';
+import { getPYQCatalogStats } from '@/data/pyq';
 import {
-  getIITProgress,
-  setIITPreferences,
-  syncIITProgressFromCloud,
-} from '@/lib/iit/progress';
+  getJEEGiveaways,
+  getJEEPinnedResources,
+  getJEEStudyMaterials,
+} from '@/lib/iit/jeemasterStore';
+import { getImportedPYQQuestions } from '@/lib/pyq/storage';
+import { getIITProgress, syncIITProgressFromCloud } from '@/lib/iit/progress';
 import { computeIITDashboardMetrics } from '@/lib/iit/analytics';
 import { useAuth } from '@/context/AuthContext';
-import { IITStudentProfile, IITTargetExam, IITUserProgress } from '@/types/iit';
+import { IITTopicTutorWidget } from '@/components/iit/IITTopicTutorWidget';
+import { JEEPinnedResource } from '@/types/jeemaster';
+import { IITUserProgress } from '@/types/iit';
 
-const EXAM_MODES: IITTargetExam[] = ['Both', 'JEE Main', 'JEE Advanced'];
-const STUDENT_PROFILES: IITStudentProfile[] = ['Class 11', 'Class 12', 'Dropper', 'Crash Revision'];
+const EXPLORE_CARDS = [
+  {
+    title: 'JEE Hub',
+    desc: 'Syllabus, notes, formulas & chapter workspace',
+    href: '/iit/syllabus',
+    icon: Atom,
+    iconBg: 'bg-[#4F8CFF]/15 text-[#4F8CFF] border-[#4F8CFF]/30',
+    emoji: '🚀',
+  },
+  {
+    title: 'Mock Hub',
+    desc: 'Chapter-wise & full NTA CBT mock tests',
+    href: '/iit/mock-tests',
+    icon: Trophy,
+    iconBg: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+    emoji: '🎯',
+  },
+  {
+    title: 'Notes',
+    desc: 'Long notes, short sheets & formulas',
+    href: '/iit/notes',
+    icon: FileText,
+    iconBg: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
+    emoji: '📝',
+  },
+  {
+    title: 'Mind Maps',
+    desc: 'Interactive chapter concept maps',
+    href: '/iit/mind-maps',
+    icon: Network,
+    iconBg: 'bg-pink-500/15 text-pink-400 border-pink-500/30',
+    emoji: '🧠',
+  },
+  {
+    title: 'DPP',
+    desc: 'Daily Practice Problems & streaks',
+    href: '/iit/dpp',
+    icon: Zap,
+    iconBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+    emoji: '⚡',
+  },
+  {
+    title: 'PYQ',
+    desc: 'JEE Main & Advanced previous papers',
+    href: '/pyq',
+    icon: Target,
+    iconBg: 'bg-orange-500/15 text-orange-400 border-orange-500/30',
+    emoji: '🎯',
+  },
+  {
+    title: 'Books',
+    desc: 'NCERT open access & reference books',
+    href: '/iit/books',
+    icon: BookOpen,
+    iconBg: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+    emoji: '📚',
+  },
+  {
+    title: 'Coaching Material',
+    desc: 'IIT PAL, NCERT Exemplar & worksheets',
+    href: '/iit/coaching',
+    icon: GraduationCap,
+    iconBg: 'bg-violet-500/15 text-[#A66BFF] border-[#A66BFF]/30',
+    emoji: '🎓',
+  },
+];
+
+const WHY_FEATURES = [
+  {
+    title: 'Curated Study Resources',
+    desc: 'Structured Physics, Chemistry & Mathematics notes, formula sheets, mind maps, and verified materials organized chapter by chapter.',
+    icon: BookMarked,
+  },
+  {
+    title: 'Practice with Purpose',
+    desc: 'Solve topic-wise DPPs, historical JEE Main shifts, and JEE Advanced papers built around authentic CBT patterns.',
+    icon: Target,
+  },
+  {
+    title: 'Fast & Distraction-Free',
+    desc: 'Clean cosmic dark UI, KaTeX math clarity, and keyboard search help students focus on concepts instead of clutter.',
+    icon: Zap,
+  },
+  {
+    title: 'Always Improving',
+    desc: 'Admins can verify and import additional historical shifts, mind maps, and DPP sets while tracking your real progress.',
+    icon: RefreshCw,
+  },
+];
 
 export const IITDashboardHome: React.FC = () => {
   const { user, profile } = useAuth();
   const [progress, setProgress] = useState<IITUserProgress | null>(null);
+  const [pinned, setPinned] = useState<JEEPinnedResource[]>([]);
+  const [materialsCount, setMaterialsCount] = useState(0);
+  const [giveawaysCount, setGiveawaysCount] = useState(0);
+  const [importedPyqCount, setImportedPyqCount] = useState(0);
 
   useEffect(() => {
-    const sync = () => setProgress(getIITProgress());
+    const sync = () => {
+      setProgress(getIITProgress());
+      setPinned(getJEEPinnedResources().filter((p) => p.isPinned));
+      setMaterialsCount(getJEEStudyMaterials().filter((m) => m.isPublished).length);
+      setGiveawaysCount(getJEEGiveaways().filter((g) => g.isPublished).length);
+      setImportedPyqCount(getImportedPYQQuestions().length);
+    };
     sync();
     window.addEventListener('iit_progress_updated', sync);
-    if (user) {
-      void syncIITProgressFromCloud();
-    }
-    return () => window.removeEventListener('iit_progress_updated', sync);
+    window.addEventListener('jeemaster_cms_updated', sync);
+    window.addEventListener('pyq_data_updated', sync);
+    if (user) void syncIITProgressFromCloud();
+    return () => {
+      window.removeEventListener('iit_progress_updated', sync);
+      window.removeEventListener('jeemaster_cms_updated', sync);
+      window.removeEventListener('pyq_data_updated', sync);
+    };
   }, [user]);
 
   const metrics = useMemo(
@@ -58,506 +160,303 @@ export const IITDashboardHome: React.FC = () => {
     [progress]
   );
 
-  const chartData = useMemo(() => {
-    if (!metrics) return [];
-    return metrics.subjectProgress.map((sp) => ({
-      subject: sp.label,
-      Completion: sp.completionPct,
-      Accuracy: sp.accuracyPct ?? 0,
-    }));
-  }, [metrics]);
-
+  const pyqStats = useMemo(() => getPYQCatalogStats(), []);
   const displayName =
     profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-      {/* 1. HERO + EXAM / PROFILE SELECTOR */}
-      <section className="rounded-3xl border border-amber-200/80 dark:border-amber-900/50 bg-gradient-to-br from-white via-amber-50/40 to-orange-50/30 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-2.5 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold">
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>IIT JEE Preparation Platform{displayName ? ` · ${displayName}` : ''}</span>
-            </div>
-
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-              Learn Concepts. Master Problems.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500 dark:from-amber-400 dark:to-orange-300">
-                Crack JEE.
-              </span>
-            </h1>
-
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Complete Class 11 &amp; 12 Physics, Chemistry, and Mathematics mapped separately to the official JEE Main and JEE Advanced syllabi with KaTeX derivations, PYQs, CBT mock tests, SM-2 revision, and an IIT AI Tutor.
-            </p>
-          </div>
-
-          {/* Exam & Track Switchers */}
-          {progress && (
-            <div className="space-y-2.5 shrink-0 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">
-                  Target Examination
-                </span>
-                <div className="flex flex-wrap gap-1">
-                  {EXAM_MODES.map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setIITPreferences({ targetExam: mode })}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
-                        progress.targetExam === mode
-                          ? 'bg-amber-600 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                      }`}
-                    >
-                      {mode}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1.5">
-                  Study Profile
-                </span>
-                <div className="flex flex-wrap gap-1">
-                  {STUDENT_PROFILES.map((sp) => (
-                    <button
-                      key={sp}
-                      type="button"
-                      onClick={() => setIITPreferences({ studentProfile: sp })}
-                      className={`px-2 py-1 rounded-lg text-[10px] font-semibold transition-colors ${
-                        progress.studentProfile === sp
-                          ? 'bg-slate-900 dark:bg-amber-500/20 text-white dark:text-amber-300 border border-slate-900 dark:border-amber-500/40'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
-                      }`}
-                    >
-                      {sp}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+      {/* B. HERO SECTION */}
+      <motion.section
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="text-center space-y-6 pt-2 pb-6 relative"
+      >
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10121F]/90 dark:bg-[#10121F] border border-[#4F8CFF]/30 text-[#4F8CFF] dark:text-[#93B8FF] text-xs font-semibold shadow-sm">
+          <Sparkles className="w-3.5 h-3.5 text-[#A66BFF]" />
+          <span>Your Complete JEE Preparation Hub{displayName ? ` · ${displayName}` : ''}</span>
         </div>
 
-        {/* Action Shortcuts */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          {metrics?.continueChapter ? (
-            <Link
-              href={`/iit/chapters/${metrics.continueChapter.id}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm transition-colors"
-            >
-              <Play className="w-3.5 h-3.5" />
-              <span>Continue: {metrics.continueChapter.title}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          ) : (
-            <Link
-              href="/iit/syllabus"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm transition-colors"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Explore Full JEE Syllabus ({IIT_CURRICULUM_STATS.totalChapters} Chapters)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          )}
+        <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-[#F5F7FF] leading-[1.1]">
+          Crack IIT JEE with{' '}
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF]">
+            JEE MASTER
+          </span>{' '}
+          <span aria-hidden="true">🚀</span>
+        </h1>
 
-          <Link
-            href="/iit/mock-tests"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 text-slate-800 dark:text-slate-200 text-xs font-bold transition-colors"
-          >
-            <ClipboardCheck className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-            <span>Take Mock Test ({IIT_CURRICULUM_STATS.totalMockTests})</span>
-          </Link>
+        <p className="text-sm sm:text-base text-slate-600 dark:text-[#9AA6BF] max-w-2xl mx-auto leading-relaxed">
+          Everything you need — Notes, Mind Maps, DPP, PYQs, Books &amp; Coaching Material.{' '}
+          <strong className="text-slate-900 dark:text-[#F5F7FF]">All free, all in one place.</strong>
+        </p>
 
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
-            href="/iit/formulas"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 text-slate-800 dark:text-slate-200 text-xs font-bold transition-colors"
+            href={metrics?.continueChapter ? `/iit/chapters/${metrics.continueChapter.id}` : '/iit/syllabus'}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-[#4F8CFF]/25 transition-all"
           >
-            <Calculator className="w-3.5 h-3.5 text-indigo-500" />
-            <span>Formula Vault ({IIT_CURRICULUM_STATS.totalFormulas})</span>
+            {metrics?.continueChapter ? <Play className="w-4 h-4" /> : null}
+            <span>{metrics?.continueChapter ? `Resume: ${metrics.continueChapter.title}` : 'Start Learning'}</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
 
           <Link
             href="/pyq"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-[#10121F] border border-slate-200 dark:border-white/15 hover:border-[#A66BFF]/60 text-slate-900 dark:text-[#F5F7FF] text-sm font-bold transition-all"
           >
-            <CheckSquare className="w-3.5 h-3.5" />
-            <span>PYQ Exam Portal (/pyq)</span>
-          </Link>
-
-          <Link
-            href="/iit/ai-tutor"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-500/15 hover:bg-slate-800 text-white dark:text-amber-300 border border-slate-800 dark:border-amber-500/30 text-xs font-bold transition-colors"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span>IIT AI Tutor</span>
+            <span>🎯 Solve PYQs</span>
           </Link>
         </div>
-      </section>
 
-      {/* 2. REAL DERIVED METRICS GRID */}
-      <section aria-label="Student Progress Metrics" className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Syllabus Completion
-          </span>
-          <div className="text-2xl font-mono font-extrabold text-amber-600 dark:text-amber-400">
-            {metrics?.overallCompletionPct ?? 0}%
-          </div>
-          <p className="text-[11px] text-slate-500">
-            {metrics?.completedChaptersCount ?? 0} done · {metrics?.remainingChaptersCount ?? 0} remaining
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Daily Study Streak
-          </span>
-          <div className="text-2xl font-mono font-extrabold text-orange-600 dark:text-orange-400 flex items-center gap-1.5">
-            <Flame className="w-5 h-5" />
-            <span>{metrics?.currentStreakDays ?? 0}d</span>
-          </div>
-          <p className="text-[11px] text-slate-500">
-            Best: {metrics?.longestStreakDays ?? 0}d · {metrics?.totalStudyMinutes ?? 0}m logged
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Questions &amp; Accuracy
-          </span>
-          <div className="text-2xl font-mono font-extrabold text-emerald-600 dark:text-emerald-400">
-            {metrics?.overallAccuracyPct !== null && metrics?.overallAccuracyPct !== undefined
-              ? `${metrics.overallAccuracyPct}%`
-              : '—'}
-          </div>
-          <p className="text-[11px] text-slate-500">
-            {metrics?.questionsCorrect ?? 0}/{metrics?.questionsAttempted ?? 0} attempts correct
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Revision Queue
-          </span>
-          <div className="text-2xl font-mono font-extrabold text-indigo-600 dark:text-indigo-400">
-            {metrics?.dueFlashcardsCount ?? 0}
-          </div>
-          <p className="text-[11px] text-slate-500">
-            SM-2 cards due · {metrics?.upcomingRevisionTasksCount ?? 0} tasks
-          </p>
-        </div>
-
-        <div className="col-span-2 lg:col-span-1 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-1">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Mock Tests Taken
-          </span>
-          <div className="text-2xl font-mono font-extrabold text-violet-600 dark:text-violet-400">
-            {metrics?.recentMockTests.length ?? 0}
-          </div>
-          <p className="text-[11px] text-slate-500">
-            {metrics?.recentMockTests[0]
-              ? `Latest: ${metrics.recentMockTests[0].score}/${metrics.recentMockTests[0].maxScore}`
-              : 'No CBT mocks submitted yet'}
-          </p>
-        </div>
-      </section>
-
-      {/* 3. SUBJECT-WISE PROGRESS + RECHARTS VISUALIZATION */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Subject Progress Cards */}
-        <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
-              Subject-Wise Progress
-            </h2>
-            <Link href="/iit/syllabus" className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">
-              View All Chapters
+        {/* Real Student Activity Snapshot Strip (if any activity recorded or signed in) */}
+        {metrics && (metrics.completedChaptersCount > 0 || metrics.questionsAttempted > 0 || metrics.currentStreakDays > 0) && (
+          <div className="max-w-3xl mx-auto mt-6 rounded-2xl border border-[#4F8CFF]/25 bg-white/85 dark:bg-[#10121F]/90 p-3.5 flex flex-wrap items-center justify-center gap-5 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-bold text-amber-500">
+              <Flame className="w-4 h-4" /> {metrics.currentStreakDays}d Streak
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-slate-700 dark:text-[#F5F7FF]">
+              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+              {metrics.completedChaptersCount}/{metrics.totalApplicableChapters} Chapters Done
+            </span>
+            <span className="text-slate-700 dark:text-[#9AA6BF]">
+              Accuracy:{' '}
+              <strong className="text-slate-900 dark:text-[#F5F7FF]">
+                {metrics.overallAccuracyPct !== null ? `${metrics.overallAccuracyPct}%` : '—'}
+              </strong>{' '}
+              ({metrics.questionsAttempted} attempts)
+            </span>
+            <Link href="/iit/analytics" className="font-bold text-[#4F8CFF] hover:underline">
+              Full Analytics →
             </Link>
           </div>
+        )}
+      </motion.section>
 
-          <div className="space-y-4">
-            {(metrics?.subjectProgress || []).map((sp) => {
-              const barColor =
-                sp.subject === 'physics'
-                  ? 'bg-indigo-600'
-                  : sp.subject === 'chemistry'
-                  ? 'bg-emerald-600'
-                  : 'bg-rose-600';
-              return (
-                <div key={sp.subject} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <Link
-                      href={`/iit/syllabus?subject=${sp.subject}`}
-                      className="font-bold text-slate-800 dark:text-slate-100 hover:text-amber-600"
-                    >
-                      {sp.label}
-                    </Link>
-                    <span className="font-mono text-slate-600 dark:text-slate-400">
-                      {sp.completedChapters}/{sp.totalChapters} ch ({sp.completionPct}%) · Accuracy:{' '}
-                      {sp.accuracyPct !== null ? `${sp.accuracyPct}%` : '—'}
-                    </span>
+      {/* C. PINNED RESOURCES */}
+      <section className="space-y-5">
+        <div className="text-center space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-[#10121F] border border-slate-200 dark:border-white/10 text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-[#9AA6BF]">
+            ⭐ Featured By Admin
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F5F7FF]">
+            📌 Pinned Resources
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-[#9AA6BF]">
+            Hand-picked highlights for your JEE preparation.
+          </p>
+        </div>
+
+        {pinned.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-6 text-center text-xs text-slate-500 dark:text-[#9AA6BF]">
+            No resources currently pinned. Admins can feature items in <Link href="/iit/admin" className="text-[#4F8CFF] underline">CMS Admin</Link>.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {pinned.map((item) => {
+              const cardContent = (
+                <div className="h-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] hover:border-[#4F8CFF]/50 p-5 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5">
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#4F8CFF]/20 to-[#A66BFF]/20 border border-[#4F8CFF]/30 text-[#4F8CFF] text-xs font-extrabold flex items-center justify-center">
+                        {item.badgeLetter}
+                      </span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#A66BFF]">
+                        {item.category}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF]">
+                      {item.title}
+                    </h3>
+                    <p className="text-[11px] text-slate-500 dark:text-[#9AA6BF] leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full ${barColor} transition-all duration-300`}
-                      style={{ width: `${sp.completionPct}%` }}
-                    />
+                  <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-white/5">
+                    <span className="text-[10px] font-mono text-slate-400">{item.provider}</span>
+                    <span className="inline-flex items-center gap-1 font-bold text-[#4F8CFF]">
+                      Open {item.isExternal ? <ExternalLink className="w-3 h-3" /> : <ArrowRight className="w-3 h-3" />}
+                    </span>
                   </div>
                 </div>
               );
+
+              return item.isExternal ? (
+                <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">
+                  {cardContent}
+                </a>
+              ) : (
+                <Link key={item.id} href={item.href}>
+                  {cardContent}
+                </Link>
+              );
             })}
           </div>
-
-          {/* Recommended Next Topic */}
-          {metrics?.recommendedNextChapter && (
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800">
-              <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-center justify-between gap-3">
-                <div className="space-y-0.5 min-w-0">
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                    <Target className="w-3 h-3" /> Recommended Next Topic
-                  </span>
-                  <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                    {metrics.recommendedNextChapter.title}
-                  </p>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">
-                    Class {metrics.recommendedNextChapter.classLevel} · {metrics.recommendedNextChapter.weightage} Weightage
-                  </p>
-                </div>
-                <Link
-                  href={`/iit/chapters/${metrics.recommendedNextChapter.id}`}
-                  className="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shrink-0"
-                >
-                  Start
-                </Link>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Recharts Subject Accuracy & Completion */}
-        <div className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-amber-500" />
-              <span>Subject Completion vs Accuracy (%)</span>
-            </h2>
-            <Link href="/iit/analytics" className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">
-              Full Analytics
-            </Link>
-          </div>
-
-          <div className="h-60 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
-                <XAxis dataKey="subject" tick={{ fontSize: 12 }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Bar dataKey="Completion" fill="#d97706" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="Accuracy" fill="#4f46e5" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
+        )}
       </section>
 
-      {/* 4. WEAK CHAPTERS, RECENT MOCK TESTS & UPCOMING REVISION */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Weak Chapters */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <AlertTriangle className="w-4 h-4 text-rose-500" />
-              <span>Weak Chapters (&lt;65% Accuracy)</span>
-            </h3>
-          </div>
-
-          {!metrics || metrics.weakChapters.length === 0 ? (
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed py-4">
-              {metrics?.questionsAttempted
-                ? 'No weak chapters detected yet — all attempted chapters are at 65%+ accuracy.'
-                : 'Attempt chapter practice questions or PYQs to automatically identify weak chapters.'}
-            </p>
-          ) : (
-            <div className="space-y-2">
-              {metrics.weakChapters.map((wk) => (
-                <Link
-                  key={wk.chapter.id}
-                  href={`/iit/chapters/${wk.chapter.id}`}
-                  className="flex items-center justify-between p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/50 hover:border-rose-400 transition-colors"
-                >
-                  <div className="min-w-0 pr-2">
-                    <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                      {wk.chapter.title}
-                    </p>
-                    <p className="text-[11px] text-slate-500">
-                      {wk.correct}/{wk.attempts} correct
-                    </p>
-                  </div>
-                  <span className="text-xs font-mono font-bold text-rose-600 dark:text-rose-400">
-                    {wk.accuracyPct}%
-                  </span>
-                </Link>
-              ))}
-            </div>
-          )}
+      {/* D. EXPLORE RESOURCES */}
+      <section className="space-y-5">
+        <div className="text-center space-y-1.5">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F5F7FF]">
+            Explore Resources
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-[#9AA6BF]">
+            Pick a section and start your structured JEE preparation.
+          </p>
         </div>
 
-        {/* Recent Mock Test Scores */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <ClipboardCheck className="w-4 h-4 text-indigo-500" />
-              <span>Recent Mock Test Scores</span>
-            </h3>
-            <Link href="/iit/mock-tests" className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">
-              All Tests
-            </Link>
-          </div>
-
-          {!metrics || metrics.recentMockTests.length === 0 ? (
-            <div className="py-4 space-y-3">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                No mock tests attempted yet. Launch an NTA CBT-style mock test to track real score trends.
-              </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {EXPLORE_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
               <Link
-                href="/iit/mock-tests"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold"
+                key={card.title}
+                href={card.href}
+                className="group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] hover:border-[#4F8CFF]/50 p-4 flex items-center justify-between gap-3 transition-all hover:-translate-y-0.5"
               >
-                Launch Mock Test <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {metrics.recentMockTests.map((mt) => (
-                <div
-                  key={mt.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800"
-                >
-                  <div className="min-w-0 pr-2">
-                    <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                      {mt.title}
-                    </p>
-                    <p className="text-[10px] text-slate-500 font-mono">
-                      {mt.examPattern} · {mt.accuracyPct}% accuracy
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${card.iconBg}`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF] flex items-center gap-1.5">
+                      <span aria-hidden="true">{card.emoji}</span>
+                      <span className="truncate">{card.title}</span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-[#9AA6BF] truncate">
+                      {card.desc}
                     </p>
                   </div>
-                  <span className="text-xs font-mono font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">
-                    {mt.score}/{mt.maxScore}
-                  </span>
                 </div>
-              ))}
-            </div>
-          )}
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#4F8CFF] shrink-0 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* E. VERIFIED PLATFORM STATISTICS */}
+      <section aria-label="Verified Platform Statistics" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 text-center space-y-1">
+          <div className="text-2xl sm:text-3xl font-black font-mono text-[#4F8CFF]">
+            {IIT_CURRICULUM_STATS.totalChapters}
+          </div>
+          <div className="text-xs font-semibold text-slate-600 dark:text-[#9AA6BF]">
+            PCM Chapters Covered
+          </div>
         </div>
 
-        {/* Upcoming Revision Sessions */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <CalendarClock className="w-4 h-4 text-emerald-500" />
-              <span>Upcoming Revision Sessions</span>
-            </h3>
-            <Link href="/iit/planner" className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline">
-              Open Planner
-            </Link>
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 text-center space-y-1">
+          <div className="text-2xl sm:text-3xl font-black font-mono text-[#A66BFF]">
+            {IIT_CURRICULUM_STATS.totalMockTests}
           </div>
+          <div className="text-xs font-semibold text-slate-600 dark:text-[#9AA6BF]">
+            CBT Mock Tests Ready
+          </div>
+        </div>
 
-          <div className="space-y-2">
-            <Link
-              href="/iit/planner"
-              className="flex items-center justify-between p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/50"
-            >
-              <div>
-                <p className="text-xs font-bold text-slate-900 dark:text-white">
-                  SM-2 Spaced Repetition Queue
-                </p>
-                <p className="text-[11px] text-slate-500">
-                  {metrics?.dueFlashcardsCount ?? 0} formula &amp; concept cards due today
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 text-center space-y-1">
+          <div className="text-2xl sm:text-3xl font-black font-mono text-amber-400">
+            {IIT_CURRICULUM_STATS.totalQuestions + pyqStats.verifiedQuestionsCount + importedPyqCount}
+          </div>
+          <div className="text-xs font-semibold text-slate-600 dark:text-[#9AA6BF]">
+            Verified Practice &amp; PYQs
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 text-center space-y-1">
+          <div className="text-2xl sm:text-3xl font-black font-mono text-emerald-400">
+            {materialsCount + IIT_CURRICULUM_STATS.totalFormulas + giveawaysCount}
+          </div>
+          <div className="text-xs font-semibold text-slate-600 dark:text-[#9AA6BF]">
+            Formulas &amp; Catalog Items
+          </div>
+        </div>
+      </section>
+
+      {/* F. WHY JEE MASTER */}
+      <section className="space-y-6">
+        <div className="text-center space-y-2">
+          <span className="inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-[#10121F] border border-slate-200 dark:border-white/10 text-[10px] font-bold uppercase tracking-wider text-[#4F8CFF]">
+            Why JEE MASTER
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-[#F5F7FF]">
+            Built for Serious{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF]">
+              JEE Aspirants
+            </span>
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA6BF] max-w-xl mx-auto">
+            Everything you need for JEE Main &amp; Advanced preparation in one distraction-free platform.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {WHY_FEATURES.map((feat) => {
+            const Icon = feat.icon;
+            return (
+              <div
+                key={feat.title}
+                className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 space-y-3"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[#4F8CFF]/15 border border-[#4F8CFF]/30 text-[#4F8CFF] flex items-center justify-center">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF]">
+                  {feat.title}
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-[#9AA6BF] leading-relaxed">
+                  {feat.desc}
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            </Link>
-
-            {(progress?.revisionTasks || [])
-              .filter((t) => !t.completed)
-              .slice(0, 3)
-              .map((task) => (
-                <div
-                  key={task.id}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs"
-                >
-                  <span className="font-medium text-slate-800 dark:text-slate-200 truncate pr-2">
-                    {task.title}
-                  </span>
-                  <span className="text-[10px] font-mono text-slate-500 shrink-0">
-                    {task.dueDate}
-                  </span>
-                </div>
-              ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* 5. QUICK MODULE LAUNCHPAD */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Link
-          href="/iit/syllabus"
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500 space-y-1.5 transition-colors"
-        >
-          <BookOpen className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-            Syllabus Explorer ({IIT_CURRICULUM_STATS.totalChapters} Ch)
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Course → Subject → Class → Unit → Chapter → Topic → Lesson.
-          </p>
-        </Link>
-
-        <Link
-          href="/iit/practice"
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-500 space-y-1.5 transition-colors"
-        >
-          <CheckSquare className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-            PYQ &amp; Practice Bank ({IIT_CURRICULUM_STATS.totalQuestions})
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Verified Main &amp; Advanced SCQ, multi-correct &amp; integer questions.
-          </p>
-        </Link>
-
-        <Link
-          href="/iit/formulas"
-          className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-500 space-y-1.5 transition-colors"
-        >
-          <Calculator className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-            KaTeX Formula Vault ({IIT_CURRICULUM_STATS.totalFormulas})
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Searchable formula sheets for rapid pre-exam revision.
-          </p>
-        </Link>
-
-        <Link
-          href="/iit/ai-tutor"
-          className="p-4 rounded-2xl border border-amber-200 dark:border-amber-800/70 bg-gradient-to-br from-amber-50/70 to-white dark:from-amber-950/30 dark:to-slate-900 hover:border-amber-500 space-y-1.5 transition-colors"
-        >
-          <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-            IIT JEE AI Tutor
-          </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Step-by-step Physics, Chemistry &amp; Maths doubt resolution.
-          </p>
-        </Link>
+      {/* G. FINAL CTA + JEE PRO PLAN CARD */}
+      <section className="rounded-3xl border border-[#4F8CFF]/25 bg-white/80 dark:bg-[#10121F]/90 p-8 sm:p-10 text-center space-y-4">
+        <span className="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-[#4F8CFF]/20 to-[#A66BFF]/20 border border-[#4F8CFF]/30 text-[#4F8CFF] text-[10px] font-bold uppercase tracking-wider">
+          Aspirant Membership &amp; Pro Access
+        </span>
+        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-[#F5F7FF]">
+          Ready to Master JEE?
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA6BF] max-w-xl mx-auto">
+          Study core PCM notes, formula sheets, and sample DPPs free — or unlock full-length Mock Hub analytics and unlimited AI Tutor sessions with Pro.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/iit/syllabus"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] text-white text-sm font-bold shadow-lg"
+          >
+            <span>Start Learning</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/pricing"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-xs font-bold text-amber-500 dark:text-amber-300 hover:bg-amber-500/25"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Explore Pro Plans</span>
+          </Link>
+          <Link
+            href="/iit/giveaways"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-100 dark:bg-[#171A2A] border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-800 dark:text-[#F5F7FF]"
+          >
+            <ShieldCheck className="w-4 h-4 text-[#4F8CFF]" />
+            <span>Community &amp; Giveaways</span>
+          </Link>
+        </div>
       </section>
+
+      {/* Floating AI Tutor with Friendly Greeting Bubble */}
+      <IITTopicTutorWidget
+        chapterId="iit-master-hub"
+        subject="physics"
+        chapterTitle="JEE MASTER Doubt Solver"
+      />
     </div>
   );
 };

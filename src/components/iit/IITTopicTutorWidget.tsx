@@ -110,14 +110,27 @@ export const IITTopicTutorWidget: React.FC<IITTopicTutorWidgetProps> = ({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen((p) => !p)}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white text-xs font-bold shadow-xl border border-amber-400/40"
-      >
-        <Sparkles className="w-4 h-4 text-amber-200" />
-        <span>{open ? 'Close IIT Tutor' : 'Ask IIT AI Tutor'}</span>
-      </button>
+      <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5">
+        {!open && (
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="hidden sm:block px-3.5 py-2 rounded-2xl bg-[#171A2A]/95 text-[#F5F7FF] border border-[#4F8CFF]/40 shadow-lg text-xs font-medium hover:border-[#A66BFF]"
+          >
+            Hey buddy! Want any help? <span className="text-[#4F8CFF] font-bold">Tell me</span> 😊
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => setOpen((p) => !p)}
+          className="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] hover:opacity-95 text-white text-xs font-bold shadow-xl border border-white/20"
+          aria-label="Open JEE MASTER AI Tutor"
+        >
+          <Sparkles className="w-4 h-4 text-white" />
+          <span className="sm:hidden">{open ? 'Close Tutor' : 'AI Tutor'}</span>
+          {open && <span className="hidden sm:inline">Close Tutor</span>}
+        </button>
+      </div>
 
       {open && (
         <div

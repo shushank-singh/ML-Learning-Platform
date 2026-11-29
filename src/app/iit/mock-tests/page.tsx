@@ -22,7 +22,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-import { IIT_MOCK_TESTS, IIT_QUESTIONS_BY_ID } from '@/data/iit';
+import { ALL_IIT_QUESTIONS, IIT_CHAPTERS, IIT_MOCK_TESTS, IIT_QUESTIONS_BY_ID } from '@/data/iit';
 import { IITMarkdownMath } from '@/components/iit/IITMarkdownMath';
 import { getIITProgress, recordIITMockTestResult } from '@/lib/iit/progress';
 import {
@@ -50,6 +50,40 @@ export default function IITMockTestsPage() {
   const [markedReview, setMarkedReview] = useState<Record<string, boolean>>({});
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [lastSubmitted, setLastSubmitted] = useState<IITMockTestResult | null>(null);
+  const [customSubject, setCustomSubject] = useState<'all' | IITSubjectId>('all');
+  const [customChapterId, setCustomChapterId] = useState<string>('all');
+  const [customExam, setCustomExam] = useState<'JEE Main' | 'JEE Advanced'>('JEE Main');
+
+  // Warn user before leaving an active mock test
+  useEffect(() => {
+    if (!activeTest || lastSubmitted) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [activeTest, lastSubmitted]);
+
+  const launchCustomMock = () => {
+    const pool = ALL_IIT_QUESTIONS.filter((q) => {
+      if (customSubject !== 'all' && q.subject !== customSubject) return false;
+      if (customChapterId !== 'all' && q.chapterId !== customChapterId) return false;
+      return true;
+    }).slice(0, 25);
+
+    if (pool.length === 0) return;
+    startTest({
+      id: `custom-mock-${Date.now()}`,
+      title: `Custom ${customSubject === 'all' ? 'PCM' : customSubject.toUpperCase()} CBT Mock (${pool.length} Qs)`,
+      subtitle: `${customExam} Marking (+4 / -1) · Dynamically generated from verified bank`,
+      examPattern: customExam,
+      scope: customChapterId !== 'all' ? 'chapter' : customSubject !== 'all' ? 'subject' : 'full_syllabus',
+      durationMinutes: Math.max(15, pool.length * 2),
+      questionIds: pool.map((q) => q.id),
+      markingScheme: { correct: 4, incorrect: -1, numericalIncorrect: customExam === 'JEE Main' ? -1 : 0 },
+    });
+  };
 
   useEffect(() => {
     const sync = () => setProgress(getIITProgress());
@@ -235,6 +269,65 @@ export default function IITMockTestsPage() {
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
             Realistic Computer-Based Test (CBT) interface with live countdown timer, 5-state question palette, review marking, negative marking, and instant subject-wise analytics.
           </p>
+        </div>
+
+        {/* Custom Chapter / Subject CBT Mock Builder */}
+        <div className="rounded-2xl border border-[#4F8CFF]/30 bg-white dark:bg-[#10121F] p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#4F8CFF]">
+                Custom CBT Generator
+              </span>
+              <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF]">
+                Build a Custom Subject or Chapter-Wise Timed Mock
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={launchCustomMock}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] text-white text-xs font-bold"
+            >
+              <Play className="w-3.5 h-3.5" /> Launch Custom Mock
+            </button>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <select
+              value={customSubject}
+              onChange={(e) => {
+                setCustomSubject(e.target.value as 'all' | IITSubjectId);
+                setCustomChapterId('all');
+              }}
+              aria-label="Custom mock subject"
+              className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#070910] border border-slate-200 dark:border-white/10"
+            >
+              <option value="all">All PCM Subjects</option>
+              <option value="physics">Physics</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="mathematics">Mathematics</option>
+            </select>
+            <select
+              value={customChapterId}
+              onChange={(e) => setCustomChapterId(e.target.value)}
+              aria-label="Custom mock chapter"
+              className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#070910] border border-slate-200 dark:border-white/10"
+            >
+              <option value="all">All Chapters (Mixed)</option>
+              {IIT_CHAPTERS.filter((c) => customSubject === 'all' || c.subject === customSubject).map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.title}
+                </option>
+              ))}
+            </select>
+            <select
+              value={customExam}
+              onChange={(e) => setCustomExam(e.target.value as 'JEE Main' | 'JEE Advanced')}
+              aria-label="Custom mock pattern"
+              className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#070910] border border-slate-200 dark:border-white/10"
+            >
+              <option value="JEE Main">JEE Main Pattern</option>
+              <option value="JEE Advanced">JEE Advanced Pattern</option>
+            </select>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
