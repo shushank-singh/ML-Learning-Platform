@@ -7,7 +7,7 @@ import {
   TutorTrack,
 } from '@/lib/tutor/constants';
 import { checkUserRateLimit } from '@/lib/tutor/rateLimiter';
-import { generateTutorResponse } from '@/lib/tutor/geminiClient';
+import { generateCustomChatbotResponse } from '@/lib/tutor/customChatbotClient';
 import { LessonContext, ConversationTurn } from '@/lib/tutor/promptBuilder';
 import {
   checkModuleAccessServer,
@@ -201,8 +201,8 @@ export async function POST(req: NextRequest) {
       codeSnippet: typeof codeSnippet === 'string' ? codeSnippet : undefined,
     };
 
-    // 6. Generate Tutor Response via Verified Free-Tier Gemini
-    const result = await generateTutorResponse({
+    // 6. Generate Tutor Response via Custom AI Chatbot (DocuMind Ops)
+    const result = await generateCustomChatbotResponse({
       message: message.trim(),
       context: lessonContext,
       history: sanitizedHistory,
