@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 10: Fluid Mechanics | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="10">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 10: Fluid Mechanics</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 10 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 10</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate–High</span>
+        </div>
+        <h1>Fluid Mechanics (Statics, Dynamics, Viscosity &amp; Surface Tension)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Pascal's law, accelerating fluids, Archimedes' buoyancy, Bernoulli's theorem, Torricelli's efflux, Stokes' terminal velocity, and capillary rise.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Fluid Mechanics combines Mechanics with pressure, energy, and surface forces. JEE loves mixing <strong>Buoyancy + SHM</strong>, <strong>Bernoulli + Torricelli</strong>, and <strong>Soap Bubble coalescence</strong>.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 230" width="820" height="230" role="img" aria-label="Fluid Mechanics Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Fluid Mechanics</text>
+          <rect x="20" y="80" width="185" height="130" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="112" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="12.5">Hydrostatics</text>
+          <text x="112" y="126" text-anchor="middle" fill="#065f46" font-size="11">$P = P_0 + \rho g h$</text>
+          <text x="112" y="148" text-anchor="middle" fill="#065f46" font-size="11">Pascal: $F_1/A_1 = F_2/A_2$</text>
+          <text x="112" y="170" text-anchor="middle" fill="#065f46" font-size="11">Buoyancy: $F_B = \rho_l V_{\text{sub}} g$</text>
+          <text x="112" y="192" text-anchor="middle" fill="#065f46" font-size="11">Accel. Fluid: $\tan\theta = a/g$</text>
+
+          <rect x="220" y="80" width="185" height="130" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="312" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="12.5">Fluid Dynamics</text>
+          <text x="312" y="126" text-anchor="middle" fill="#4c1d95" font-size="11">Continuity: $A_1 v_1 = A_2 v_2$</text>
+          <text x="312" y="148" text-anchor="middle" fill="#4c1d95" font-size="11">$P + \frac{1}{2}\rho v^2 + \rho gh = \text{const}$</text>
+          <text x="312" y="170" text-anchor="middle" fill="#4c1d95" font-size="11">Efflux: $v = \sqrt{2gh}$</text>
+          <text x="312" y="192" text-anchor="middle" fill="#4c1d95" font-size="11">Venturimeter &amp; Lift</text>
+
+          <rect x="420" y="80" width="185" height="130" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="512" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="12.5">Viscosity</text>
+          <text x="512" y="126" text-anchor="middle" fill="#78350f" font-size="11">$F = -\eta A \frac{dv}{dy}$</text>
+          <text x="512" y="148" text-anchor="middle" fill="#78350f" font-size="11">Stokes: $F_v = 6\pi\eta r v$</text>
+          <text x="512" y="170" text-anchor="middle" fill="#78350f" font-size="11">$v_T = \frac{2r^2(\rho-\sigma)g}{9\eta}$</text>
+          <text x="512" y="192" text-anchor="middle" fill="#78350f" font-size="11">Poiseuille: $Q = \frac{\pi \Delta P r^4}{8\eta L}$</text>
+
+          <rect x="620" y="80" width="185" height="130" rx="8" fill="#eff6ff" stroke="#3b82f6" />
+          <text x="712" y="102" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-size="12.5">Surface Tension</text>
+          <text x="712" y="126" text-anchor="middle" fill="#1d4ed8" font-size="11">$S = F/L = \Delta U/\Delta A$</text>
+          <text x="712" y="148" text-anchor="middle" fill="#1d4ed8" font-size="11">Drop: $\Delta P = \frac{2S}{R}$; Bubble: $\frac{4S}{R}$</text>
+          <text x="712" y="170" text-anchor="middle" fill="#1d4ed8" font-size="11">Capillary: $h = \frac{2S\cos\theta}{\rho g r}$</text>
+          <text x="712" y="192" text-anchor="middle" fill="#1d4ed8" font-size="11">Jurin's Law: $h r = \text{const}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 10.1: Fluid Mechanics 4-Pillar Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Hydrostatic Pressure, Pascal's Law &amp; Buoyancy</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Hydrostatics Formulas</div>
+        <ul>
+          <li><strong>Pressure at depth $h$:</strong> $P = P_0 + \rho g h$ (depends ONLY on vertical depth, not container shape!).</li>
+          <li><strong>Horizontal acceleration $a_x$:</strong> Free surface tilts by $\tan\theta = \frac{a_x}{g}$. Pressure increases backward: $\frac{\partial P}{\partial x} = -\rho a_x$.</li>
+          <li><strong>Rotating liquid ($\omega$):</strong> Free surface forms a paraboloid $y = \frac{\omega^2 r^2}{2g}$.</li>
+          <li><strong>Archimedes' Principle:</strong> $F_B = \rho_{\text{fluid}} V_{\text{sub}} g_{\text{eff}}$. Fraction submerged when floating: $\frac{V_{\text{sub}}}{V} = \frac{\rho_{\text{body}}}{\rho_{\text{fluid}}}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Buoyancy -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Floating Block &amp; Archimedes' Buoyancy</span></div>
+        <div class="sim-canvas-wrap"><canvas id="f1-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Body Density $\rho_b$ (g/cm³): <input id="f1-rho" type="range" min="0.2" max="1.2" step="0.05" value="0.6" /><span id="f1-rhov">0.60</span></label>
+          <span class="sim-readout" id="f1-out">Water (1.0 g/cm³) → 60% Submerged</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Equation of Continuity &amp; Bernoulli's Theorem</h3>
+      <p><strong>The Idea:</strong> Bernoulli's equation is simply the <strong>Work-Energy Theorem for flowing fluids</strong>! Where fluid speeds up (narrow pipe), pressure drops.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Continuity, Bernoulli &amp; Torricelli</div>
+        <ul>
+          <li><strong>Continuity (Incompressible):</strong> $A_1 v_1 = A_2 v_2$ (Volume flow rate $Q = Av = \text{const}$).</li>
+          <li><strong>Bernoulli (Ideal, steady, streamline):</strong> $P + \frac{1}{2}\rho v^2 + \rho g h = \text{constant}$.</li>
+          <li><strong>Torricelli's Efflux:</strong> Hole at depth $h$ below surface in large tank ($A \gg a$): $v_{\text{efflux}} = \sqrt{2gh}$, Range on floor $R = 2\sqrt{h(H - h)}$ (Max range $R_{\max} = H$ when $h = H/2$!).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Bernoulli / Venturi -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Venturi Tube ($A_1 v_1 = A_2 v_2$, Narrow = High $v$, Low $P$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="f2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Throat Ratio $A_1 / A_2$: <input id="f2-r" type="range" min="1.2" max="4" step="0.2" value="2.0" /><span id="f2-rv">2.0</span></label>
+          <span class="sim-readout" id="f2-out">v2 = 2.0 v1 | Pressure drops at throat!</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: Torricelli Efflux -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Torricelli Efflux ($R = 2\sqrt{h(H-h)}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="f3-c" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Hole Depth $h / H$: <input id="f3-h" type="range" min="0.1" max="0.9" step="0.05" value="0.5" /><span id="f3-hv">0.50 H</span></label>
+          <span class="sim-readout" id="f3-out">Range R = 1.00 H (MAX at h = H/2!)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Viscosity &amp; Stokes' Law</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Viscosity &amp; Terminal Velocity</div>
+        <ul>
+          <li><strong>Newton's Law of Viscosity:</strong> $F = -\eta A \frac{dv}{dy}$. SI Unit of $\eta$: $\text{Pa}\cdot\text{s}$ ($1\text{ Pa}\cdot\text{s} = 10\text{ Poise}$).</li>
+          <li><strong>Stokes' Law:</strong> Viscous drag on sphere of radius $r$: $F_v = 6\pi\eta r v$.</li>
+          <li><strong>Terminal Velocity ($v_T$):</strong> Balance $mg = F_B + 6\pi\eta r v_T$:
+            $$\frac{4}{3}\pi r^3 (\rho - \sigma) g = 6\pi\eta r v_T \implies v_T = \frac{2 r^2 (\rho - \sigma) g}{9\eta} \propto r^2$$</li>
+        </ul>
+      </div>
+
+      <!-- SIM 4: Terminal Velocity -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: Falling Sphere Reaching Terminal Velocity ($v_T \propto r^2$)</span>
+          <div><button class="btn" type="button" onclick="fsim4.play()">▶ Drop</button><button class="btn" type="button" onclick="fsim4.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="f4-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Sphere Radius $r$ (mm): <input id="f4-r" type="range" min="1" max="5" step="0.5" value="2" /><span id="f4-rv">2.0 mm</span></label>
+          <span class="sim-readout" id="f4-out">v_T ∝ r² → Double r = 4× faster!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Surface Tension &amp; Capillarity</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Surface Tension, Excess Pressure &amp; Capillary Rise</div>
+        <ul>
+          <li><strong>Surface Energy:</strong> $W = S \cdot \Delta A$ (Remember: a soap film has <strong>2 free surfaces</strong>, so $\Delta A = 2 \times \text{Area}$!).</li>
+          <li><strong>Excess Pressure:</strong> Liquid drop (1 surface): $\Delta P = \frac{2S}{R}$. Soap bubble (2 surfaces): $\Delta P = \frac{4S}{R}$.</li>
+          <li><strong>Capillary Rise:</strong> $h = \frac{2S\cos\theta}{\rho g r}$. If tube is of insufficient length $h' < h$, liquid does NOT overflow; meniscus flattens to radius $R'$ so $h' R' = h R$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 5: Capillary Rise -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Capillary Rise ($h = \frac{2S\cos\theta}{\rho g r}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="f5-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Tube Radius $r$ (mm): <input id="f5-r" type="range" min="0.2" max="1.5" step="0.1" value="0.5" /><span id="f5-rv">0.5 mm</span></label>
+          <span class="sim-readout" id="f5-out">Narrower tube → Higher rise (hr = const)</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Ice Melting in Water</div><p>An ice cube floats in water in a beaker. What happens to the water level when the ice melts completely?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Level <strong>stays the same</strong>! Ice displaces water equal to its weight, and when it melts, it turns into that exact same volume of water.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Coalescence of Drops</div><p>$8$ identical water drops of radius $r$ coalesce into one big drop. Find the energy released (surface tension $S$).</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$R = 8^{1/3}r = 2r$. $\Delta A = 8(4\pi r^2) - 4\pi (2r)^2 = 16\pi r^2$. Energy released $= S\Delta A = 16\pi r^2 S$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Terminal Velocity</div><p>Two drops of same liquid fall with terminal velocity $v$. If they coalesce into one drop, find new terminal velocity.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$R = 2^{1/3}r$. Since $v_T \propto r^2$, $v' = v(2^{1/3})^2 = 2^{2/3}v$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Two Soap Bubbles Connected</div><p>Two soap bubbles of radii $r_1 < r_2$ are connected by a tube. Which way does air flow?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Since $\Delta P = 4S/r$, the <strong>smaller bubble has higher pressure</strong>! Air flows from smaller bubble to larger bubble, so smaller shrinks and larger grows!</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Soap Film / Bubble = 2 Surfaces!</strong> Always multiply area by 2 for soap films and use $4S/R$ for soap bubbles (but $2S/R$ for an air bubble <em>inside water</em>!).</li>
+          <li><strong>Efflux Force on Tank:</strong> Thrust on tank $= \rho a v^2 = 2 \rho a g h$ (factor of 2, NOT $\rho a g h$!).</li>
+          <li><strong>Insufficient Capillary Length:</strong> Water NEVER overflows out of a short capillary tube!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $P = P_0 + \rho g h$.</li>
+        <li>2. Accelerating tank: $\tan\theta = a/g$; Rotating: $y = \omega^2 r^2 / (2g)$.</li>
+        <li>3. Buoyancy in lift ($a$ up): $F_B = \rho_l V_{\text{sub}}(g+a)$ — floating fraction does NOT change!</li>
+        <li>4. Torricelli: $v = \sqrt{2gh}$; $R = 2\sqrt{h(H-h)}$; Time to empty tank from $H_1$ to $H_2$: $t = \frac{A}{a}\sqrt{\frac{2}{g}}(\sqrt{H_1} - \sqrt{H_2})$.</li>
+        <li>5. $v_T = \frac{2r^2(\rho-\sigma)g}{9\eta} \propto r^2$.</li>
+        <li>6. Drop $\Delta P = 2S/R$; Soap bubble $\Delta P = 4S/R$.</li>
+        <li>7. Capillary rise $h = \frac{2S\cos\theta}{\rho g r}$.</li>
+        <li>8. $N$ small drops coalesce: $R = N^{1/3}r$, $\Delta U = 4\pi S R^2(N^{1/3}-1)$.</li>
+        <li>9. Two soap bubbles ($r_1, r_2$) coalesce isothermally in vacuum: $R = \sqrt{r_1^2 + r_2^2}$.</li>
+        <li>10. Common interface radius of two touching soap bubbles ($r_1 < r_2$): $R_c = \frac{r_1 r_2}{r_2 - r_1}$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>SI unit of coefficient of viscosity is: (a) $\text{Pa}\cdot\text{s}$ (b) $\text{N/m}$ (c) $\text{J/s}$ (d) $\text{Pa/s}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>A block of density $0.8\text{ g/cm}^3$ floats in water. % volume outside water is: (a) 20% (b) 80% (c) 50% (d) 40%.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 20%</strong>.</div></li>
+        <li>Excess pressure inside a soap bubble of radius $R$ is: (a) $4S/R$ (b) $2S/R$ (c) $S/R$ (d) $8S/R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $4S/R$</strong>.</div></li>
+        <li>Excess pressure inside an air bubble of radius $R$ deep inside water is: (a) $2S/R$ (b) $4S/R$ (c) $S/R$ (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $2S/R$</strong> (only 1 air-water interface!).</div></li>
+        <li>A tank of height $10\text{ m}$ is full of water. Max horizontal range of water jet from a hole is: (a) 10 m (b) 5 m (c) 20 m (d) $5\sqrt{2}$ m.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 10 m</strong> ($R_{\max} = H$).</div></li>
+        <li>Bernoulli's theorem is based on conservation of: (a) Energy (b) Momentum (c) Mass (d) Angular momentum.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Energy</strong>.</div></li>
+        <li>If radius of capillary tube is doubled, capillary rise becomes: (a) Half (b) Double (c) 4 times (d) 1/4th.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Half</strong>.</div></li>
+        <li>Water rises to $4\text{ cm}$ in a capillary. In a $2\text{ cm}$ tube of same radius, water will: (a) Rise to 2 cm and stay (b) Overflow (c) Fall to 0 (d) Oscillate.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Work done to blow a soap bubble of radius $R$ is: (a) $8\pi R^2 S$ (b) $4\pi R^2 S$ (c) $2\pi R^2 S$ (d) $16\pi R^2 S$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $8\pi R^2 S$</strong>.</div></li>
+        <li>Terminal velocity of $1\text{ mm}$ raindrop is $2\text{ m/s}$. For $2\text{ mm}$ raindrop it is: (a) 8 m/s (b) 4 m/s (c) 2 m/s (d) 16 m/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 8 m/s</strong>.</div></li>
+        <li>A U-tube with water accelerates right at $a = g/2$. Slope of water surface is: (a) 0.5 (b) 2 (c) 1 (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0.5</strong>.</div></li>
+        <li>With rise in temperature, viscosity of liquids ______ and gases ______: (a) Decreases, increases (b) Increases, decreases (c) Both increase (d) Both decrease.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>(Multi-Correct) A wooden block floats in water in a lift: (a) Submerged fraction is independent of $g_{\text{eff}}$ (b) In free fall, buoyant force is zero (c) If lift accelerates up, buoyant force increases (d) Apparent weight is zero in free fall.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Bernoulli's equation assumes fluid is: (a) Non-viscous (b) Incompressible (c) Steady (d) Irrotational.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) When two soap bubbles of radii $3\text{ cm}$ and $4\text{ cm}$ merge isothermally in vacuum: (a) New radius is $5\text{ cm}$ (b) Surface area decreases (c) Temperature rises slightly if adiabatic (d) $R = \sqrt{r_1^2+r_2^2}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Angle of contact $\theta$ is acute for: (a) Water–glass (b) Mercury–glass (c) Liquids that wet solid (d) Meniscus concave.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Torricelli efflux from hole at depth $h$ in tank of height $H$: (a) $v = \sqrt{2gh}$ (b) $R$ is same for $h$ and $H-h$ (c) $R_{\max} = H$ at $h=H/2$ (d) Time to hit ground $= \sqrt{2(H-h)/g}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) Hydraulic lift has pistons of areas $10\text{ cm}^2$ and $1000\text{ cm}^2$. Force (N) on small piston to lift $2000\text{ N}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 20</strong>.</div></li>
+        <li>(Integer) Water flows at $2\text{ m/s}$ in a pipe of radius $2\text{ cm}$. Find speed (m/s) where radius narrows to $1\text{ cm}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong> ($2 \times 4 = 8\text{ m/s}$).</div></li>
+        <li>(Integer) A $1000\text{ drops}$ of water coalesce into 1 big drop. Ratio of initial to final surface energy ($U_i / U_f$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($N^{1/3} = 10$).</div></li>
+        <li>(Integer) Two soap bubbles of radii $3\text{ cm}$ and $6\text{ cm}$ touch. Radius of common interface (cm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong> ($3\times 6 / (6-3) = 6\text{ cm}$).</div></li>
+        <li>(Integer) Hole at depth $5\text{ m}$ in tank ($g=10$). Efflux speed (m/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong>.</div></li>
+        <li>(Integer) An ice block ($0.9\text{ g/cm}^3$) of volume $100\text{ cm}^3$ floats in water. Volume ($\text{cm}^3$) submerged:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 90</strong>.</div></li>
+        <li>(Integer) Capillary rise is $6\text{ cm}$ on Earth. On a planet with $g' = g/3$, rise in cm:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 18</strong>.</div></li>
+        <li>(Integer) A sphere of radius $r$ falls at $v_T = 3\text{ m/s}$. What is $v_T$ (m/s) for a sphere of radius $2r$?<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 12</strong>.</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$P = P_0 + \rho gh$; $F_B = \rho_l V_{\text{sub}} g$; $\tan\theta = a/g$.</li>
+          <li>$A_1 v_1 = A_2 v_2$; $P + \frac{1}{2}\rho v^2 + \rho gh =$ const; $v_{\text{efflux}} = \sqrt{2gh}$.</li>
+          <li>Stokes: $F_v = 6\pi\eta r v$; $v_T = \frac{2r^2(\rho-\sigma)g}{9\eta}$.</li>
+          <li>Drop $\Delta P = 2S/R$; Soap Bubble $\Delta P = 4S/R$; Capillary $h = \frac{2S\cos\theta}{\rho g r}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./14-simple-harmonic-motion.html">Chapter 14: SHM</a> — Oscillations of a floating cylinder ($T = 2\pi\sqrt{h_{\text{sub}}/g}$) and U-tube liquid column!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./09-properties-of-solids.html"><span class="nav-label">← Previous</span><span class="nav-title">09. Properties of Solids</span></a>
+        <a class="nav-card next" href="./11-thermal-properties.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">11. Thermal Properties</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uF1() {
+        const rho = +document.getElementById('f1-rho').value;
+        document.getElementById('f1-rhov').textContent = rho.toFixed(2);
+        const sub = Math.min(1, rho) * 100;
+        document.getElementById('f1-out').textContent = rho <= 1 ? `Water → ${sub.toFixed(0)}% Submerged` : `Sinks to bottom! (ρ > 1.0)`;
+        const c = document.getElementById('f1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = 'rgba(59,130,246,0.35)'; ctx.fillRect(150, 75, 460, 85);
+        const y = rho <= 1 ? (75 - 60*(1 - rho)) : 100;
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(340, y, 80, 60);
+      }
+      document.getElementById('f1-rho').addEventListener('input', uF1); uF1();
+
+      function uF2() {
+        const r = +document.getElementById('f2-r').value;
+        document.getElementById('f2-rv').textContent = r.toFixed(1);
+        document.getElementById('f2-out').textContent = `v2 = ${r.toFixed(1)} v1 | Pressure drops at narrow throat!`;
+        const c = document.getElementById('f2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const nh = 40 / r;
+        ctx.fillStyle = 'rgba(59,130,246,0.3)';
+        ctx.beginPath(); ctx.moveTo(80, 40); ctx.lineTo(280, 40); ctx.lineTo(350, 80 - nh); ctx.lineTo(430, 80 - nh); ctx.lineTo(500, 40); ctx.lineTo(680, 40);
+        ctx.lineTo(680, 120); ctx.lineTo(500, 120); ctx.lineTo(430, 80 + nh); ctx.lineTo(350, 80 + nh); ctx.lineTo(280, 120); ctx.lineTo(80, 120); ctx.closePath(); ctx.fill();
+      }
+      document.getElementById('f2-r').addEventListener('input', uF2); uF2();
+
+      function uF3() {
+        const f = +document.getElementById('f3-h').value;
+        document.getElementById('f3-hv').textContent = f.toFixed(2) + ' H';
+        const R = 2 * Math.sqrt(f * (1 - f));
+        document.getElementById('f3-out').textContent = `Range R = ${R.toFixed(2)} H`;
+        const c = document.getElementById('f3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = 'rgba(59,130,246,0.35)'; ctx.fillRect(100, 30, 100, 140);
+        const hy = 30 + f * 140;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath();
+        for (let s = 0; s <= 1; s += 0.05) {
+          const px = 200 + s * R * 250, py = hy + s*s*(170 - hy);
+          if (s===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('f3-h').addEventListener('input', uF3); uF3();
+
+      const r4El = document.getElementById('f4-r');
+      window.fsim4 = createPhysicsSim('f4-c', (ctx, w, h, t) => {
+        const r = +r4El.value; document.getElementById('f4-rv').textContent = r.toFixed(1) + ' mm';
+        const vt = r * r * 12;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(245,158,11,0.18)'; ctx.fillRect(320, 15, 120, 135);
+        const y = 25 + Math.min(115, vt * t * 0.4);
+        ctx.fillStyle = '#60a5fa'; ctx.beginPath(); ctx.arc(380, y, 4 + r*2, 0, Math.PI*2); ctx.fill();
+      });
+      r4El.addEventListener('input', () => fsim4.reset()); fsim4.renderOnce();
+
+      function uF5() {
+        const r = +document.getElementById('f5-r').value;
+        document.getElementById('f5-rv').textContent = r.toFixed(1) + ' mm';
+        const h = Math.min(110, 45 / r);
+        const c = document.getElementById('f5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = 'rgba(59,130,246,0.25)'; ctx.fillRect(200, 125, 360, 35);
+        const tw = 8 + r * 20;
+        ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(380 - tw/2, 15, tw, 135);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(380 - tw/2 + 1, 125 - h, tw - 2, h);
+      }
+      document.getElementById('f5-r').addEventListener('input', uF5); uF5();
+    });
+  </script>
+</body>
+</html>

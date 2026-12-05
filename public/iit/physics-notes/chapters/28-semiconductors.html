@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 28: Semiconductors &amp; Electronic Devices | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="28">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 28: Semiconductors &amp; Logic Gates</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 28 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 28</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs (100% Guaranteed!)</span>
+          <span class="pill pill-amber">JEE Adv: Not in Syllabus (Main Exclusive)</span>
+          <span class="pill pill-purple">Difficulty: Easy (Free Marks!)</span>
+        </div>
+        <h1>Semiconductors &amp; Electronic Devices</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Energy Bands, Doping ($n$-type/$p$-type), p-n Junction Diodes, Rectifiers, Zener Voltage Regulators, and Logic Gates.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Every single JEE Main shift has <strong>at least 1–2 questions</strong> from Semiconductors—usually a <strong>Logic Gate</strong> truth-table question or a <strong>Zener Diode / p-n Diode circuit</strong>! Never skip this chapter.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 215" width="820" height="215" role="img" aria-label="Semiconductors Concept Map">
+          <rect x="295" y="15" width="230" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Semiconductors &amp; Electronics</text>
+          <rect x="25" y="80" width="240" height="115" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Bands &amp; Doping</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$E_g$: Si ($1.1\text{ eV}$), Ge ($0.7\text{ eV}$)</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">Mass Action: $n_e n_h = n_i^2$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">$n$-type: Pentavalent ($P, As$); $p$-type: $B, Al$</text>
+
+          <rect x="290" y="80" width="240" height="115" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Diodes &amp; Zener</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">Forward Bias: Low $R$ (conducts)</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Reverse Bias: High $R$ (blocks)</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Zener: Reverse breakdown regulator</text>
+
+          <rect x="555" y="80" width="240" height="115" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Logic Gates</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">AND ($A\cdot B$), OR ($A+B$), NOT ($\bar{A}$)</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Universal: NAND &amp; NOR</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">De Morgan: $\overline{A+B} = \bar{A}\cdot\bar{B}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 28.1: Semiconductors &amp; Logic Gates Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Energy Bands, Intrinsic &amp; Extrinsic Semiconductors</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Semiconductor Conductivity &amp; Mass Action Law</div>
+        <ul>
+          <li><strong>Mass Action Law:</strong> $n_e n_h = n_i^2$.</li>
+          <li><strong>Conductivity:</strong> $\sigma = e(n_e \mu_e + n_h \mu_h)$. Resistivity $\rho = 1/\sigma$ <strong>decreases</strong> exponentially with temperature ($\alpha < 0$).</li>
+          <li><strong>$n$-type:</strong> Doped with Group 15 (Pentavalent: P, As, Sb) $\to$ Donor level just below Conduction Band; $n_e \gg n_h$.</li>
+          <li><strong>$p$-type:</strong> Doped with Group 13 (Trivalent: B, Al, In) $\to$ Acceptor level just above Valence Band; $n_h \gg n_e$.</li>
+        </ul>
+      </div>
+
+      <h3 id="subtopic-2">3.2 p-n Junction Diode, Rectifiers &amp; Zener Diode</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Diode &amp; Zener Regulator Equations</div>
+        <ul>
+          <li><strong>Forward Bias ($p$ to $+$, $n$ to $-$):</strong> Depletion layer narrows, barrier drops, current flows once $V > V_{\text{knee}}$ ($0.7\text{ V}$ Si, $0.3\text{ V}$ Ge).</li>
+          <li><strong>Reverse Bias ($p$ to $-$, $n$ to $+$):</strong> Depletion layer widens, tiny drift current ($\mu\text{A}$) of minority carriers.</li>
+          <li><strong>Rectifiers:</strong> Half-wave output ripple frequency $= f$; Full-wave output ripple frequency $= 2f$.</li>
+          <li><strong>Zener Voltage Regulator:</strong> Always connected in <strong>Reverse Bias</strong>. Holds $V_L = V_Z$. Series resistor current $I_S = \frac{V_{\text{in}} - V_Z}{R_S}$, Load current $I_L = \frac{V_Z}{R_L}$, Zener current $I_Z = I_S - I_L$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Diode I-V Curve -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: p-n Junction Diode Bias &amp; Depletion Width</span></div>
+        <div class="sim-canvas-wrap"><canvas id="sc1-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Bias Voltage $V$ (V): <input id="sc1-v" type="range" min="-5" max="2" step="0.2" value="1.0" /><span id="sc1-vv">+1.0 V</span></label>
+          <span class="sim-readout" id="sc1-out">Forward Bias: Depletion narrows, Current flows!</span>
+        </div>
+      </div>
+
+      <!-- SIM 2: Full-Wave Rectifier -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Half-Wave vs Full-Wave Rectifier Waveform</span></div>
+        <div class="sim-canvas-wrap"><canvas id="sc2-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Type: <select id="sc2-m"><option value="full">Full-Wave (Ripple freq = 2f)</option><option value="half">Half-Wave (Ripple freq = f)</option></select></label>
+          <span class="sim-readout" id="sc2-out">Full-wave flips negative half-cycles upward!</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: Zener Regulator -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Zener Diode Regulator ($V_Z = 6\text{ V}, R_S = 100\,\Omega, R_L = 300\,\Omega$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="sc3-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Input $V_{\text{in}}$ (V): <input id="sc3-v" type="range" min="8" max="20" step="1" value="12" /><span id="sc3-vv">12 V</span></label>
+          <span class="sim-readout" id="sc3-out">Is = 60 mA | IL = 20 mA | Iz = 40 mA</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Digital Logic Gates &amp; De Morgan's Laws</h3>
+      <table>
+        <thead><tr><th>Gate</th><th>Boolean Expression</th><th>$0,0$</th><th>$0,1$</th><th>$1,0$</th><th>$1,1$</th></tr></thead>
+        <tbody>
+          <tr><td>AND</td><td>$Y = A \cdot B$</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>OR</td><td>$Y = A + B$</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>NAND</td><td>$Y = \overline{A \cdot B}$</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>NOR</td><td>$Y = \overline{A + B}$</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+          <tr><td>XOR</td><td>$Y = A\bar{B} + \bar{A}B$</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <div class="box box-tip">
+        <div class="box-title">💡 De Morgan's Laws (Solve ANY Logic Gate Circuit in 10s!)</div>
+        <p>$$\overline{A + B} = \bar{A} \cdot \bar{B}, \qquad \overline{A \cdot B} = \bar{A} + \bar{B}$$</p>
+        <p>"Break the bar, change the sign!"</p>
+      </div>
+
+      <!-- SIM 4: Interactive Logic Gate Tester -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Interactive Logic Gate Truth Table Tester</span></div>
+        <div class="sim-canvas-wrap"><canvas id="sc4-c" width="760" height="130"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">A: <select id="sc4-a"><option value="0">0</option><option value="1" selected>1</option></select></label>
+          <label class="sim-control-group">B: <select id="sc4-b"><option value="0">0</option><option value="1">1</option></select></label>
+          <label class="sim-control-group">Gate: <select id="sc4-g"><option value="AND">AND</option><option value="OR">OR</option><option value="NAND">NAND</option><option value="NOR">NOR</option><option value="XOR">XOR</option></select></label>
+          <span class="sim-readout" id="sc4-out">Output Y = 0</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Band Gap -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Energy Band Gap ($E_g$ for Metal, Semiconductor, Insulator)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="sc5-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Band Gap $E_g$ (eV): <input id="sc5-eg" type="range" min="0" max="6" step="0.5" value="1.1" /><span id="sc5-egv">1.1 eV</span></label>
+          <span class="sim-readout" id="sc5-out">Semiconductor (Si = 1.1 eV, Ge = 0.7 eV)</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Mass Action Law</div><p>Pure Si has $n_i = 1.5\times 10^{16}\text{ m}^{-3}$. It is doped with pentavalent P to $n_e = 4.5\times 10^{22}\text{ m}^{-3}$. Find hole concentration $n_h$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$n_h = \frac{n_i^2}{n_e} = \frac{2.25\times 10^{32}}{4.5\times 10^{22}} = 5\times 10^9\text{ m}^{-3}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Ideal Diode Circuit</div><p>Two ideal diodes $D_1$ (forward) and $D_2$ (reverse) are in parallel branches with $10\,\Omega$ each, connected to a $5\text{ V}$ battery. Find battery current.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$D_2$ is reverse-biased (open!). Only $D_1$ conducts: $I = 5 / 10 = 0.5\text{ A}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Zener Regulator</div><p>$V_{\text{in}} = 15\text{ V}$, $R_S = 500\,\Omega$, $V_Z = 10\text{ V}$, $R_L = 1000\,\Omega$. Find Zener current $I_Z$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$I_S = (15 - 10)/500 = 10\text{ mA}$. $I_L = 10/1000 = 10\text{ mA}$. $I_Z = I_S - I_L = 0\text{ mA}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Main) — Boolean Simplification</div><p>Simplify $Y = \overline{\bar{A} \cdot \bar{B}}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>By De Morgan's Law: $\overline{\bar{A}\cdot\bar{B}} = \overline{\bar{A}} + \overline{\bar{B}} = A + B$ (OR gate!).</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. Pure semiconductor at $0\text{ K}$ behaves as a <strong>perfect insulator</strong>!</li>
+        <li>2. $n$-type and $p$-type semiconductors are <strong>electrically neutral</strong> (NOT negatively/positively charged!).</li>
+        <li>3. $n_e n_h = n_i^2$.</li>
+        <li>4. Zener diode works in <strong>reverse breakdown</strong>; LED &amp; Solar cell: LED in forward, Photodiode in reverse, Solar cell in zero bias!</li>
+        <li>5. Full-wave rectifier ripple frequency $= 2 f_{\text{input}}$.</li>
+        <li>6. NAND &amp; NOR are Universal Gates.</li>
+        <li>7. $\overline{A+B} = \bar{A}\cdot\bar{B}$; $\overline{A\cdot B} = \bar{A}+\bar{B}$.</li>
+        <li>8. Ideal diode: $0\,\Omega$ in forward, $\infty\,\Omega$ in reverse.</li>
+        <li>9. LED band gap must be $\ge 1.8\text{ eV}$ for visible light.</li>
+        <li>10. Knee voltage: Si $\approx 0.7\text{ V}$, Ge $\approx 0.3\text{ V}$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>An $n$-type semiconductor as a whole is: (a) Electrically neutral (b) Negatively charged (c) Positively charged (d) Insulator.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Electrically neutral</strong>.</div></li>
+        <li>At $0\text{ K}$, pure silicon behaves as: (a) Insulator (b) Conductor (c) Superconductor (d) $n$-type.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Insulator</strong>.</div></li>
+        <li>Which gate gives output $1$ ONLY when both inputs are $0$? (a) NOR (b) NAND (c) AND (d) XOR.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) NOR</strong>.</div></li>
+        <li>Zener diode is used as a voltage regulator in: (a) Reverse bias (b) Forward bias (c) Zero bias (d) AC only.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Reverse bias</strong>.</div></li>
+        <li>Photodiode is normally operated in: (a) Reverse bias (b) Forward bias (c) Zero bias (d) Breakdown.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Reverse bias</strong>.</div></li>
+        <li>A $50\text{ Hz}$ AC is fed to a full-wave rectifier. Output ripple frequency is: (a) 100 Hz (b) 50 Hz (c) 25 Hz (d) 200 Hz.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 100 Hz</strong>.</div></li>
+        <li>Pentavalent impurity added to Ge creates: (a) $n$-type (b) $p$-type (c) Intrinsic (d) Insulator.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $n$-type</strong>.</div></li>
+        <li>When a p-n junction is forward biased, width of depletion layer: (a) Decreases (b) Increases (c) Stays same (d) Becomes infinite.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Decreases</strong>.</div></li>
+        <li>$A \cdot \bar{A}$ in Boolean algebra equals: (a) 0 (b) 1 (c) $A$ (d) $\bar{A}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>$A + \bar{A}$ equals: (a) 1 (b) 0 (c) $A$ (d) $\bar{A}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1</strong>.</div></li>
+        <li>A NAND gate with both inputs tied together acts as: (a) NOT gate (b) AND gate (c) OR gate (d) Buffer.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) NOT gate</strong>.</div></li>
+        <li>Mobility of electrons in Si is _____ mobility of holes: (a) Greater than (b) Less than (c) Equal to (d) Zero.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Greater than</strong>.</div></li>
+        <li>(Multi-Correct) Universal logic gates are: (a) NAND (b) NOR (c) AND (d) OR.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b)</strong>.</div></li>
+        <li>(Multi-Correct) With increase in temperature of an intrinsic semiconductor: (a) $n_i$ increases (b) Conductivity increases (c) Resistivity decreases (d) Band gap remains ~same.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Which are optoelectronic junction devices? (a) LED (b) Photodiode (c) Solar cell (d) Zener diode.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) In a p-n junction at equilibrium (unbiased): (a) Drift current = Diffusion current (b) Net current = 0 (c) Depletion region has immobile ions (d) Barrier potential exists.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) De Morgan's theorems state: (a) $\overline{A+B} = \bar{A}\cdot\bar{B}$ (b) $\overline{A\cdot B} = \bar{A}+\bar{B}$ (c) $\overline{\bar{A}} = A$ (d) $A+AB = A$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b)</strong>.</div></li>
+        <li>(Integer) Zener ($V_Z = 5\text{ V}$) with $V_{\text{in}} = 15\text{ V}$, $R_S = 200\,\Omega$, $R_L = 500\,\Omega$. Find $I_Z$ in mA:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 40</strong> ($I_S = 10/200 = 50\text{ mA}$, $I_L = 5/500 = 10\text{ mA} \implies I_Z = 40\text{ mA}$).</div></li>
+        <li>(Integer) Ideal diode in series with $10\,\Omega$ across $20\text{ V}$ (forward biased). Current (A):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong>.</div></li>
+        <li>(Integer) Silicon diode ($V_{\text{knee}} = 0.7\text{ V}$) in series with $930\,\Omega$ across $10\text{ V}$. Current (mA):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($(10 - 0.7)/930 = 0.01\text{ A} = 10\text{ mA}$).</div></li>
+        <li>(Integer) Output of XOR gate when $A=1, B=1$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 0</strong>.</div></li>
+        <li>(Integer) Output of NAND gate when $A=1, B=0$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong>.</div></li>
+        <li>(Integer) $n_i = 2\times 10^{16}\text{ m}^{-3}$, $n_e = 8\times 10^{20}\text{ m}^{-3}$. Find $n_h / 10^{11}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($4\times 10^{32} / 8\times 10^{20} = 5\times 10^{11}$).</div></li>
+        <li>(Integer) Half-wave rectifier input is $60\text{ Hz}$. Output ripple frequency (Hz):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 60</strong>.</div></li>
+        <li>(Integer) Minimum number of NAND gates needed to make an OR gate:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong>.</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$n_e n_h = n_i^2$; $\sigma = e(n_e\mu_e + n_h\mu_h)$.</li>
+          <li>Zener: Reverse breakdown; $I_Z = I_S - I_L$.</li>
+          <li>De Morgan: $\overline{A+B} = \bar{A}\cdot\bar{B}$, $\overline{A\cdot B} = \bar{A}+\bar{B}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./29-communication-systems.html">Chapter 29: Communication Systems</a> — Uses semiconductor oscillators and modulators!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./27-atoms-and-nuclei.html"><span class="nav-label">← Previous</span><span class="nav-title">27. Atoms &amp; Nuclei</span></a>
+        <a class="nav-card next" href="./29-communication-systems.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">29. Communication Systems</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uSc1() {
+        const V = +document.getElementById('sc1-v').value; document.getElementById('sc1-vv').textContent = (V>=0?'+':'') + V.toFixed(1) + ' V';
+        document.getElementById('sc1-out').textContent = V > 0.7 ? 'Forward Bias: Conducting!' : V >= 0 ? 'Forward Bias (< 0.7V knee)' : 'Reverse Bias: Depletion widens, Blocked!';
+        const c = document.getElementById('sc1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const w = Math.max(10, 40 - V*10);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(180, 35, 200 - w/2, 80);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(380 + w/2, 35, 200 - w/2, 80);
+        ctx.fillStyle = 'rgba(250,204,21,0.3)'; ctx.fillRect(380 - w/2, 35, w, 80);
+      }
+      document.getElementById('sc1-v').addEventListener('input', uSc1); uSc1();
+
+      function uSc2() {
+        const m = document.getElementById('sc2-m').value;
+        document.getElementById('sc2-out').textContent = m === 'full' ? 'Full-wave: Ripple freq = 2f' : 'Half-wave: Ripple freq = f';
+        const c = document.getElementById('sc2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x=40; x<=720; x+=4) {
+          const s = Math.sin(x*0.03);
+          const y = 110 - (m==='full' ? Math.abs(s) : Math.max(0, s))*70;
+          if(x===40)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('sc2-m').addEventListener('change', uSc2); uSc2();
+
+      function uSc3() {
+        const Vin = +document.getElementById('sc3-v').value; document.getElementById('sc3-vv').textContent = Vin + ' V';
+        const Is = (Vin - 6)/100*1000, Il = 6/300*1000, Iz = Is - Il;
+        document.getElementById('sc3-out').textContent = `Is = ${Is.toFixed(0)} mA | IL = ${Il.toFixed(0)} mA | Iz = ${Iz.toFixed(0)} mA`;
+        const c = document.getElementById('sc3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(140, 45, Is*3, 28);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(140, 85, Iz*3, 28);
+      }
+      document.getElementById('sc3-v').addEventListener('input', uSc3); uSc3();
+
+      function uSc4() {
+        const A = +document.getElementById('sc4-a').value, B = +document.getElementById('sc4-b').value, g = document.getElementById('sc4-g').value;
+        const Y = g==='AND' ? (A&B) : g==='OR' ? (A|B) : g==='NAND' ? (1-(A&B)) : g==='NOR' ? (1-(A|B)) : (A^B);
+        document.getElementById('sc4-out').textContent = `Output Y = ${Y}`;
+        const c = document.getElementById('sc4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = Y ? '#34d399' : '#ef4444';
+        ctx.beginPath(); ctx.arc(380, 65, 36, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText(Y, 374, 72);
+      }
+      ['sc4-a','sc4-b','sc4-g'].forEach(id=>document.getElementById(id).addEventListener('change', uSc4)); uSc4();
+
+      function uSc5() {
+        const eg = +document.getElementById('sc5-eg').value; document.getElementById('sc5-egv').textContent = eg.toFixed(1) + ' eV';
+        document.getElementById('sc5-out').textContent = eg === 0 ? 'Conductor (Overlapping Bands)' : eg < 3 ? 'Semiconductor' : 'Insulator (Large Gap)';
+        const c = document.getElementById('sc5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(240, 95, 280, 35);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(240, 55 - eg*8, 280, 35);
+      }
+      document.getElementById('sc5-eg').addEventListener('input', uSc5); uSc5();
+    });
+  </script>
+</body>
+</html>

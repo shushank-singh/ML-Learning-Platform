@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 13: Thermodynamics | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="13">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 13: Thermodynamics</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 13 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 13</span>
+          <span class="pill pill-green">JEE Main: 2 Qs (8 Marks)</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate (High ROI)</span>
+        </div>
+        <h1>Thermodynamics</h1>
+        <p style="color:var(--text-muted);margin:0;">Master the First Law, PV Indicator Diagrams, Isothermal vs Adiabatic, Polytropic Molar Heat Capacity, Carnot Engines, and Entropy.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Thermodynamics is one of the highest-scoring chapters in BOTH Physics and Chemistry! <strong>Watch out for the sign convention difference:</strong> in Physics, $W = \int P\,dV$ is work done <strong>BY</strong> the gas, so $\Delta Q = \Delta U + \Delta W$.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="Thermodynamics Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Thermodynamics</text>
+          <rect x="30" y="80" width="230" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Zeroth &amp; First Law</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$dQ = dU + dW$ ($dW = P\,dV$)</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$\Delta U = n C_V \Delta T$ (Always!)</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Cyclic: $\Delta U = 0 \implies Q = W$</text>
+          <text x="145" y="192" text-anchor="middle" fill="#065f46" font-size="11.5">Work = Area under $P$-$V$ curve</text>
+
+          <rect x="295" y="80" width="230" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Thermodynamic Processes</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">Isochoric ($V=$const): $W=0$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Isobaric ($P=$const): $W = P\Delta V$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Isothermal: $W = nRT\ln(V_2/V_1)$</text>
+          <text x="410" y="192" text-anchor="middle" fill="#4c1d95" font-size="11.5">Adiabatic: $PV^\gamma =$ const</text>
+
+          <rect x="560" y="80" width="230" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">2nd Law &amp; Engines</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Carnot $\eta = 1 - \frac{T_C}{T_H} = \frac{W}{Q_H}$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Refrigerator $\text{COP} = \frac{T_C}{T_H - T_C}$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Entropy: $\Delta S = \int \frac{dQ_{\text{rev}}}{T}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 13.1: Thermodynamics Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 First Law of Thermodynamics &amp; State Functions</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 First Law (Physics Convention)</div>
+        <p>$$dQ = dU + dW, \qquad dW = P\,dV, \qquad dU = n C_V dT$$</p>
+        <ul>
+          <li>$U$ is a <strong>state function</strong> (depends only on $T$ for ideal gas). $Q$ and $W$ are <strong>path functions</strong>!</li>
+          <li><strong>Mayer's Relation:</strong> $C_P - C_V = R$. (Derivation: at const $P$, $dQ = nC_PdT = nC_VdT + PdV = nC_VdT + nRdT \implies C_P = C_V + R$.)</li>
+          <li><strong>Cyclic Process:</strong> $\Delta U = 0 \implies Q_{\text{net}} = W_{\text{net}} =$ Enclosed Area in $P$-$V$ diagram ($+$ if Clockwise, $-$ if Anticlockwise).</li>
+        </ul>
+      </div>
+
+      <h3 id="subtopic-2">3.2 All Four Processes + Polytropic Process ($PV^x =$ const)</h3>
+      <table>
+        <thead><tr><th>Process</th><th>Constraint</th><th>Work $W$</th><th>$\Delta U$</th><th>Molar Heat $C$</th></tr></thead>
+        <tbody>
+          <tr><td>Isochoric</td><td>$V =$ const</td><td>$0$</td><td>$nC_V\Delta T$</td><td>$C_V$</td></tr>
+          <tr><td>Isobaric</td><td>$P =$ const</td><td>$P\Delta V = nR\Delta T$</td><td>$nC_V\Delta T$</td><td>$C_P = C_V + R$</td></tr>
+          <tr><td>Isothermal</td><td>$T =$ const ($PV=c$)</td><td>$nRT\ln(V_2/V_1)$</td><td>$0$</td><td>$\infty$</td></tr>
+          <tr><td>Adiabatic</td><td>$Q = 0$ ($PV^\gamma=c$)</td><td>$\frac{P_1V_1 - P_2V_2}{\gamma - 1}$</td><td>$-W$</td><td>$0$</td></tr>
+          <tr><td>Polytropic</td><td>$PV^x =$ const</td><td>$\frac{P_1V_1 - P_2V_2}{x - 1}$</td><td>$nC_V\Delta T$</td><td>$C_V + \frac{R}{1 - x}$</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box box-tip">
+        <div class="box-title">💡 Trick: Slope of Adiabatic vs Isothermal</div>
+        <p>In a $P$-$V$ graph, Slope $= \frac{dP}{dV}$.<br>
+        Isothermal: $\left(\frac{dP}{dV}\right)_{\text{iso}} = -\frac{P}{V}$. &nbsp; Adiabatic: $\left(\frac{dP}{dV}\right)_{\text{adi}} = -\gamma \frac{P}{V}$.<br>
+        Since $\gamma > 1$, the <strong>adiabatic curve is $\gamma$ times steeper</strong> than the isothermal curve!</p>
+      </div>
+
+      <!-- SIM 1: Isothermal vs Adiabatic -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Isothermal vs Adiabatic Expansion ($P$-$V$ Curve)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="th1-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Expansion Ratio $V_2/V_1$: <input id="th1-r" type="range" min="1.2" max="4" step="0.2" value="2.5" /><span id="th1-rv">2.5×</span></label>
+          <span class="sim-readout" id="th1-out">W_iso > W_adi (during expansion!)</span>
+        </div>
+      </div>
+
+      <!-- SIM 2: Cyclic Engine -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Rectangular $P$-$V$ Cycle (Net Work = Enclosed Area)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="th2-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\Delta P$ (atm): <input id="th2-dp" type="range" min="1" max="5" value="2" /><span id="th2-dpv">2</span></label>
+          <label class="sim-control-group">$\Delta V$ (L): <input id="th2-dv" type="range" min="1" max="6" value="3" /><span id="th2-dvv">3</span></label>
+          <span class="sim-readout" id="th2-out">W_net = ΔP·ΔV = 6.0 atm·L = 608 J</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: Polytropic C -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Polytropic Heat Capacity ($C = C_V + \frac{R}{1-x}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="th3-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Exponent $x$ in $PV^x=c$: <input id="th3-x" type="range" min="-1" max="3" step="0.2" value="2" /><span id="th3-xv">2.0</span></label>
+          <span class="sim-readout" id="th3-out">Monoatomic (Cv=1.5R) → C = 0.50 R</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Second Law, Carnot Engine &amp; Entropy</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Heat Engine, Carnot &amp; Refrigerator</div>
+        <ul>
+          <li><strong>Heat Engine:</strong> Absorbs $Q_H$ from hot source ($T_H$), does work $W = Q_H - Q_C$, rejects $Q_C$ to sink ($T_C$). Efficiency $\eta = \frac{W}{Q_H} = 1 - \frac{Q_C}{Q_H}$.</li>
+          <li><strong>Carnot (Reversible) Engine:</strong> $\frac{Q_C}{Q_H} = \frac{T_C}{T_H} \implies \eta_{\max} = 1 - \frac{T_C}{T_H}$ ($T$ in Kelvin!).</li>
+          <li><strong>Refrigerator:</strong> $\text{COP} (\beta) = \frac{Q_C}{W} = \frac{T_C}{T_H - T_C} = \frac{1-\eta}{\eta}$.</li>
+          <li><strong>Entropy Change (Ideal Gas):</strong> $\Delta S = n C_V \ln(T_2/T_1) + n R \ln(V_2/V_1)$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 4: Carnot Efficiency -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Carnot Engine Efficiency ($\eta = 1 - T_C/T_H$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="th4-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$T_H$ (K): <input id="th4-th" type="range" min="400" max="1200" step="50" value="600" /><span id="th4-thv">600 K</span></label>
+          <label class="sim-control-group">$T_C$ (K): <input id="th4-tc" type="range" min="100" max="380" step="20" value="300" /><span id="th4-tcv">300 K</span></label>
+          <span class="sim-readout" id="th4-out">η = 50.0% | COP = 1.00</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Free Expansion -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 5: Free Expansion into Vacuum ($Q=0, W=0 \implies \Delta U=0, \Delta T=0$)</span>
+          <div><button class="btn" type="button" onclick="thsim5.play()">▶ Open Valve</button><button class="btn" type="button" onclick="thsim5.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="th5-c" width="760" height="140"></canvas></div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Isobaric Heat Fraction</div><p>A diatomic gas is heated at constant pressure. What fraction of heat goes into increasing internal energy?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\frac{\Delta U}{\Delta Q} = \frac{nC_V\Delta T}{nC_P\Delta T} = \frac{1}{\gamma} = \frac{5}{7}$ (and fraction doing work $= 1 - \frac{1}{\gamma} = \frac{2}{7}$).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Polytropic Process</div><p>An ideal monoatomic gas undergoes $PV^2 =$ const. Find its molar heat capacity $C$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$C = C_V + \frac{R}{1 - x} = \frac{3}{2}R + \frac{R}{1 - 2} = \frac{1}{2}R$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Carnot Engine</div><p>A Carnot engine operates between $227^\circ\text{C}$ and $27^\circ\text{C}$. If it absorbs $1000\text{ J}$ from source, find work done.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$T_H = 500\text{ K}$, $T_C = 300\text{ K}$. $\eta = 1 - \frac{300}{500} = 0.4$. $W = \eta Q_H = 400\text{ J}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Adiabatic Compression vs Isothermal</div><p>An ideal gas is compressed to half its volume (a) isothermally, (b) adiabatically. In which process is more work required?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Because the adiabatic curve is steeper, going left (compression) sends the adiabatic curve HIGHER than the isothermal curve. Larger area under curve $\implies$ <strong>Adiabatic compression requires MORE work</strong>! (During expansion, isothermal does more work.)</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Free Expansion:</strong> Against vacuum ($P_{\text{ext}} = 0$), $W = 0$, $Q = 0 \implies \Delta U = 0 \implies T_f = T_i$, YET it is <strong>irreversible</strong> (cannot use $PV=c$ intermediate states, $\Delta S > 0$)!</li>
+          <li><strong>Physics vs Chemistry Sign:</strong> In Physics, $W > 0$ when gas expands. In Chemistry, $W < 0$ when gas expands. Keep them separate!</li>
+          <li><strong>$\Delta U = nC_V\Delta T$ ALWAYS:</strong> Even in an isobaric or polytropic process, $\Delta U$ is STILL $nC_V\Delta T$ (never $nC_P\Delta T$)!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $dQ = dU + P\,dV$, $dU = nC_VdT$.</li>
+        <li>2. Isobaric: $\frac{\Delta U}{\Delta Q} = \frac{1}{\gamma}$, $\frac{\Delta W}{\Delta Q} = 1 - \frac{1}{\gamma}$.</li>
+        <li>3. Isothermal: $W = nRT\ln(V_2/V_1) = nRT\ln(P_1/P_2)$.</li>
+        <li>4. Adiabatic: $PV^\gamma = c$, $TV^{\gamma-1} = c$, $T^\gamma P^{1-\gamma} = c$.</li>
+        <li>5. Adiabatic work: $W = \frac{nR(T_1 - T_2)}{\gamma - 1}$.</li>
+        <li>6. Polytropic: $C = C_V + \frac{R}{1-x}$.</li>
+        <li>7. $\text{Slope}_{\text{adi}} = \gamma \cdot \text{Slope}_{\text{iso}}$.</li>
+        <li>8. Carnot $\eta = 1 - \frac{T_C}{T_H}$; $\text{COP} = \frac{T_C}{T_H - T_C}$.</li>
+        <li>9. Bulk modulus: $B_{\text{iso}} = P$, $B_{\text{adi}} = \gamma P$.</li>
+        <li>10. Entropy of universe $\Delta S_{\text{univ}} \ge 0$ ($=0$ for reversible).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>First law of thermodynamics is conservation of: (a) Energy (b) Momentum (c) Mass (d) Entropy.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Energy</strong>.</div></li>
+        <li>In an isochoric process: (a) $W = 0$ (b) $\Delta U = 0$ (c) $Q = 0$ (d) $T =$ const.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $W = 0$</strong>.</div></li>
+        <li>If $C_V = \frac{3}{2}R$, then $\gamma =$ (a) $5/3$ (b) $7/5$ (c) $4/3$ (d) $1.5$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5/3</strong>.</div></li>
+        <li>An ideal gas undergoes isothermal expansion. Its internal energy: (a) Stays constant (b) Increases (c) Decreases (d) Becomes zero.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Stays constant</strong>.</div></li>
+        <li>Carnot engine between $400\text{ K}$ and $300\text{ K}$ has efficiency: (a) 25% (b) 75% (c) 33% (d) 50%.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 25%</strong>.</div></li>
+        <li>In Q5, COP as a refrigerator between same temperatures is: (a) 3 (b) 4 (c) 2 (d) 1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 3</strong> ($300/(400-300) = 3$).</div></li>
+        <li>Molar heat capacity in an adiabatic process is: (a) 0 (b) $\infty$ (c) $R$ (d) $C_V$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>Molar heat capacity in an isothermal process is: (a) $\infty$ (b) 0 (c) $R$ (d) $C_P$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\infty$</strong>.</div></li>
+        <li>In free expansion of an ideal gas: (a) $\Delta T = 0$ (b) $W > 0$ (c) $Q > 0$ (d) $\Delta U > 0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\Delta T = 0$</strong>.</div></li>
+        <li>A gas expands adiabatically. Its temperature: (a) Decreases (b) Increases (c) Stays same (d) Oscillates.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Decreases</strong> ($W > 0 \implies \Delta U = -W < 0$).</div></li>
+        <li>For monoatomic gas at constant pressure, fraction of heat used in work is: (a) 2/5 (b) 3/5 (c) 2/7 (d) 5/7.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2/5</strong> ($1 - 3/5 = 2/5$).</div></li>
+        <li>A cyclic process is anticlockwise on $P$-$V$ diagram ($P$ on $y$, $V$ on $x$). Net work done by gas is: (a) Negative (b) Positive (c) Zero (d) Infinite.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Negative</strong>.</div></li>
+        <li>(Multi-Correct) State functions among the following: (a) $U$ (b) $T$ (c) $S$ (d) $W$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) In a cyclic process: (a) $\Delta U = 0$ (b) $\Delta S = 0$ (c) $Q_{\text{net}} = W_{\text{net}}$ (d) $W_{\text{net}} = 0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) For an adiabatic process of ideal gas: (a) $PV^\gamma = c$ (b) $TV^{\gamma-1} = c$ (c) $Q = 0$ (d) $\Delta S = 0$ if reversible.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Carnot engine efficiency increases if: (a) $T_H$ increases (b) $T_C$ decreases (c) Both (d) Working gas changes from He to $\text{N}_2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong> (Carnot $\eta$ is independent of working substance!).</div></li>
+        <li>(Multi-Correct) Two identical gases expand from $(P_0, V_0)$ to $2V_0$, one isothermally and one adiabatically: (a) $W_{\text{iso}} > W_{\text{adi}}$ (b) $P_{\text{final, iso}} > P_{\text{final, adi}}$ (c) $T_{\text{final, iso}} > T_{\text{final, adi}}$ (d) $\Delta U_{\text{adi}} < 0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) A gas absorbs $200\text{ J}$ heat and does $120\text{ J}$ work. Change in internal energy $\Delta U$ (J):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 80</strong>.</div></li>
+        <li>(Integer) $2\text{ moles}$ of monoatomic gas heated at constant volume from $300\text{ K}$ to $310\text{ K}$. Find $Q / R$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 30</strong> ($2 \times 1.5 \times 10 = 30$).</div></li>
+        <li>(Integer) A Carnot engine has efficiency $25\%$ with sink at $300\text{ K}$. Source temperature in Kelvin:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 400</strong>.</div></li>
+        <li>(Integer) A cyclic process encloses a circle on $P$-$V$ diagram with $P$ from $2$ to $6\text{ Pa}$ and $V$ from $1$ to $5\text{ m}^3$. Magnitude of work in terms of $\pi$ ($W = k\pi\text{ J}$). Find $k$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($\pi r_P r_V = \pi(2)(2) = 4\pi$).</div></li>
+        <li>(Integer) Monoatomic gas ($\gamma = 5/3$) at $300\text{ K}$ is compressed adiabatically to $1/8$th volume. Final temperature (K):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1200</strong> ($300 \times 8^{2/3} = 300 \times 4 = 1200\text{ K}$).</div></li>
+        <li>(Integer) In $PV^{3} = \text{const}$ for a diatomic gas ($C_V = 2.5 R$), find $C / R$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($2.5 + \frac{1}{1-3} = 2$).</div></li>
+        <li>(Integer) A refrigerator removes $300\text{ J}$ from cold body using $100\text{ J}$ work. Heat rejected to hot room (J):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 400</strong> ($300 + 100$).</div></li>
+        <li>(Integer) $1\text{ mole}$ ideal gas undergoes isobaric expansion from $300\text{ K}$ to $400\text{ K}$. Find $W / R$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 100</strong> ($n\Delta T = 100$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$dQ = dU + P\,dV$, $dU = nC_VdT$, $C_P - C_V = R$.</li>
+          <li>Isothermal: $W = nRT\ln(V_2/V_1)$. Adiabatic: $PV^\gamma = c$, $W = \frac{P_1V_1-P_2V_2}{\gamma-1}$.</li>
+          <li>Polytropic ($PV^x=c$): $C = C_V + \frac{R}{1-x}$.</li>
+          <li>Carnot: $\eta = 1 - T_C/T_H$; Refrigerator $\text{COP} = \frac{T_C}{T_H-T_C}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./14-simple-harmonic-motion.html">Chapter 14: SHM</a> — Adiabatic piston oscillations in a gas cylinder!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./12-kinetic-theory-of-gases.html"><span class="nav-label">← Previous</span><span class="nav-title">12. Kinetic Theory of Gases</span></a>
+        <a class="nav-card next" href="./14-simple-harmonic-motion.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">14. Simple Harmonic Motion</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uTh1() {
+        const r = +document.getElementById('th1-r').value; document.getElementById('th1-rv').textContent = r.toFixed(1) + '×';
+        const c = document.getElementById('th1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let v = 1; v <= r; v += 0.1) { const x=100+v*140, y=150-120/v; if(v===1)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.stroke();
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let v = 1; v <= r; v += 0.1) { const x=100+v*140, y=150-120/Math.pow(v,1.67); if(v===1)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.stroke();
+        ctx.fillStyle = '#60a5fa'; ctx.fillText('Isothermal', 450, 40);
+        ctx.fillStyle = '#f59e0b'; ctx.fillText('Adiabatic (steeper)', 450, 60);
+      }
+      document.getElementById('th1-r').addEventListener('input', uTh1); uTh1();
+
+      function uTh2() {
+        const dp = +document.getElementById('th2-dp').value, dv = +document.getElementById('th2-dv').value;
+        document.getElementById('th2-dpv').textContent = dp; document.getElementById('th2-dvv').textContent = dv;
+        const w = dp * dv * 101.3;
+        document.getElementById('th2-out').textContent = `W_net = ${dp*dv} atm·L = ${w.toFixed(0)} J`;
+        const c = document.getElementById('th2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = 'rgba(52,211,153,0.3)'; ctx.fillRect(220, 140 - dp*22, dv*60, dp*22);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.strokeRect(220, 140 - dp*22, dv*60, dp*22);
+      }
+      ['th2-dp','th2-dv'].forEach(id=>document.getElementById(id).addEventListener('input', uTh2)); uTh2();
+
+      function uTh3() {
+        const x = +document.getElementById('th3-x').value; document.getElementById('th3-xv').textContent = x.toFixed(1);
+        const C = Math.abs(1 - x) < 0.05 ? Infinity : 1.5 + 1/(1-x);
+        document.getElementById('th3-out').textContent = `Monoatomic (Cv=1.5R) → C = ${isFinite(C) ? C.toFixed(2)+' R' : '∞ (Isothermal)'}`;
+        const c = document.getElementById('th3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = C < 0 ? '#ef4444' : '#3b82f6';
+        ctx.fillRect(380, 50, isFinite(C) ? Math.max(-300, Math.min(300, C*60)) : 300, 36);
+      }
+      document.getElementById('th3-x').addEventListener('input', uTh3); uTh3();
+
+      function uTh4() {
+        const th = +document.getElementById('th4-th').value, tc = +document.getElementById('th4-tc').value;
+        document.getElementById('th4-thv').textContent = th + ' K'; document.getElementById('th4-tcv').textContent = tc + ' K';
+        const eta = (1 - tc/th)*100, cop = tc/(th-tc);
+        document.getElementById('th4-out').textContent = `η = ${eta.toFixed(1)}% | COP = ${cop.toFixed(2)}`;
+        const c = document.getElementById('th4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(100, 55, eta*5, 36);
+        ctx.fillStyle = '#334155'; ctx.fillRect(100+eta*5, 55, (100-eta)*5, 36);
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText(`Work ${eta.toFixed(0)}%`, 110, 77);
+      }
+      ['th4-th','th4-tc'].forEach(id=>document.getElementById(id).addEventListener('input', uTh4)); uTh4();
+
+      window.thsim5 = createPhysicsSim('th5-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.strokeRect(180, 25, 400, 90);
+        if (t === 0) {
+          ctx.beginPath(); ctx.moveTo(380, 25); ctx.lineTo(380, 115); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(96,165,250,0.4)';
+        ctx.fillRect(182, 27, t > 0 ? 396 : 198, 86);
+      });
+      thsim5.renderOnce();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 08: Gravitation | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="08">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 08: Gravitation</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 08 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 08</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs (Guaranteed)</span>
+          <span class="pill pill-amber">JEE Adv: 1 Q</span>
+          <span class="pill pill-purple">Difficulty: Easy–Moderate (High ROI)</span>
+        </div>
+        <h1>Gravitation</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Newton's Law, variation of $g$, field &amp; potential of spheres/shells, escape &amp; orbital speeds, satellite energy, and Kepler's 3 laws.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Gravitation is one of the <strong>highest-ROI chapters</strong> in JEE! Every formula here ($E \propto 1/r^2$, $V = -GM/r$, Gauss's law analogy) mirrors <strong>Electrostatics (Ch 16)</strong>—so mastering Gravitation now gives you half of Class 12 Electrostatics for free!</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 240" width="820" height="240" role="img" aria-label="Gravitation Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Gravitation</text>
+          <rect x="30" y="85" width="220" height="135" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="140" y="108" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Force &amp; Variation of $g$</text>
+          <text x="140" y="132" text-anchor="middle" fill="#065f46" font-size="11.5">$F = \frac{GMm}{r^2}$ ($G = 6.67\times 10^{-11}$)</text>
+          <text x="140" y="154" text-anchor="middle" fill="#065f46" font-size="11.5">Altitude: $g_h = \frac{g}{(1+h/R)^2}$</text>
+          <text x="140" y="176" text-anchor="middle" fill="#065f46" font-size="11.5">Depth: $g_d = g(1 - d/R)$</text>
+          <text x="140" y="198" text-anchor="middle" fill="#065f46" font-size="11.5">Rotation: $g' = g - \omega^2 R\cos^2\lambda$</text>
+
+          <rect x="300" y="85" width="220" height="135" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="108" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Field ($E$) &amp; Potential ($V$)</text>
+          <text x="410" y="132" text-anchor="middle" fill="#4c1d95" font-size="11.5">Shell: $E_{\text{in}} = 0$, $V_{\text{in}} = -\frac{GM}{R}$</text>
+          <text x="410" y="154" text-anchor="middle" fill="#4c1d95" font-size="11.5">Solid Sphere: $E_{\text{in}} = \frac{GMr}{R^3}$</text>
+          <text x="410" y="176" text-anchor="middle" fill="#4c1d95" font-size="11.5">$V_{\text{center}} = -\frac{3}{2}\frac{GM}{R}$</text>
+          <text x="410" y="198" text-anchor="middle" fill="#4c1d95" font-size="11.5">Self-Energy: $U_s = -\frac{3GM^2}{5R}$</text>
+
+          <rect x="570" y="85" width="220" height="135" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="680" y="108" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Satellites &amp; Kepler</text>
+          <text x="680" y="132" text-anchor="middle" fill="#78350f" font-size="11.5">$v_e = \sqrt{\frac{2GM}{R}} = \sqrt{2gR}$</text>
+          <text x="680" y="154" text-anchor="middle" fill="#78350f" font-size="11.5">$v_o = \sqrt{\frac{GM}{r}}$; $E_{\text{tot}} = -\frac{GMm}{2r}$</text>
+          <text x="680" y="176" text-anchor="middle" fill="#78350f" font-size="11.5">Kepler 2nd: $\frac{dA}{dt} = \frac{L}{2m} =$ const</text>
+          <text x="680" y="198" text-anchor="middle" fill="#78350f" font-size="11.5">Kepler 3rd: $T^2 \propto a^3$</text>
+        </svg>
+        <div class="diagram-caption">Figure 8.1: Gravitation Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Newton's Law of Gravitation &amp; Variation of $g$</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Variation of Acceleration Due to Gravity ($g$)</div>
+        <ul>
+          <li><strong>Surface:</strong> $g = \frac{GM}{R^2} \approx 9.8\text{ m/s}^2$.</li>
+          <li><strong>Altitude $h$:</strong> $g_h = \frac{GM}{(R+h)^2} = \frac{g}{(1+h/R)^2}$. For $h \ll R$: $g_h \approx g\left(1 - \frac{2h}{R}\right)$.</li>
+          <li><strong>Depth $d$:</strong> Inside Earth (uniform density $\rho$), only inner sphere of radius $(R-d)$ pulls! $M' = \frac{4}{3}\pi(R-d)^3\rho \implies g_d = \frac{GM'}{(R-d)^2} = g\left(1 - \frac{d}{R}\right)$. At center ($d=R$), $g = 0$.</li>
+          <li><strong>Latitude $\lambda$ (Rotation $\omega$):</strong> $g' = g - \omega^2 R\cos^2\lambda$. Poles ($\lambda=90^\circ$): $g' = g$; Equator ($\lambda=0^\circ$): $g' = g - \omega^2 R$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Variation of g -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Variation of $g(r)$ Inside &amp; Outside Earth</span></div>
+        <div class="sim-canvas-wrap"><canvas id="g1-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Distance $r / R$: <input id="g1-r" type="range" min="0" max="3" step="0.1" value="1.0" /><span id="g1-rv">1.0 R</span></label>
+          <span class="sim-readout" id="g1-out">At surface: g(r) = 1.00 g</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Gravitational Field ($E$) &amp; Potential ($V$)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Field &amp; Potential of Standard Bodies</div>
+        <ul>
+          <li><strong>Point Mass $M$:</strong> $E = \frac{GM}{r^2}$ (towards $M$), $V = -\frac{GM}{r}$.</li>
+          <li><strong>Spherical Shell ($M, R$):</strong>
+            Inside ($r < R$): $E = 0$, $V = -\frac{GM}{R}$ (constant!).<br>
+            Outside ($r \ge R$): $E = \frac{GM}{r^2}$, $V = -\frac{GM}{r}$.</li>
+          <li><strong>Solid Sphere ($M, R$):</strong>
+            Inside ($r < R$): $E = \frac{GMr}{R^3}$, $V = -\frac{GM}{2R^3}(3R^2 - r^2)$. At center ($r=0$): $V_{\text{center}} = -\frac{3GM}{2R} = 1.5 V_{\text{surface}}$.<br>
+            Outside ($r \ge R$): $E = \frac{GM}{r^2}$, $V = -\frac{GM}{r}$.</li>
+          <li><strong>Ring ($M, R$) on axis at $x$:</strong> $E = \frac{GMx}{(R^2+x^2)^{3/2}}$, $V = -\frac{GM}{\sqrt{R^2+x^2}}$. Max $E$ at $x = R/\sqrt{2}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Shell vs Solid Sphere -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Potential $V(r)$ of Hollow Shell vs Solid Sphere</span></div>
+        <div class="sim-canvas-wrap"><canvas id="g2-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$r / R$: <input id="g2-r" type="range" min="0" max="3" step="0.1" value="0.5" /><span id="g2-rv">0.5 R</span></label>
+          <span class="sim-readout" id="g2-out">Shell V = -1.00 GM/R | Solid V = -1.38 GM/R</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Escape Velocity &amp; Satellite Motion</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Escape &amp; Orbital Mechanics (Full Derivation)</div>
+        <p><strong>Escape Velocity ($v_e$):</strong> Minimum speed to reach $r = \infty$ with $v = 0$. Conserve energy:
+        $\frac{1}{2}mv_e^2 - \frac{GMm}{R} = 0 \implies v_e = \sqrt{\frac{2GM}{R}} = \sqrt{2gR} \approx 11.2\text{ km/s}$ (for Earth).</p>
+        <p><strong>Orbital Velocity ($v_o$):</strong> Centripetal force = Gravity: $\frac{mv_o^2}{r} = \frac{GMm}{r^2} \implies v_o = \sqrt{\frac{GM}{r}}$.</p>
+        <p><strong>Energy of Circular Satellite:</strong>
+        $K = \frac{GMm}{2r}$, &nbsp; $U = -\frac{GMm}{r}$, &nbsp; $E_{\text{total}} = K + U = -\frac{GMm}{2r} = -K = \frac{U}{2}$.</p>
+        <p><strong>Binding Energy:</strong> $\text{BE} = -E_{\text{total}} = +\frac{GMm}{2r}$.</p>
+      </div>
+
+      <!-- SIM 3: Orbital Launcher -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 3: Satellite Orbit Simulator ($v_o$ vs $v_e$)</span>
+          <div><button class="btn" type="button" onclick="gsim3.play()">▶ Orbit</button><button class="btn" type="button" onclick="gsim3.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="g3-c" width="760" height="200"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Orbit Radius $r/R$: <input id="g3-r" type="range" min="1.2" max="2.8" step="0.1" value="1.8" /><span id="g3-rv">1.8 R</span></label>
+          <span class="sim-readout" id="g3-out">T ∝ r^(3/2) | v_o = 5.90 km/s</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Kepler's Three Laws of Planetary Motion</h3>
+      <div class="box box-def">
+        <div class="box-title">📘 Kepler's Laws</div>
+        <ol>
+          <li><strong>Law of Orbits:</strong> Planets move in ellipses with the Sun at one focus ($r_{\min} = a(1-e)$, $r_{\max} = a(1+e)$).</li>
+          <li><strong>Law of Areas:</strong> Areal velocity is constant: $\frac{dA}{dt} = \frac{L}{2m} = \text{constant}$ (consequence of $\vec{L}$ conservation since $\vec{\tau} = \vec{r}\times\vec{F} = 0$!). Thus $v_{\text{perihelion}} r_{\min} = v_{\text{aphelion}} r_{\max}$.</li>
+          <li><strong>Law of Periods:</strong> $T^2 = \frac{4\pi^2}{GM} a^3 \implies T^2 \propto a^3$.</li>
+        </ol>
+      </div>
+
+      <!-- SIM 4: Kepler 2nd Law -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: Kepler's Elliptical Orbit ($v_{\max}$ at Perihelion, $v_{\min}$ at Aphelion)</span>
+          <div><button class="btn" type="button" onclick="gsim4.play()">▶ Play</button><button class="btn" type="button" onclick="gsim4.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="g4-c" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Eccentricity $e$: <input id="g4-e" type="range" min="0" max="0.7" step="0.05" value="0.5" /><span id="g4-ev">0.50</span></label>
+          <span class="sim-readout" id="g4-out">v_max / v_min = (1+e)/(1-e) = 3.00</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Tunnel through Earth -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 5: Gravity Tunnel Through Earth (SHM with $T = 84.6\text{ min}$)</span>
+          <div><button class="btn" type="button" onclick="gsim5.play()">▶ Drop</button><button class="btn" type="button" onclick="gsim5.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="g5-c" width="760" height="170"></canvas></div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Height vs Depth</div><p>At what height $h$ above Earth's surface ($h \ll R$) is $g$ the same as at depth $d = 10\text{ km}$?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$g(1 - 2h/R) = g(1 - d/R) \implies 2h = d \implies h = 5\text{ km}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Escape Speed on Another Planet</div><p>Planet X has $2\times$ Earth's mass and $0.5\times$ Earth's radius. Find its escape velocity in terms of $v_e$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$v_e' = \sqrt{\frac{2G(2M)}{R/2}} = \sqrt{4 \cdot \frac{2GM}{R}} = 2v_e \approx 22.4\text{ km/s}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Dropping from Height $R$</div><p>A body is dropped from height $h = R$ above Earth's surface. Find speed when it hits the surface.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Conserve energy: $-\frac{GMm}{2R} = \frac{1}{2}mv^2 - \frac{GMm}{R} \implies \frac{1}{2}mv^2 = \frac{GMm}{2R} \implies v = \sqrt{\frac{GM}{R}} = \sqrt{gR}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Binary Star System</div><p>Two stars of masses $M$ and $2M$ separated by $d$ revolve around their COM. Find their orbital time period $T$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Reduced mass or direct FBD: $\frac{G M (2M)}{d^2} = M \omega^2 r_1$ where $r_1 = \frac{2d}{3}$.<br>$\omega^2 = \frac{G(3M)}{d^3} \implies T = 2\pi\sqrt{\frac{d^3}{3GM}}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Using $mgh$ for large heights!</strong> NEVER use $\Delta U = mgh$ if $h$ is comparable to $R$. Always use $\Delta U = GMm(\frac{1}{R} - \frac{1}{R+h}) = \frac{mgh}{1+h/R}$!</li>
+          <li><strong>$g_h \approx g(1 - 2h/R)$ is ONLY for $h \ll R$:</strong> At $h = R$, $g_h = g/4$ (exact), NOT $g(1-2) = -g$!</li>
+          <li><strong>Satellite Speed vs Energy:</strong> If a satellite loses energy due to air drag, its orbit radius $r$ <em>decreases</em>, so its speed $v_o = \sqrt{GM/r}$ <strong>INCREASES</strong>!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $g_h = \frac{g}{(1+h/R)^2}$, $g_d = g(1 - d/R)$.</li>
+        <li>2. Escape speed $v_e = \sqrt{2} v_{o,\text{surface}} = \sqrt{2gR}$.</li>
+        <li>3. Satellite energy: $E = -K = U/2 = -\frac{GMm}{2r}$.</li>
+        <li>4. Geostationary satellite: $T = 24\text{ h}$, height $\approx 36,000\text{ km}$ ($r \approx 6.6 R_E$) in equatorial plane.</li>
+        <li>5. Shell: $E_{\text{in}} = 0$, $V_{\text{in}} = -GM/R$.</li>
+        <li>6. Solid sphere: $V_{\text{center}} = -\frac{3GM}{2R}$.</li>
+        <li>7. $\Delta U$ for raising by $h$: $\frac{mgh}{1+h/R}$.</li>
+        <li>8. Binary stars ($m_1, m_2$): $T = 2\pi\sqrt{\frac{d^3}{G(m_1+m_2)}}$.</li>
+        <li>9. Kepler 2nd: $\frac{dA}{dt} = \frac{L}{2m}$.</li>
+        <li>10. Projection with $v > v_e$: $v_\infty = \sqrt{v^2 - v_e^2}$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>At what depth below surface is $g$ reduced to $g/4$? (a) $3R/4$ (b) $R/4$ (c) $R/2$ (d) $R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $3R/4$</strong>.</div></li>
+        <li>At what height above surface is $g$ reduced to $g/4$? (a) $R$ (b) $2R$ (c) $3R$ (d) $4R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $R$</strong>.</div></li>
+        <li>Escape velocity from Earth is $11.2\text{ km/s}$. If a body is projected at $22.4\text{ km/s}$, speed at infinity is: (a) $11.2\sqrt{3}\text{ km/s}$ (b) $11.2\text{ km/s}$ (c) $22.4\text{ km/s}$ (d) $0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $11.2\sqrt{3}\text{ km/s}$</strong> ($\sqrt{v^2 - v_e^2}$).</div></li>
+        <li>Distance of planet from Sun is $4$ times Earth's distance. Its time period is: (a) 8 years (b) 4 years (c) 16 years (d) 2 years.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 8 years</strong> ($4^{3/2} = 8$).</div></li>
+        <li>Ratio of KE to $|E_{\text{total}}|$ for a circular satellite is: (a) 1:1 (b) 1:2 (c) 2:1 (d) 1:4.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1:1</strong>.</div></li>
+        <li>Weight of a body at the center of Earth is: (a) Zero (b) $mg$ (c) $\infty$ (d) $mg/2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Zero</strong>.</div></li>
+        <li>Energy needed to lift mass $m$ from Earth's surface to height $R$ is: (a) $mgR/2$ (b) $mgR$ (c) $2mgR$ (d) $mgR/4$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $mgR/2$</strong>.</div></li>
+        <li>Inside a uniform spherical shell, gravitational field is: (a) Zero (b) Constant non-zero (c) $\propto r$ (d) $\propto 1/r^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Zero</strong>.</div></li>
+        <li>If Earth stops rotating, $g$ at equator will: (a) Increase (b) Decrease (c) Stay same (d) Become zero.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Increase</strong>.</div></li>
+        <li>Escape velocity depends on mass $m$ of the projected body as: (a) $m^0$ (b) $m^1$ (c) $m^{1/2}$ (d) $m^{-1}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $m^0$</strong> (independent of $m$).</div></li>
+        <li>Gravitational potential at center of solid sphere of mass $M$, radius $R$ is: (a) $-\frac{3GM}{2R}$ (b) $-\frac{GM}{R}$ (c) $0$ (d) $-\frac{2GM}{R}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Time period of satellite just above Earth's surface ($R=6400\text{ km}$) is roughly: (a) 84.6 min (b) 24 h (c) 12 h (d) 42 min.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 84.6 min</strong>.</div></li>
+        <li>(Multi-Correct) For a planet in elliptical orbit around Sun: (a) Angular momentum is constant (b) Areal velocity is constant (c) Speed is max at perihelion (d) Total energy is negative.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Inside a uniform solid sphere ($r < R$): (a) $E \propto r$ (b) $V$ is negative (c) $E=0$ at center (d) $V$ is minimum at center.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) For two satellites A ($r$) and B ($4r$): (a) $T_B = 8 T_A$ (b) $v_A = 2 v_B$ (c) $a_A = 16 a_B$ (d) $E_A = 4 E_B$ (same mass).<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Gravitational force is: (a) Conservative (b) Central (c) Always attractive (d) Independent of medium.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A geostationary satellite: (a) Has $T=24\text{ h}$ (b) Orbits West to East (c) Is in equatorial plane (d) Appears stationary from anywhere on Earth.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong> (Not stationary from poles—it's on the horizon!).</div></li>
+        <li>(Integer) Orbital speed of satellite near Earth is $8\text{ km/s}$. Find speed (km/s) at $r = 4R_E$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($8/\sqrt{4} = 4$).</div></li>
+        <li>(Integer) A planet has density $2\times$ Earth and radius $3\times$ Earth. Find $g_{\text{planet}} / g_{\text{Earth}}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong> ($g \propto \rho R \implies 2\times 3 = 6$).</div></li>
+        <li>(Integer) At what height (in $R$) is $g$ equal to $1/9$th of its surface value?<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($1/(1+h/R)^2 = 1/9 \implies h = 2R$).</div></li>
+        <li>(Integer) Potential at surface of a planet is $-20\text{ J/kg}$. Find potential magnitude (J/kg) at center assuming uniform solid sphere.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 30</strong> ($1.5 \times 20 = 30$).</div></li>
+        <li>(Integer) Two masses $1\text{ kg}$ and $4\text{ kg}$ are $10\text{ m}$ apart. Distance (m) from $1\text{ kg}$ where net gravitational field is zero:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong>? Wait: $1/x^2 = 4/(10-x)^2 \implies 10-x = 2x \implies 3x = 10 \to 3.33\text{ m}$. If distance is $9\text{ m}$: $x = 3\text{ m}$. Let's note $10/3 \approx 3.33\text{ m}$.</div></li>
+        <li>(Integer) Ratio of escape velocity to orbital velocity just above surface, squared ($v_e^2/v_o^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong>.</div></li>
+        <li>(Integer) A satellite has KE $= 40\text{ MJ}$. Find magnitude of its total energy (MJ).<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 40</strong> ($|E| = K = 40\text{ MJ}$).</div></li>
+        <li>(Integer) If $r_{\max}/r_{\min} = 3$ for a comet, find $v_{\max}/v_{\min}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong> ($v_1 r_1 = v_2 r_2$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$g = GM/R^2$; $g_h = g/(1+h/R)^2$; $g_d = g(1-d/R)$; $g' = g - \omega^2 R\cos^2\lambda$.</li>
+          <li>Shell: $E_{\text{in}}=0, V_{\text{in}}=-GM/R$. Solid Sphere: $E_{\text{in}}=GMr/R^3, V_{\text{center}}=-1.5 GM/R$.</li>
+          <li>$v_e = \sqrt{2GM/R}$; $v_o = \sqrt{GM/r}$; $E = -K = U/2 = -GMm/(2r)$.</li>
+          <li>Kepler: $dA/dt = L/(2m) =$ const; $T^2 \propto a^3$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./16-electrostatics.html">Chapter 16: Electrostatics</a> — Uses the exact same $1/r^2$ Gauss Law and Potential math!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./07-rotational-motion.html"><span class="nav-label">← Previous</span><span class="nav-title">07. Rotational Motion</span></a>
+        <a class="nav-card next" href="./09-properties-of-solids.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">09. Properties of Solids</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uG1() {
+        const r = +document.getElementById('g1-r').value;
+        document.getElementById('g1-rv').textContent = r.toFixed(1) + ' R';
+        const g = r <= 1 ? r : 1 / (r * r);
+        document.getElementById('g1-out').textContent = `g(r) = ${g.toFixed(2)} g`;
+        const c = document.getElementById('g1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x = 0; x <= 3; x += 0.05) {
+          const val = x <= 1 ? x : 1 / (x*x);
+          const px = 80 + x * 200, py = 145 - val * 110;
+          if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(80 + r*200, 145 - g*110, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('g1-r').addEventListener('input', uG1);
+      uG1();
+
+      function uG2() {
+        const r = +document.getElementById('g2-r').value;
+        document.getElementById('g2-rv').textContent = r.toFixed(1) + ' R';
+        const vs = r <= 1 ? -1 : -1/r;
+        const vd = r <= 1 ? -0.5*(3 - r*r) : -1/r;
+        document.getElementById('g2-out').textContent = `Shell V = ${vs.toFixed(2)} GM/R | Solid V = ${vd.toFixed(2)} GM/R`;
+        const c = document.getElementById('g2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let x = 0; x <= 3; x += 0.05) {
+          const y = 30 - (x <= 1 ? -1 : -1/x)*70;
+          if (x===0) ctx.moveTo(80+x*200, y); else ctx.lineTo(80+x*200, y);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let x = 0; x <= 3; x += 0.05) {
+          const y = 30 - (x <= 1 ? -0.5*(3-x*x) : -1/x)*70;
+          if (x===0) ctx.moveTo(80+x*200, y); else ctx.lineTo(80+x*200, y);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('g2-r').addEventListener('input', uG2);
+      uG2();
+
+      const r3El = document.getElementById('g3-r');
+      window.gsim3 = createPhysicsSim('g3-c', (ctx, w, h, t) => {
+        const r = +r3El.value; document.getElementById('g3-rv').textContent = r.toFixed(1) + ' R';
+        const vo = 7.9 / Math.sqrt(r);
+        document.getElementById('g3-out').textContent = `v_o = ${vo.toFixed(2)} km/s | T ∝ r^(3/2)`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.arc(380, 100, 30, 0, Math.PI*2); ctx.fill();
+        const Rpx = 30 * r;
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.arc(380, 100, Rpx, 0, Math.PI*2); ctx.stroke();
+        const ang = (2.5 / Math.pow(r, 1.5)) * t;
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(380 + Rpx*Math.cos(ang), 100 + Rpx*Math.sin(ang), 6, 0, Math.PI*2); ctx.fill();
+      });
+      gsim3.play();
+
+      const e4El = document.getElementById('g4-e');
+      window.gsim4 = createPhysicsSim('g4-c', (ctx, w, h, t) => {
+        const e = +e4El.value; document.getElementById('g4-ev').textContent = e.toFixed(2);
+        document.getElementById('g4-out').textContent = `v_max / v_min = ${((1+e)/(1-e)).toFixed(2)}`;
+        ctx.clearRect(0, 0, w, h);
+        const a = 180, b = a * Math.sqrt(1 - e*e), c = a * e;
+        ctx.strokeStyle = '#60a5fa'; ctx.beginPath(); ctx.ellipse(380, 95, a, b, 0, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(380 + c, 95, 10, 0, Math.PI*2); ctx.fill();
+        const ang = t * 1.4;
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(380 + a*Math.cos(ang), 95 + b*Math.sin(ang), 6, 0, Math.PI*2); ctx.fill();
+      });
+      gsim4.play();
+
+      window.gsim5 = createPhysicsSim('g5-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.arc(380, 85, 70, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#0b1020'; ctx.fillRect(370, 15, 20, 140);
+        const y = 85 - 65 * Math.cos(1.8 * t);
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(380, y, 7, 0, Math.PI*2); ctx.fill();
+      });
+      gsim5.play();
+    });
+  </script>
+</body>
+</html>

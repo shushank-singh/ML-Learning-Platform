@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 14: Simple Harmonic Motion | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="14">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 14: Simple Harmonic Motion</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 14 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 14</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate (Core)</span>
+        </div>
+        <h1>Simple Harmonic Motion (SHM)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master SHM equations, Phasor diagrams, KE/PE exchange, Spring-block systems, Simple/Physical/Torsional pendulums, and SHM superposition.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>SHM is the heartbeat of Waves, AC Circuits, and Optics! Every oscillatory system near a stable equilibrium behaves like SHM: $a = -\omega^2 x$.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="SHM Concept Map">
+          <rect x="305" y="15" width="210" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Simple Harmonic Motion</text>
+          <rect x="30" y="80" width="230" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Kinematics &amp; Phasor</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$a = -\omega^2 x$; $x = A\sin(\omega t + \phi)$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$v = \omega\sqrt{A^2 - x^2}$; $v_{\max} = \omega A$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Phasor = Uniform Circular Projection</text>
+
+          <rect x="295" y="80" width="230" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Energy &amp; Springs</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$U = \frac{1}{2}kx^2$, $K = \frac{1}{2}k(A^2-x^2)$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">$E_{\text{tot}} = \frac{1}{2}kA^2$; $K=U$ at $x = A/\sqrt{2}$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">2-Block Spring: $T = 2\pi\sqrt{\mu/k}$</text>
+
+          <rect x="560" y="80" width="230" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Pendulums &amp; Superposition</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Simple: $T = 2\pi\sqrt{L/g_{\text{eff}}}$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Physical: $T = 2\pi\sqrt{I/(mgd)}$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Same $\omega$: $A_{\text{net}} = \sqrt{A_1^2+A_2^2+2A_1A_2\cos\phi}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 14.1: SHM Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Equation of SHM &amp; Phasor Circle</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 SHM Differential Equation &amp; Solution</div>
+        <p>$$F = -kx \implies \frac{d^2x}{dt^2} + \omega^2 x = 0 \quad (\omega = \sqrt{k/m})$$</p>
+        <p>$$x(t) = A\sin(\omega t + \phi), \qquad v(t) = \omega A\cos(\omega t + \phi) = \pm\omega\sqrt{A^2 - x^2}, \qquad a(t) = -\omega^2 x$$</p>
+        <p><strong>Time Shortcuts via Phasor:</strong> From $x=0$ to $x=A/2$: $t = T/12$. From $x=A/2$ to $x=A$: $t = T/6$. From $x=0$ to $x=A/\sqrt{2}$: $t = T/8$.</p>
+      </div>
+
+      <!-- SIM 1: Phasor & SHM -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 1: SHM as Projection of Uniform Circular Motion (Phasor)</span>
+          <div><button class="btn" type="button" onclick="shm1.play()">▶ Play</button><button class="btn" type="button" onclick="shm1.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="s1-c" width="760" height="200"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\omega$ (rad/s): <input id="s1-w" type="range" min="1" max="5" step="0.5" value="2" /><span id="s1-wv">2.0</span></label>
+          <span class="sim-readout" id="s1-out">Shadow on vertical line executes exact SHM!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Energy in SHM</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Kinetic, Potential &amp; Total Energy</div>
+        <p>$U(x) = \frac{1}{2}m\omega^2 x^2$, &nbsp; $K(x) = \frac{1}{2}m\omega^2 (A^2 - x^2)$, &nbsp; $E_{\text{total}} = \frac{1}{2}m\omega^2 A^2$.</p>
+        <p><strong>Average over 1 full cycle:</strong> $\langle K \rangle = \langle U \rangle = \frac{1}{2} E_{\text{total}} = \frac{1}{4}kA^2$. Note: Frequency of $K$ and $U$ is $2f$ (twice SHM frequency!).</p>
+      </div>
+
+      <!-- SIM 2: Energy in SHM -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: KE &amp; PE Parabolas in SHM ($K + U = E$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="s2-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Position $x / A$: <input id="s2-x" type="range" min="-1" max="1" step="0.05" value="0.7" /><span id="s2-xv">0.70 A</span></label>
+          <span class="sim-readout" id="s2-out">U = 49% E | K = 51% E (Equal at x = ±0.707 A!)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Spring-Block Systems &amp; Reduced Mass</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Spring Combinations &amp; Time Periods</div>
+        <ul>
+          <li><strong>Series:</strong> $\frac{1}{k_{eq}} = \frac{1}{k_1} + \frac{1}{k_2}$. &nbsp; <strong>Parallel:</strong> $k_{eq} = k_1 + k_2$.</li>
+          <li><strong>Cutting a spring:</strong> $k \propto 1/L$! Cutting into $n$ equal parts makes each part $n k$.</li>
+          <li><strong>Two masses $m_1, m_2$ connected by spring $k$:</strong> $T = 2\pi\sqrt{\frac{\mu}{k}}$ where $\mu = \frac{m_1 m_2}{m_1 + m_2}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Spring-Block -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 3: Spring-Block Oscillator ($T = 2\pi\sqrt{m/k}$)</span>
+          <div><button class="btn" type="button" onclick="shm3.play()">▶ Oscillate</button><button class="btn" type="button" onclick="shm3.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="s3-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Mass $m$ (kg): <input id="s3-m" type="range" min="1" max="9" value="4" /><span id="s3-mv">4</span></label>
+          <label class="sim-control-group">Spring $k$ (N/m): <input id="s3-k" type="range" min="10" max="100" step="10" value="40" /><span id="s3-kv">40</span></label>
+          <span class="sim-readout" id="s3-out">T = 1.99 s</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Simple, Physical &amp; Torsional Pendulums</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Pendulum Time Periods</div>
+        <ul>
+          <li><strong>Simple Pendulum ($\theta$ small):</strong> $T = 2\pi\sqrt{\frac{L}{g_{\text{eff}}}}$ where $\vec{g}_{\text{eff}} = \vec{g} - \vec{a}_{\text{frame}}$.</li>
+          <li><strong>Large $L$ (comparable to $R_E$):</strong> $T = 2\pi\sqrt{\frac{1}{g(\frac{1}{L} + \frac{1}{R_E})}}$. If $L \to \infty$: $T = 2\pi\sqrt{R_E/g} \approx 84.6\text{ min}$!</li>
+          <li><strong>Physical (Compound) Pendulum:</strong> $T = 2\pi\sqrt{\frac{I}{mgd}}$ where $d$ is distance from pivot to COM, and $I$ is about pivot!</li>
+          <li><strong>Torsional Pendulum:</strong> $T = 2\pi\sqrt{\frac{I}{C}}$ ($C$: torsional constant).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 4: Physical Pendulum -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: Physical Pendulum ($T = 2\pi\sqrt{(k^2+d^2)/(gd)}$)</span>
+          <div><button class="btn" type="button" onclick="shm4.play()">▶ Swing</button><button class="btn" type="button" onclick="shm4.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="s4-c" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Pivot dist $d / L$: <input id="s4-d" type="range" min="0.1" max="0.5" step="0.05" value="0.5" /><span id="s4-dv">0.50 L</span></label>
+          <span class="sim-readout" id="s4-out">Minimum T occurs at d = k (L/√12 ≈ 0.29 L)!</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Lissajous / Superposition -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 5: Superposition of Two Perpendicular SHMs (Lissajous Figures)</span>
+          <div><button class="btn" type="button" onclick="shm5.play()">▶ Trace</button><button class="btn" type="button" onclick="shm5.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="s5-c" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Phase $\phi$ (deg): <input id="s5-p" type="range" min="0" max="180" step="15" value="90" /><span id="s5-pv">90°</span></label>
+          <span class="sim-readout" id="s5-out">φ=0°: Line | φ=90°: Circle/Ellipse</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Phasor Time</div><p>Find the minimum time taken by a particle in SHM (period $T$) to go from $x = 0$ to $x = A/2$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\sin\theta = 1/2 \implies \theta = \pi/6$. $t = \frac{\pi/6}{2\pi}T = \frac{T}{12}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Cut Spring</div><p>A spring of constant $k$ is cut into 3 equal parts and connected in parallel. Find new time period for mass $m$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Each part has $k' = 3k$. In parallel, $k_{\text{eff}} = 3k + 3k + 3k = 9k$. So $T' = 2\pi\sqrt{\frac{m}{9k}} = \frac{T}{3}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Floating Cylinder SHM</div><p>A cylinder of height $h$ floats vertically with length $l$ submerged. It is pushed down slightly and released. Find $T$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Restoring force for displacement $y$: $F = -\rho_{\text{liq}} A y g$. Effective $k = \rho_l A g$, and mass $m = \rho_l A l$. Thus $T = 2\pi\sqrt{\frac{m}{k}} = 2\pi\sqrt{\frac{l}{g}}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Pendulum in Accelerating Car</div><p>A car accelerates horizontally at $a$. Find the time period of a simple pendulum of length $L$ inside it.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\vec{g}_{\text{eff}} = \vec{g} - \vec{a}$, which are perpendicular! So $g_{\text{eff}} = \sqrt{g^2 + a^2}$, and $T = 2\pi\sqrt{\frac{L}{\sqrt{g^2 + a^2}}}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Time from $A/2$ to $A$:</strong> It is $T/6$, NOT $T/12$! Particle slows down near extremes!</li>
+          <li><strong>Frequency of Energy:</strong> If SHM has frequency $f$, both $K$ and $U$ oscillate with frequency $2f$!</li>
+          <li><strong>Seconds Pendulum:</strong> Has $T = 2\text{ s}$ (takes $1\text{ s}$ per half-swing), $L \approx 1\text{ m}$ ($0.993\text{ m}$).</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $a = -\omega^2 x$, $v = \omega\sqrt{A^2 - x^2}$.</li>
+        <li>2. $K = U$ at $x = \pm A/\sqrt{2}$.</li>
+        <li>3. $\langle K \rangle = \langle U \rangle = \frac{1}{4}kA^2$.</li>
+        <li>4. Spring cut into $n$ equal parts: each has $nk$.</li>
+        <li>5. Two blocks on spring: $T = 2\pi\sqrt{\mu/k}$.</li>
+        <li>6. Simple pendulum: $T = 2\pi\sqrt{L/g_{\text{eff}}}$.</li>
+        <li>7. Physical pendulum: $T = 2\pi\sqrt{\frac{k^2+d^2}{gd}}$, minimum $T$ at $d = k$.</li>
+        <li>8. U-tube liquid column (total length $L$): $T = 2\pi\sqrt{L/(2g)}$.</li>
+        <li>9. Seconds pendulum: $T = 2\text{ s}$.</li>
+        <li>10. Superposition of $x_1 = A_1\sin\omega t$ and $x_2 = A_2\sin(\omega t + \phi)$: $A = \sqrt{A_1^2+A_2^2+2A_1A_2\cos\phi}$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>In SHM, acceleration is max at: (a) Extremes (b) Mean position (c) $A/2$ (d) $A/\sqrt{2}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Extremes</strong>.</div></li>
+        <li>At mean position in SHM: (a) $v$ is max, $a=0$ (b) $v=0$, $a$ max (c) $K=0$ (d) $U$ max.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Time period of simple pendulum in a freely falling lift is: (a) $\infty$ (b) 0 (c) $2\pi\sqrt{L/g}$ (d) 2 s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\infty$</strong> ($g_{\text{eff}} = 0$).</div></li>
+        <li>If length of simple pendulum increases by $4\%$, $T$ increases by: (a) $2\%$ (b) $4\%$ (c) $8\%$ (d) $1\%$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2%</strong>.</div></li>
+        <li>If SHM frequency is $5\text{ Hz}$, frequency of oscillation of KE is: (a) 10 Hz (b) 5 Hz (c) 2.5 Hz (d) 20 Hz.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 10 Hz</strong>.</div></li>
+        <li>A spring-mass system has $T = 2\text{ s}$ on Earth. On Moon ($g/6$), $T$ is: (a) 2 s (b) $2\sqrt{6}$ s (c) $2/\sqrt{6}$ s (d) 12 s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2 s</strong> (Spring $T$ is independent of $g$!).</div></li>
+        <li>Phase difference between displacement and acceleration in SHM is: (a) $\pi$ (b) $\pi/2$ (c) $0$ (d) $2\pi$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\pi$</strong> ($180^\circ$).</div></li>
+        <li>At $x = A/2$, fraction of total energy that is Kinetic is: (a) 3/4 (b) 1/4 (c) 1/2 (d) 1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 3/4</strong> ($1 - (1/2)^2 = 3/4$).</div></li>
+        <li>Resultant amplitude of $x_1 = 3\sin\omega t$ and $x_2 = 4\cos\omega t$ is: (a) 5 (b) 7 (c) 1 (d) 3.5.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5</strong> ($\phi = 90^\circ$).</div></li>
+        <li>Time period of a rod of length $L$ pivoted at one end is: (a) $2\pi\sqrt{\frac{2L}{3g}}$ (b) $2\pi\sqrt{\frac{L}{g}}$ (c) $2\pi\sqrt{\frac{L}{3g}}$ (d) $2\pi\sqrt{\frac{L}{2g}}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $2\pi\sqrt{\frac{2L}{3g}}$</strong> ($I = ML^2/3$, $d = L/2$).</div></li>
+        <li>Maximum speed of $x = 0.05\sin(20t + \pi/4)$ is: (a) 1 m/s (b) 0.5 m/s (c) 2 m/s (d) 4 m/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1 m/s</strong> ($0.05 \times 20 = 1$).</div></li>
+        <li>In damped oscillations, amplitude decays: (a) Exponentially (b) Linearly (c) Parabolically (d) Sinusoidally.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Exponentially</strong> ($A(t) = A_0 e^{-bt/2m}$).</div></li>
+        <li>(Multi-Correct) In SHM: (a) Restoring force $\propto -x$ (b) $T$ is independent of amplitude (c) Total energy $\propto A^2$ (d) Velocity and acceleration are $\pi/2$ out of phase.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A vertical spring-mass system is in SHM: (a) Mean position shifts down by $mg/k$ (b) Time period is still $2\pi\sqrt{m/k}$ (c) Gravity only shifts equilibrium (d) Max speed is at natural length.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong> (Max speed is at equilibrium position, not natural length!).</div></li>
+        <li>(Multi-Correct) For two perpendicular SHMs $x = A\sin\omega t$ and $y = A\sin(\omega t + \phi)$: (a) $\phi=0 \to$ straight line (b) $\phi=\pi/2 \to$ circle (c) $\phi=\pi/4 \to$ ellipse (d) $\phi=\pi \to$ straight line.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A pendulum bob is a hollow sphere filled with water, with a small hole at bottom. As water drains: (a) $T$ first increases (b) Then decreases (c) Returns to original $T$ when empty (d) $T$ stays constant.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong> (COM first goes down, then returns to center when empty!).</div></li>
+        <li>(Multi-Correct) Which execute SHM? (a) Particle in Earth tunnel (b) Piston in adiabatic cylinder (c) Floating block pushed slightly (d) Bouncing elastic ball on floor.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong> (Bouncing ball is periodic, NOT SHM!).</div></li>
+        <li>(Integer) If $a = -16 x$ in SHM, find angular frequency $\omega$ (rad/s).<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong>.</div></li>
+        <li>(Integer) A $1\text{ kg}$ block oscillates on a spring ($k = 100\text{ N/m}$) with $A = 0.2\text{ m}$. Total energy (J):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($\frac{1}{2}(100)(0.04) = 2\text{ J}$).</div></li>
+        <li>(Integer) A particle in SHM has $T = 12\text{ s}$. Time (s) to go from $x=0$ to $x=A/2$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> ($T/12 = 1\text{ s}$).</div></li>
+        <li>(Integer) Time (s) in Q20 to go from $x=A/2$ to $x=A$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($T/6 = 2\text{ s}$).</div></li>
+        <li>(Integer) Two masses $3\text{ kg}$ and $6\text{ kg}$ connected by spring $k = 200\text{ N/m}$. Angular frequency $\omega$ (rad/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($\mu = 2\text{ kg} \implies \omega = \sqrt{200/2} = 10$).</div></li>
+        <li>(Integer) A simple pendulum has $T = 2\text{ s}$ on Earth. If length is made $4$ times, new $T$ (s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong>.</div></li>
+        <li>(Integer) Max acceleration in SHM with $A = 0.5\text{ m}$ and $\omega = 4\text{ rad/s}$ ($\text{m/s}^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong> ($\omega^2 A = 16 \times 0.5 = 8$).</div></li>
+        <li>(Integer) Spring of $k = 50\text{ N/m}$ is cut into 2 equal halves. Force constant of each half (N/m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 100</strong>.</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$a = -\omega^2 x$; $v = \omega\sqrt{A^2 - x^2}$; $E = \frac{1}{2}kA^2$; $K=U$ at $A/\sqrt{2}$.</li>
+          <li>Phasor times: $0 \to A/2$ is $T/12$; $A/2 \to A$ is $T/6$; $0 \to A/\sqrt{2}$ is $T/8$.</li>
+          <li>Springs: Series $1/k_{eq}$; Parallel $k_1+k_2$; Cut $k \propto 1/L$; 2-mass $T = 2\pi\sqrt{\mu/k}$.</li>
+          <li>Pendulums: Simple $2\pi\sqrt{L/g_{\text{eff}}}$; Physical $2\pi\sqrt{I/(mgd)}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./15-waves-and-sound.html">Chapter 15: Waves &amp; Sound</a> — Every particle of a wave executes SHM!</li>
+        <li><a href="./22-alternating-current.html">Chapter 22: Alternating Current</a> — Uses the exact same Phasor algebra!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./13-thermodynamics.html"><span class="nav-label">← Previous</span><span class="nav-title">13. Thermodynamics</span></a>
+        <a class="nav-card next" href="./15-waves-and-sound.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">15. Waves &amp; Sound</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const w1 = document.getElementById('s1-w');
+      window.shm1 = createPhysicsSim('s1-c', (ctx, w, h, t) => {
+        const om = +w1.value; document.getElementById('s1-wv').textContent = om.toFixed(1);
+        ctx.clearRect(0, 0, w, h);
+        const cx = 200, cy = 100, R = 65, ang = om * t;
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke();
+        const px = cx + R*Math.cos(ang), py = cy - R*Math.sin(ang);
+        ctx.strokeStyle = '#60a5fa'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#facc15'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(360, py); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(360, py, 7, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#a78bfa'; ctx.beginPath();
+        for (let dx = 0; dx < 340; dx += 4) {
+          const y = cy - R*Math.sin(ang - dx*0.03);
+          if (dx===0) ctx.moveTo(360+dx, y); else ctx.lineTo(360+dx, y);
+        }
+        ctx.stroke();
+      });
+      shm1.play();
+
+      function uS2() {
+        const x = +document.getElementById('s2-x').value; document.getElementById('s2-xv').textContent = x.toFixed(2) + ' A';
+        const U = x*x*100, K = (1 - x*x)*100;
+        document.getElementById('s2-out').textContent = `U = ${U.toFixed(0)}% E | K = ${K.toFixed(0)}% E`;
+        const c = document.getElementById('s2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let v = -1; v <= 1; v += 0.05) { const px=380+v*220, py=145-v*v*100; if(v===-1)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+        ctx.stroke();
+        ctx.strokeStyle = '#10b981'; ctx.beginPath();
+        for (let v = -1; v <= 1; v += 0.05) { const px=380+v*220, py=145-(1-v*v)*100; if(v===-1)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(380+x*220, 145-U, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('s2-x').addEventListener('input', uS2); uS2();
+
+      const m3 = document.getElementById('s3-m'), k3 = document.getElementById('s3-k');
+      window.shm3 = createPhysicsSim('s3-c', (ctx, w, h, t) => {
+        const m = +m3.value, k = +k3.value; document.getElementById('s3-mv').textContent = m; document.getElementById('s3-kv').textContent = k;
+        const om = Math.sqrt(k/m), T = 2*Math.PI/om;
+        document.getElementById('s3-out').textContent = `T = ${T.toFixed(2)} s`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#475569'; ctx.fillRect(80, 30, 12, 90);
+        const bx = 360 + 110 * Math.cos(om * t);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(92, 75); ctx.lineTo(bx, 75); ctx.stroke();
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(bx, 50, 44, 50);
+      });
+      shm3.play();
+
+      const d4 = document.getElementById('s4-d');
+      window.shm4 = createPhysicsSim('s4-c', (ctx, w, h, t) => {
+        const d = +d4.value; document.getElementById('s4-dv').textContent = d.toFixed(2) + ' L';
+        const om = Math.sqrt((9.8*d)/(1/12 + d*d));
+        ctx.clearRect(0, 0, w, h);
+        const th = 0.25 * Math.cos(om * t);
+        ctx.save(); ctx.translate(380, 35); ctx.rotate(th);
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(-8, -d*140, 16, 140);
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI*2); ctx.fill();
+        ctx.restore();
+      });
+      shm4.play();
+
+      const p5 = document.getElementById('s5-p');
+      window.shm5 = createPhysicsSim('s5-c', (ctx, w, h, t) => {
+        const phi = +p5.value * Math.PI / 180; document.getElementById('s5-pv').textContent = p5.value + '°';
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let s = 0; s <= 6.3; s += 0.1) {
+          const x = 380 + 70*Math.sin(s), y = 95 - 70*Math.sin(s + phi);
+          if (s===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(380+70*Math.sin(2*t), 95-70*Math.sin(2*t+phi), 6, 0, Math.PI*2); ctx.fill();
+      });
+      shm5.play();
+    });
+  </script>
+</body>
+</html>

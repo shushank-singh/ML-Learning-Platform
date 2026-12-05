@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 06: Centre of Mass, Momentum &amp; Collisions | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="06">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 06: COM, Momentum &amp; Collisions</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 06 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 06</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate–High</span>
+        </div>
+        <h1>Centre of Mass, Momentum &amp; Collisions</h1>
+        <p style="color:var(--text-muted);margin:0;">Master COM of continuous &amp; cavity bodies, conservation of momentum, elastic/inelastic 1D &amp; 2D collisions, and rocket propulsion.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>When a firework explodes mid-air into 100 pieces, each piece flies wildly—yet their <strong>Centre of Mass (COM)</strong> calmly continues along the exact same parabola! This chapter teaches you how to tame multi-body systems and collisions.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 250" width="820" height="250" role="img" aria-label="COM and Collisions Concept Map">
+          <rect x="290" y="15" width="240" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">COM, Momentum &amp; Collisions</text>
+          <rect x="30" y="90" width="220" height="140" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="140" y="114" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Centre of Mass</text>
+          <text x="140" y="138" text-anchor="middle" fill="#065f46" font-size="11.5">$\vec{r}_{cm} = \frac{\sum m_i \vec{r}_i}{\sum m_i} = \frac{\int \vec{r}\,dm}{M}$</text>
+          <text x="140" y="162" text-anchor="middle" fill="#065f46" font-size="11.5">Cavity Method (Negative Mass)</text>
+          <text x="140" y="186" text-anchor="middle" fill="#065f46" font-size="11.5">$\vec{F}_{\text{ext}} = M \vec{a}_{cm}$</text>
+          <text x="140" y="210" text-anchor="middle" fill="#065f46" font-size="11.5">Man–Boat Shift: $\sum m_i \Delta x_i = 0$</text>
+
+          <rect x="300" y="90" width="220" height="140" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="114" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Momentum &amp; Impulse</text>
+          <text x="410" y="138" text-anchor="middle" fill="#4c1d95" font-size="11.5">$\vec{P}_{\text{sys}} = M\vec{v}_{cm}$</text>
+          <text x="410" y="162" text-anchor="middle" fill="#4c1d95" font-size="11.5">If $\vec{F}_{\text{ext}} = 0 \implies \vec{P} = \text{const}$</text>
+          <text x="410" y="186" text-anchor="middle" fill="#4c1d95" font-size="11.5">Impulse $\vec{J} = \int \vec{F}\,dt = \Delta \vec{p}$</text>
+          <text x="410" y="210" text-anchor="middle" fill="#4c1d95" font-size="11.5">Variable Mass: $F_{\text{thrust}} = v_{\text{rel}}\frac{dm}{dt}$</text>
+
+          <rect x="570" y="90" width="220" height="140" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="680" y="114" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Collisions ($e$)</text>
+          <text x="680" y="138" text-anchor="middle" fill="#78350f" font-size="11.5">$e = \frac{v_{\text{sep}}}{v_{\text{app}}}$ along LOI</text>
+          <text x="680" y="162" text-anchor="middle" fill="#78350f" font-size="11.5">Elastic ($e=1$): KE conserved</text>
+          <text x="680" y="186" text-anchor="middle" fill="#78350f" font-size="11.5">Inelastic ($0 &lt; e &lt; 1$): $\Delta K$ lost</text>
+          <text x="680" y="210" text-anchor="middle" fill="#78350f" font-size="11.5">Oblique: $v_\perp$ unchanged!</text>
+        </svg>
+        <div class="diagram-caption">Figure 6.1: Centre of Mass, Momentum &amp; Collisions Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Centre of Mass (Discrete, Continuous &amp; Cavity)</h3>
+      <p><strong>The Idea:</strong> The Centre of Mass is the "balance point" where the entire mass of a system behaves as if it were concentrated.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Standard COM Positions (Must Memorize!)</div>
+        <table>
+          <thead><tr><th>Body</th><th>COM Position (from base / center)</th></tr></thead>
+          <tbody>
+            <tr><td>Uniform Semicircular Ring (radius $R$)</td><td>$y_{cm} = \frac{2R}{\pi}$</td></tr>
+            <tr><td>Uniform Semicircular Disc (radius $R$)</td><td>$y_{cm} = \frac{4R}{3\pi}$</td></tr>
+            <tr><td>Hollow Hemisphere (radius $R$)</td><td>$y_{cm} = \frac{R}{2}$</td></tr>
+            <tr><td>Solid Hemisphere (radius $R$)</td><td>$y_{cm} = \frac{3R}{8}$</td></tr>
+            <tr><td>Hollow Cone (height $H$)</td><td>$y_{cm} = \frac{H}{3}$ from base</td></tr>
+            <tr><td>Solid Cone (height $H$)</td><td>$y_{cm} = \frac{H}{4}$ from base</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box box-tip">
+        <div class="box-title">💡 Trick: Negative Mass Method for Cavities</div>
+        <p>If a cavity of mass $m_2$ (COM at $\vec{r}_2$) is removed from a full body of mass $m_1$ (COM at $\vec{r}_1$), treat the cavity as <strong>negative mass</strong> $-m_2$!
+        $$\vec{r}_{cm} = \frac{m_1\vec{r}_1 - m_2\vec{r}_2}{m_1 - m_2}$$</p>
+      </div>
+
+      <!-- SIM 1: 2-Body COM -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Two-Mass Centre of Mass Balance</span></div>
+        <div class="sim-canvas-wrap"><canvas id="c1-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$m_1$ (kg): <input id="c1-m1" type="range" min="1" max="10" value="2" /><span id="c1-m1v">2</span></label>
+          <label class="sim-control-group">$m_2$ (kg): <input id="c1-m2" type="range" min="1" max="10" value="6" /><span id="c1-m2v">6</span></label>
+          <span class="sim-readout" id="c1-out">x_cm = 0.75 L (Closer to heavier mass!)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Motion of COM &amp; Conservation of Linear Momentum</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Dynamics of COM</div>
+        <p>$$\vec{v}_{cm} = \frac{m_1\vec{v}_1 + m_2\vec{v}_2}{m_1 + m_2}, \qquad \vec{F}_{\text{ext}} = M\vec{a}_{cm}$$</p>
+        <p>If $\vec{F}_{\text{ext}} = 0$ and $\vec{v}_{cm} = 0$ initially, then $\Delta \vec{r}_{cm} = 0 \implies m_1 \Delta x_1 + m_2 \Delta x_2 = 0$ (Man–Boat shift!).<br>
+        <strong>For Man ($m$) walking $L$ on Boat ($M$) in still water:</strong> Boat shifts backward by $\Delta x_{\text{boat}} = \frac{mL}{M + m}$.</p>
+      </div>
+
+      <!-- SIM 2: Man-Boat -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 2: Man Walking on a Floating Boat ($\Delta x_{cm} = 0$)</span>
+          <div><button class="btn" type="button" onclick="csim2.play()">▶ Walk</button><button class="btn" type="button" onclick="csim2.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="c2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Man $m$ (kg): <input id="c2-m" type="range" min="40" max="100" value="60" /><span id="c2-mv">60</span></label>
+          <label class="sim-control-group">Boat $M$ (kg): <input id="c2-M" type="range" min="60" max="300" value="140" /><span id="c2-Mv">140</span></label>
+          <span class="sim-readout" id="c2-out">Boat shift = mL/(M+m) = 0.30 L</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 1D &amp; 2D Collisions (Coefficient of Restitution $e$)</h3>
+      <p><strong>The Idea:</strong> During any collision, internal normal forces are huge and equal-opposite, so <strong>total linear momentum is ALWAYS conserved</strong> along the Line of Impact (LOI)! Energy is conserved ONLY if $e = 1$.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Complete 1D Collision Formulas (Full Derivation)</div>
+        <p>1. Momentum conservation: $m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$.<br>
+           2. Restitution: $e = \frac{v_2 - v_1}{u_1 - u_2} \implies v_2 = v_1 + e(u_1 - u_2)$.</p>
+        <p>Solving these two linear equations gives:</p>
+        <p>$$v_1 = \frac{(m_1 - e m_2)u_1 + (1 + e)m_2 u_2}{m_1 + m_2}, \qquad v_2 = \frac{(m_2 - e m_1)u_2 + (1 + e)m_1 u_1}{m_1 + m_2}$$</p>
+        <p><strong>Kinetic Energy Loss:</strong> $\Delta K = \frac{1}{2} \frac{m_1 m_2}{m_1 + m_2} (u_1 - u_2)^2 (1 - e^2)$.</p>
+      </div>
+
+      <!-- SIM 3: 1D Collision -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 3: 1D Collision Lab ($e$, $m_1$, $m_2$)</span>
+          <div><button class="btn" type="button" onclick="csim3.play()">▶ Collide</button><button class="btn" type="button" onclick="csim3.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="c3-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$m_1$: <input id="c3-m1" type="range" min="1" max="10" value="4" /><span id="c3-m1v">4</span></label>
+          <label class="sim-control-group">$m_2$: <input id="c3-m2" type="range" min="1" max="10" value="2" /><span id="c3-m2v">2</span></label>
+          <label class="sim-control-group">$e$: <input id="c3-e" type="range" min="0" max="1" step="0.1" value="1" /><span id="c3-ev">1.0</span></label>
+          <span class="sim-readout" id="c3-out">v1 = 2.00 | v2 = 8.00 m/s</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Bouncing Ball -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: Repeated Bouncing Ball ($h_n = e^{2n} H$)</span>
+          <div><button class="btn" type="button" onclick="csim4.play()">▶ Drop</button><button class="btn" type="button" onclick="csim4.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="c4-c" width="760" height="180"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Restitution $e$: <input id="c4-e" type="range" min="0.4" max="0.95" step="0.05" value="0.75" /><span id="c4-ev">0.75</span></label>
+          <span class="sim-readout" id="c4-out">Total Distance = H(1+e²)/(1-e²) = 3.57 H</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Variable Mass Systems (Rocket Propulsion)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Rocket Thrust &amp; Velocity</div>
+        <p>$$F_{\text{thrust}} = v_{\text{rel}} \left|\frac{dm}{dt}\right|, \qquad v(t) = v_0 + v_{\text{rel}} \ln\left(\frac{m_0}{m}\right) - gt$$</p>
+      </div>
+
+      <!-- SIM 5: Rocket Thrust -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Rocket Speed vs Fuel Burned ($\Delta v = v_{\text{rel}}\ln(m_0/m)$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="c5-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$m_0 / m$: <input id="c5-r" type="range" min="1" max="5" step="0.2" value="2.7" /><span id="c5-rv">2.7</span></label>
+          <span class="sim-readout" id="c5-out">v / v_rel = ln(2.7) = 0.99</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (JEE Main) — Cavity COM</div><p>From a uniform disc of radius $R$, a circular hole of radius $R/2$ is cut touching the rim. Find the COM shift from the center.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Mass $\propto$ Area. $m_1 \propto R^2$ at $0$, $m_2 \propto (R/2)^2 = R^2/4$ at $R/2$.<br>$x_{cm} = \frac{0 - (R^2/4)(R/2)}{R^2 - R^2/4} = -\frac{R}{6}$ (away from hole).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Elastic Collision of Equal Masses</div><p>Ball A ($2\text{ kg}$, $5\text{ m/s}$) collides elastically head-on with stationary ball B ($2\text{ kg}$). Find velocities after collision.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>For equal masses and $e=1$, velocities simply exchange! $v_A = 0$, $v_B = 5\text{ m/s}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Advanced) — Oblique Elastic Collision of Equal Masses</div><p>A moving sphere hits an identical stationary sphere elastically at a glancing angle. Find the angle between their final velocities.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Momentum: $\vec{u}_1 = \vec{v}_1 + \vec{v}_2$. Energy: $u_1^2 = v_1^2 + v_2^2$. By Pythagoras, $\vec{v}_1 \perp \vec{v}_2$, so angle is $90^\circ$!</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Bouncing Ball Total Distance</div><p>A ball is dropped from height $H$ on a floor with restitution $e$. Find total distance travelled before stopping.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$D = H + 2h_1 + 2h_2 + \dots = H + 2H(e^2 + e^4 + \dots) = H + \frac{2He^2}{1-e^2} = H\left(\frac{1+e^2}{1-e^2}\right)$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Cavity Mass Ratio:</strong> For a 2D plate (disc), mass $\propto R^2$; for a 3D solid (sphere), mass $\propto R^3$!</li>
+          <li><strong>Oblique Collision:</strong> $e$ applies ONLY along the Line of Impact (normal), NEVER along the tangent!</li>
+          <li><strong>Maximum Compression in Spring Collision:</strong> At max compression, both blocks move with the SAME velocity $v_{cm}$, and KE lost = $\frac{1}{2}\mu(u_1-u_2)^2$.</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. Disc cavity ($R/2$): COM shifts by $R/6$.</li>
+        <li>2. Solid sphere cavity ($R/2$): COM shifts by $R/14$.</li>
+        <li>3. Equal mass elastic head-on: velocities exchange.</li>
+        <li>4. Equal mass elastic oblique ($u_2=0$): angle between final velocities $= 90^\circ$.</li>
+        <li>5. Bouncing ball: $h_n = e^{2n}H$, $D_{\text{total}} = H\frac{1+e^2}{1-e^2}$, $T_{\text{total}} = \sqrt{\frac{2H}{g}}\frac{1+e}{1-e}$.</li>
+        <li>6. Loss in 1D collision: $\Delta K = \frac{1}{2}\mu v_{\text{rel}}^2 (1-e^2)$ where $\mu = \frac{m_1m_2}{m_1+m_2}$.</li>
+        <li>7. Man–boat shift: $\Delta x = \frac{mL}{M+m}$.</li>
+        <li>8. Explosion of bomb at rest into 2 pieces: $K_1/K_2 = m_2/m_1$.</li>
+        <li>9. Rocket thrust: $F = v_{\text{rel}} |dm/dt|$.</li>
+        <li>10. COM of 2-body system divides distance in inverse ratio of masses: $m_1 r_1 = m_2 r_2$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>COM of $1\text{ kg}$ at $(0,0)$ and $3\text{ kg}$ at $(4,0)$ is at: (a) $(3,0)$ (b) $(1,0)$ (c) $(2,0)$ (d) $(3.5,0)$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) (3,0)</strong>.</div></li>
+        <li>A bomb at rest explodes into $1\text{ kg}$ and $3\text{ kg}$. Ratio of their kinetic energies $K_1/K_3$ is: (a) 3:1 (b) 1:3 (c) 9:1 (d) 1:9.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 3:1</strong> ($K = p^2/2m$).</div></li>
+        <li>A $4\text{ kg}$ block at $6\text{ m/s}$ collides and sticks ($e=0$) to a stationary $2\text{ kg}$ block. Common speed is: (a) 4 m/s (b) 3 m/s (c) 2 m/s (d) 6 m/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4 m/s</strong>.</div></li>
+        <li>In Q3, kinetic energy lost is: (a) 24 J (b) 48 J (c) 12 J (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 24 J</strong> ($\frac{1}{2}\frac{8}{6}(36) = 24\text{ J}$).</div></li>
+        <li>A ball hits floor at $10\text{ m/s}$ with $e = 0.6$. Rebound speed is: (a) 6 m/s (b) 10 m/s (c) 3.6 m/s (d) 4 m/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 6 m/s</strong>.</div></li>
+        <li>A $60\text{ kg}$ man walks $4\text{ m}$ on a $140\text{ kg}$ boat in still water. Boat moves by: (a) 1.2 m (b) 2.8 m (c) 1.7 m (d) 0.6 m.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1.2 m</strong> ($60\times 4 / 200$).</div></li>
+        <li>COM of a solid hemisphere of radius $8\text{ cm}$ is at height: (a) 3 cm (b) 4 cm (c) 2 cm (d) 6 cm.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 3 cm</strong> ($3R/8$).</div></li>
+        <li>If $\vec{F}_{\text{ext}} = 0$, which is ALWAYS conserved? (a) Total momentum (b) Total KE (c) Individual momentum (d) Velocity of each particle.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Total momentum</strong>.</div></li>
+        <li>A rocket ejects gas at $500\text{ m/s}$ at $2\text{ kg/s}$. Upward thrust is: (a) 1000 N (b) 250 N (c) 500 N (d) 2000 N.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1000 N</strong>.</div></li>
+        <li>A projectile explodes at highest point. Its COM continues along: (a) Same parabola (b) Vertical line (c) Horizontal line (d) Stops.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Same parabola</strong>.</div></li>
+        <li>A ball hits a smooth wall at $30^\circ$ to normal with $e=1/2$. Angle of reflection $\theta_r$ satisfies $\tan\theta_r =$ (a) $2\tan 30^\circ$ (b) $\tan 30^\circ$ (c) $\frac{1}{2}\tan 30^\circ$ (d) None.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $2\tan 30^\circ$</strong> ($\tan\theta_r = \frac{\tan\theta_i}{e}$).</div></li>
+        <li>For a perfectly elastic collision, $e =$ (a) 1 (b) 0 (c) 0.5 (d) $\infty$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1</strong>.</div></li>
+        <li>(Multi-Correct) In an inelastic collision ($0 < e < 1$): (a) Momentum is conserved (b) KE is lost (c) Total energy is conserved (d) Impulse on both bodies is equal and opposite.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) COM of a body: (a) Can lie outside the material (b) Moves as if all mass and external forces act at it (c) Depends on mass distribution (d) Always lies inside the body.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong> (e.g., ring COM is at center, outside material).</div></li>
+        <li>(Multi-Correct) For two-body elastic collision: (a) $v_{\text{sep}} = v_{\text{app}}$ (b) $K_i = K_f$ (c) At max deformation, both have same velocity $v_{cm}$ (d) Internal forces do zero net work over full collision.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A shell at rest explodes into 3 equal fragments: (a) Their momenta form a closed triangle (b) They are coplanar (c) Total momentum is zero (d) Total KE is zero.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) A particle of mass $m$ hits a much heavier wall ($M \gg m$) at speed $u$ elastically: (a) Rebounds with speed $u$ (b) $\Delta p = 2mu$ (c) Wall gains negligible KE (d) $e=1$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) A $2\text{ kg}$ mass at $(1, 2)$ and $3\text{ kg}$ at $(6, 2)$. Find $x_{cm}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($(2 + 18)/5 = 4$).</div></li>
+        <li>(Integer) A $1\text{ kg}$ ball at $10\text{ m/s}$ collides head-on ($e=0.5$) with a $1\text{ kg}$ stationary ball. Find speed of 2nd ball (m/s) after collision (×10? No, exact: $v_2 = \frac{1.5 \times 10}{2} = 7.5$). Give $2v_2$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 15</strong> ($v_2 = 7.5\text{ m/s} \implies 2v_2 = 15$).</div></li>
+        <li>(Integer) A ball is dropped from $16\text{ m}$ with $e = 0.5$. Height (m) after 1st bounce:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($0.5^2 \times 16 = 4\text{ m}$).</div></li>
+        <li>(Integer) A $10\text{ g}$ bullet at $500\text{ m/s}$ embeds into a $990\text{ g}$ block at rest. Final speed (m/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($0.01\times 500 / 1.0 = 5\text{ m/s}$).</div></li>
+        <li>(Integer) A machine gun fires $10\text{ bullets/s}$, each $20\text{ g}$ at $300\text{ m/s}$. Average force (N) to hold gun:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 60</strong> ($10 \times 0.02 \times 300 = 60\text{ N}$).</div></li>
+        <li>(Integer) A uniform solid cone has height $20\text{ cm}$. Height of COM from base (cm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($H/4 = 5\text{ cm}$).</div></li>
+        <li>(Integer) A $2\text{ kg}$ ball at $4\text{ m/s}$ hits a $2\text{ kg}$ ball at rest, and sticks. Energy lost (J):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong> ($\frac{1}{2}(1)(16) = 8\text{ J}$).</div></li>
+        <li>(Integer) If $m_1 = 3\text{ kg}$ moves at $4\text{ m/s}$ right and $m_2 = 1\text{ kg}$ at $4\text{ m/s}$ left, find $v_{cm}$ (m/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($(12 - 4)/4 = 2\text{ m/s}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li><strong>COM:</strong> $\vec{r}_{cm} = \frac{\sum m_i\vec{r}_i}{M}$. Cavity: subtract negative mass $-m_2$.</li>
+          <li><strong>Momentum:</strong> $\vec{F}_{\text{ext}} = M\vec{a}_{cm}$. If $\vec{F}_{\text{ext}}=0$, $\vec{P}=$ const, $\sum m_i\Delta x_i = 0$.</li>
+          <li><strong>Collision:</strong> $e = \frac{v_2-v_1}{u_1-u_2}$ along LOI; $\Delta K = \frac{1}{2}\mu v_{\text{rel}}^2 (1-e^2)$.</li>
+          <li><strong>Rocket:</strong> $F_{\text{thrust}} = v_{\text{rel}}|dm/dt|$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./07-rotational-motion.html">Chapter 07: Rotational Motion</a> — Extends COM to Moment of Inertia and Angular Momentum!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./05-work-energy-power.html"><span class="nav-label">← Previous</span><span class="nav-title">05. Work, Energy &amp; Power</span></a>
+        <a class="nav-card next" href="./07-rotational-motion.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">07. Rotational Motion</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Sim 1: COM
+      function uC1() {
+        const m1 = +document.getElementById('c1-m1').value, m2 = +document.getElementById('c1-m2').value;
+        document.getElementById('c1-m1v').textContent = m1; document.getElementById('c1-m2v').textContent = m2;
+        const frac = m2 / (m1 + m2);
+        document.getElementById('c1-out').textContent = `x_cm = ${frac.toFixed(2)} L from m1`;
+        const c = document.getElementById('c1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(140, 80); ctx.lineTo(620, 80); ctx.stroke();
+        ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(140, 80, 12 + m1*1.5, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(620, 80, 12 + m2*1.5, 0, Math.PI*2); ctx.fill();
+        const cx = 140 + frac * 480;
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(cx, 85); ctx.lineTo(cx-10, 115); ctx.lineTo(cx+10, 115); ctx.closePath(); ctx.fill();
+      }
+      ['c1-m1','c1-m2'].forEach(id => document.getElementById(id).addEventListener('input', uC1));
+      uC1();
+
+      // Sim 2: Man-Boat
+      const cm2 = document.getElementById('c2-m'), cM2 = document.getElementById('c2-M');
+      window.csim2 = createPhysicsSim('c2-c', (ctx, w, h, t) => {
+        const m = +cm2.value, M = +cM2.value;
+        document.getElementById('c2-mv').textContent = m; document.getElementById('c2-Mv').textContent = M;
+        const shift = m / (m + M);
+        document.getElementById('c2-out').textContent = `Boat shifts left by ${shift.toFixed(2)} L`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(59,130,246,0.25)'; ctx.fillRect(0, 105, w, 55);
+        const f = Math.min(1, t / 2);
+        const bx = 260 - shift * 160 * f;
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(bx, 85, 180, 26);
+        const mx = bx + 15 + f * 140;
+        ctx.fillStyle = '#34d399'; ctx.fillRect(mx, 50, 18, 35);
+      });
+      [cm2, cM2].forEach(e => e.addEventListener('input', () => csim2.reset()));
+      csim2.renderOnce();
+
+      // Sim 3: 1D Collision
+      const m13 = document.getElementById('c3-m1'), m23 = document.getElementById('c3-m2'), e3 = document.getElementById('c3-e');
+      window.csim3 = createPhysicsSim('c3-c', (ctx, w, h, t) => {
+        const m1 = +m13.value, m2 = +m23.value, e = +e3.value, u1 = 6, u2 = 0;
+        document.getElementById('c3-m1v').textContent = m1; document.getElementById('c3-m2v').textContent = m2; document.getElementById('c3-ev').textContent = e.toFixed(1);
+        const v1 = ((m1 - e*m2)*u1)/(m1+m2), v2 = ((1+e)*m1*u1)/(m1+m2);
+        document.getElementById('c3-out').textContent = `After: v1 = ${v1.toFixed(2)} m/s | v2 = ${v2.toFixed(2)} m/s`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#475569'; ctx.fillRect(30, 120, 700, 4);
+        const tc = 1.2;
+        const x1 = t < tc ? 100 + u1*40*t : (100 + u1*40*tc) + v1*40*(t-tc);
+        const x2 = t < tc ? 388 : 388 + v2*40*(t-tc);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(x1, 80, 40, 40);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(x2, 80, 40, 40);
+      });
+      [m13, m23, e3].forEach(el => el.addEventListener('input', () => csim3.reset()));
+      csim3.renderOnce();
+
+      // Sim 4: Bouncing ball
+      const e4 = document.getElementById('c4-e');
+      window.csim4 = createPhysicsSim('c4-c', (ctx, w, h, t) => {
+        const e = +e4.value; document.getElementById('c4-ev').textContent = e.toFixed(2);
+        const dist = (1 + e*e) / (1 - e*e);
+        document.getElementById('c4-out').textContent = `Total Distance = ${dist.toFixed(2)} H`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#475569'; ctx.fillRect(30, 160, 700, 4);
+        for (let n = 0; n < 6; n++) {
+          const hn = 120 * Math.pow(e, 2*n);
+          ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(120 + n*95, 152 - hn * Math.abs(Math.cos(t*3 - n)), 8, 0, Math.PI*2); ctx.fill();
+        }
+      });
+      e4.addEventListener('input', () => csim4.reset());
+      csim4.play();
+
+      // Sim 5: Rocket
+      function uC5() {
+        const r = +document.getElementById('c5-r').value;
+        document.getElementById('c5-rv').textContent = r.toFixed(1);
+        const vr = Math.log(r);
+        document.getElementById('c5-out').textContent = `v / v_rel = ln(${r.toFixed(1)}) = ${vr.toFixed(2)}`;
+        const c = document.getElementById('c5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x = 1; x <= 5; x += 0.1) {
+          const px = 80 + (x-1)*150, py = 130 - Math.log(x)*60;
+          if (x === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(80 + (r-1)*150, 130 - vr*60, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('c5-r').addEventListener('input', uC5);
+      uC5();
+    });
+  </script>
+</body>
+</html>

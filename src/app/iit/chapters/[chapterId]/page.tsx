@@ -18,6 +18,7 @@ import {
   Trophy,
   Info,
   Lightbulb,
+  ExternalLink,
 } from 'lucide-react';
 import {
   getChapterById,
@@ -67,6 +68,40 @@ type ChapterTab =
   | 'dpp'
   | 'mocks';
 
+const PHYSICS_CHAPTER_NOTES_MAP: Record<string, string> = {
+  'phy-units-measurements': '01-units-and-measurements.html',
+  'phy-vectors-calculus': '02-vectors-and-basic-maths.html',
+  'phy-motion-straight-line': '03-kinematics.html',
+  'phy-motion-plane': '03-kinematics.html',
+  'phy-laws-of-motion': '04-laws-of-motion.html',
+  'phy-work-energy-power': '05-work-energy-power.html',
+  'phy-centre-of-mass': '06-centre-of-mass-collisions.html',
+  'phy-rotational-motion': '07-rotational-motion.html',
+  'phy-gravitation': '08-gravitation.html',
+  'phy-mechanical-solids': '09-properties-of-solids.html',
+  'phy-mechanical-fluids': '10-fluid-mechanics.html',
+  'phy-thermal-properties': '11-thermal-properties.html',
+  'phy-ktg': '12-kinetic-theory-of-gases.html',
+  'phy-thermodynamics': '13-thermodynamics.html',
+  'phy-oscillations': '14-simple-harmonic-motion.html',
+  'phy-waves': '15-waves-and-sound.html',
+  'phy-electrostatics-fields': '16-electrostatics.html',
+  'phy-potential-capacitance': '17-capacitors-and-dielectrics.html',
+  'phy-current-electricity': '18-current-electricity.html',
+  'phy-moving-charges-magnetism': '19-moving-charges-magnetism.html',
+  'phy-magnetism-matter': '20-magnetism-and-matter.html',
+  'phy-emi': '21-electromagnetic-induction.html',
+  'phy-alternating-current': '22-alternating-current.html',
+  'phy-em-waves': '23-electromagnetic-waves.html',
+  'phy-ray-optics': '24-ray-optics.html',
+  'phy-wave-optics': '25-wave-optics.html',
+  'phy-dual-nature': '26-dual-nature.html',
+  'phy-atoms': '27-atoms-and-nuclei.html',
+  'phy-nuclei': '27-atoms-and-nuclei.html',
+  'phy-semiconductors': '28-semiconductors.html',
+  'phy-experimental-skills': '30-experimental-physics.html',
+};
+
 export default function IITChapterWorkspacePage() {
   const params = useParams<{ chapterId: string }>();
   const chapterId = params?.chapterId || '';
@@ -98,6 +133,8 @@ export default function IITChapterWorkspacePage() {
   const [noteDraft, setNoteDraft] = useState('');
   const [noteSavedMsg, setNoteSavedMsg] = useState(false);
   const [mindMap, setMindMap] = useState<JEEMindMap | undefined>(undefined);
+  const [notesViewMode, setNotesViewMode] = useState<'full' | 'topics'>('full');
+  const physicsNotesFile = chapter?.subject === 'physics' ? PHYSICS_CHAPTER_NOTES_MAP[chapter.id] : undefined;
 
   useEffect(() => {
     if (!chapter) return;
@@ -310,7 +347,56 @@ export default function IITChapterWorkspacePage() {
       )}
 
       {/* TAB 2: COMPLETE NOTES */}
-      {activeTab === 'notes' && activeLesson && (
+      {activeTab === 'notes' && physicsNotesFile && notesViewMode === 'full' && (
+        <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#171A2A]">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-[#F5F7FF]">
+              <BookOpen className="w-4 h-4 text-[#4F8CFF]" />
+              <span>Complete Chapter Notes, Derivations &amp; Interactive Simulations</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {activeLesson && (
+                <button
+                  type="button"
+                  onClick={() => setNotesViewMode('topics')}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] text-xs font-semibold text-slate-700 dark:text-[#9AA6BF] hover:border-[#4F8CFF]"
+                >
+                  Topic Summary Cards ({lessons.length})
+                </button>
+              )}
+              <a
+                href={`/iit/physics-notes/chapters/${physicsNotesFile}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] text-white text-xs font-bold"
+              >
+                <span>Open Fullscreen / Print PDF</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+          <iframe
+            src={`/iit/physics-notes/chapters/${physicsNotesFile}`}
+            title={`${chapter.title} Complete Notes`}
+            className="w-full h-[82vh] min-h-[680px] border-0 bg-white dark:bg-[#070910]"
+          />
+        </div>
+      )}
+
+      {activeTab === 'notes' && activeLesson && (!physicsNotesFile || notesViewMode === 'topics') && (
+        <div className="space-y-4">
+          {physicsNotesFile && (
+            <div className="flex items-center justify-between rounded-2xl border border-[#4F8CFF]/30 bg-[#4F8CFF]/10 px-4 py-2.5 text-xs">
+              <span className="font-semibold text-[#4F8CFF]">Viewing Topic Summary Cards</span>
+              <button
+                type="button"
+                onClick={() => setNotesViewMode('full')}
+                className="px-3 py-1 rounded-lg bg-[#4F8CFF] text-white font-bold"
+              >
+                ← Back to Full Chapter Notes &amp; Simulations
+              </button>
+            </div>
+          )}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-4 space-y-3">
             <input
@@ -395,6 +481,7 @@ export default function IITChapterWorkspacePage() {
               </IITCallout>
             </div>
           </div>
+        </div>
         </div>
       )}
 

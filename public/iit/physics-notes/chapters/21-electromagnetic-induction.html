@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 21: Electromagnetic Induction | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="21">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 21: Electromagnetic Induction</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 21 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 21</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 2 Qs (8 Marks)</span>
+          <span class="pill pill-purple">Difficulty: High (JEE Adv Favorite)</span>
+        </div>
+        <h1>Electromagnetic Induction (EMI)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Faraday's &amp; Lenz's Laws, Motional EMF, Rotating Rods, Induced Electric Field, Self &amp; Mutual Inductance, and LR Transients.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>EMI is where Electricity, Magnetism, and Mechanics collide! JEE Advanced loves sliding-rail problems (combining $F = IlB$ with $e = Blv$ and terminal velocity) and induced non-conservative electric fields ($\oint \vec{E}\cdot d\vec{l} = -d\Phi/dt$).</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="EMI Concept Map">
+          <rect x="295" y="15" width="230" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Electromagnetic Induction</text>
+          <rect x="25" y="80" width="240" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Faraday &amp; Lenz</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$\mathcal{E} = -N \frac{d\Phi_B}{dt}$; $q = \frac{\Delta\Phi}{R}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">Lenz: Opposes cause (Energy Cons.)</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Induced $E$: $2\pi r E = -\pi r^2 \frac{dB}{dt}$</text>
+
+          <rect x="290" y="80" width="240" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Motional EMF</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">Rod: $\mathcal{E} = (\vec{v}\times\vec{B})\cdot\vec{L}_{\text{eff}}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Rotating Rod: $\mathcal{E} = \frac{1}{2} B \omega L^2$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Rails: $v_T = \frac{mgR}{B^2 l^2}$ (if vertical)</text>
+
+          <rect x="555" y="80" width="240" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Inductance &amp; LR</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">$\mathcal{E}_L = -L \frac{dI}{dt}$; $U_L = \frac{1}{2}LI^2$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Solenoid: $L = \mu_0 n^2 A l$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">LR Growth: $I = I_0(1 - e^{-Rt/L})$</text>
+        </svg>
+        <div class="diagram-caption">Figure 21.1: Electromagnetic Induction Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Faraday's Law, Lenz's Law &amp; Induced Charge</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Faraday's Law &amp; Charge Flow</div>
+        <p>$$\Phi_B = \int \vec{B}\cdot d\vec{A}, \qquad \mathcal{E} = -N\frac{d\Phi_B}{dt}$$</p>
+        <p><strong>Induced Charge:</strong> $q = \int I\,dt = \int \frac{|\mathcal{E}|}{R}\,dt = \frac{N |\Delta \Phi_B|}{R}$ (Notice: $q$ is <strong>independent of how fast</strong> the flux changes!).</p>
+        <p><strong>Lenz's Law:</strong> Induced current always opposes the change in magnetic flux that produced it (conservation of energy!).</p>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Motional EMF &amp; Rotating Rod</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Motional EMF (Full Derivation)</div>
+        <ul>
+          <li><strong>Straight Rod ($v \perp B \perp L$):</strong> Free electrons feel $\vec{F}_m = -e(\vec{v}\times\vec{B})$ until $eE = evB \implies \mathcal{E} = E L = B l v$. For curved wire, use $\vec{L}_{\text{eff}}$ (straight vector from start to end)!</li>
+          <li><strong>Rotating Rod / Disc ($\omega$, length $L$):</strong> Element $dr$ at $r$ moves at $v = \omega r$, so $d\mathcal{E} = B(\omega r)dr$. Integrating $0$ to $L$:
+            $$\mathcal{E} = \int_0^L B\omega r\,dr = \frac{1}{2} B \omega L^2 = B \pi L^2 f$$</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Sliding Rod on Rails -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 1: Motional EMF on Sliding Rails ($\mathcal{E} = Blv$, $I = Blv/R$)</span>
+          <div><button class="btn" type="button" onclick="em1.play()">▶ Slide</button><button class="btn" type="button" onclick="em1.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="em1-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Speed $v$ (m/s): <input id="em1-v" type="range" min="1" max="10" value="4" /><span id="em1-vv">4</span></label>
+          <label class="sim-control-group">Field $B$ (T): <input id="em1-b" type="range" min="0.5" max="3" step="0.5" value="1.5" /><span id="em1-bv">1.5</span></label>
+          <span class="sim-readout" id="em1-out">L=1m, R=2Ω → EMF = 6.0 V | I = 3.0 A</span>
+        </div>
+      </div>
+
+      <!-- SIM 2: Rotating Rod -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 2: Rotating Rod in Magnetic Field ($\mathcal{E} = \frac{1}{2}B\omega L^2$)</span>
+          <div><button class="btn" type="button" onclick="em2.play()">▶ Spin</button><button class="btn" type="button" onclick="em2.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="em2-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\omega$ (rad/s): <input id="em2-w" type="range" min="1" max="8" value="4" /><span id="em2-wv">4</span></label>
+          <span class="sim-readout" id="em2-out">B=1T, L=1m → EMF = 2.00 V</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Induced Electric Field ($\oint \vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt}$)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Time-Varying $\vec{B}$ in a Cylinder of Radius $R$</div>
+        <p>Because $\oint \vec{E}\cdot d\vec{l} \neq 0$, this induced $\vec{E}$ is <strong>non-conservative</strong> (forms closed circular loops)!<br>
+        • Inside ($r < R$): $E(2\pi r) = \pi r^2 \left|\frac{dB}{dt}\right| \implies E = \frac{r}{2}\left|\frac{dB}{dt}\right| \propto r$.<br>
+        • Outside ($r > R$): $E(2\pi r) = \pi R^2 \left|\frac{dB}{dt}\right| \implies E = \frac{R^2}{2r}\left|\frac{dB}{dt}\right| \propto \frac{1}{r}$.</p>
+      </div>
+
+      <!-- SIM 3: Induced E(r) -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Induced Electric Field $E(r)$ Inside &amp; Outside Cylinder</span></div>
+        <div class="sim-canvas-wrap"><canvas id="em3-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$r / R$: <input id="em3-r" type="range" min="0" max="3" step="0.1" value="1.0" /><span id="em3-rv">1.0 R</span></label>
+          <span class="sim-readout" id="em3-out">Peak E occurs at r = R!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Self-Inductance, Mutual Inductance &amp; LR Circuits</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Inductance &amp; LR Transients ($\tau = L/R$)</div>
+        <ul>
+          <li><strong>Self-Inductance:</strong> $\Phi = LI$, $\mathcal{E} = -L\frac{dI}{dt}$. Energy stored: $U = \frac{1}{2}LI^2$. Energy density: $u_B = \frac{B^2}{2\mu_0}$.</li>
+          <li><strong>Mutual Inductance:</strong> $M = \frac{\Phi_2}{I_1} = k\sqrt{L_1 L_2}$ ($0 \le k \le 1$). Coaxial solenoids: $M = \mu_0 n_1 n_2 \pi r_{\text{inner}}^2 l$.</li>
+          <li><strong>LR Growth:</strong> $I(t) = \frac{\mathcal{E}}{R}(1 - e^{-Rt/L})$. At $t=0$: Inductor acts as <strong>open circuit</strong>! At $t=\infty$: Inductor acts as <strong>short circuit (wire)</strong>!</li>
+          <li><strong>LR Decay:</strong> $I(t) = I_0 e^{-Rt/L}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 4: LR Growth -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: LR Current Growth ($I(t) = I_0(1 - e^{-Rt/L})$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="em4-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\tau = L/R$ (s): <input id="em4-tau" type="range" min="0.5" max="4" step="0.5" value="1.5" /><span id="em4-tauv">1.5 s</span></label>
+          <span class="sim-readout" id="em4-out">At t = τ, current reaches 63.2% of I_max!</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Lenz Law -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 5: Lenz's Law (Magnet Falling Through Copper Ring)</span>
+          <div><button class="btn" type="button" onclick="em5.play()">▶ Drop</button><button class="btn" type="button" onclick="em5.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="em5-c" width="760" height="160"></canvas></div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Induced Charge</div><p>A $5\,\Omega$ coil of 10 turns has flux changing from $0.4\text{ Wb}$ to $0.1\text{ Wb}$ in $0.01\text{ s}$. Find total charge flown.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$q = \frac{N\Delta\Phi}{R} = \frac{10 \times 0.3}{5} = 0.6\text{ C}$ (time $0.01\text{ s}$ isn't even needed!).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Rotating Spoke Wheel</div><p>A metallic wheel with 10 spokes of length $L = 0.5\text{ m}$ rotates at $\omega = 20\text{ rad/s}$ perpendicular to $B = 0.4\text{ T}$. Find EMF between axle and rim.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>All 10 spokes are in parallel! So EMF is same as 1 spoke: $\mathcal{E} = \frac{1}{2}B\omega L^2 = \frac{1}{2}(0.4)(20)(0.25) = 1\text{ V}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Advanced) — Series Inductors with Mutual Inductance</div><p>Two coils ($L_1, L_2$, mutual inductance $M$) are connected in series. Find $L_{\text{eq}}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$L_{\text{eq}} = L_1 + L_2 + 2M$ (fluxes aiding) or $L_1 + L_2 - 2M$ (fluxes opposing).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Terminal Speed of Sliding Rod</div><p>A rod of mass $m$, length $l$, resistance $R$ slides down smooth vertical rails in horizontal $\vec{B}$. Find terminal velocity $v_T$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>At terminal speed, $mg = F_{\text{mag}} = I l B = \left(\frac{Blv_T}{R}\right) l B \implies v_T = \frac{mgR}{B^2 l^2}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Number of Spokes in Wheel:</strong> Adding more spokes does NOT multiply EMF—spokes are in parallel, so $\mathcal{E} = \frac{1}{2}B\omega L^2$ always!</li>
+          <li><strong>$t=0$ vs $t=\infty$ in LR vs RC:</strong> Inductor is OPEN at $t=0$ and SHORT at $t=\infty$ (exact opposite of Capacitor!).</li>
+          <li><strong>Induced $E$ is Non-Conservative:</strong> $\oint \vec{E}\cdot d\vec{l} \neq 0$, so potential $V$ is NOT defined for induced electric field!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $\mathcal{E} = -N d\Phi/dt$; $q = N\Delta\Phi / R$.</li>
+        <li>2. Motional EMF: $\mathcal{E} = Blv$; Rotating rod: $\frac{1}{2}B\omega L^2$.</li>
+        <li>3. Induced $E(r)$: $\frac{r}{2}\frac{dB}{dt}$ (inside), $\frac{R^2}{2r}\frac{dB}{dt}$ (outside).</li>
+        <li>4. $L_{\text{solenoid}} = \mu_0 n^2 A l$; $U_L = \frac{1}{2}LI^2$; $u_B = \frac{B^2}{2\mu_0}$.</li>
+        <li>5. $M = k\sqrt{L_1 L_2}$; Series: $L_1 + L_2 \pm 2M$.</li>
+        <li>6. LR $\tau = L/R$; $I = I_0(1 - e^{-Rt/L})$.</li>
+        <li>7. Eddy currents cause magnetic damping (braking).</li>
+        <li>8. Vertical rail terminal speed: $v_T = \frac{mgR}{B^2 l^2}$.</li>
+        <li>9. Closed loop translating in uniform $\vec{B}$: $\mathcal{E}_{\text{net}} = 0$.</li>
+        <li>10. AC generator: $\mathcal{E} = NBA\omega\sin\omega t$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Lenz's law is a consequence of conservation of: (a) Energy (b) Charge (c) Momentum (d) Mass.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Energy</strong>.</div></li>
+        <li>SI unit of self-inductance is: (a) Henry (b) Weber (c) Tesla (d) Farad.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Henry</strong>.</div></li>
+        <li>Time constant of an LR circuit is: (a) $L/R$ (b) $LR$ (c) $R/L$ (d) $\sqrt{LR}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $L/R$</strong>.</div></li>
+        <li>A rod of length $2\text{ m}$ moves at $5\text{ m/s}$ $\perp$ to $B = 0.4\text{ T}$. Induced EMF is: (a) 4 V (b) 2 V (c) 8 V (d) 1 V.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4 V</strong>.</div></li>
+        <li>A $1\text{ m}$ rod rotates at $10\text{ rad/s}$ $\perp$ to $B = 2\text{ T}$. EMF between ends is: (a) 10 V (b) 20 V (c) 5 V (d) 40 V.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 10 V</strong> ($\frac{1}{2}(2)(10)(1) = 10$).</div></li>
+        <li>Induced charge $q$ in a coil depends on: (a) $\Delta\Phi / R$ (b) $d\Phi/dt$ (c) Speed of magnet (d) Time taken.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Energy density in magnetic field $B$ is: (a) $\frac{B^2}{2\mu_0}$ (b) $\frac{1}{2}\mu_0 B^2$ (c) $\frac{B^2}{\mu_0}$ (d) $2\mu_0 B^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>A magnet falls through a copper ring. Its acceleration is: (a) $< g$ (b) $> g$ (c) $= g$ (d) $0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $< g$</strong>.</div></li>
+        <li>If number of turns per unit length of a solenoid doubles, $L$ becomes: (a) $4\times$ (b) $2\times$ (c) $8\times$ (d) Same.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4×</strong> ($L \propto n^2$).</div></li>
+        <li>At $t=0$ when switch is closed in an LR circuit, current through inductor is: (a) 0 (b) $\mathcal{E}/R$ (c) $\infty$ (d) $\mathcal{E}/2R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>Two coils have $L_1=4\text{ H}, L_2=9\text{ H}$. Maximum possible mutual inductance $M$ is: (a) 6 H (b) 13 H (c) 5 H (d) 36 H.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 6 H</strong> ($\sqrt{4\times 9} = 6$).</div></li>
+        <li>Induced electric field lines due to changing $\vec{B}$ are: (a) Closed loops (b) Radial (c) Straight lines (d) Conservative.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Closed loops</strong>.</div></li>
+        <li>(Multi-Correct) An inductor opposes: (a) Growth of current (b) Decay of current (c) Change in magnetic flux (d) Steady DC current.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) A circular loop expands radially in uniform $\vec{B}$ into the page: (a) Flux increases (b) Induced current is anticlockwise (c) Force on loop opposes expansion (d) $\mathcal{E} = B (2\pi r)\frac{dr}{dt}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Eddy currents are used in: (a) Induction furnace (b) Magnetic brakes in trains (c) Electromagnetic damping (d) Energy meters.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) In a cylindrical region of radius $R$ where $dB/dt = k$: (a) $E \propto r$ inside (b) $E \propto 1/r$ outside (c) $E=0$ at axis (d) Force on charge is tangential.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Motional EMF $\mathcal{E} = (\vec{v}\times\vec{B})\cdot\vec{L}$ is zero if: (a) $\vec{v}\parallel\vec{B}$ (b) $\vec{L}\parallel\vec{v}$ (c) $\vec{L}\parallel\vec{B}$ (d) All three are mutually $\perp$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) Flux $\Phi = 3t^2 + 4t + 2$ Wb. Magnitude of EMF (V) at $t = 2\text{ s}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 16</strong> ($6t + 4 = 16\text{ V}$).</div></li>
+        <li>(Integer) Current in $L = 2\text{ H}$ drops from $5\text{ A}$ to $1\text{ A}$ in $0.2\text{ s}$. Magnitude of induced EMF (V):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 40</strong> ($2 \times 4 / 0.2 = 40\text{ V}$).</div></li>
+        <li>(Integer) Energy stored (J) in a $4\text{ H}$ inductor carrying $3\text{ A}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 18</strong> ($\frac{1}{2}(4)(9) = 18\text{ J}$).</div></li>
+        <li>(Integer) LR circuit has $L = 10\text{ H}, R = 2\,\Omega$. Time constant (s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong>.</div></li>
+        <li>(Integer) Two coils ($L_1=2\text{ H}, L_2=3\text{ H}, M=1\text{ H}$) in series aiding. $L_{\text{eq}}$ (H):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 7</strong> ($2 + 3 + 2(1) = 7\text{ H}$).</div></li>
+        <li>(Integer) A $2\text{ m}$ rod moves at $3\text{ m/s}$ $\perp$ to $B = 2\text{ T}$ on $6\,\Omega$ rails. Current (A):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($12/6 = 2\text{ A}$).</div></li>
+        <li>(Integer) A 100-turn coil ($R=2\,\Omega$) has flux changing by $0.2\text{ Wb}$. Charge flown (C):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($100\times 0.2 / 2 = 10\text{ C}$).</div></li>
+        <li>(Integer) Max EMF (V) in an AC generator with $N=10$, $B=0.5\text{ T}$, $A=0.2\text{ m}^2$, $\omega = 10\text{ rad/s}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($10 \times 0.5 \times 0.2 \times 10 = 10\text{ V}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$\mathcal{E} = -N d\Phi/dt$; $q = N\Delta\Phi / R$.</li>
+          <li>Motional: $\mathcal{E} = Blv$; Rotating: $\frac{1}{2}B\omega L^2$.</li>
+          <li>$L_{\text{sol}} = \mu_0 n^2 Al$; $U = \frac{1}{2}LI^2$; $\tau = L/R$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./22-alternating-current.html">Chapter 22: Alternating Current</a> — Uses $X_L = \omega L$ and AC generators from EMI!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./20-magnetism-and-matter.html"><span class="nav-label">← Previous</span><span class="nav-title">20. Magnetism &amp; Matter</span></a>
+        <a class="nav-card next" href="./22-alternating-current.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">22. Alternating Current</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const v1 = document.getElementById('em1-v'), b1 = document.getElementById('em1-b');
+      window.em1 = createPhysicsSim('em1-c', (ctx, w, h, t) => {
+        const v = +v1.value, B = +b1.value; document.getElementById('em1-vv').textContent = v; document.getElementById('em1-bv').textContent = B.toFixed(1);
+        document.getElementById('em1-out').textContent = `L=1m, R=2Ω → EMF = ${(B*v).toFixed(1)} V | I = ${(B*v/2).toFixed(1)} A`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(100, 35); ctx.lineTo(660, 35); ctx.moveTo(100, 125); ctx.lineTo(660, 125); ctx.moveTo(100, 35); ctx.lineTo(100, 125); ctx.stroke();
+        const rx = 180 + ((v * 25 * t) % 440);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(rx, 30); ctx.lineTo(rx, 130); ctx.stroke();
+      });
+      em1.play();
+
+      const w2 = document.getElementById('em2-w');
+      window.em2 = createPhysicsSim('em2-c', (ctx, w, h, t) => {
+        const om = +w2.value; document.getElementById('em2-wv').textContent = om;
+        document.getElementById('em2-out').textContent = `B=1T, L=1m → EMF = ${(0.5*om).toFixed(2)} V`;
+        ctx.clearRect(0, 0, w, h);
+        const ang = om * t;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 5; ctx.beginPath();
+        ctx.moveTo(380, 85); ctx.lineTo(380 + 65*Math.cos(ang), 85 + 65*Math.sin(ang)); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(380, 85, 6, 0, Math.PI*2); ctx.fill();
+      });
+      em2.play();
+
+      function uEm3() {
+        const r = +document.getElementById('em3-r').value; document.getElementById('em3-rv').textContent = r.toFixed(1) + ' R';
+        const c = document.getElementById('em3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x=0; x<=3; x+=0.05) {
+          const val = x<=1 ? x : 1/x;
+          const px=80+x*200, py=135-val*100;
+          if(x===0)ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+        const val = r<=1 ? r : 1/r;
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(80+r*200, 135-val*100, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('em3-r').addEventListener('input', uEm3); uEm3();
+
+      function uEm4() {
+        const tau = +document.getElementById('em4-tau').value; document.getElementById('em4-tauv').textContent = tau.toFixed(1) + ' s';
+        const c = document.getElementById('em4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t=0; t<=8; t+=0.1) {
+          const x=60+t*80, y=135-(1-Math.exp(-t/tau))*105;
+          if(t===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('em4-tau').addEventListener('input', uEm4); uEm4();
+
+      window.em5 = createPhysicsSim('em5-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(380, 95, 50, 14, 0, 0, Math.PI*2); ctx.stroke();
+        const y = 20 + (t * 45) % 120;
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(368, y, 24, 18);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(368, y+18, 24, 18);
+      });
+      em5.play();
+    });
+  </script>
+</body>
+</html>

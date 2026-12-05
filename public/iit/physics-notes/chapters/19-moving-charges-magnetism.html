@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 19: Moving Charges &amp; Magnetism | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="19">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 19: Moving Charges &amp; Magnetism</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 19 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 19</span>
+          <span class="pill pill-green">JEE Main: 2 Qs (8 Marks)</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate–High</span>
+        </div>
+        <h1>Moving Charges &amp; Magnetism</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Biot–Savart Law, Ampere's Circuital Law, Lorentz Force, Helical Paths, Force on Current Wires, and Magnetic Dipole Torque.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Moving charges create magnetic fields ($\vec{B}$), and moving charges feel magnetic forces ($\vec{F} = q\vec{v}\times\vec{B}$). Remember: magnetic force is ALWAYS perpendicular to velocity, so it <strong>changes direction, NEVER speed</strong> (zero work!).</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="Magnetism Concept Map">
+          <rect x="295" y="15" width="230" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Moving Charges &amp; Magnetism</text>
+          <rect x="25" y="80" width="240" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Creating $\vec{B}$ (Biot–Savart &amp; Ampere)</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$d\vec{B} = \frac{\mu_0 I}{4\pi}\frac{d\vec{l}\times\hat{r}}{r^2}$; $\oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{in}}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">Wire: $\frac{\mu_0 I}{4\pi d}(\sin\theta_1+\sin\theta_2)$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Loop: $\frac{\mu_0 I}{2R}$; Solenoid: $\mu_0 n I$</text>
+
+          <rect x="290" y="80" width="240" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Charge in $\vec{B}$ (Lorentz)</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$\vec{F} = q(\vec{E} + \vec{v}\times\vec{B})$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Circle: $r = \frac{mv}{qB}$, $T = \frac{2\pi m}{qB}$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Helix: Pitch $= v_\parallel T$</text>
+
+          <rect x="555" y="80" width="240" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Force on Wires &amp; Dipoles</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">$\vec{F} = I(\vec{L}_{\text{eff}}\times\vec{B})$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Parallel wires: $\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d}$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">$\vec{M} = NIA\hat{n}$; $\vec{\tau} = \vec{M}\times\vec{B}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 19.1: Moving Charges &amp; Magnetism Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Biot–Savart Law &amp; Standard Magnetic Fields</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Standard $\vec{B}$ Formulas ($\mu_0 = 4\pi\times 10^{-7}\text{ T}\cdot\text{m/A}$)</div>
+        <ul>
+          <li><strong>Finite Straight Wire (angles $\theta_1, \theta_2$):</strong> $B = \frac{\mu_0 I}{4\pi d}(\sin\theta_1 + \sin\theta_2)$. Infinite wire: $B = \frac{\mu_0 I}{2\pi d}$. Semi-infinite (at end): $B = \frac{\mu_0 I}{4\pi d}$.</li>
+          <li><strong>Circular Arc (angle $\alpha$ in rad):</strong> $B = \frac{\mu_0 I \alpha}{4\pi R}$. Full loop: $B = \frac{\mu_0 I}{2R}$.</li>
+          <li><strong>Loop on Axis ($x$):</strong> $B = \frac{\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}$.</li>
+          <li><strong>Long Solenoid ($n = N/L$ turns/m):</strong> Inside: $B = \mu_0 n I$. At ends: $B = \frac{1}{2}\mu_0 n I$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Wire B field -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Magnetic Field of Infinite Wire ($B = \frac{\mu_0 I}{2\pi r}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="mg1-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Current $I$ (A): <input id="mg1-i" type="range" min="1" max="10" value="5" /><span id="mg1-iv">5 A</span></label>
+          <label class="sim-control-group">Distance $r$ (cm): <input id="mg1-r" type="range" min="1" max="10" value="2" /><span id="mg1-rv">2 cm</span></label>
+          <span class="sim-readout" id="mg1-out">B = 50.0 μT</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Ampere's Circuital Law (Thick Wire &amp; Cavity)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Ampere's Law: $\oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{enclosed}}$</div>
+        <ul>
+          <li><strong>Solid Cylindrical Wire (radius $R$, current $I$):</strong> Inside ($r < R$): $B = \frac{\mu_0 I r}{2\pi R^2} \propto r$. Outside ($r \ge R$): $B = \frac{\mu_0 I}{2\pi r} \propto 1/r$.</li>
+          <li><strong>Cylindrical Cavity inside Solid Wire:</strong> By superposition ($\vec{J}$ and $-\vec{J}$), inside the cavity $\vec{B}$ is <strong>UNIFORM</strong>: $\vec{B} = \frac{\mu_0}{2}(\vec{J} \times \vec{d})$ where $\vec{d}$ is vector from wire axis to cavity axis!</li>
+        </ul>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Lorentz Force &amp; Motion of Charged Particle</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Cyclotron &amp; Helical Motion</div>
+        <ul>
+          <li><strong>Circular ($\vec{v} \perp \vec{B}$):</strong> $r = \frac{mv}{qB} = \frac{p}{qB} = \frac{\sqrt{2mK}}{qB}$. Time period $T = \frac{2\pi m}{qB}$ (independent of $v$ and $r$!).</li>
+          <li><strong>Helical ($\vec{v}$ at angle $\theta$ to $\vec{B}$):</strong> $r = \frac{mv\sin\theta}{qB}$, Pitch $p = (v\cos\theta)T = \frac{2\pi m v\cos\theta}{qB}$.</li>
+          <li><strong>Velocity Selector (Crossed $\vec{E} \perp \vec{B}$):</strong> Undeflected when $qE = qvB \implies v = \frac{E}{B}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Cyclotron Circle -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 2: Charged Particle in Magnetic Field ($r = mv/qB$)</span>
+          <div><button class="btn" type="button" onclick="mgsim2.play()">▶ Launch</button><button class="btn" type="button" onclick="mgsim2.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="mg2-c" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Speed $v$: <input id="mg2-v" type="range" min="1" max="5" step="0.5" value="3" /><span id="mg2-vv">3.0</span></label>
+          <label class="sim-control-group">Field $B$: <input id="mg2-b" type="range" min="1" max="5" step="0.5" value="2" /><span id="mg2-bv">2.0</span></label>
+          <span class="sim-readout" id="mg2-out">Radius r ∝ v/B | Period T is independent of v!</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: Velocity Selector -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Velocity Selector ($v = E/B$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="mg3-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Particle $v$: <input id="mg3-v" type="range" min="1" max="10" step="0.5" value="5" /><span id="mg3-vv">5.0</span></label>
+          <span class="sim-readout" id="mg3-out">E/B = 5.0 → Undeflected straight path!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Force on Current Wires &amp; Magnetic Dipole</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Wires &amp; Loops</div>
+        <ul>
+          <li><strong>Curved Wire in uniform $\vec{B}$:</strong> $\vec{F} = I(\vec{L}_{\text{eff}} \times \vec{B})$ where $\vec{L}_{\text{eff}}$ is straight displacement from start to end! (Closed loop in uniform $\vec{B}$: $\vec{F}_{\text{net}} = \vec{0}$!).</li>
+          <li><strong>Two Parallel Wires:</strong> Same direction currents <strong>attract</strong>; opposite currents <strong>repel</strong> with $\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d}$.</li>
+          <li><strong>Magnetic Moment of Loop:</strong> $\vec{M} = N I \vec{A}$. Torque $\vec{\tau} = \vec{M}\times\vec{B}$, PE $U = -\vec{M}\cdot\vec{B}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 4: Parallel Wires -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Force Between Two Parallel Currents</span></div>
+        <div class="sim-canvas-wrap"><canvas id="mg4-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Direction: <select id="mg4-d"><option value="1">Same Direction (Attract)</option><option value="-1">Opposite Direction (Repel)</option></select></label>
+          <span class="sim-readout" id="mg4-out">Same-direction currents ATTRACT!</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Helical Motion -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 5: Helical Path ($\vec{v}$ at angle $\theta$ to $\vec{B}$)</span>
+          <div><button class="btn" type="button" onclick="mgsim5.play()">▶ Play</button><button class="btn" type="button" onclick="mgsim5.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="mg5-c" width="760" height="150"></canvas></div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Circular Arc at Center</div><p>A wire forms a semicircle of radius $R$ carrying current $I$. Find $B$ at center.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\alpha = \pi \implies B = \frac{\mu_0 I \pi}{4\pi R} = \frac{\mu_0 I}{4R}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Proton vs Alpha Particle Radius</div><p>A proton ($m, q$) and an $\alpha$-particle ($4m, 2q$) enter a uniform $\vec{B}$ with the SAME kinetic energy $K$. Find ratio of radii $r_p / r_\alpha$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$r = \frac{\sqrt{2mK}}{qB} \implies r \propto \frac{\sqrt{m}}{q}$. $\frac{r_p}{r_\alpha} = \frac{\sqrt{1}/1}{\sqrt{4}/2} = \frac{1}{1} = 1:1$!</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Bent Wire in Uniform $\vec{B}$</div><p>A semicircular wire of radius $R$ carrying current $I$ is placed in uniform $\vec{B}$ perpendicular to its plane. Find net magnetic force.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$L_{\text{eff}} = 2R$ (diameter). $F = I (2R) B = 2IRB$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Moving Charge in Square Loop Center</div><p>Find $B$ at center of a square loop of side $a$ carrying current $I$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Each of the 4 sides is at $d = a/2$ with $\theta_1 = \theta_2 = 45^\circ$. $B = 4 \times \frac{\mu_0 I}{4\pi (a/2)}(\sin 45^\circ + \sin 45^\circ) = \frac{2\sqrt{2}\mu_0 I}{\pi a}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Parallel Currents vs Charges:</strong> Like charges REPEL, but same-direction parallel currents ATTRACT!</li>
+          <li><strong>Magnetic Work = 0:</strong> Magnetic force $\vec{F} = q(\vec{v}\times\vec{B})$ NEVER changes kinetic energy or speed!</li>
+          <li><strong>Time Period in $\vec{B}$:</strong> $T = \frac{2\pi m}{qB}$ is independent of speed $v$ (for non-relativistic speeds).</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $B_{\text{wire}} = \frac{\mu_0 I}{2\pi d}$; $B_{\text{loop}} = \frac{\mu_0 I}{2R}$; $B_{\text{solenoid}} = \mu_0 n I$.</li>
+        <li>2. Solid wire inside ($r<R$): $B = \frac{\mu_0 I r}{2\pi R^2}$.</li>
+        <li>3. Cavity in solid wire: $\vec{B} = \frac{\mu_0}{2}(\vec{J}\times\vec{d})$ (uniform!).</li>
+        <li>4. $r = \frac{mv}{qB} = \frac{\sqrt{2mK}}{qB}$; $T = \frac{2\pi m}{qB}$.</li>
+        <li>5. $r_p = r_\alpha$ for same KE; $r_d = \sqrt{2}r_p$ for same KE.</li>
+        <li>6. Velocity selector: $v = E/B$.</li>
+        <li>7. $\vec{F} = I(\vec{L}_{\text{eff}}\times\vec{B})$ (zero for closed loop in uniform $\vec{B}$).</li>
+        <li>8. Parallel wires: $\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d}$.</li>
+        <li>9. $\vec{M} = NIA\hat{n}$; Bohr magneton $\mu_B = \frac{eh}{4\pi m_e}$.</li>
+        <li>10. Moving coil galvanometer: $NIAB = k\theta$ (current sensitivity $\propto NAB/k$).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>SI unit of magnetic field $\vec{B}$ is: (a) Tesla (b) Weber (c) Gauss (d) Henry.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Tesla</strong> ($1\text{ T} = 10^4\text{ Gauss}$).</div></li>
+        <li>Work done by magnetic force on a moving charge is always: (a) Zero (b) $qvB$ (c) $\frac{1}{2}mv^2$ (d) Positive.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Zero</strong>.</div></li>
+        <li>A proton enters $\vec{B}$ perpendicular to it. Its time period $T$ depends on speed $v$ as: (a) $v^0$ (b) $v^1$ (c) $v^{-1}$ (d) $v^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $v^0$</strong>.</div></li>
+        <li>Two parallel wires carry $I$ in opposite directions. They: (a) Repel (b) Attract (c) Zero force (d) Rotate.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Repel</strong>.</div></li>
+        <li>$B$ at the center of a circular loop of radius $R$ carrying $I$ is: (a) $\frac{\mu_0 I}{2R}$ (b) $\frac{\mu_0 I}{2\pi R}$ (c) $\frac{\mu_0 I}{4R}$ (d) $\mu_0 I R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Inside a long solenoid ($n$ turns/m, current $I$), $B$ is: (a) $\mu_0 n I$ (b) $\frac{1}{2}\mu_0 n I$ (c) $\frac{\mu_0 I}{2R}$ (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>If a charge enters uniform $\vec{B}$ at $30^\circ$ to $\vec{B}$, its path is a: (a) Helix (b) Circle (c) Straight line (d) Parabola.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Helix</strong>.</div></li>
+        <li>A closed triangular current loop in uniform $\vec{B}$ experiences net force: (a) Zero (b) $ILB$ (c) $3ILB$ (d) $\sqrt{3}ILB$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Zero</strong>.</div></li>
+        <li>Magnetic dipole moment of a circular coil of $N$ turns, radius $R$, current $I$ is: (a) $NI\pi R^2$ (b) $NI 2\pi R$ (c) $I\pi R^2$ (d) $NIR$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>$B$ at the end of a long solenoid (on axis) is: (a) $\frac{1}{2}\mu_0 n I$ (b) $\mu_0 n I$ (c) $2\mu_0 n I$ (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Inside a thick solid wire of radius $R$ carrying uniform current, $B(r)$ for $r < R$ varies as: (a) $r$ (b) $1/r$ (c) $r^2$ (d) Constant.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $r$</strong>.</div></li>
+        <li>Proton, deuteron, and $\alpha$-particle accelerated through same potential $V$ enter $\vec{B}_\perp$. Ratio of radii $r_p : r_d : r_\alpha$ is: (a) $1:\sqrt{2}:\sqrt{2}$ (b) $1:1:1$ (c) $1:2:4$ (d) $\sqrt{2}:1:1$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $1:\sqrt{2}:\sqrt{2}$</strong> ($r \propto \sqrt{m/q}$).</div></li>
+        <li>(Multi-Correct) A charged particle moves in uniform $\vec{B}$ alone: (a) Speed is constant (b) KE is constant (c) Momentum magnitude is constant (d) Velocity vector is constant.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Ampere's Circuital Law $\oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{in}}$: (a) Always valid for steady currents (b) $\vec{B}$ includes all currents (c) Useful for symmetric cases (d) Analogous to Gauss's law.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A current loop in uniform $\vec{B}$: (a) Net force is zero (b) Torque is $\vec{M}\times\vec{B}$ (c) Stable equilibrium when $\vec{M}\parallel\vec{B}$ (d) Unstable equilibrium when $\vec{M}$ antiparallel to $\vec{B}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Two concentric coplanar loops carry $I_1, I_2$ in opposite senses: (a) Net $B$ at center can be zero (b) Net $M$ can be zero (c) Force between them is zero (d) $B$ at center is $\frac{\mu_0}{2}|\frac{I_1}{R_1}-\frac{I_2}{R_2}|$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) For a velocity selector ($E \perp B$): (a) $v = E/B$ passes straight (b) Independent of $q$ and $m$ (c) If $v > E/B$, magnetic force dominates (d) Works for both $+q$ and $-q$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) Wire of current $10\text{ A}$ at distance $2\text{ m}$. $B = k \times 10^{-6}\text{ T}$. Find $k$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> ($\frac{4\pi\times 10^{-7}\times 10}{2\pi\times 2} = 10^{-6}\text{ T}$).</div></li>
+        <li>(Integer) Two parallel wires $1\text{ m}$ apart carry $10\text{ A}$ each. Force per unit length $= k \times 10^{-5}\text{ N/m}$. Find $k$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($\frac{2\times 10^{-7}\times 100}{1} = 2\times 10^{-5}$).</div></li>
+        <li>(Integer) Circular coil of $10$ turns, area $0.1\text{ m}^2$, carries $3\text{ A}$. Magnetic moment ($\text{A}\cdot\text{m}^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong>.</div></li>
+        <li>(Integer) In Q20, if $B = 2\text{ T}$ at $30^\circ$ to $\vec{M}$, torque (N·m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong> ($3 \times 2 \times 0.5 = 3\text{ N}\cdot\text{m}$).</div></li>
+        <li>(Integer) Velocity selector has $E = 2000\text{ V/m}$ and $B = 0.5\text{ T}$. Selected speed (km/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($2000/0.5 = 4000\text{ m/s} = 4\text{ km/s}$).</div></li>
+        <li>(Integer) A charge $2\text{ C}$ moves at $5\text{ m/s}$ perpendicular to $B = 3\text{ T}$. Magnetic force (N):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 30</strong>.</div></li>
+        <li>(Integer) $B$ at center of $1\text{ m}$ radius loop is $B_0$. At distance $x = \sqrt{3}\text{ m}$ on axis, $B_0 / B$ is:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong> ($(1+3)^{3/2} = 8$).</div></li>
+        <li>(Integer) A wire of length $2\text{ m}$ carrying $5\text{ A}$ is at $90^\circ$ to $B = 4\text{ T}$. Force (N):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 40</strong>.</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>Wire: $B = \frac{\mu_0 I}{2\pi d}$; Loop: $\frac{\mu_0 I}{2R}$; Solenoid: $\mu_0 n I$; Solid wire inside: $\frac{\mu_0 I r}{2\pi R^2}$.</li>
+          <li>Lorentz: $\vec{F} = q(\vec{E} + \vec{v}\times\vec{B})$; $r = \frac{mv}{qB}$, $T = \frac{2\pi m}{qB}$, $v = E/B$.</li>
+          <li>Wire force: $\vec{F} = I(\vec{L}_{\text{eff}}\times\vec{B})$; Parallel wires: $\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi d}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./20-magnetism-and-matter.html">Chapter 20: Magnetism &amp; Matter</a> — Explores magnetic dipoles in materials!</li>
+        <li><a href="./21-electromagnetic-induction.html">Chapter 21: Electromagnetic Induction</a> — Changing magnetic flux induces EMF!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./18-current-electricity.html"><span class="nav-label">← Previous</span><span class="nav-title">18. Current Electricity</span></a>
+        <a class="nav-card next" href="./20-magnetism-and-matter.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">20. Magnetism &amp; Matter</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uMg1() {
+        const I = +document.getElementById('mg1-i').value, r = +document.getElementById('mg1-r').value;
+        document.getElementById('mg1-iv').textContent = I + ' A'; document.getElementById('mg1-rv').textContent = r + ' cm';
+        const B = (2e-7 * I / (r*0.01)) * 1e6;
+        document.getElementById('mg1-out').textContent = `B = ${B.toFixed(1)} μT`;
+        const c = document.getElementById('mg1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(380, 80, 8, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(380, 80, r*7, 0, Math.PI*2); ctx.stroke();
+      }
+      ['mg1-i','mg1-r'].forEach(id=>document.getElementById(id).addEventListener('input', uMg1)); uMg1();
+
+      const v2 = document.getElementById('mg2-v'), b2 = document.getElementById('mg2-b');
+      window.mgsim2 = createPhysicsSim('mg2-c', (ctx, w, h, t) => {
+        const v = +v2.value, B = +b2.value; document.getElementById('mg2-vv').textContent = v.toFixed(1); document.getElementById('mg2-bv').textContent = B.toFixed(1);
+        const R = 36 * v / B;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(96,165,250,0.35)'; ctx.beginPath(); ctx.arc(380, 95, R, 0, Math.PI*2); ctx.stroke();
+        const ang = B * t * 1.5;
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(380 + R*Math.cos(ang), 95 + R*Math.sin(ang), 7, 0, Math.PI*2); ctx.fill();
+      });
+      mgsim2.play();
+
+      function uMg3() {
+        const v = +document.getElementById('mg3-v').value; document.getElementById('mg3-vv').textContent = v.toFixed(1);
+        const diff = v - 5;
+        document.getElementById('mg3-out').textContent = diff === 0 ? 'E/B = 5.0 → Undeflected!' : diff > 0 ? 'v > E/B → Magnetic force curves it!' : 'v < E/B → Electric force curves it!';
+        const c = document.getElementById('mg3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath();
+        ctx.moveTo(80, 75); ctx.quadraticCurveTo(380, 75, 680, 75 + diff*10); ctx.stroke();
+      }
+      document.getElementById('mg3-v').addEventListener('input', uMg3); uMg3();
+
+      function uMg4() {
+        const d = +document.getElementById('mg4-d').value;
+        document.getElementById('mg4-out').textContent = d > 0 ? 'Same-direction currents ATTRACT!' : 'Opposite-direction currents REPEL!';
+        const c = document.getElementById('mg4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(140, 50); ctx.lineTo(620, 50); ctx.moveTo(140, 95); ctx.lineTo(620, 95); ctx.stroke();
+        ctx.fillStyle = d > 0 ? '#34d399' : '#ef4444'; ctx.font = 'bold 14px sans-serif';
+        ctx.fillText(d > 0 ? '↓ Attract ↑' : '↑ Repel ↓', 345, 77);
+      }
+      document.getElementById('mg4-d').addEventListener('change', uMg4); uMg4();
+
+      window.mgsim5 = createPhysicsSim('mg5-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let s = 0; s <= 18; s += 0.1) {
+          const x = 80 + s*32, y = 75 + 40*Math.sin(s*1.5);
+          if(s===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+        const tt = (t * 2) % 18;
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(80 + tt*32, 75 + 40*Math.sin(tt*1.5), 7, 0, Math.PI*2); ctx.fill();
+      });
+      mgsim5.play();
+    });
+  </script>
+</body>
+</html>

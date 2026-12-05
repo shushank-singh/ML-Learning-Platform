@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 23: Electromagnetic Waves | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="23">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 23: Electromagnetic Waves</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 23 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 23</span>
+          <span class="pill pill-green">JEE Main: 1 Q (Guaranteed Quick Score!)</span>
+          <span class="pill pill-amber">JEE Adv: 0–1 Q</span>
+          <span class="pill pill-purple">Difficulty: Easy (100% Scoring)</span>
+        </div>
+        <h1>Electromagnetic Waves</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Displacement Current, Maxwell's Equations, Transverse EM Wave ($E_0 = cB_0$), Poynting Vector, Radiation Pressure, and the EM Spectrum.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Electromagnetic Waves is a compact, guaranteed 4-mark gift in JEE Main! You will almost always get 1 question on $E_0 = c B_0$, $\vec{E}\times\vec{B}$ propagation direction, displacement current $I_d = \varepsilon_0 \frac{d\Phi_E}{dt}$, or the EM spectrum order.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 215" width="820" height="215" role="img" aria-label="EM Waves Concept Map">
+          <rect x="300" y="15" width="220" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Electromagnetic Waves</text>
+          <rect x="30" y="80" width="230" height="115" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Maxwell &amp; $I_d$</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$I_d = \varepsilon_0 \frac{d\Phi_E}{dt} = C\frac{dV}{dt}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} \approx 3\times 10^8\text{ m/s}$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Medium: $v = \frac{c}{\sqrt{\mu_r \varepsilon_r}}$</text>
+
+          <rect x="295" y="80" width="230" height="115" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Wave Properties</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$E_0 = c B_0$; $\vec{E}\perp\vec{B}\perp\vec{c}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">$\hat{c} = \hat{E} \times \hat{B}$ (In phase!)</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">$u_{\text{avg}} = \frac{1}{2}\varepsilon_0 E_0^2 = \frac{B_0^2}{2\mu_0}$</text>
+
+          <rect x="560" y="80" width="230" height="115" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Intensity &amp; Spectrum</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">$I = u_{\text{avg}} c = \frac{E_0 B_0}{2\mu_0}$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Rad. Pressure: $I/c$ (abs), $2I/c$ (refl)</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Radio → Micro → IR → Vis → UV → X → $\gamma$</text>
+        </svg>
+        <div class="diagram-caption">Figure 23.1: Electromagnetic Waves Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Displacement Current &amp; Maxwell's Equations</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Displacement Current &amp; Ampere–Maxwell Law</div>
+        <p>$$I_d = \varepsilon_0 \frac{d\Phi_E}{dt}, \qquad \oint \vec{B}\cdot d\vec{l} = \mu_0 (I_c + I_d)$$</p>
+        <p>Inside a charging parallel plate capacitor, conduction current $I_c$ in the wire equals displacement current $I_d = C \frac{dV}{dt}$ between the plates!</p>
+      </div>
+
+      <h3 id="subtopic-2">3.2 EM Wave Structure, Energy Density &amp; Poynting Vector</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Key EM Wave Equations</div>
+        <ul>
+          <li><strong>Wave Speed:</strong> $c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}}$ (vacuum), $v = \frac{1}{\sqrt{\mu\varepsilon}} = \frac{c}{n}$ where $n = \sqrt{\mu_r \varepsilon_r}$.</li>
+          <li><strong>Field Ratio &amp; Phase:</strong> $\vec{E}$ and $\vec{B}$ oscillate <strong>in the same phase</strong>, mutually perpendicular, with $E_0 = c B_0$ and propagation along $\vec{E} \times \vec{B}$.</li>
+          <li><strong>Equal Energy Split:</strong> $u_E = \frac{1}{4}\varepsilon_0 E_0^2 = u_B = \frac{B_0^2}{4\mu_0}$, so $u_{\text{total, avg}} = \frac{1}{2}\varepsilon_0 E_0^2 = \varepsilon_0 E_{\text{rms}}^2$.</li>
+          <li><strong>Poynting Vector (Intensity):</strong> $\vec{S} = \frac{1}{\mu_0}(\vec{E}\times\vec{B})$, average intensity $I = u_{\text{avg}} c = \frac{1}{2}\varepsilon_0 c E_0^2$.</li>
+          <li><strong>Radiation Pressure:</strong> $P_{\text{rad}} = \frac{I}{c}$ (perfectly absorbing) and $P_{\text{rad}} = \frac{2I}{c}$ (perfectly reflecting).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: 3D Transverse EM Wave -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 1: Transverse EM Wave ($\vec{E} \perp \vec{B} \perp \vec{c}$, In Phase!)</span>
+          <div><button class="btn" type="button" onclick="emw1.play()">▶ Propagate</button><button class="btn" type="button" onclick="emw1.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="ew1-c" width="760" height="190"></canvas></div>
+      </div>
+
+      <!-- SIM 2: EM Spectrum Explorer -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: EM Spectrum Explorer ($\lambda$ vs Frequency $f = c/\lambda$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ew2-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\log_{10}(\lambda / \text{m})$: <input id="ew2-l" type="range" min="-12" max="3" step="1" value="-6" /><span id="ew2-lv">-6 (1 μm)</span></label>
+          <span class="sim-readout" id="ew2-out">Band: Infrared | f = 3×10¹⁴ Hz</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: Radiation Pressure -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Radiation Pressure ($P_{\text{abs}} = I/c$ vs $P_{\text{refl}} = 2I/c$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ew3-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Reflectivity $R$: <input id="ew3-r" type="range" min="0" max="1" step="0.1" value="1" /><span id="ew3-rv">1.0</span></label>
+          <span class="sim-readout" id="ew3-out">P = (1 + R) I / c = 2.0 I / c</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Displacement Current -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Charging Capacitor ($I_c = I_d = \varepsilon_0 d\Phi_E/dt$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ew4-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$dV/dt$ (V/s): <input id="ew4-dv" type="range" min="1" max="10" value="5" /><span id="ew4-dvv">5</span></label>
+          <span class="sim-readout" id="ew4-out">C = 2 μF → Id = 10 μA</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Medium Speed -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: EM Wave Speed in Dielectric ($v = c / \sqrt{\mu_r \varepsilon_r}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ew5-c" width="760" height="130"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\varepsilon_r$: <input id="ew5-e" type="range" min="1" max="9" step="0.5" value="4" /><span id="ew5-ev">4.0</span></label>
+          <span class="sim-readout" id="ew5-out">μr = 1 → n = 2.00 | v = 0.50 c</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Finding $B_0$ and Direction</div><p>An EM wave has $\vec{E} = 60\sin(\omega t - kx)\hat{j}\text{ V/m}$. Find $\vec{B}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$B_0 = E_0 / c = 60 / (3\times 10^8) = 2\times 10^{-7}\text{ T}$. Wave moves along $+\hat{i}$, $\vec{E}$ along $+\hat{j}$. Since $\hat{j}\times\hat{k} = \hat{i}$, $\vec{B}$ is along $+\hat{k}$: $\vec{B} = 2\times 10^{-7}\sin(\omega t - kx)\hat{k}\text{ T}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Radiation Force</div><p>Light of intensity $1.5\text{ kW/m}^2$ falls normally on a perfectly reflecting mirror of area $2\text{ m}^2$. Find force.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$F = \frac{2 I A}{c} = \frac{2 \times 1500 \times 2}{3\times 10^8} = 2\times 10^{-5}\text{ N}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Displacement Current</div><p>A parallel plate capacitor ($C = 2\,\mu\text{F}$) is charged at $dV/dt = 5\text{ V/s}$. Find $I_d$ between plates.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$I_d = C \frac{dV}{dt} = 2\times 10^{-6} \times 5 = 10\,\mu\text{A}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Induced B Inside Capacitor</div><p>Circular plates of radius $R$ carry displacement current $I_d$. Find $B$ at distance $r < R$ from axis.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>By Ampere–Maxwell: $B(2\pi r) = \mu_0 I_d \left(\frac{\pi r^2}{\pi R^2}\right) \implies B = \frac{\mu_0 I_d r}{2\pi R^2}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. Accelerated charges radiate EM waves (stationary $\to E$ only; constant $v \to E+B$, no radiation).</li>
+        <li>2. $E_0 = c B_0$; $\vec{E}$ and $\vec{B}$ are in the SAME phase!</li>
+        <li>3. Direction of propagation $= \vec{E}\times\vec{B}$.</li>
+        <li>4. $u_E = u_B$; $u_{\text{avg}} = \frac{1}{2}\varepsilon_0 E_0^2 = \frac{B_0^2}{2\mu_0}$.</li>
+        <li>5. $I = u_{\text{avg}} c = \frac{1}{2}\varepsilon_0 c E_0^2$.</li>
+        <li>6. Radiation pressure: $I/c$ (absorbed), $2I/c$ (reflected).</li>
+        <li>7. $I_d = \varepsilon_0 \frac{d\Phi_E}{dt} = C \frac{dV}{dt}$.</li>
+        <li>8. EM waves are transverse and NOT deflected by $\vec{E}$ or $\vec{B}$ fields!</li>
+        <li>9. Increasing frequency order: Radio &lt; Micro &lt; IR &lt; Visible &lt; UV &lt; X-ray &lt; Gamma.</li>
+        <li>10. Visible range: $400\text{ nm}$ (Violet) to $700\text{ nm}$ (Red).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Which has the shortest wavelength? (a) Gamma rays (b) X-rays (c) UV (d) Radio.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Gamma rays</strong>.</div></li>
+        <li>Phase difference between $\vec{E}$ and $\vec{B}$ in a vacuum EM wave is: (a) $0$ (b) $\pi/2$ (c) $\pi$ (d) $\pi/4$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>Ratio $E_0 / B_0$ in vacuum equals: (a) $c$ (b) $1/c$ (c) $c^2$ (d) $\sqrt{\mu_0\varepsilon_0}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $c$</strong>.</div></li>
+        <li>If $\vec{E}$ is along $+\hat{i}$ and $\vec{B}$ along $+\hat{j}$, wave propagates along: (a) $+\hat{k}$ (b) $-\hat{k}$ (c) $+\hat{i}$ (d) $+\hat{j}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $+\hat{k}$</strong>.</div></li>
+        <li>Displacement current arises due to time-varying: (a) Electric flux (b) Magnetic flux (c) Steady current (d) Static charge.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Which is NOT an EM wave? (a) Cathode rays (b) X-rays (c) Microwaves (d) Infrared.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Cathode rays</strong> (beam of electrons!).</div></li>
+        <li>Refractive index of a medium with $\mu_r = 1, \varepsilon_r = 4$ is: (a) 2 (b) 4 (c) 16 (d) 0.5.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2</strong>.</div></li>
+        <li>Ratio of electric energy density to magnetic energy density in EM wave is: (a) 1:1 (b) 2:1 (c) 1:2 (d) $c$:1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1:1</strong>.</div></li>
+        <li>Ozone layer absorbs: (a) UV rays (b) IR rays (c) Radio waves (d) X-rays.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) UV rays</strong>.</div></li>
+        <li>Greenhouse effect is mainly due to trapping of: (a) Infrared rays (b) UV rays (c) Gamma rays (d) Microwaves.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Infrared rays</strong>.</div></li>
+        <li>Unit of Poynting vector $\vec{S}$ is: (a) $\text{W/m}^2$ (b) $\text{J/m}^3$ (c) $\text{V/m}$ (d) $\text{N/m}^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\text{W/m}^2$</strong>.</div></li>
+        <li>If $B_0 = 2\times 10^{-7}\text{ T}$, then $E_0$ in vacuum is: (a) 60 V/m (b) 30 V/m (c) 120 V/m (d) 20 V/m.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 60 V/m</strong>.</div></li>
+        <li>(Multi-Correct) EM waves carry: (a) Energy (b) Linear momentum (c) Angular momentum (if circularly polarized) (d) Net electric charge.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Which produce EM waves? (a) Oscillating charge (b) Decelerating electron hitting metal target (c) Charge moving in circle (d) Charge moving at constant velocity.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) In vacuum, all EM waves have the same: (a) Speed $c$ (b) Wavelength (c) Frequency (d) Transverse nature.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Dimensions of $\frac{1}{\sqrt{\mu_0\varepsilon_0}}$ match: (a) $E/B$ (b) $\omega/k$ (c) Speed of light (d) $\sqrt{E/B}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Regarding displacement current: (a) Same unit as conduction current (b) Produces magnetic field (c) Zero for steady DC (d) Equals $\varepsilon_0 d\Phi_E/dt$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) Wavelength (m) of a $100\text{ MHz}$ FM radio wave:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong> ($3\times 10^8 / 10^8 = 3\text{ m}$).</div></li>
+        <li>(Integer) $E_0 = 300\text{ V/m}$. Find $B_0$ in $\mu\text{T}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> ($300 / 3\times 10^8 = 10^{-6}\text{ T} = 1\,\mu\text{T}$).</div></li>
+        <li>(Integer) A $10\,\mu\text{F}$ capacitor has voltage changing at $2\text{ V/s}$. Displacement current ($\mu\text{A}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 20</strong>.</div></li>
+        <li>(Integer) A $30\text{ W}$ point source emits EM waves uniformly. Momentum per second ($P/c$) in $\times 10^{-8}\text{ N}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($30 / 3\times 10^8 = 10^{-7} = 10\times 10^{-8}\text{ N}$).</div></li>
+        <li>(Integer) Medium has $\varepsilon_r = 9, \mu_r = 1$. Speed of light in medium is $c/n$. Find $n$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong>.</div></li>
+        <li>(Integer) Frequency (in $\times 10^{14}\text{ Hz}$) of red light of wavelength $600\text{ nm}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($3\times 10^8 / 6\times 10^{-7} = 5\times 10^{14}$).</div></li>
+        <li>(Integer) If $B_{\text{rms}} = 10^{-8}\text{ T}$, find $E_{\text{rms}}$ (V/m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong>.</div></li>
+        <li>(Integer) Light of intensity $600\text{ W/m}^2$ is completely absorbed by $1\text{ m}^2$ plate. Force in $\mu\text{N}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($600 / 3\times 10^8 = 2\,\mu\text{N}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$I_d = \varepsilon_0 \frac{d\Phi_E}{dt}$; $c = \frac{1}{\sqrt{\mu_0\varepsilon_0}}$; $E_0 = c B_0$; $\hat{c} = \hat{E}\times\hat{B}$.</li>
+          <li>$u_{\text{avg}} = \frac{1}{2}\varepsilon_0 E_0^2 = \frac{B_0^2}{2\mu_0}$; $I = u_{\text{avg}} c$; $P_{\text{rad}} = I/c$ (abs), $2I/c$ (refl).</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./24-ray-optics.html">Chapter 24: Ray Optics</a> — Studies how EM waves (light) reflect and refract!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./22-alternating-current.html"><span class="nav-label">← Previous</span><span class="nav-title">22. Alternating Current</span></a>
+        <a class="nav-card next" href="./24-ray-optics.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">24. Ray Optics</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      window.emw1 = createPhysicsSim('ew1-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(40, 95); ctx.lineTo(720, 95); ctx.stroke();
+        ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x=40; x<=720; x+=6) { const y = 95 - 55*Math.sin(0.025*x - 4*t); if(x===40)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.stroke();
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let x=40; x<=720; x+=6) { const y = 95 + 32*Math.sin(0.025*x - 4*t); if(x===40)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.stroke();
+        ctx.fillStyle = '#3b82f6'; ctx.fillText('E-field (y)', 50, 25);
+        ctx.fillStyle = '#ef4444'; ctx.fillText('B-field (z)', 50, 42);
+      });
+      emw1.play();
+
+      function uEw2() {
+        const exp = +document.getElementById('ew2-l').value; document.getElementById('ew2-lv').textContent = `10^${exp} m`;
+        const f = 3e8 / Math.pow(10, exp);
+        const band = exp >= -1 ? 'Radio' : exp >= -3 ? 'Microwave' : exp >= -6 ? 'Infrared' : exp === -7 ? 'Visible' : exp >= -9 ? 'UV' : exp >= -11 ? 'X-Ray' : 'Gamma';
+        document.getElementById('ew2-out').textContent = `Band: ${band} | f = ${f.toExponential(1)} Hz`;
+        const c = document.getElementById('ew2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const g = ctx.createLinearGradient(60, 0, 700, 0);
+        g.addColorStop(0, '#a855f7'); g.addColorStop(0.35, '#3b82f6'); g.addColorStop(0.5, '#10b981'); g.addColorStop(0.7, '#ef4444'); g.addColorStop(1, '#64748b');
+        ctx.fillStyle = g; ctx.fillRect(60, 50, 640, 34);
+        const px = 60 + ((exp + 12)/15)*640;
+        ctx.fillStyle = '#fff'; ctx.fillRect(px-3, 42, 6, 50);
+      }
+      document.getElementById('ew2-l').addEventListener('input', uEw2); uEw2();
+
+      function uEw3() {
+        const R = +document.getElementById('ew3-r').value; document.getElementById('ew3-rv').textContent = R.toFixed(1);
+        document.getElementById('ew3-out').textContent = `P = ${(1+R).toFixed(1)} I / c`;
+        const c = document.getElementById('ew3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(180, 50, (1+R)*200, 36);
+      }
+      document.getElementById('ew3-r').addEventListener('input', uEw3); uEw3();
+
+      function uEw4() {
+        const dv = +document.getElementById('ew4-dv').value; document.getElementById('ew4-dvv').textContent = dv;
+        document.getElementById('ew4-out').textContent = `C = 2 μF → Id = ${2*dv} μA`;
+        const c = document.getElementById('ew4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(320, 25, 10, 90); ctx.fillRect(430, 25, 10, 90);
+        ctx.fillStyle = '#facc15'; ctx.font = '13px sans-serif'; ctx.fillText(`Id = ${2*dv} μA`, 345, 74);
+      }
+      document.getElementById('ew4-dv').addEventListener('input', uEw4); uEw4();
+
+      function uEw5() {
+        const er = +document.getElementById('ew5-e').value; document.getElementById('ew5-ev').textContent = er.toFixed(1);
+        const n = Math.sqrt(er);
+        document.getElementById('ew5-out').textContent = `μr = 1 → n = ${n.toFixed(2)} | v = ${(1/n).toFixed(2)} c`;
+        const c = document.getElementById('ew5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(140, 45, (1/n)*460, 36);
+      }
+      document.getElementById('ew5-e').addEventListener('input', uEw5); uEw5();
+    });
+  </script>
+</body>
+</html>

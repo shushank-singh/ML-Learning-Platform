@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 02: Vectors &amp; Basic Maths for Physics | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="02">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 02: Vectors &amp; Basic Maths</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 02 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 02</span>
+          <span class="pill pill-green">Foundation for ALL 28 Chapters</span>
+          <span class="pill pill-amber">JEE Adv: Essential Tool</span>
+          <span class="pill pill-purple">Difficulty: Easy–Moderate</span>
+        </div>
+        <h1>Vectors &amp; Basic Mathematics for Physics</h1>
+        <p style="color:var(--text-muted);margin:0;">Master vector algebra, dot &amp; cross products, differentiation, integration, maxima/minima, and physics graphs without fear.</p>
+      </div>
+
+      <!-- 1. OVERVIEW -->
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Think of Vectors and Basic Calculus as your <strong>toolkit</strong>. You rarely get a pure "find $d/dx$ of $x^2$" question in JEE, yet 80% of Mechanics, Electrostatics, Magnetism, and Optics questions use vectors, dot/cross products, derivatives, and integrals at every step!</p>
+      <table>
+        <thead><tr><th>Topic</th><th>Where Used in JEE</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>Vector Addition &amp; Resolution</td><td>Kinematics, NLM, Electrostatics, Magnetism</td><td>Critical</td></tr>
+          <tr><td>Dot Product ($\vec{A}\cdot\vec{B}$)</td><td>Work ($W = \vec{F}\cdot\vec{s}$), Flux ($\vec{E}\cdot\vec{A}$), Power</td><td>Critical</td></tr>
+          <tr><td>Cross Product ($\vec{A}\times\vec{B}$)</td><td>Torque ($\vec{r}\times\vec{F}$), Angular Momentum, Lorentz Force</td><td>Critical</td></tr>
+          <tr><td>Differentiation &amp; Maxima/Minima</td><td>Instantaneous $v, a$, Equilibrium ($dU/dx = 0$)</td><td>Critical</td></tr>
+          <tr><td>Integration &amp; Area under Curve</td><td>Variable force work, COM, Moment of Inertia, Gauss Law</td><td>Critical</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 2. CONCEPT MAP -->
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 310" width="820" height="310" role="img" aria-label="Concept Map for Vectors and Basic Maths">
+          <rect x="295" y="15" width="230" height="42" rx="10" fill="#2563eb" />
+          <text x="410" y="41" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Vectors &amp; Basic Maths</text>
+          <line x1="340" y1="57" x2="140" y2="110" stroke="#3b82f6" stroke-width="2" />
+          <line x1="410" y1="57" x2="410" y2="110" stroke="#3b82f6" stroke-width="2" />
+          <line x1="480" y1="57" x2="680" y2="110" stroke="#3b82f6" stroke-width="2" />
+
+          <rect x="30" y="110" width="220" height="38" rx="8" fill="#10b981" />
+          <text x="140" y="134" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">Vector Algebra</text>
+          <rect x="300" y="110" width="220" height="38" rx="8" fill="#8b5cf6" />
+          <text x="410" y="134" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">Vector Products</text>
+          <rect x="570" y="110" width="220" height="38" rx="8" fill="#f59e0b" />
+          <text x="680" y="134" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">Calculus &amp; Graphs</text>
+
+          <rect x="30" y="160" width="220" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="140" y="185" text-anchor="middle" fill="#065f46" font-size="12">Triangle &amp; Parallelogram Law</text>
+          <text x="140" y="210" text-anchor="middle" fill="#065f46" font-size="12">Unit Vectors ($\hat{i}, \hat{j}, \hat{k}$)</text>
+          <text x="140" y="235" text-anchor="middle" fill="#065f46" font-size="12">Rectangular Resolution</text>
+          <text x="140" y="260" text-anchor="middle" fill="#065f46" font-size="12">Vector Subtraction ($\Delta \vec{v}$)</text>
+
+          <rect x="300" y="160" width="220" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="185" text-anchor="middle" fill="#4c1d95" font-size="12">Dot: $AB\cos\theta$ (Scalar)</text>
+          <text x="410" y="210" text-anchor="middle" fill="#4c1d95" font-size="12">Projection &amp; Angle</text>
+          <text x="410" y="235" text-anchor="middle" fill="#4c1d95" font-size="12">Cross: $AB\sin\theta\,\hat{n}$ (Vector)</text>
+          <text x="410" y="260" text-anchor="middle" fill="#4c1d95" font-size="12">Determinant &amp; Area of Triangle</text>
+
+          <rect x="570" y="160" width="220" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="680" y="185" text-anchor="middle" fill="#78350f" font-size="12">Derivatives = Slope ($dy/dx$)</text>
+          <text x="680" y="210" text-anchor="middle" fill="#78350f" font-size="12">Maxima / Minima ($y'=0$)</text>
+          <text x="680" y="235" text-anchor="middle" fill="#78350f" font-size="12">Integration = Area ($\int y\,dx$)</text>
+          <text x="680" y="260" text-anchor="middle" fill="#78350f" font-size="12">Binomial Approx $(1+x)^n$</text>
+        </svg>
+        <div class="diagram-caption">Figure 2.1: Every physics chapter builds directly on these three pillars.</div>
+      </div>
+
+      <!-- 3. TOPIC-WISE THEORY -->
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Scalars, Vectors &amp; Parallelogram Law of Addition</h3>
+      <p><strong>The Idea:</strong> If you walk $3\text{ m}$ East and then $4\text{ m}$ North, your total distance is $7\text{ m}$ (a scalar), but you are only $5\text{ m}$ away from home (a vector!). Vectors obey geometry, not simple arithmetic.</p>
+      <div class="box box-def">
+        <div class="box-title">📘 Definition: Vector &amp; Unit Vector</div>
+        <p>A <strong>vector</strong> has both magnitude and direction and obeys the triangle/parallelogram law of addition. A <strong>unit vector</strong> $\hat{A} = \frac{\vec{A}}{|\vec{A}|}$ has magnitude $1$ and zero dimensions; its only job is to point in the direction of $\vec{A}$.</p>
+      </div>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Formula: Parallelogram Law (Full Derivation)</div>
+        <p>Let two vectors $\vec{A}$ and $\vec{B}$ act at an angle $\theta$. Complete parallelogram $OPQS$ with $OP = A$, $OQ = B$, and drop perpendicular $SN$ onto $OP$ extended.</p>
+        <p>In right triangle $ONS$: $ON = OP + PN = A + B\cos\theta$, and $SN = B\sin\theta$.</p>
+        <p>By Pythagoras' theorem:
+        $$R^2 = ON^2 + SN^2 = (A + B\cos\theta)^2 + (B\sin\theta)^2 = A^2 + 2AB\cos\theta + B^2(\cos^2\theta + \sin^2\theta)$$</p>
+        <p>$$R = \sqrt{A^2 + B^2 + 2AB\cos\theta}, \qquad \tan\alpha = \frac{B\sin\theta}{A + B\cos\theta}$$</p>
+        <p>where $\alpha$ is the angle that resultant $\vec{R}$ makes with $\vec{A}$.</p>
+      </div>
+      <div class="diagram-card">
+        <svg viewBox="0 0 500 200" width="500" height="200" role="img" aria-label="Parallelogram law derivation">
+          <line x1="60" y1="160" x2="290" y2="160" stroke="#2563eb" stroke-width="3" />
+          <line x1="60" y1="160" x2="150" y2="50" stroke="#10b981" stroke-width="3" />
+          <line x1="150" y1="50" x2="380" y2="50" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5" />
+          <line x1="290" y1="160" x2="380" y2="50" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5" />
+          <line x1="60" y1="160" x2="380" y2="50" stroke="#ef4444" stroke-width="3" />
+          <line x1="380" y1="50" x2="380" y2="160" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" />
+          <line x1="290" y1="160" x2="380" y2="160" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5" />
+          <text x="170" y="178" font-weight="700" fill="#2563eb">A</text>
+          <text x="90" y="100" font-weight="700" fill="#10b981">B</text>
+          <text x="220" y="95" font-weight="700" fill="#ef4444">R = A + B</text>
+          <text x="330" y="178" font-size="12" fill="#475569">B cos θ</text>
+          <text x="388" y="110" font-size="12" fill="#475569">B sin θ</text>
+          <text x="108" y="152" font-size="12" fill="#0f172a">α</text>
+        </svg>
+        <div class="diagram-caption">Figure 2.2: Parallelogram Law geometry showing $ON = A + B\cos\theta$ and $SN = B\sin\theta$.</div>
+      </div>
+      <div class="box box-tip">
+        <div class="box-title">💡 Special Cases of Vector Addition</div>
+        <ul>
+          <li>If $A = B$: $R = 2A \cos(\theta/2)$ and $\alpha = \theta/2$.</li>
+          <li>At $\theta = 60^\circ$ ($A=B$): $R = \sqrt{3}A$. At $\theta = 90^\circ$: $R = \sqrt{2}A$. At $\theta = 120^\circ$: $R = A$!</li>
+          <li>Range of $|\vec{A} + \vec{B}|$: always between $|A - B|$ and $A + B$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Vector Addition -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Interactive Simulation 1: Vector Addition ($R = \sqrt{A^2 + B^2 + 2AB\cos\theta}$)</span>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="vsim1" width="760" height="230"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$A$: <input id="v1-a" type="range" min="20" max="150" value="100" /><span id="v1-av">100</span></label>
+          <label class="sim-control-group">$B$: <input id="v1-b" type="range" min="20" max="150" value="80" /><span id="v1-bv">80</span></label>
+          <label class="sim-control-group">$\theta$ (deg): <input id="v1-th" type="range" min="0" max="180" value="60" /><span id="v1-thv">60°</span></label>
+          <span class="sim-readout" id="v1-out">R = 156.2 | α = 26.3°</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Subtraction &amp; Rectangular Components</h3>
+      <p><strong>The Idea:</strong> Subtracting $\vec{B}$ from $\vec{A}$ is simply adding $-\vec{B}$ to $\vec{A}$, which flips the angle from $\theta$ to $(180^\circ - \theta)$.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Formula: Vector Subtraction &amp; 3D Components</div>
+        <p>$$|\vec{A} - \vec{B}| = \sqrt{A^2 + B^2 - 2AB\cos\theta}$$</p>
+        <p>In 3D Cartesian coordinates: $\vec{A} = A_x\hat{i} + A_y\hat{j} + A_z\hat{k}$, with magnitude $A = \sqrt{A_x^2 + A_y^2 + A_z^2}$.</p>
+        <p><strong>Direction Cosines:</strong> $\cos\alpha = \frac{A_x}{A}$, $\cos\beta = \frac{A_y}{A}$, $\cos\gamma = \frac{A_z}{A}$, satisfying $\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1$.</p>
+      </div>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Common Mistake: Components on an Incline</div>
+        <p>When resolving weight $mg$ on an incline of angle $\theta$: the component <strong>along</strong> the incline is $mg\sin\theta$, and <strong>perpendicular</strong> to the incline is $mg\cos\theta$. Always draw the $90^\circ$ triangle carefully—never memorize blindly!</p>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Dot Product (Scalar Product)</h3>
+      <p><strong>The Idea:</strong> How much does vector $\vec{A}$ help vector $\vec{B}$ along $\vec{B}$'s direction? That's the dot product—for example, Work $W = \vec{F}\cdot\vec{s}$.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Formula: Dot Product &amp; Projection</div>
+        <p>$$\vec{A}\cdot\vec{B} = AB\cos\theta = A_x B_x + A_y B_y + A_z B_z$$</p>
+        <ul>
+          <li><strong>Angle between vectors:</strong> $\cos\theta = \frac{\vec{A}\cdot\vec{B}}{AB}$</li>
+          <li><strong>Perpendicularity test:</strong> $\vec{A} \perp \vec{B} \iff \vec{A}\cdot\vec{B} = 0$</li>
+          <li><strong>Projection of $\vec{A}$ on $\vec{B}$:</strong> Scalar $= \frac{\vec{A}\cdot\vec{B}}{B} = \vec{A}\cdot\hat{B}$; Vector $= (\vec{A}\cdot\hat{B})\hat{B}$</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Dot Product / Projection -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Interactive Simulation 2: Dot Product &amp; Shadow Projection</span></div>
+        <div class="sim-canvas-wrap"><canvas id="vsim2" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Angle $\theta$: <input id="v2-th" type="range" min="0" max="180" value="40" /><span id="v2-thv">40°</span></label>
+          <span class="sim-readout" id="v2-out">A·B = +76.6 (Acute angle → Positive)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Cross Product (Vector Product)</h3>
+      <p><strong>The Idea:</strong> When you tighten a bolt with a wrench, pushing at $90^\circ$ gives maximum turning effect (torque), while pushing along the handle gives zero torque. The cross product captures both this $\sin\theta$ strength and the perpendicular axis of rotation!</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Formula: Cross Product</div>
+        <p>$$\vec{A}\times\vec{B} = (AB\sin\theta)\,\hat{n} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ A_x & A_y & A_z \\ B_x & B_y & B_z \end{vmatrix}$$</p>
+        <p>$$= (A_y B_z - A_z B_y)\hat{i} - (A_x B_z - A_z B_x)\hat{j} + (A_x B_y - A_y B_x)\hat{k}$$</p>
+        <ul>
+          <li><strong>Anti-commutative:</strong> $\vec{A}\times\vec{B} = -(\vec{B}\times\vec{A})$</li>
+          <li><strong>Parallel test:</strong> $\vec{A} \parallel \vec{B} \iff \vec{A}\times\vec{B} = \vec{0}$</li>
+          <li><strong>Area of parallelogram</strong> with sides $\vec{A}, \vec{B}$: $|\vec{A}\times\vec{B}|$. <strong>Area of triangle:</strong> $\frac{1}{2}|\vec{A}\times\vec{B}|$.</li>
+        </ul>
+      </div>
+
+      <h3 id="subtopic-5">3.5 Differentiation &amp; Maxima / Minima</h3>
+      <p><strong>The Idea:</strong> Average speed tells you how fast you drove over an hour; <strong>differentiation</strong> ($dx/dt$) is your car's speedometer reading at one exact instant—geometrically, the <strong>slope of the tangent</strong>.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Essential Derivatives for Physics</div>
+        <p>$\frac{d}{dx}(x^n) = nx^{n-1}$, $\frac{d}{dx}(\sin x) = \cos x$, $\frac{d}{dx}(\cos x) = -\sin x$, $\frac{d}{dx}(e^{kx}) = ke^{kx}$, $\frac{d}{dx}(\ln x) = \frac{1}{x}$.</p>
+        <p><strong>Product Rule:</strong> $(uv)' = u'v + uv'$ &nbsp;|&nbsp; <strong>Chain Rule:</strong> $\frac{df(g(x))}{dx} = f'(g(x))\cdot g'(x)$.</p>
+        <p><strong>Maxima/Minima:</strong> At extremum, $\frac{dy}{dx} = 0$. If $\frac{d^2y}{dx^2} < 0 \to$ Maximum; if $\frac{d^2y}{dx^2} > 0 \to$ Minimum.</p>
+      </div>
+
+      <!-- SIM 3: Derivative Tangent Visualizer -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Interactive Simulation 3: Slope of Tangent ($y = x^2 - 4x + 5$) &amp; Minimum</span></div>
+        <div class="sim-canvas-wrap"><canvas id="vsim3" width="760" height="200"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$x$: <input id="v3-x" type="range" min="-1" max="5" step="0.1" value="3.2" /><span id="v3-xv">3.2</span></label>
+          <span class="sim-readout" id="v3-out">y = 2.44 | Slope dy/dx = 2.40</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-6">3.6 Integration, Area Under Curve &amp; Binomial Approximation</h3>
+      <p><strong>The Idea:</strong> Integration is the reverse of differentiation—and geometrically, it sums infinitely thin vertical strips to give the exact <strong>area under a curve</strong>.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Essential Integrals &amp; Binomial Approximation</div>
+        <p>$\int x^n dx = \frac{x^{n+1}}{n+1}$ ($n \neq -1$), $\int \frac{1}{x} dx = \ln|x|$, $\int \sin(kx) dx = -\frac{\cos(kx)}{k}$, $\int \cos(kx) dx = \frac{\sin(kx)}{k}$, $\int e^{kx} dx = \frac{e^{kx}}{k}$.</p>
+        <p><strong>Average Value of $f(x)$ on $[a,b]$:</strong> $\langle f \rangle = \frac{\int_a^b f(x)\,dx}{b - a}$.</p>
+        <p><strong>Binomial Approximation (for $|x| \ll 1$):</strong> $(1 + x)^n \approx 1 + nx$.</p>
+      </div>
+
+      <!-- SIM 4: Riemann Sum Integration -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Interactive Simulation 4: Integration as Area Under Curve ($\int_0^4 0.5x\,dx = 4$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="vsim4" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Number of Strips $N$: <input id="v4-n" type="range" min="2" max="40" step="1" value="6" /><span id="v4-nv">6</span></label>
+          <span class="sim-readout" id="v4-out">Riemann Sum = 3.33 | Exact = 4.00</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Small Angle Approximation -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Interactive Simulation 5: Small Angle Approximation ($\sin\theta \approx \theta$ in rad)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="vsim5" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\theta$ (deg): <input id="v5-th" type="range" min="1" max="45" step="1" value="10" /><span id="v5-thv">10°</span></label>
+          <span class="sim-readout" id="v5-out">θ = 0.1745 rad | sin θ = 0.1736 | Error = 0.5%</span>
+        </div>
+      </div>
+
+      <!-- 4. SOLVED EXAMPLES -->
+      <h2 id="solved-examples">4. ✍️ Solved Examples (4 per Subtopic)</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Resultant of Equal Vectors</div><p>Two forces of $10\text{ N}$ each act at $120^\circ$. Find their resultant.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$R = 2F\cos(\theta/2) = 2(10)\cos(60^\circ) = 10\text{ N}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Vector Subtraction</div><p>A car moves East at $20\text{ m/s}$ and turns North at $20\text{ m/s}$. Find $|\Delta \vec{v}|$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\vec{v}_i = 20\hat{i}$, $\vec{v}_f = 20\hat{j}$. $\Delta\vec{v} = 20\hat{j} - 20\hat{i} \Rightarrow |\Delta\vec{v}| = 20\sqrt{2}\text{ m/s}$ (North-West).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Unit Vector Perpendicular to Two Vectors</div><p>Find a unit vector perpendicular to $\vec{A} = \hat{i} + \hat{j}$ and $\vec{B} = \hat{j} + \hat{k}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\vec{A}\times\vec{B} = \begin{vmatrix}\hat{i}&\hat{j}&\hat{k}\\1&1&0\\0&1&1\end{vmatrix} = \hat{i} - \hat{j} + \hat{k}$. Unit vector $= \pm\frac{\hat{i}-\hat{j}+\hat{k}}{\sqrt{3}}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Main) — Projection</div><p>Find the component of $\vec{A} = 3\hat{i} + 4\hat{j}$ along $\vec{B} = \hat{i} + \hat{j}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\vec{A}\cdot\hat{B} = \frac{3(1)+4(1)}{\sqrt{1^2+1^2}} = \frac{7}{\sqrt{2}}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 5 (JEE Main) — Maxima/Minima</div><p>Divide $10$ into two parts $x$ and $10-x$ such that $x(10-x)$ is maximum.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$f(x) = 10x - x^2 \Rightarrow f'(x) = 10 - 2x = 0 \Rightarrow x = 5$. $f''(5) = -2 < 0$ (Max).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 6 (JEE Advanced) — Variable Force Work</div><p>A force $F = 3x^2 + 2x$ acts along $x$-axis. Find work done from $x = 1$ to $x = 3\text{ m}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$W = \int_1^3 (3x^2 + 2x)\,dx = [x^3 + x^2]_1^3 = (27 + 9) - (1 + 1) = 34\text{ J}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 7 (JEE Main) — Binomial Gravity</div><p>Find $g' = \frac{g}{(1 + h/R)^2}$ when $h \ll R$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$g' = g(1 + h/R)^{-2} \approx g(1 - 2h/R)$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 8 (JEE Advanced) — Vector Equilibrium</div><p>If $|\vec{A} + \vec{B}| = |\vec{A} - \vec{B}|$, find the angle between $\vec{A}$ and $\vec{B}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Square both sides: $A^2 + B^2 + 2AB\cos\theta = A^2 + B^2 - 2AB\cos\theta \Rightarrow 4AB\cos\theta = 0 \Rightarrow \theta = 90^\circ$.</p></div></div>
+
+      <!-- 5. JEE SPECIAL -->
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 4 Traps</div>
+        <ol>
+          <li><strong>Angle between vectors:</strong> Always join vectors <em>tail-to-tail</em> (or head-to-head), NEVER head-to-tail!</li>
+          <li><strong>Cross product sign:</strong> $\vec{A}\times\vec{B} \neq \vec{B}\times\vec{A}$. Use right-hand curl from first vector to second.</li>
+          <li><strong>Binomial condition:</strong> $(1+x)^n \approx 1+nx$ ONLY works if $|x| \ll 1$ (say $<0.05$).</li>
+          <li><strong>Trig Calculus:</strong> $\frac{d}{dx}\sin x = \cos x$ ONLY when $x$ is in <strong>radians</strong>!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $|\vec{A}+\vec{B}| = |\vec{A}-\vec{B}| \implies \vec{A}\perp\vec{B}$.</li>
+        <li>2. $|\vec{A}+\vec{B}| = A = B \implies \theta = 120^\circ$.</li>
+        <li>3. Three vectors of equal magnitude at $120^\circ$ sum to $\vec{0}$.</li>
+        <li>4. $\hat{i}\times\hat{j} = \hat{k}$, $\hat{j}\times\hat{k} = \hat{i}$, $\hat{k}\times\hat{i} = \hat{j}$.</li>
+        <li>5. $\vec{A}\cdot(\vec{A}\times\vec{B}) = 0$ always (since $\vec{A}\times\vec{B} \perp \vec{A}$).</li>
+        <li>6. Minimum vectors of unequal magnitude to give zero resultant = $3$ (coplanar); non-coplanar = $4$.</li>
+        <li>7. $\langle \sin^2\theta \rangle = \langle \cos^2\theta \rangle = \frac{1}{2}$ over a full cycle.</li>
+        <li>8. $\langle \sin\theta \rangle$ over $[0, \pi] = \frac{2}{\pi} \approx 0.637$.</li>
+        <li>9. $a\sin\theta + b\cos\theta$ has max $\sqrt{a^2+b^2}$ and min $-\sqrt{a^2+b^2}$.</li>
+        <li>10. $\ln(1+x) \approx x$ and $e^x \approx 1 + x$ for $|x| \ll 1$.</li>
+      </ul>
+
+      <!-- 6. PRACTICE QUESTIONS -->
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>If $\vec{A} = 2\hat{i} + 3\hat{j} - \hat{k}$ and $\vec{B} = \hat{i} - 2\hat{j} + p\hat{k}$ are perpendicular, $p =$ ? (a) $-4$ (b) $4$ (c) $2$ (d) $-2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) -4</strong> ($2 - 6 - p = 0$).</div></li>
+        <li>Maximum and minimum magnitudes of resultant of two forces are $16\text{ N}$ and $4\text{ N}$. The forces are: (a) 10, 6 (b) 12, 4 (c) 8, 8 (d) 14, 2.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 10 N, 6 N</strong>.</div></li>
+        <li>If $|\vec{A}\times\vec{B}| = \sqrt{3}(\vec{A}\cdot\vec{B})$, angle between $\vec{A}$ and $\vec{B}$ is: (a) $30^\circ$ (b) $45^\circ$ (c) $60^\circ$ (d) $90^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (c) 60°</strong> ($\tan\theta = \sqrt{3}$).</div></li>
+        <li>Unit vector along $3\hat{i} - 4\hat{j}$ is: (a) $0.6\hat{i} - 0.8\hat{j}$ (b) $0.8\hat{i} - 0.6\hat{j}$ (c) $3\hat{i}-4\hat{j}$ (d) None.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Area of parallelogram with diagonals $\vec{d}_1 = 3\hat{i}+\hat{j}$ and $\vec{d}_2 = \hat{i}+3\hat{j}$ is: (a) 4 (b) 8 (c) 2 (d) 10.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4</strong> ($\frac{1}{2}|\vec{d}_1\times\vec{d}_2| = \frac{1}{2}(9-1) = 4$).</div></li>
+        <li>$\frac{d}{dx}(\sin(3x^2)) =$ (a) $6x\cos(3x^2)$ (b) $3x\cos(3x^2)$ (c) $\cos(3x^2)$ (d) $-6x\cos(3x^2)$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>$\int_0^{\pi/2} \cos x\,dx =$ (a) 0 (b) 1 (c) -1 (d) 2.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (b) 1</strong>.</div></li>
+        <li>Minimum value of $y = 2x^2 - 8x + 15$ is: (a) 7 (b) 15 (c) 2 (d) 5.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 7</strong> (at $x=2$).</div></li>
+        <li>If $y = \ln(x^2+1)$, find $dy/dx$ at $x=1$: (a) 1 (b) 2 (c) 0.5 (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1</strong> ($2x/(x^2+1)$ at $x=1$).</div></li>
+        <li>$\vec{A} = \hat{i}+\hat{j}+\hat{k}$ makes angle with $x$-axis equal to: (a) $\cos^{-1}(1/\sqrt{3})$ (b) $45^\circ$ (c) $60^\circ$ (d) $30^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Three forces $3\text{ N}, 4\text{ N}, 5\text{ N}$ keep a body in equilibrium. Angle between $3\text{ N}$ and $4\text{ N}$ is: (a) $90^\circ$ (b) $60^\circ$ (c) $120^\circ$ (d) $180^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 90°</strong> ($3^2+4^2=5^2$).</div></li>
+        <li>Maximum value of $3\sin\theta + 4\cos\theta$ is: (a) 7 (b) 5 (c) 1 (d) 25.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (b) 5</strong>.</div></li>
+        <li>(Multi-Correct) Which are zero? (a) $\hat{i}\cdot\hat{j}$ (b) $\hat{i}\times\hat{i}$ (c) $\vec{A}\cdot(\vec{A}\times\vec{B})$ (d) $\hat{i}\cdot\hat{i}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Which triplets CAN give zero resultant? (a) 2, 4, 5 (b) 1, 2, 4 (c) 5, 5, 10 (d) 10, 12, 25.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (c)</strong> (Triangle inequality $a+b \ge c$).</div></li>
+        <li>(Multi-Correct) If $\vec{A}+\vec{B}+\vec{C}=\vec{0}$, then: (a) $\vec{A}\times\vec{B} = \vec{B}\times\vec{C}$ (b) $\vec{A}\times\vec{B} = \vec{C}\times\vec{A}$ (c) They are coplanar (d) $A=B=C$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) For $y = x^3 - 3x$: (a) Local max at $x=-1$ (b) Local min at $x=1$ (c) Slope is 0 at $x=\pm 1$ (d) $y''=0$ at $x=0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Which are scalar quantities? (a) Work (b) Electric current (c) Pressure (d) Torque.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) Find $|\vec{A}\times\vec{B}|$ if $\vec{A} = 2\hat{i}+3\hat{j}$ and $\vec{B} = 4\hat{i}+6\hat{j}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 0</strong> (parallel vectors).</div></li>
+        <li>(Integer) Evaluate $\int_0^2 6x^2\,dx$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 16</strong> ($[2x^3]_0^2 = 16$).</div></li>
+        <li>(Integer) If $\vec{A} = 3\hat{i}+4\hat{j}$ and $\vec{B} = 7\hat{i}+24\hat{j}$, find the magnitude of a vector having the same magnitude as $\vec{B}$ and parallel to $\vec{A}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 25</strong> ($|\vec{B}| = \sqrt{7^2+24^2} = 25$).</div></li>
+        <li>(Integer) Find the angle (in degrees) between $\hat{i}+\hat{j}$ and $\hat{j}+\hat{k}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 60</strong> ($\cos\theta = 1/2$).</div></li>
+        <li>(Numerical) Using binomial approximation, evaluate $\sqrt{1.04}$ up to 2 decimal places.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1.02</strong> ($1 + \frac{1}{2}(0.04) = 1.02$).</div></li>
+        <li>(Integer) If $x = t^3 - 6t^2 + 9t$, find the positive time $t$ when $dx/dt = 0$ and $d^2x/dt^2 > 0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong> ($3(t-1)(t-3)=0$; at $t=3$, $x''=6>0$).</div></li>
+        <li>(Integer) Area of triangle with vertices $(0,0,0)$, $(3,0,0)$, and $(0,4,0)$ is:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong>.</div></li>
+        <li>(Integer) If $\hat{a}$ and $\hat{b}$ are unit vectors and $|\hat{a}+\hat{b}| = \sqrt{3}$, find angle between them in degrees.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 60</strong> ($1+1+2\cos\theta = 3 \Rightarrow \cos\theta = 1/2$).</div></li>
+      </ol>
+
+      <!-- 7. QUICK REVISION -->
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li><strong>Addition:</strong> $R = \sqrt{A^2+B^2+2AB\cos\theta}$, $\tan\alpha = \frac{B\sin\theta}{A+B\cos\theta}$.</li>
+          <li><strong>Dot Product:</strong> $\vec{A}\cdot\vec{B} = AB\cos\theta = A_xB_x + A_yB_y + A_zB_z$. Zero $\implies \perp$.</li>
+          <li><strong>Cross Product:</strong> $|\vec{A}\times\vec{B}| = AB\sin\theta$. Zero $\implies \parallel$. Area of $\triangle = \frac{1}{2}|\vec{A}\times\vec{B}|$.</li>
+          <li><strong>Calculus:</strong> Derivative = Slope; Integral = Area. Extremum at $y'=0$.</li>
+          <li><strong>Approximations ($x \ll 1$):</strong> $(1+x)^n \approx 1+nx$, $\sin\theta \approx \theta$, $\cos\theta \approx 1 - \theta^2/2$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./03-kinematics.html">Chapter 03: Kinematics</a> — Uses $v = dx/dt$, $a = dv/dt = v\,dv/dx$, and vector relative velocity $\vec{v}_{AB} = \vec{v}_A - \vec{v}_B$.</li>
+        <li><a href="./07-rotational-motion.html">Chapter 07: Rotational Motion</a> — Uses $\vec{\tau} = \vec{r}\times\vec{F}$ and $\vec{L} = \vec{r}\times\vec{p}$.</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./01-units-and-measurements.html"><span class="nav-label">← Previous</span><span class="nav-title">01. Units &amp; Measurements</span></a>
+        <a class="nav-card next" href="./03-kinematics.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">03. Kinematics</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function drawVec(ctx, x1, y1, x2, y2, col, label) {
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 10 * Math.cos(ang - 0.35), y2 - 10 * Math.sin(ang - 0.35));
+        ctx.lineTo(x2 - 10 * Math.cos(ang + 0.35), y2 - 10 * Math.sin(ang + 0.35));
+        ctx.closePath(); ctx.fill();
+        ctx.font = 'bold 13px sans-serif'; ctx.fillText(label, (x1 + x2) / 2 + 6, (y1 + y2) / 2 - 8);
+      }
+
+      // Sim 1
+      function updateV1() {
+        const A = +document.getElementById('v1-a').value, B = +document.getElementById('v1-b').value, th = +document.getElementById('v1-th').value;
+        document.getElementById('v1-av').textContent = A; document.getElementById('v1-bv').textContent = B; document.getElementById('v1-thv').textContent = th + '°';
+        const rad = th * Math.PI / 180;
+        const R = Math.sqrt(A*A + B*B + 2*A*B*Math.cos(rad));
+        const alpha = Math.atan2(B*Math.sin(rad), A + B*Math.cos(rad)) * 180 / Math.PI;
+        document.getElementById('v1-out').textContent = `R = ${R.toFixed(1)} | α = ${alpha.toFixed(1)}°`;
+        const c = document.getElementById('vsim1'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const ox = 240, oy = 185;
+        drawVec(ctx, ox, oy, ox + A, oy, '#60a5fa', 'A');
+        drawVec(ctx, ox, oy, ox + B*Math.cos(rad), oy - B*Math.sin(rad), '#34d399', 'B');
+        drawVec(ctx, ox, oy, ox + A + B*Math.cos(rad), oy - B*Math.sin(rad), '#f87171', 'R');
+      }
+      ['v1-a','v1-b','v1-th'].forEach(id => document.getElementById(id).addEventListener('input', updateV1));
+      updateV1();
+
+      // Sim 2
+      function updateV2() {
+        const th = +document.getElementById('v2-th').value;
+        document.getElementById('v2-thv').textContent = th + '°';
+        const rad = th * Math.PI / 180, dot = 100 * Math.cos(rad);
+        document.getElementById('v2-out').textContent = `A·B = ${dot.toFixed(1)} (${th < 90 ? 'Positive' : th === 90 ? 'Zero (⊥)' : 'Negative'})`;
+        const c = document.getElementById('vsim2'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const ox = 360, oy = 140;
+        drawVec(ctx, ox, oy, ox + 160, oy, '#60a5fa', 'B');
+        const ax = ox + 120 * Math.cos(rad), ay = oy - 120 * Math.sin(rad);
+        drawVec(ctx, ox, oy, ax, ay, '#34d399', 'A');
+        ctx.strokeStyle = '#facc15'; ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, oy); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(ox, oy + 6); ctx.lineTo(ax, oy + 6); ctx.stroke();
+      }
+      document.getElementById('v2-th').addEventListener('input', updateV2);
+      updateV2();
+
+      // Sim 3: Tangent
+      function updateV3() {
+        const x = +document.getElementById('v3-x').value;
+        document.getElementById('v3-xv').textContent = x.toFixed(1);
+        const y = x*x - 4*x + 5, m = 2*x - 4;
+        document.getElementById('v3-out').textContent = `y = ${y.toFixed(2)} | Slope dy/dx = ${m.toFixed(2)}`;
+        const c = document.getElementById('vsim3'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const mapX = v => 120 + (v + 1) * 90, mapY = v => 175 - v * 15;
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = -1; t <= 5; t += 0.1) {
+          const px = mapX(t), py = mapY(t*t - 4*t + 5);
+          if (t === -1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        const px = mapX(x), py = mapY(y);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.beginPath();
+        ctx.moveTo(mapX(x - 1.2), mapY(y - 1.2*m)); ctx.lineTo(mapX(x + 1.2), mapY(y + 1.2*m)); ctx.stroke();
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('v3-x').addEventListener('input', updateV3);
+      updateV3();
+
+      // Sim 4: Riemann
+      function updateV4() {
+        const N = +document.getElementById('v4-n').value;
+        document.getElementById('v4-nv').textContent = N;
+        const dx = 4 / N;
+        let sum = 0;
+        const c = document.getElementById('vsim4'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (let i = 0; i < N; i++) {
+          const x = i * dx, h = 0.5 * x;
+          sum += h * dx;
+          const rx = 100 + x * 130, rw = dx * 130, rh = h * 65;
+          ctx.fillStyle = 'rgba(52,211,153,0.4)'; ctx.fillRect(rx, 165 - rh, rw - 1, rh);
+          ctx.strokeStyle = '#34d399'; ctx.strokeRect(rx, 165 - rh, rw - 1, rh);
+        }
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        ctx.moveTo(100, 165); ctx.lineTo(100 + 4*130, 165 - 2*65); ctx.stroke();
+        document.getElementById('v4-out').textContent = `Riemann Sum = ${sum.toFixed(2)} | Exact = 4.00`;
+      }
+      document.getElementById('v4-n').addEventListener('input', updateV4);
+      updateV4();
+
+      // Sim 5: Small Angle
+      function updateV5() {
+        const deg = +document.getElementById('v5-th').value;
+        document.getElementById('v5-thv').textContent = deg + '°';
+        const rad = deg * Math.PI / 180, s = Math.sin(rad);
+        const err = Math.abs(rad - s) / s * 100;
+        document.getElementById('v5-out').textContent = `θ = ${rad.toFixed(4)} rad | sin θ = ${s.toFixed(4)} | Error = ${err.toFixed(2)}%`;
+        const c = document.getElementById('vsim5'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(180, 40, rad * 500, 26);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(180, 86, s * 500, 26);
+        ctx.fillStyle = '#fff'; ctx.font = '13px sans-serif';
+        ctx.fillText('θ (rad):', 60, 58); ctx.fillText('sin(θ):', 60, 104);
+      }
+      document.getElementById('v5-th').addEventListener('input', updateV5);
+      updateV5();
+    });
+  </script>
+</body>
+</html>

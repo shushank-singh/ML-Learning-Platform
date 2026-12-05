@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 03: Kinematics (1D &amp; 2D, Projectile, Relative Motion) | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="03">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 03: Kinematics</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 03 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 03</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs (4–8 Marks)</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs (4–8 Marks)</span>
+          <span class="pill pill-purple">Difficulty: Moderate (Core Mechanics)</span>
+        </div>
+        <h1>Kinematics: 1D, Graphs, Projectile &amp; Relative Motion</h1>
+        <p style="color:var(--text-muted);margin:0;">Describe motion with precision—without worrying about forces yet. Covers calculus kinematics, graphs, projectile on incline, river-boat, and circular kinematics.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Kinematics is the <strong>movie camera of physics</strong>: it records <em>where</em> a particle is ($x$), <em>how fast</em> it moves ($v$), and <em>how its velocity changes</em> ($a$), without asking <em>why</em> (forces come in Chapter 4).</p>
+      <table>
+        <thead><tr><th>Exam</th><th>Weightage</th><th>Hot Topics</th></tr></thead>
+        <tbody>
+          <tr><td><strong>JEE Main</strong></td><td>1–2 Qs</td><td>$v$-$t$ &amp; $a$-$t$ graphs, $v = f(x)$ calculus, Projectile Range/Height, River-Boat</td></tr>
+          <tr><td><strong>JEE Advanced</strong></td><td>1–2 Qs</td><td>Projectile on inclined plane, minimum distance between moving bodies, variable acceleration</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 290" width="820" height="290" role="img" aria-label="Kinematics Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Kinematics</text>
+          <line x1="350" y1="55" x2="135" y2="105" stroke="#3b82f6" stroke-width="2" />
+          <line x1="410" y1="55" x2="410" y2="105" stroke="#3b82f6" stroke-width="2" />
+          <line x1="470" y1="55" x2="685" y2="105" stroke="#3b82f6" stroke-width="2" />
+          <rect x="30" y="105" width="210" height="165" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="135" y="128" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">1D &amp; Calculus</text>
+          <text x="135" y="152" text-anchor="middle" fill="#065f46" font-size="11.5">Distance vs Displacement</text>
+          <text x="135" y="175" text-anchor="middle" fill="#065f46" font-size="11.5">$v = dx/dt$, $a = dv/dt = v\,dv/dx$</text>
+          <text x="135" y="198" text-anchor="middle" fill="#065f46" font-size="11.5">Constant $a$: 4 Equations</text>
+          <text x="135" y="221" text-anchor="middle" fill="#065f46" font-size="11.5">Motion under Gravity ($g$)</text>
+          <text x="135" y="244" text-anchor="middle" fill="#065f46" font-size="11.5">Graphs ($x$-$t$, $v$-$t$, $a$-$t$)</text>
+
+          <rect x="305" y="105" width="210" height="165" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="128" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">2D &amp; Projectile</text>
+          <text x="410" y="152" text-anchor="middle" fill="#4c1d95" font-size="11.5">$x$-axis ($a_x=0$) &amp; $y$-axis ($a_y=-g$)</text>
+          <text x="410" y="175" text-anchor="middle" fill="#4c1d95" font-size="11.5">Time $T$, Max Height $H$, Range $R$</text>
+          <text x="410" y="198" text-anchor="middle" fill="#4c1d95" font-size="11.5">Trajectory: $y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta}$</text>
+          <text x="410" y="221" text-anchor="middle" fill="#4c1d95" font-size="11.5">Projectile on Inclined Plane</text>
+          <text x="410" y="244" text-anchor="middle" fill="#4c1d95" font-size="11.5">Circular Kinematics ($a_c, a_t$)</text>
+
+          <rect x="580" y="105" width="210" height="165" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="685" y="128" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Relative Motion</text>
+          <text x="685" y="152" text-anchor="middle" fill="#78350f" font-size="11.5">$\vec{v}_{AB} = \vec{v}_A - \vec{v}_B$</text>
+          <text x="685" y="175" text-anchor="middle" fill="#78350f" font-size="11.5">Rain-Man Problems</text>
+          <text x="685" y="198" text-anchor="middle" fill="#78350f" font-size="11.5">River-Boat (Min Time / Shortest Path)</text>
+          <text x="685" y="221" text-anchor="middle" fill="#78350f" font-size="11.5">Closest Approach Distance</text>
+          <text x="685" y="244" text-anchor="middle" fill="#78350f" font-size="11.5">Relative Projectile ($\vec{a}_{rel} = 0$)</text>
+        </svg>
+        <div class="diagram-caption">Figure 3.1: Kinematics Chapter Roadmap.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Distance, Displacement, Speed, Velocity &amp; Acceleration</h3>
+      <p><strong>The Idea:</strong> If you run one full lap around a $400\text{ m}$ circular track and return to the start, your distance is $400\text{ m}$, but your displacement is $0$! Distance is the total path length; displacement is the straight arrow from Start to End.</p>
+      <div class="box box-def">
+        <div class="box-title">📘 Definitions</div>
+        <ul>
+          <li><strong>Average Velocity:</strong> $\vec{v}_{\text{avg}} = \frac{\Delta \vec{r}}{\Delta t}$ &nbsp;|&nbsp; <strong>Average Speed:</strong> $v_{\text{avg}} = \frac{\text{Total Distance}}{\Delta t}$. Always $|\vec{v}_{\text{avg}}| \le \text{Avg Speed}$.</li>
+          <li><strong>Instantaneous Velocity:</strong> $\vec{v} = \frac{d\vec{r}}{dt}$ &nbsp;|&nbsp; <strong>Acceleration:</strong> $\vec{a} = \frac{d\vec{v}}{dt} = \frac{d^2\vec{r}}{dt^2}$.</li>
+          <li><strong>Chain Rule Form (Very Important!):</strong> $a = \frac{dv}{dt} = \frac{dv}{dx}\cdot\frac{dx}{dt} = v\frac{dv}{dx}$.</li>
+        </ul>
+      </div>
+      <div class="box box-tip">
+        <div class="box-title">💡 Trick: Average Speed Shortcuts</div>
+        <p>• Equal <strong>distances</strong> at speeds $v_1, v_2$: $v_{\text{avg}} = \frac{2v_1 v_2}{v_1 + v_2}$ (Harmonic Mean).<br>
+           • Equal <strong>time intervals</strong> at speeds $v_1, v_2$: $v_{\text{avg}} = \frac{v_1 + v_2}{2}$ (Arithmetic Mean).</p>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Uniformly Accelerated Motion (Constant $a$) — Full Calculus Derivation</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 The 4 Kinematic Equations (Valid ONLY when $\vec{a} =$ constant)</div>
+        <ol>
+          <li>$v = u + at$ &nbsp;(Derived: $\int_u^v dv = \int_0^t a\,dt \implies v - u = at$)</li>
+          <li>$s = ut + \frac{1}{2}at^2$ &nbsp;(Derived: $\int_0^s dx = \int_0^t (u + at)\,dt = ut + \frac{1}{2}at^2$)</li>
+          <li>$v^2 = u^2 + 2as$ &nbsp;(Derived: $\int_u^v v\,dv = \int_0^s a\,dx \implies \frac{v^2 - u^2}{2} = as$)</li>
+          <li><strong>Displacement in $n^{\text{th}}$ second:</strong> $s_n = u + \frac{a}{2}(2n - 1)$</li>
+        </ol>
+      </div>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Common Mistake: Distance vs Displacement in $n^{\text{th}}$ Second</div>
+        <p>$s_n = u + \frac{a}{2}(2n-1)$ gives <strong>displacement</strong>, NOT distance! If the particle reverses direction during the $n^{\text{th}}$ second (i.e., $v = 0$ occurs inside $[n-1, n]$), split the interval at $t_{\text{turn}} = -u/a$ and add $|s_1| + |s_2|$.</p>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Motion Graphs ($x$-$t$, $v$-$t$, $a$-$t$)</h3>
+      <div class="diagram-card">
+        <svg viewBox="0 0 720 180" width="720" height="180" role="img" aria-label="Kinematics Graph Conversion">
+          <rect x="20" y="50" width="140" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+          <text x="90" y="85" text-anchor="middle" font-weight="700" fill="#1d4ed8">x - t Graph</text>
+          <line x1="160" y1="68" x2="275" y2="68" stroke="#10b981" stroke-width="2" />
+          <text x="218" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">Slope = v →</text>
+          <line x1="275" y1="92" x2="160" y2="92" stroke="#8b5cf6" stroke-width="2" />
+          <text x="218" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">← Area = Δx (from v-t)</text>
+
+          <rect x="280" y="50" width="140" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+          <text x="350" y="85" text-anchor="middle" font-weight="700" fill="#047857">v - t Graph</text>
+          <line x1="420" y1="68" x2="535" y2="68" stroke="#ef4444" stroke-width="2" />
+          <text x="478" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Slope = a →</text>
+          <line x1="535" y1="92" x2="420" y2="92" stroke="#f59e0b" stroke-width="2" />
+          <text x="478" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">← Area = Δv</text>
+
+          <rect x="540" y="50" width="140" height="60" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2" />
+          <text x="610" y="85" text-anchor="middle" font-weight="700" fill="#b91c1c">a - t Graph</text>
+        </svg>
+        <div class="diagram-caption">Figure 3.2: Moving right = Differentiate (Slope). Moving left = Integrate (Area).</div>
+      </div>
+
+      <!-- SIM 1: 1D Motion Simulator -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 1: 1D Motion under Constant Acceleration ($x = ut + \frac{1}{2}at^2$)</span>
+          <div>
+            <button class="btn" type="button" onclick="ksim1.play()">▶ Play</button>
+            <button class="btn" type="button" onclick="ksim1.pause()">⏸ Pause</button>
+            <button class="btn" type="button" onclick="ksim1.reset()">↺ Reset</button>
+          </div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="k1-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$u$ (m/s): <input id="k1-u" type="range" min="-10" max="20" step="1" value="10" /><span id="k1-uv">10</span></label>
+          <label class="sim-control-group">$a$ (m/s²): <input id="k1-a" type="range" min="-6" max="6" step="0.5" value="-3" /><span id="k1-av">-3.0</span></label>
+          <span class="sim-readout" id="k1-out">t = 0.0 s | x = 0.0 m | v = 10.0 m/s</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Projectile Motion (Ground-to-Ground &amp; Inclined Plane)</h3>
+      <p><strong>The Idea:</strong> A projectile is just two independent 1D motions happening at the same time! Horizontally, there is no gravity ($a_x = 0$, constant velocity $u\cos\theta$). Vertically, it is simply a ball thrown straight up ($a_y = -g$).</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Ground-to-Ground Projectile Formulas (Full Derivation)</div>
+        <p>Resolve initial velocity $\vec{u}$ at angle $\theta$: $u_x = u\cos\theta$, $u_y = u\sin\theta$.</p>
+        <ul>
+          <li><strong>Time of Flight ($T$):</strong> Set $y = u_y T - \frac{1}{2}gT^2 = 0 \implies T = \frac{2u\sin\theta}{g}$.</li>
+          <li><strong>Maximum Height ($H$):</strong> At top, $v_y = 0 \implies 0 = u_y^2 - 2gH \implies H = \frac{u^2\sin^2\theta}{2g}$.</li>
+          <li><strong>Horizontal Range ($R$):</strong> $R = u_x T = (u\cos\theta)\frac{2u\sin\theta}{g} = \frac{u^2\sin 2\theta}{g}$. Max range at $\theta = 45^\circ$ is $R_{\max} = \frac{u^2}{g}$.</li>
+          <li><strong>Equation of Trajectory:</strong> Eliminate $t = \frac{x}{u\cos\theta}$ in $y = u\sin\theta\,t - \frac{1}{2}gt^2$:
+            $$y = x\tan\theta - \frac{gx^2}{2u^2\cos^2\theta} = x\tan\theta\left(1 - \frac{x}{R}\right)$$</li>
+        </ul>
+      </div>
+
+      <div class="box box-formula">
+        <div class="box-title">🧪 Projectile on an Inclined Plane (Angle $\beta$, Launch $\alpha$ with Incline)</div>
+        <p>Rotate axes: $x'$ along incline, $y'$ perpendicular to incline. Then $a_{x'} = -g\sin\beta$ (going up) and $a_{y'} = -g\cos\beta$.</p>
+        <ul>
+          <li><strong>Time of Flight:</strong> $T = \frac{2u\sin\alpha}{g\cos\beta}$</li>
+          <li><strong>Range up the incline:</strong> $R = \frac{u^2}{g\cos^2\beta}[\sin(2\alpha + \beta) - \sin\beta]$</li>
+          <li><strong>Max Range up incline:</strong> Occurs at $\alpha = \frac{\pi}{4} - \frac{\beta}{2}$, giving $R_{\max} = \frac{u^2}{g(1 + \sin\beta)}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Projectile Motion -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 2: Projectile Trajectory Explorer</span>
+          <div>
+            <button class="btn" type="button" onclick="ksim2.play()">▶ Launch</button>
+            <button class="btn" type="button" onclick="ksim2.pause()">⏸ Pause</button>
+            <button class="btn" type="button" onclick="ksim2.reset()">↺ Reset</button>
+          </div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="k2-c" width="760" height="230"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$u$ (m/s): <input id="k2-u" type="range" min="10" max="35" step="1" value="25" /><span id="k2-uv">25</span></label>
+          <label class="sim-control-group">$\theta$ (deg): <input id="k2-th" type="range" min="15" max="80" step="1" value="45" /><span id="k2-thv">45°</span></label>
+          <span class="sim-readout" id="k2-out">T = 3.61 s | H = 15.9 m | R = 63.8 m</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-5">3.5 Relative Motion (River-Boat &amp; Rain-Man)</h3>
+      <p><strong>The Idea:</strong> When you sit on a train moving at $60\text{ km/h}$ and throw a ball straight up, to you it goes straight up and down. To someone on the platform, it follows a parabola! Velocity depends on the observer's frame.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Relative Velocity &amp; River-Boat Formulas</div>
+        <p>$$\vec{v}_{AB} = \vec{v}_A - \vec{v}_B, \qquad \vec{a}_{AB} = \vec{a}_A - \vec{a}_B$$</p>
+        <p>Let river width be $d$, river speed $v_r$, boat speed in still water $v_b$, heading at angle $\theta$ upstream from the perpendicular:</p>
+        <ul>
+          <li><strong>Time to cross:</strong> $t = \frac{d}{v_b\cos\theta}$ &nbsp;|&nbsp; <strong>Minimum time:</strong> $t_{\min} = \frac{d}{v_b}$ (when $\theta = 0^\circ$, steer straight across!).</li>
+          <li><strong>Drift along river:</strong> $x = (v_r - v_b\sin\theta) \cdot t$.</li>
+          <li><strong>Shortest path (Zero drift):</strong> Possible only if $v_b > v_r$, by steering at $\sin\theta = \frac{v_r}{v_b}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: River-Boat -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 3: River-Boat Crossing (Drift vs Crossing Time)</span>
+          <div>
+            <button class="btn" type="button" onclick="ksim3.play()">▶ Cross</button>
+            <button class="btn" type="button" onclick="ksim3.reset()">↺ Reset</button>
+          </div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="k3-c" width="760" height="200"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Boat $v_b$: <input id="k3-vb" type="range" min="3" max="10" step="0.5" value="5" /><span id="k3-vbv">5.0</span></label>
+          <label class="sim-control-group">River $v_r$: <input id="k3-vr" type="range" min="0" max="8" step="0.5" value="3" /><span id="k3-vrv">3.0</span></label>
+          <label class="sim-control-group">Upstream $\theta$: <input id="k3-th" type="range" min="-45" max="60" step="1" value="0" /><span id="k3-thv">0°</span></label>
+          <span class="sim-readout" id="k3-out">t = 20.0 s | Drift = 60.0 m</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-6">3.6 Circular Motion Kinematics</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Angular &amp; Linear Variables</div>
+        <p>$v = \omega R$, $a_t = \frac{dv}{dt} = \alpha R$ (changes speed), $a_c = \frac{v^2}{R} = \omega^2 R$ (changes direction, always towards center).</p>
+        <p><strong>Net Acceleration:</strong> $a_{\text{net}} = \sqrt{a_t^2 + a_c^2}$. &nbsp; <strong>Radius of Curvature:</strong> $R_c = \frac{v^2}{a_\perp}$.</p>
+      </div>
+
+      <!-- SIM 4: Circular Motion -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: Non-Uniform Circular Motion ($a_c$ &amp; $a_t$ Vectors)</span>
+          <div>
+            <button class="btn" type="button" onclick="ksim4.play()">▶ Play</button>
+            <button class="btn" type="button" onclick="ksim4.pause()">⏸ Pause</button>
+          </div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="k4-c" width="760" height="210"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\omega$ (rad/s): <input id="k4-w" type="range" min="0.5" max="4" step="0.1" value="1.5" /><span id="k4-wv">1.5</span></label>
+          <label class="sim-control-group">$a_t$ (m/s²): <input id="k4-at" type="range" min="0" max="5" step="0.5" value="2" /><span id="k4-atv">2.0</span></label>
+          <span class="sim-readout" id="k4-out">Green: v | Red: ac | Yellow: at</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Relative Projectile -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 5: Two Projectiles Collision Test (Relative Motion is Straight Line!)</span>
+          <div>
+            <button class="btn" type="button" onclick="ksim5.play()">▶ Fire Both</button>
+            <button class="btn" type="button" onclick="ksim5.reset()">↺ Reset</button>
+          </div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="k5-c" width="760" height="200"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Angle 1: <input id="k5-a1" type="range" min="25" max="75" value="45" /><span id="k5-a1v">45°</span></label>
+          <span class="sim-readout" id="k5-out">Since a_rel = g - g = 0, relative path is a straight line!</span>
+        </div>
+      </div>
+
+      <!-- 4. SOLVED EXAMPLES -->
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Average Speed</div><p>A car travels first half distance at $40\text{ km/h}$ and second half at $60\text{ km/h}$. Find average speed.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$v_{\text{avg}} = \frac{2(40)(60)}{40+60} = 48\text{ km/h}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Calculus $v = f(x)$</div><p>A particle moves with $v = \sqrt{4x + 9}$. Find its acceleration.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$v^2 = 4x + 9$. Differentiate w.r.t $x$: $2v \frac{dv}{dx} = 4 \implies a = v\frac{dv}{dx} = 2\text{ m/s}^2$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Gravity Ratios</div><p>A ball is dropped from rest. Find ratio of distances fallen in 1st, 2nd, and 3rd seconds.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Galileo's Law of Odd Numbers: $s_n = \frac{g}{2}(2n-1) \implies s_1 : s_2 : s_3 = 1 : 3 : 5$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Main) — Projectile Complementary Angles</div><p>Two projectiles are thrown with same speed $u$ at angles $\theta$ and $90^\circ - \theta$. Find the ratio of their max heights $H_1/H_2$ and product $H_1 H_2$ in terms of Range $R$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$H_1 = \frac{u^2\sin^2\theta}{2g}$, $H_2 = \frac{u^2\cos^2\theta}{2g} \implies \frac{H_1}{H_2} = \tan^2\theta$. Also $H_1 H_2 = \frac{u^4\sin^2\theta\cos^2\theta}{4g^2} = \frac{R^2}{16} \implies R = 4\sqrt{H_1 H_2}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 5 (JEE Advanced) — River-Boat Minimum Speed</div><p>A river flows at $4\text{ m/s}$. A boat can row at $2\text{ m/s}$. Find the angle with river flow at which the boat should row to minimize its drift!</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Since $v_b < v_r$, zero drift is impossible. Drift $x = (v_r - v_b\sin\theta)\frac{d}{v_b\cos\theta}$. Set $dx/d\theta = 0 \implies \sin\theta = \frac{v_b}{v_r} = \frac{2}{4} = \frac{1}{2} \implies \theta = 30^\circ$ upstream from perpendicular (i.e., $120^\circ$ with river flow).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 6 (JEE Advanced) — Closest Approach</div><p>Ship A is $10\text{ km}$ West of Ship B. A moves North at $20\text{ km/h}$ and B moves West at $20\text{ km/h}$. Find minimum distance between them.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Fix B: $\vec{v}_{AB} = 20\hat{j} - (-20\hat{i}) = 20\hat{i} + 20\hat{j}$ ($45^\circ$ NE). Initial separation $d = 10\text{ km}$ along West-East line. Perpendicular distance $= d\sin 45^\circ = \frac{10}{\sqrt{2}} = 5\sqrt{2}\text{ km}$.</p></div></div>
+
+      <!-- 5. JEE SPECIAL -->
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 4 Examiner Traps</div>
+        <ol>
+          <li><strong>$v$-$t$ Area:</strong> Area with sign gives <em>displacement</em>; sum of $|$Area$|$ gives <em>distance</em>.</li>
+          <li><strong>Stopping Distance:</strong> $s_{\text{stop}} = u^2/(2a) \propto u^2$. Doubling speed quadruples stopping distance!</li>
+          <li><strong>Projectile at Topmost Point:</strong> Velocity is NOT zero ($v = u\cos\theta$), and acceleration is STILL $g$ downward!</li>
+          <li><strong>Rain-Man Umbrella:</strong> Always point umbrella opposite to $\vec{v}_{\text{rain, man}} = \vec{v}_r - \vec{v}_m$.</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $R = 4H\cot\theta$. When $R = H$, $\tan\theta = 4$ ($\theta \approx 76^\circ$).</li>
+        <li>2. Radius of curvature at highest point of projectile: $R_c = \frac{u^2\cos^2\theta}{g}$.</li>
+        <li>3. For $R_1 = R_2$ at same $u$: $\theta_1 + \theta_2 = 90^\circ$, $T_1 T_2 = \frac{2R}{g}$, $R = 4\sqrt{H_1 H_2}$.</li>
+        <li>4. Time to cross river is minimum when $\theta = 0^\circ$ ($t_{\min} = d/v_b$).</li>
+        <li>5. If $v_b < v_r$, minimum drift occurs at $\sin\theta = v_b/v_r$.</li>
+        <li>6. Two bodies dropped from rest at interval $\tau$: separation grows linearly with $t$ ($g\tau t + \frac{1}{2}g\tau^2$).</li>
+        <li>7. In 1D, if $a$ and $v$ have opposite signs, speed decreases.</li>
+        <li>8. Area under $a$-$t$ graph $= v_f - v_i$ (change in velocity).</li>
+        <li>9. Area under $v$-$x$ graph has no direct physical meaning, but slope $\times v = a$.</li>
+        <li>10. Projectile thrown from height $h$ horizontally: $T = \sqrt{2h/g}$, $R = u\sqrt{2h/g}$.</li>
+      </ul>
+
+      <!-- 6. PRACTICE QUESTIONS -->
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>A particle starts from rest with $a = 2\text{ m/s}^2$. Distance in 3rd second is: (a) 5 m (b) 6 m (c) 9 m (d) 4 m.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5 m</strong>.</div></li>
+        <li>If $x = 3t^2 - t^3$, particle comes to rest at $t =$ (a) 0, 2 s (b) 1 s (c) 3 s (d) 0, 3 s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong> $v = 6t - 3t^2 = 0 \implies t = 0, 2$.</div></li>
+        <li>Max height of projectile is $H$. At what height is its speed $\sqrt{3}/2$ of initial speed? (Given $\theta=60^\circ$? No, general: let $\theta=45^\circ$): Check $u=10, \theta=30^\circ$, speed at top is: (a) $5\sqrt{3}$ (b) 5 (c) 10 (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $5\sqrt{3}\text{ m/s}$</strong> ($u\cos 30^\circ$).</div></li>
+        <li>Range of projectile is $40\text{ m}$ at $15^\circ$. At $45^\circ$ with same speed, range is: (a) 80 m (b) 60 m (c) 40 m (d) 100 m.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 80 m</strong> ($\sin 30^\circ = 0.5 \implies R_{45} = 2 R_{15}$).</div></li>
+        <li>A ball is thrown up at $20\text{ m/s}$ ($g=10$). Distance in 3rd second is: (a) 5 m (b) -5 m (c) 10 m (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5 m</strong> ($t=2$ is top, falls $5\text{ m}$ in 3rd s).</div></li>
+        <li>A boat moves at $5\text{ m/s}$ across a $100\text{ m}$ river flowing at $3\text{ m/s}$. Minimum time to cross is: (a) 20 s (b) 25 s (c) 12.5 s (d) 33.3 s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 20 s</strong>.</div></li>
+        <li>In Q6, to cross with zero drift, time taken is: (a) 25 s (b) 20 s (c) 30 s (d) 15 s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 25 s</strong> ($v_\perp = \sqrt{5^2-3^2}=4 \implies 100/4 = 25\text{ s}$).</div></li>
+        <li>Rain falls vertically at $3\text{ m/s}$. A man runs at $4\text{ m/s}$. Rain hits him at speed: (a) 5 m/s (b) 7 m/s (c) 1 m/s (d) 3.5 m/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5 m/s</strong>.</div></li>
+        <li>For a projectile, $\vec{v} \cdot \vec{a} = 0$ occurs: (a) Never (b) At highest point (c) At launch (d) Twice.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (b) At highest point</strong>.</div></li>
+        <li>A particle moves in circle of radius $2\text{ m}$ with $v = 4t$. Net acceleration at $t = 1\text{ s}$ is: (a) $4\sqrt{5}\text{ m/s}^2$ (b) $8\text{ m/s}^2$ (c) $4\text{ m/s}^2$ (d) $12\text{ m/s}^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong> $a_t = 4$, $a_c = 16/2 = 8 \implies \sqrt{16+64} = 4\sqrt{5}$.</div></li>
+        <li>Equation of trajectory is $y = \sqrt{3}x - 5x^2$ ($g=10$). Angle of projection is: (a) $60^\circ$ (b) $30^\circ$ (c) $45^\circ$ (d) $75^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 60°</strong> ($\tan\theta = \sqrt{3}$).</div></li>
+        <li>In Q11, initial speed $u$ is: (a) 2 m/s (b) 4 m/s (c) 5 m/s (d) 1 m/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2 m/s</strong> ($\frac{10}{2 u^2 (1/4)} = 5 \implies u^2 = 4$).</div></li>
+        <li>(Multi-Correct) A particle has $v = 0$ at $t=0$ and $a = \alpha t$: (a) $v \propto t^2$ (b) $x \propto t^3$ (c) $a$-$t$ graph is straight line (d) $v$-$t$ is parabola.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) In ground-to-ground projectile: (a) Horizontal velocity is constant (b) Speed is minimum at top (c) $\vec{a}$ is constant (d) Momentum is conserved.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>. (Only horizontal momentum is conserved).</div></li>
+        <li>(Multi-Correct) Which statements are possible? (a) Speed constant, velocity changing (b) $v = 0$, $a \neq 0$ (c) Speed increasing, $a$ decreasing (d) Distance $< |$Displacement$|$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Relative velocity of two projectiles: (a) Is constant (b) Path is straight line (c) Relative acceleration is zero (d) Always zero.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) A body is thrown horizontally from tower of height $H$: (a) $T = \sqrt{2H/g}$ (b) $T$ is independent of $u$ (c) $v_y = \sqrt{2gH}$ at ground (d) $R = u\sqrt{2H/g}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) Car accelerates from rest at $2\text{ m/s}^2$ for $5\text{ s}$, then constant velocity for $10\text{ s}$, then decelerates at $2\text{ m/s}^2$ to stop. Total distance (m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 150</strong> ($25 + 100 + 25 = 150\text{ m}$).</div></li>
+        <li>(Integer) Max range of gun is $160\text{ m}$ ($g=10$). Initial speed in m/s:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 40</strong> ($u^2/10 = 160 \implies u = 40$).</div></li>
+        <li>(Integer) A ball is dropped from $80\text{ m}$ ($g=10$). Time to reach ground (s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong>.</div></li>
+        <li>(Integer) Two trains $100\text{ m}$ long each move in opposite directions at $15\text{ m/s}$ and $10\text{ m/s}$. Time to cross completely (s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong> ($200 / 25 = 8\text{ s}$).</div></li>
+        <li>(Integer) If $x = t^2 - 4t + 6$, distance travelled in first $3\text{ s}$ (m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> (Turns at $t=2$: $|x(2)-x(0)| + |x(3)-x(2)| = 4 + 1 = 5\text{ m}$).</div></li>
+        <li>(Integer) Range on $30^\circ$ incline when thrown up with $u = 20\text{ m/s}$ at $30^\circ$ to incline ($g=10$) is $\frac{k}{3}\text{ m}$. Find $k$? Use $R = \frac{u^2}{g\cos^2 30}[\sin 90 - \sin 30]$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 80</strong> ($R = \frac{400}{10(3/4)}(0.5) = \frac{80}{3}\text{ m}$).</div></li>
+        <li>(Integer) A particle has $v = 10 - 2t$. Find distance in first $6\text{ s}$ (m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 26</strong> (Turns at $t=5$: $25 + 1 = 26\text{ m}$).</div></li>
+        <li>(Integer) At what angle (deg) is Range equal to $4\sqrt{3}$ times Max Height?<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 30</strong> ($4\cot\theta = 4\sqrt{3} \implies \theta = 30^\circ$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$v = dx/dt$, $a = dv/dt = v\,dv/dx$.</li>
+          <li>Constant $a$: $v=u+at$, $s=ut+\frac{1}{2}at^2$, $v^2=u^2+2as$, $s_n = u + \frac{a}{2}(2n-1)$.</li>
+          <li>Projectile: $T = \frac{2u\sin\theta}{g}$, $H = \frac{u^2\sin^2\theta}{2g}$, $R = \frac{u^2\sin 2\theta}{g}$, $y = x\tan\theta(1 - x/R)$.</li>
+          <li>Incline: $T = \frac{2u\sin\alpha}{g\cos\beta}$, $R_{\max} = \frac{u^2}{g(1+\sin\beta)}$ (up).</li>
+          <li>River-Boat: $t_{\min} = d/v_b$ ($\theta=0$); Zero drift: $\sin\theta = v_r/v_b$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./04-laws-of-motion.html">Chapter 04: Laws of Motion</a> — Explains what causes acceleration $\vec{a} = \vec{F}_{\text{net}}/m$.</li>
+        <li><a href="./07-rotational-motion.html">Chapter 07: Rotational Motion</a> — Extends $\omega, \alpha$ to rigid bodies.</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./02-vectors-and-basic-maths.html"><span class="nav-label">← Previous</span><span class="nav-title">02. Vectors &amp; Basic Maths</span></a>
+        <a class="nav-card next" href="./04-laws-of-motion.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">04. Laws of Motion &amp; Friction</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Sim 1: 1D Motion
+      const u1 = document.getElementById('k1-u'), a1 = document.getElementById('k1-a');
+      window.ksim1 = createPhysicsSim('k1-c', (ctx, w, h, t) => {
+        const u = +u1.value, a = +a1.value;
+        document.getElementById('k1-uv').textContent = u; document.getElementById('k1-av').textContent = a.toFixed(1);
+        const x = u*t + 0.5*a*t*t, v = u + a*t;
+        document.getElementById('k1-out').textContent = `t = ${t.toFixed(1)} s | x = ${x.toFixed(1)} m | v = ${v.toFixed(1)} m/s`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(40, 110); ctx.lineTo(720, 110); ctx.stroke();
+        const px = Math.max(40, Math.min(720, 380 + x * 6));
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(px - 16, 76, 32, 32);
+        ctx.fillStyle = '#34d399'; ctx.font = '12px sans-serif'; ctx.fillText(`v = ${v.toFixed(1)}`, px - 22, 66);
+      });
+      [u1, a1].forEach(el => el.addEventListener('input', () => ksim1.reset()));
+      ksim1.renderOnce();
+
+      // Sim 2: Projectile
+      const u2 = document.getElementById('k2-u'), th2 = document.getElementById('k2-th');
+      window.ksim2 = createPhysicsSim('k2-c', (ctx, w, h, t) => {
+        const u = +u2.value, deg = +th2.value, rad = deg * Math.PI / 180, g = 9.8;
+        document.getElementById('k2-uv').textContent = u; document.getElementById('k2-thv').textContent = deg + '°';
+        const T = 2*u*Math.sin(rad)/g, H = (u*Math.sin(rad))**2/(2*g), R = u*u*Math.sin(2*rad)/g;
+        document.getElementById('k2-out').textContent = `T = ${T.toFixed(2)} s | H = ${H.toFixed(1)} m | R = ${R.toFixed(1)} m`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(30, 200); ctx.lineTo(730, 200); ctx.stroke();
+        const sc = 5;
+        ctx.strokeStyle = '#60a5fa'; ctx.setLineDash([4,4]); ctx.beginPath();
+        for (let s = 0; s <= T; s += T/40) {
+          const px = 40 + u*Math.cos(rad)*s*sc, py = 200 - (u*Math.sin(rad)*s - 0.5*g*s*s)*sc;
+          if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke(); ctx.setLineDash([]);
+        const tt = Math.min(t, T);
+        const bx = 40 + u*Math.cos(rad)*tt*sc, by = 200 - (u*Math.sin(rad)*tt - 0.5*g*tt*tt)*sc;
+        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI*2); ctx.fill();
+      });
+      [u2, th2].forEach(el => el.addEventListener('input', () => ksim2.reset()));
+      ksim2.renderOnce();
+
+      // Sim 3: River-Boat
+      const vb3 = document.getElementById('k3-vb'), vr3 = document.getElementById('k3-vr'), th3 = document.getElementById('k3-th');
+      window.ksim3 = createPhysicsSim('k3-c', (ctx, w, h, t) => {
+        const vb = +vb3.value, vr = +vr3.value, deg = +th3.value, rad = deg * Math.PI / 180, d = 100;
+        document.getElementById('k3-vbv').textContent = vb.toFixed(1);
+        document.getElementById('k3-vrv').textContent = vr.toFixed(1);
+        document.getElementById('k3-thv').textContent = deg + '°';
+        const vy = vb * Math.cos(rad), vx = vr - vb * Math.sin(rad), T = d / vy, drift = vx * T;
+        document.getElementById('k3-out').textContent = `t = ${T.toFixed(1)} s | Drift = ${drift.toFixed(1)} m`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = 'rgba(59,130,246,0.2)'; ctx.fillRect(0, 30, w, 140);
+        ctx.fillStyle = '#34d399'; ctx.fillRect(0, 0, w, 30); ctx.fillRect(0, 170, w, 30);
+        const frac = Math.min(1, t / T);
+        const bx = 300 + drift * frac * 2.5, by = 170 - frac * 140;
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI*2); ctx.fill();
+      });
+      [vb3, vr3, th3].forEach(el => el.addEventListener('input', () => ksim3.reset()));
+      ksim3.renderOnce();
+
+      // Sim 4: Circular Motion
+      const w4 = document.getElementById('k4-w'), at4 = document.getElementById('k4-at');
+      window.ksim4 = createPhysicsSim('k4-c', (ctx, w, h, t) => {
+        const om = +w4.value, at = +at4.value;
+        document.getElementById('k4-wv').textContent = om.toFixed(1); document.getElementById('k4-atv').textContent = at.toFixed(1);
+        ctx.clearRect(0, 0, w, h);
+        const cx = 380, cy = 105, R = 70, ang = om * t;
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke();
+        const px = cx + R*Math.cos(ang), py = cy + R*Math.sin(ang);
+        ctx.fillStyle = '#60a5fa'; ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI*2); ctx.fill();
+        // ac vector
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 35*Math.cos(ang), py - 35*Math.sin(ang)); ctx.stroke();
+        // at vector
+        ctx.strokeStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - at*8*Math.sin(ang), py + at*8*Math.cos(ang)); ctx.stroke();
+      });
+      [w4, at4].forEach(el => el.addEventListener('input', () => ksim4.renderOnce()));
+      ksim4.play();
+
+      // Sim 5: Relative Projectile
+      const a5 = document.getElementById('k5-a1');
+      window.ksim5 = createPhysicsSim('k5-c', (ctx, w, h, t) => {
+        const deg = +a5.value, rad = deg * Math.PI / 180;
+        document.getElementById('k5-a1v').textContent = deg + '°';
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(30, 180); ctx.lineTo(730, 180); ctx.stroke();
+        const tt = t % 2.5, g = 9.8;
+        const x1 = 100 + 20*Math.cos(rad)*tt*12, y1 = 180 - (20*Math.sin(rad)*tt - 0.5*g*tt*tt)*12;
+        const x2 = 550 - 15*tt*12, y2 = 180 - (18*tt - 0.5*g*tt*tt)*12;
+        ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.setLineDash([4,4]);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(x1, Math.min(180,y1), 7, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#f87171'; ctx.beginPath(); ctx.arc(x2, Math.min(180,y2), 7, 0, Math.PI*2); ctx.fill();
+      });
+      a5.addEventListener('input', () => ksim5.reset());
+      ksim5.renderOnce();
+    });
+  </script>
+</body>
+</html>

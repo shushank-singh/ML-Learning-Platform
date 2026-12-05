@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIT-JEE Physics Master Notes — Complete 30-Chapter Series</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-badge">IIT-JEE PHYSICS</span>
+        <span>Master Notes</span>
+      </a>
+      <span class="topbar-title">Complete Class 11 &amp; 12 Chapterwise Notes</span>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="/iit/notes">← Back to IIT Hub</a>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main class="index-container">
+    <section class="hero-banner">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
+        <div style="max-width:680px;">
+          <span class="pill" style="background:rgba(96,165,250,0.2);color:#93c5fd;">🎯 JEE Main &amp; Advanced 2026–2027</span>
+          <h1 style="margin-top:0.6rem;">IIT-JEE Physics Complete Chapterwise Notes</h1>
+          <p style="color:#cbd5e1;margin:0.5rem 0 0;">
+            30 comprehensive chapters written in crystal-clear teacher style: Concept Maps, Full Derivations, Labelled SVG Diagrams, Interactive Canvas Simulations, 4+ Solved Examples per Subtopic, PYQ Traps, 25+ Practice Questions, and One-Page Revision Sheets.
+          </p>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);padding:1rem 1.35rem;border-radius:14px;min-width:220px;">
+          <div style="font-size:0.75rem;text-transform:uppercase;color:#94a3b8;font-weight:700;">Your Progress</div>
+          <div id="overall-progress-text" style="font-size:1.5rem;font-weight:800;margin:0.2rem 0;">0 / 30 Chapters</div>
+          <div style="height:8px;background:rgba(255,255,255,0.15);border-radius:999px;overflow:hidden;">
+            <div id="overall-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#60a5fa,#34d399);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <input id="chapter-search" type="text" placeholder="🔍 Search any chapter, topic, or formula (e.g., Gauss Law, SHM, Optics)..."
+          style="flex:1;min-width:260px;padding:0.75rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(15,23,42,0.7);color:#fff;font-size:0.9rem;" />
+        <select id="class-filter" aria-label="Filter by Class"
+          style="padding:0.75rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(15,23,42,0.7);color:#fff;font-size:0.9rem;">
+          <option value="all">All Classes (30)</option>
+          <option value="11">Class 11 (15)</option>
+          <option value="12">Class 12 (15)</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="class-11-section">
+      <h2>📘 Class 11 Physics (Chapters 1 – 15)</h2>
+      <div class="chapter-grid" id="grid-11"></div>
+    </section>
+
+    <section id="class-12-section" style="margin-top:2.5rem;">
+      <h2>⚡ Class 12 Physics (Chapters 16 – 30)</h2>
+      <div class="chapter-grid" id="grid-12"></div>
+    </section>
+  </main>
+
+  <script src="./assets/script.js"></script>
+  <script>
+    const CHAPTERS = [
+      { id: '01', cls: 11, title: 'Units & Measurements, Dimensions, Errors', file: '01-units-and-measurements.html', tag: 'High Yield', desc: 'SI units, dimensional analysis, Vernier & Screw Gauge, error propagation.' },
+      { id: '02', cls: 11, title: 'Vectors & Basic Maths for Physics', file: '02-vectors-and-basic-maths.html', tag: 'Foundation', desc: 'Dot & cross product, resolution, differentiation, integration, graphs.' },
+      { id: '03', cls: 11, title: 'Kinematics (1D & 2D, Projectile, Relative Motion)', file: '03-kinematics.html', tag: 'Core', desc: 'Motion graphs, equations, projectile on incline, river-boat & rain-man.' },
+      { id: '04', cls: 11, title: 'Laws of Motion & Friction', file: '04-laws-of-motion.html', tag: 'Core', desc: 'FBDs, constraints, pseudo force, static & kinetic friction, banking.' },
+      { id: '05', cls: 11, title: 'Work, Energy & Power', file: '05-work-energy-power.html', tag: 'Core', desc: 'Work-energy theorem, conservative forces, potential energy curves, vertical circle.' },
+      { id: '06', cls: 11, title: 'Centre of Mass, Momentum & Collisions', file: '06-centre-of-mass-collisions.html', tag: 'High Yield', desc: 'COM of continuous bodies, impulse, elastic/inelastic collisions, variable mass.' },
+      { id: '07', cls: 11, title: 'Rotational Motion', file: '07-rotational-motion.html', tag: 'JEE Adv Boss', desc: 'Moment of inertia, torque, angular momentum, rolling without slipping, toppling.' },
+      { id: '08', cls: 11, title: 'Gravitation', file: '08-gravitation.html', tag: 'Scoring', desc: 'Kepler laws, gravitational field & potential, satellites, escape velocity.' },
+      { id: '09', cls: 11, title: 'Properties of Solids (Elasticity)', file: '09-properties-of-solids.html', tag: 'Quick Score', desc: 'Stress-strain curve, Young modulus, bulk & shear modulus, elastic energy.' },
+      { id: '10', cls: 11, title: 'Fluid Mechanics', file: '10-fluid-mechanics.html', tag: 'High Yield', desc: 'Pascal law, Archimedes, Bernoulli equation, Torricelli, viscosity, surface tension.' },
+      { id: '11', cls: 11, title: 'Thermal Properties & Calorimetry', file: '11-thermal-properties.html', tag: 'Scoring', desc: 'Thermal expansion, calorimetry, conduction, radiation, Newton cooling.' },
+      { id: '12', cls: 11, title: 'Kinetic Theory of Gases', file: '12-kinetic-theory-of-gases.html', tag: 'High Yield', desc: 'Ideal gas, RMS/avg/MP speeds, degrees of freedom, equipartition, mean free path.' },
+      { id: '13', cls: 11, title: 'Thermodynamics', file: '13-thermodynamics.html', tag: 'High Yield', desc: 'First & Second Law, PV processes, Carnot engine, entropy, polytropic.' },
+      { id: '14', cls: 11, title: 'Simple Harmonic Motion', file: '14-simple-harmonic-motion.html', tag: 'Core', desc: 'SHM equations, phasors, spring-block systems, pendulums, damped/forced.' },
+      { id: '15', cls: 11, title: 'Waves & Sound', file: '15-waves-and-sound.html', tag: 'High Yield', desc: 'String waves, standing waves, organ pipes, beats, Doppler effect.' },
+
+      { id: '16', cls: 12, title: 'Electrostatics', file: '16-electrostatics.html', tag: 'JEE Adv Boss', desc: 'Coulomb law, electric field, Gauss law, potential, dipoles, conductors.' },
+      { id: '17', cls: 12, title: 'Capacitors & Dielectrics', file: '17-capacitors-and-dielectrics.html', tag: 'High Yield', desc: 'Parallel plate, RC circuits, dielectrics, energy density, force on plates.' },
+      { id: '18', cls: 12, title: 'Current Electricity', file: '18-current-electricity.html', tag: 'High Yield', desc: 'Drift velocity, Kirchhoff laws, symmetry circuits, Wheatstone, instruments.' },
+      { id: '19', cls: 12, title: 'Moving Charges & Magnetism', file: '19-moving-charges-magnetism.html', tag: 'High Yield', desc: 'Biot-Savart, Ampere law, Lorentz force, cyclotron, torque on loop.' },
+      { id: '20', cls: 12, title: 'Magnetism & Matter', file: '20-magnetism-and-matter.html', tag: 'Quick Score', desc: 'Bar magnet, dia/para/ferromagnetism, hysteresis, Curie law.' },
+      { id: '21', cls: 12, title: 'Electromagnetic Induction', file: '21-electromagnetic-induction.html', tag: 'JEE Adv Boss', desc: 'Faraday & Lenz laws, motional EMF, self & mutual inductance, LR circuits.' },
+      { id: '22', cls: 12, title: 'Alternating Current', file: '22-alternating-current.html', tag: 'Scoring', desc: 'RMS/avg values, phasors, LCR series resonance, power factor, transformers.' },
+      { id: '23', cls: 12, title: 'Electromagnetic Waves', file: '23-electromagnetic-waves.html', tag: 'Quick Score', desc: 'Displacement current, Maxwell equations, EM spectrum, Poynting vector.' },
+      { id: '24', cls: 12, title: 'Ray Optics & Optical Instruments', file: '24-ray-optics.html', tag: 'High Yield', desc: 'Mirrors, refraction, TIR, prisms, lenses, microscope & telescope.' },
+      { id: '25', cls: 12, title: 'Wave Optics', file: '25-wave-optics.html', tag: 'High Yield', desc: 'Huygens principle, YDSE, thin films, single-slit diffraction, polarization.' },
+      { id: '26', cls: 12, title: 'Dual Nature of Matter & Radiation', file: '26-dual-nature.html', tag: 'Scoring', desc: 'Photoelectric effect, Einstein equation, de Broglie wavelength, radiation pressure.' },
+      { id: '27', cls: 12, title: 'Atoms & Nuclei', file: '27-atoms-and-nuclei.html', tag: 'High Yield', desc: 'Bohr model, X-rays, binding energy, radioactivity, fission & fusion.' },
+      { id: '28', cls: 12, title: 'Semiconductors & Electronic Devices', file: '28-semiconductors.html', tag: 'Main Guaranteed', desc: 'Bands, p-n junction, Zener diode, rectifiers, logic gates.' },
+      { id: '29', cls: 12, title: 'Communication Systems', file: '29-communication-systems.html', tag: 'Main Bonus', desc: 'Modulation (AM/FM), bandwidth, propagation, antenna height.' },
+      { id: '30', cls: 12, title: 'Experimental Physics & Error Analysis', file: '30-experimental-physics.html', tag: 'JEE Adv Practical', desc: 'Vernier, screw gauge, meter bridge, Searle, resonance tube, optical bench.' }
+    ];
+
+    function renderGrid() {
+      const q = document.getElementById('chapter-search').value.trim().toLowerCase();
+      const clsFilter = document.getElementById('class-filter').value;
+      const done = JSON.parse(localStorage.getItem('iit_physics_completed_chapters') || '[]');
+
+      document.getElementById('overall-progress-text').textContent = done.length + ' / 30 Chapters';
+      document.getElementById('overall-progress-bar').style.width = ((done.length / 30) * 100).toFixed(1) + '%';
+
+      const g11 = document.getElementById('grid-11');
+      const g12 = document.getElementById('grid-12');
+      g11.innerHTML = '';
+      g12.innerHTML = '';
+
+      document.getElementById('class-11-section').style.display = clsFilter === '12' ? 'none' : 'block';
+      document.getElementById('class-12-section').style.display = clsFilter === '11' ? 'none' : 'block';
+
+      CHAPTERS.forEach(ch => {
+        if (q && !ch.title.toLowerCase().includes(q) && !ch.desc.toLowerCase().includes(q)) return;
+        const isDone = done.includes(ch.id);
+        const card = document.createElement('a');
+        card.className = 'chapter-card';
+        card.href = './chapters/' + ch.file;
+        card.innerHTML = `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="chapter-num">Chapter ${ch.id}</span>
+              <span class="pill ${isDone ? 'pill-green' : ''}">${isDone ? '✅ Done' : ch.tag}</span>
+            </div>
+            <h3>${ch.title}</h3>
+            <p style="font-size:0.83rem;color:var(--text-muted);margin:0;">${ch.desc}</p>
+          </div>
+          <div style="font-size:0.8rem;font-weight:700;color:var(--primary);">Open Notes →</div>
+        `;
+        (ch.cls === 11 ? g11 : g12).appendChild(card);
+      });
+    }
+
+    document.getElementById('chapter-search').addEventListener('input', renderGrid);
+    document.getElementById('class-filter').addEventListener('change', renderGrid);
+    renderGrid();
+  </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 27: Atoms &amp; Nuclei | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="27">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 27: Atoms &amp; Nuclei</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 27 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 27</span>
+          <span class="pill pill-green">JEE Main: 2 Qs (8 Marks!)</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Easy–Moderate (Super High ROI)</span>
+        </div>
+        <h1>Atoms, X-Rays &amp; Nuclei</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Bohr's Atomic Model, Hydrogen Spectrum, X-Ray Cutoff &amp; Moseley's Law, Nuclear Binding Energy, Radioactivity ($N = N_0 e^{-\lambda t}$), and Fission/Fusion.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Atoms &amp; Nuclei is pure gold: 2 almost-guaranteed questions in JEE Main and 1–2 in JEE Advanced! Memorize the Bohr scalings ($r_n \propto n^2/Z$, $v_n \propto Z/n$, $E_n \propto Z^2/n^2$) and radioactivity decay laws.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="Atoms and Nuclei Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Atoms, X-Rays &amp; Nuclei</text>
+          <rect x="25" y="80" width="240" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Bohr Model</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$mvr = \frac{nh}{2\pi}$; $r_n = 0.529 \frac{n^2}{Z}\text{ \AA}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$E_n = -13.6 \frac{Z^2}{n^2}\text{ eV}$ ($K = -E, U = 2E$)</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">$\frac{1}{\lambda} = R Z^2(\frac{1}{n_1^2} - \frac{1}{n_2^2})$</text>
+
+          <rect x="290" y="80" width="240" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">X-Rays &amp; Nucleus</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">Cutoff: $\lambda_{\min} = \frac{hc}{eV} \approx \frac{12400}{V}\text{ \AA}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Moseley: $\sqrt{\nu} = a(Z - b)$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Radius: $R = R_0 A^{1/3}$ ($R_0 \approx 1.2\text{ fm}$)</text>
+
+          <rect x="555" y="80" width="240" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Radioactivity</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">$N = N_0 e^{-\lambda t} = N_0 (1/2)^{t/T_{1/2}}$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">$T_{1/2} = \frac{\ln 2}{\lambda} = \frac{0.693}{\lambda}$; $\tau = \frac{1}{\lambda}$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">$Q = (\Delta m) c^2$ ($1\text{ u} = 931.5\text{ MeV}$)</text>
+        </svg>
+        <div class="diagram-caption">Figure 27.1: Atoms, X-Rays &amp; Nuclei Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Bohr's Atomic Model &amp; Hydrogen Spectrum</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Bohr Formulas (Full Derivation)</div>
+        <p>Equating Coulomb force to centripetal force: $\frac{k Z e^2}{r^2} = \frac{mv^2}{r}$, and Bohr quantization: $mvr = \frac{nh}{2\pi}$.</p>
+        <ul>
+          <li><strong>Radius:</strong> $r_n = 0.529 \frac{n^2}{Z}\text{ \AA}$.</li>
+          <li><strong>Speed:</strong> $v_n = 2.18\times 10^6 \frac{Z}{n}\text{ m/s}$ ($v_1 \approx c/137$).</li>
+          <li><strong>Total Energy:</strong> $E_n = -13.6 \frac{Z^2}{n^2}\text{ eV}$ (with $K = +13.6\frac{Z^2}{n^2}$, $U = -27.2\frac{Z^2}{n^2}$).</li>
+          <li><strong>Number of spectral lines from $n$ to $1$:</strong> $\frac{n(n-1)}{2}$.</li>
+          <li><strong>Series:</strong> Lyman ($n_1=1$, UV), Balmer ($n_1=2$, Visible), Paschen ($n_1=3$, IR), Brackett ($n_1=4$), Pfund ($n_1=5$).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Bohr Transitions -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Hydrogen Atom Energy Levels &amp; Photon Emission</span></div>
+        <div class="sim-canvas-wrap"><canvas id="an1-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$n_{\text{upper}}$: <input id="an1-n2" type="range" min="2" max="5" value="3" /><span id="an1-n2v">3</span></label>
+          <label class="sim-control-group">$n_{\text{lower}}$: <input id="an1-n1" type="range" min="1" max="4" value="2" /><span id="an1-n1v">2</span></label>
+          <span class="sim-readout" id="an1-out">ΔE = 1.89 eV | λ = 656 nm (Balmer Hα Red!)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 X-Rays (Continuous &amp; Characteristic)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 X-Ray Formulas</div>
+        <ul>
+          <li><strong>Continuous X-rays (Bremsstrahlung):</strong> $\lambda_{\min} = \frac{hc}{eV} \approx \frac{12400}{V(\text{volts})}\text{ \AA}$ (depends ONLY on tube voltage $V$, NOT target!).</li>
+          <li><strong>Moseley's Law (Characteristic lines):</strong> $\sqrt{\nu} = a(Z - b)$. For $K_\alpha$: $b = 1$, $\frac{1}{\lambda} = R(Z-1)^2(1 - \frac{1}{4}) = \frac{3}{4}R(Z-1)^2$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: X-ray Spectrum -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: X-Ray Spectrum ($\lambda_{\min}$ Cutoff &amp; $K_\alpha, K_\beta$ Peaks)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="an2-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Tube Voltage $V$ (kV): <input id="an2-v" type="range" min="20" max="60" step="5" value="40" /><span id="an2-vv">40 kV</span></label>
+          <span class="sim-readout" id="an2-out">λ_min = 0.31 Å</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Nuclear Physics &amp; Radioactivity</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Nuclear &amp; Decay Equations</div>
+        <ul>
+          <li><strong>Nuclear Radius &amp; Density:</strong> $R = R_0 A^{1/3}$ ($R_0 \approx 1.2\text{ fm}$). Density $\rho = \frac{M}{V} \propto \frac{A}{(A^{1/3})^3} = \text{const}$ ($\approx 2.3\times 10^{17}\text{ kg/m}^3$, independent of $A$!).</li>
+          <li><strong>Mass Defect &amp; Binding Energy:</strong> $\Delta m = Z m_p + (A-Z)m_n - M_{\text{nuc}}$, $\text{BE} = \Delta m \cdot c^2$. $Q$-value $= \text{BE}_{\text{products}} - \text{BE}_{\text{reactants}} = \text{KE}_{\text{products}} - \text{KE}_{\text{reactants}}$.</li>
+          <li><strong>Radioactive Decay:</strong> $N = N_0 e^{-\lambda t} = N_0 \left(\frac{1}{2}\right)^{t/T_{1/2}}$, Activity $A = \left|\frac{dN}{dt}\right| = \lambda N$ (SI unit: Becquerel $= 1\text{ decay/s}$; $1\text{ Ci} = 3.7\times 10^{10}\text{ Bq}$).</li>
+          <li><strong>Parallel Decay ($\lambda_1, \lambda_2$):</strong> $\lambda_{\text{eff}} = \lambda_1 + \lambda_2 \implies \frac{1}{T_{\text{eff}}} = \frac{1}{T_1} + \frac{1}{T_2}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Radioactive Decay -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Radioactive Decay Curve ($N = N_0 e^{-\lambda t}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="an3-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Half-Life $T_{1/2}$ (s): <input id="an3-t" type="range" min="1" max="5" step="0.5" value="2" /><span id="an3-tv">2.0 s</span></label>
+          <span class="sim-readout" id="an3-out">Mean Life τ = T_1/2 / 0.693 = 2.89 s</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Nuclear Radius -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Nuclear Radius ($R = R_0 A^{1/3}$) &amp; Constant Density</span></div>
+        <div class="sim-canvas-wrap"><canvas id="an4-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Mass Number $A$: <input id="an4-a" type="range" min="1" max="216" step="1" value="64" /><span id="an4-av">64</span></label>
+          <span class="sim-readout" id="an4-out">R = 4.00 R0 (Density is constant for ALL nuclei!)</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Binding Energy Curve -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Binding Energy per Nucleon (Fusion vs Fission)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="an5-c" width="760" height="150"></canvas></div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Half-Lives</div><p>A radioactive sample reduces to $1/16$th of its initial activity in $20\text{ days}$. Find its half-life.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$(1/2)^n = 1/16 \implies n = 4$ half-lives. $T_{1/2} = 20 / 4 = 5\text{ days}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Recoil of Atom</div><p>A stationary H-atom emits a photon of energy $10.2\text{ eV}$ ($n=2 \to 1$). Estimate recoil KE of H-atom.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Momentum $p = E/c$. Recoil KE $= \frac{p^2}{2M} = \frac{E^2}{2Mc^2} = \frac{(10.2)^2}{2 \times 938\times 10^6} \approx 5.5\times 10^{-8}\text{ eV}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Nuclear Density Ratio</div><p>Find ratio of nuclear densities of ${}^{16}\text{O}$ and ${}^{238}\text{U}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$1:1$! Nuclear density is independent of mass number $A$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Q-Value of Reaction</div><p>In $A \to B + C$, binding energies per nucleon are $7.0\text{ MeV}$ for $A$ ($A=200$) and $8.0\text{ MeV}$ for $B, C$ ($100$ each). Find energy released.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$Q = \text{BE}_{\text{final}} - \text{BE}_{\text{initial}} = 200(8.0) - 200(7.0) = 200\text{ MeV}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. Bohr: $r_n \propto n^2/Z$, $v_n \propto Z/n$, $E_n \propto Z^2/n^2$, $T_n \propto n^3/Z^2$.</li>
+        <li>2. $K = -E$, $U = 2E$ (so $K : |U| : |E| = 1 : 2 : 1$).</li>
+        <li>3. Spectral lines from $n \to 1$: $\frac{n(n-1)}{2}$.</li>
+        <li>4. X-ray cutoff: $\lambda_{\min} = 12400/V\text{ \AA}$.</li>
+        <li>5. Moseley: $\sqrt{\nu} = a(Z - b)$.</li>
+        <li>6. Nuclear radius $R = R_0 A^{1/3}$; Density is constant!</li>
+        <li>7. $1\text{ amu} \approx 931.5\text{ MeV}$.</li>
+        <li>8. $T_{1/2} = \frac{0.693}{\lambda} = 0.693 \tau$.</li>
+        <li>9. Parallel decay: $\lambda_{\text{eff}} = \lambda_1 + \lambda_2$.</li>
+        <li>10. $\alpha$-decay: $A \to A-4, Z \to Z-2$; $\beta^-$-decay: $A$ same, $Z \to Z+1$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Ratio of radii of 1st and 3rd Bohr orbits of Hydrogen is: (a) 1:9 (b) 1:3 (c) 9:1 (d) 1:27.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1:9</strong>.</div></li>
+        <li>Ionization energy of $\text{He}^+$ ($Z=2$) from ground state is: (a) $54.4\text{ eV}$ (b) $13.6\text{ eV}$ (c) $27.2\text{ eV}$ (d) $122.4\text{ eV}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 54.4 eV</strong> ($13.6 \times 4$).</div></li>
+        <li>Balmer series of Hydrogen lies in which region? (a) Visible (b) UV (c) Infrared (d) X-ray.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Visible</strong>.</div></li>
+        <li>If $A = 27$ has nuclear radius $3.6\text{ fm}$, radius for $A = 125$ is: (a) $6.0\text{ fm}$ (b) $4.8\text{ fm}$ (c) $7.2\text{ fm}$ (d) $5.0\text{ fm}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 6.0 fm</strong> ($3.6 \times 5/3$).</div></li>
+        <li>Fraction of nuclei remaining undecayed after 3 half-lives is: (a) $1/8$ (b) $7/8$ (c) $1/4$ (d) $1/16$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1/8</strong>.</div></li>
+        <li>Minimum wavelength of X-rays at $24.8\text{ kV}$ is: (a) $0.5\text{ \AA}$ (b) $1.0\text{ \AA}$ (c) $0.25\text{ \AA}$ (d) $2.0\text{ \AA}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0.5 Å</strong> ($12400/24800$).</div></li>
+        <li>Which has highest binding energy per nucleon? (a) ${}^{56}\text{Fe}$ (b) ${}^{238}\text{U}$ (c) ${}^4\text{He}$ (d) ${}^2\text{H}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $^{56}\text{Fe}$</strong> ($\approx 8.8\text{ MeV}$).</div></li>
+        <li>SI unit of radioactivity is: (a) Becquerel (b) Curie (c) Rutherford (d) Sievert.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Becquerel</strong>.</div></li>
+        <li>In $\beta^-$ decay, a neutron converts into: (a) Proton + electron + antineutrino (b) Proton + positron + neutrino (c) Alpha particle (d) Gamma photon.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Total energy of electron in 2nd orbit of H-atom is: (a) $-3.4\text{ eV}$ (b) $-13.6\text{ eV}$ (c) $-1.51\text{ eV}$ (d) $+3.4\text{ eV}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) -3.4 eV</strong>.</div></li>
+        <li>A nucleus decays via two parallel modes with $T_1 = 6\text{ h}$ and $T_2 = 3\text{ h}$. Effective half-life is: (a) 2 h (b) 4.5 h (c) 9 h (d) 1 h.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2 h</strong>.</div></li>
+        <li>Mean life $\tau$ and half-life $T_{1/2}$ satisfy: (a) $\tau > T_{1/2}$ (b) $\tau < T_{1/2}$ (c) $\tau = T_{1/2}$ (d) $\tau = 2T_{1/2}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\tau > T_{1/2}$</strong> ($\tau = 1.44 T_{1/2}$).</div></li>
+        <li>(Multi-Correct) In Bohr's model of Hydrogen: (a) Angular momentum is $nh/2\pi$ (b) $K = -E$ (c) $U = 2E$ (d) $T \propto n^3$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Nuclear force is: (a) Short-ranged ($\sim\text{fm}$) (b) Charge-independent (c) Strongest fundamental force (d) Non-central (spin-dependent).<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) In Rutherford $\alpha$-scattering: (a) Most $\alpha$ pass undeflected (b) Distance of closest approach $\propto 1/K$ (c) Impact parameter $b=0$ gives $180^\circ$ scattering (d) Trajectory is hyperbola.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Radioactive decay constant $\lambda$: (a) Is independent of $T$ and $P$ (b) Has unit $\text{s}^{-1}$ (c) Equals $1/\tau$ (d) Decreases with time.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Characteristic X-rays: (a) Depend on target material $Z$ (b) Obey Moseley's law (c) Are sharp line spectra (d) Wavelength depends on accelerating voltage $V$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) Electron jumps from $n=4$ to $n=1$ in H-atom. Max number of distinct spectral lines possible:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong> ($4\times 3/2 = 6$).</div></li>
+        <li>(Integer) Half-life is $10\text{ min}$. Time (min) for $75\%$ of sample to decay:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 20</strong> ($25\%$ left $= 2$ half-lives $= 20\text{ min}$).</div></li>
+        <li>(Integer) Number of $\alpha$-particles emitted when ${}^{238}_{92}\text{U}$ decays to ${}^{206}_{82}\text{Pb}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong> ($(238-206)/4 = 8$).</div></li>
+        <li>(Integer) Number of $\beta^-$-particles emitted in Q20:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong> ($92 - 16 + \beta = 82 \implies \beta = 6$).</div></li>
+        <li>(Integer) Ratio of speed of electron in $n=1$ of $\text{Li}^{2+}$ ($Z=3$) to $n=1$ of H-atom:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong>.</div></li>
+        <li>(Integer) Activity drops from $800\text{ Bq}$ to $100\text{ Bq}$ in $15\text{ hours}$. Half-life (hours):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($15/3 = 5\text{ h}$).</div></li>
+        <li>(Integer) Mass defect in a reaction is $0.02\text{ amu}$. Energy released in MeV ($1\text{ amu} = 930\text{ MeV}$? Give $10\times$MeV):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 186</strong> ($0.02 \times 930 = 18.6\text{ MeV}$).</div></li>
+        <li>(Integer) Kinetic energy (eV) of electron in 2nd orbit of H-atom? Wait: $3.4\text{ eV}$. For $n=1$ of H-atom, $10\times |E_1|$ is:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 136</strong>.</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$r_n = 0.529 \frac{n^2}{Z}\text{ \AA}$, $E_n = -13.6 \frac{Z^2}{n^2}\text{ eV}$, $\lambda_{\min} = \frac{12400}{V}\text{ \AA}$.</li>
+          <li>$R = R_0 A^{1/3}$; $N = N_0 e^{-\lambda t}$; $T_{1/2} = 0.693/\lambda$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./28-semiconductors.html">Chapter 28: Semiconductors</a> — Extends discrete atomic energy levels into solid-state Energy Bands!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./26-dual-nature.html"><span class="nav-label">← Previous</span><span class="nav-title">26. Dual Nature</span></a>
+        <a class="nav-card next" href="./28-semiconductors.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">28. Semiconductors</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uAn1() {
+        const n2 = +document.getElementById('an1-n2').value, n1 = Math.min(n2-1, +document.getElementById('an1-n1').value);
+        document.getElementById('an1-n2v').textContent = n2; document.getElementById('an1-n1v').textContent = n1;
+        const dE = 13.6 * (1/(n1*n1) - 1/(n2*n2)), lam = 1240 / dE;
+        document.getElementById('an1-out').textContent = `ΔE = ${dE.toFixed(2)} eV | λ = ${lam.toFixed(0)} nm`;
+        const c = document.getElementById('an1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (let n=1; n<=5; n++) {
+          const y = 155 - (1 - 1/(n*n))*130;
+          ctx.strokeStyle = (n===n1||n===n2) ? '#facc15' : '#475569';
+          ctx.beginPath(); ctx.moveTo(140, y); ctx.lineTo(620, y); ctx.stroke();
+          ctx.fillStyle = '#cbd5e1'; ctx.fillText(`n=${n}`, 95, y+4);
+        }
+        const y2 = 155 - (1 - 1/(n2*n2))*130, y1 = 155 - (1 - 1/(n1*n1))*130;
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(380, y2); ctx.lineTo(380, y1); ctx.stroke();
+      }
+      ['an1-n2','an1-n1'].forEach(id=>document.getElementById(id).addEventListener('input', uAn1)); uAn1();
+
+      function uAn2() {
+        const V = +document.getElementById('an2-v').value; document.getElementById('an2-vv').textContent = V + ' kV';
+        const lmin = 12.4 / V;
+        document.getElementById('an2-out').textContent = `λ_min = ${lmin.toFixed(2)} Å`;
+        const c = document.getElementById('an2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const x0 = 60 + lmin*250;
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        ctx.moveTo(x0, 130); ctx.quadraticCurveTo(x0+100, 30, 680, 125); ctx.stroke();
+      }
+      document.getElementById('an2-v').addEventListener('input', uAn2); uAn2();
+
+      function uAn3() {
+        const T = +document.getElementById('an3-t').value; document.getElementById('an3-tv').textContent = T.toFixed(1) + ' s';
+        document.getElementById('an3-out').textContent = `Mean Life τ = ${(T/0.693).toFixed(2)} s`;
+        const c = document.getElementById('an3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t=0; t<=10; t+=0.2) {
+          const x=60+t*64, y=140 - Math.pow(0.5, t/T)*110;
+          if(t===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('an3-t').addEventListener('input', uAn3); uAn3();
+
+      function uAn4() {
+        const A = +document.getElementById('an4-a').value; document.getElementById('an4-av').textContent = A;
+        const r = Math.cbrt(A);
+        document.getElementById('an4-out').textContent = `R = ${r.toFixed(2)} R0`;
+        const c = document.getElementById('an4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#a78bfa'; ctx.beginPath(); ctx.arc(380, 70, r*9, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('an4-a').addEventListener('input', uAn4); uAn4();
+
+      (function uAn5() {
+        const c = document.getElementById('an5-c'), ctx = c.getContext('2d');
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5; ctx.beginPath();
+        ctx.moveTo(60, 130); ctx.quadraticCurveTo(160, 20, 260, 25); ctx.lineTo(680, 50); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('Fe-56 Peak (8.8 MeV)', 210, 18);
+      })();
+    });
+  </script>
+</body>
+</html>

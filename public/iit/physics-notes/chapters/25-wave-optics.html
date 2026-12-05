@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 25: Wave Optics | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="25">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 25: Wave Optics</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 25 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 25</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate (High ROI)</span>
+        </div>
+        <h1>Wave Optics (Interference, Diffraction &amp; Polarization)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Huygens' Principle, Young's Double Slit Experiment (YDSE), Slab Shift, Thin Films, Single-Slit Diffraction, Resolving Power, Malus's Law, and Brewster's Angle.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Wave Optics proves that light is a transverse wave! JEE almost always tests <strong>YDSE with a glass slab</strong>, <strong>$I_{\max}/I_{\min}$</strong>, <strong>Single-slit diffraction central width</strong>, and <strong>Malus's Law</strong>.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Wave Optics Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Wave Optics</text>
+          <rect x="25" y="80" width="240" height="120" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">YDSE &amp; Interference</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$I = I_1+I_2+2\sqrt{I_1I_2}\cos\phi$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$\beta = \frac{\lambda D}{d}$; $\Delta\phi = \frac{2\pi}{\lambda}\Delta x$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Slab shift: $\Delta y = \frac{D}{d}(n-1)t$</text>
+
+          <rect x="290" y="80" width="240" height="120" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Diffraction &amp; Resolution</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">Minima: $a\sin\theta = n\lambda$ ($n=1,2\dots$)</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Central width $= \frac{2\lambda D}{a}$ ($2\times$ secondary)</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Rayleigh limit: $\theta = \frac{1.22\lambda}{D}$</text>
+
+          <rect x="555" y="80" width="240" height="120" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Polarization</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Unpolarized $\to$ Polarizer: $I = I_0/2$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Malus Law: $I = I_m \cos^2\theta$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Brewster: $\tan i_B = n$ ($r + i_B = 90^\circ$)</text>
+        </svg>
+        <div class="diagram-caption">Figure 25.1: Wave Optics Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Interference &amp; Young's Double Slit Experiment (YDSE)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Interference &amp; YDSE Equations</div>
+        <ul>
+          <li><strong>Resultant Intensity:</strong> $I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\phi$. For $I_1 = I_2 = I_0$: $I = 4I_0 \cos^2(\phi/2)$.</li>
+          <li><strong>Visibility Ratio:</strong> $\frac{I_{\max}}{I_{\min}} = \left(\frac{\sqrt{I_1}+\sqrt{I_2}}{\sqrt{I_1}-\sqrt{I_2}}\right)^2 = \left(\frac{A_1+A_2}{A_1-A_2}\right)^2$.</li>
+          <li><strong>YDSE Path Difference:</strong> $\Delta x = d\sin\theta \approx \frac{y d}{D}$ (for $y \ll D$).</li>
+          <li><strong>Fringe Width:</strong> $\beta = \frac{\lambda D}{d}$, Angular width $\theta_f = \frac{\lambda}{d}$.</li>
+          <li><strong>Slab of thickness $t$, index $n$ in front of 1 slit:</strong> Optical path increases by $(n-1)t$, shifting the entire pattern toward that slit by $\Delta y = \frac{D}{d}(n-1)t = \frac{\beta}{\lambda}(n-1)t$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: YDSE Fringes -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: YDSE Interference Pattern ($\beta = \lambda D / d$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="wo1-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Wavelength $\lambda$ (nm): <input id="wo1-l" type="range" min="400" max="700" step="20" value="560" /><span id="wo1-lv">560 nm</span></label>
+          <label class="sim-control-group">Slit Sep $d$ (mm): <input id="wo1-d" type="range" min="0.5" max="2.0" step="0.1" value="1.0" /><span id="wo1-dv">1.0 mm</span></label>
+          <span class="sim-readout" id="wo1-out">Fringe Width β = 0.56 mm (D = 1 m)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Single-Slit Diffraction &amp; Resolving Power</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Diffraction &amp; Resolution</div>
+        <ul>
+          <li><strong>Minima condition:</strong> $a\sin\theta = n\lambda$ ($n = 1, 2, 3\dots$).</li>
+          <li><strong>Central Maximum:</strong> Lies between $\theta = -\lambda/a$ and $+\lambda/a$. Angular width $= \frac{2\lambda}{a}$; Linear width $= \frac{2\lambda D}{a}$.</li>
+          <li><strong>Rayleigh Criterion:</strong> $\theta_{\min} = \frac{1.22\lambda}{D}$. Resolving power $= \frac{1}{\theta_{\min}} = \frac{D}{1.22\lambda}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Single Slit Diffraction -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Single-Slit Diffraction Intensity ($I = I_0 (\frac{\sin\alpha}{\alpha})^2$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="wo2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Slit Width $a$: <input id="wo2-a" type="range" min="1" max="4" step="0.5" value="2" /><span id="wo2-av">2.0</span></label>
+          <span class="sim-readout" id="wo2-out">Narrower slit → Wider central maximum!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Polarization (Malus's Law &amp; Brewster's Law)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Polarization Equations</div>
+        <ul>
+          <li><strong>Unpolarized light through 1st Polarizer:</strong> $I_1 = \frac{I_0}{2}$ (ALWAYS halves intensity!).</li>
+          <li><strong>Malus's Law (2nd Polarizer at $\theta$):</strong> $I_2 = I_1 \cos^2\theta$.</li>
+          <li><strong>Brewster's Law:</strong> Reflected light is 100% plane-polarized (perpendicular to plane of incidence) when reflected &amp; refracted rays are at $90^\circ$: $\tan i_B = n$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Malus Law -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Malus's Law ($I = I_1 \cos^2\theta$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="wo3-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Analyzer Angle $\theta$: <input id="wo3-th" type="range" min="0" max="90" step="5" value="45" /><span id="wo3-thv">45°</span></label>
+          <span class="sim-readout" id="wo3-out">Transmitted I / I_0 = 0.5 × cos²(45°) = 25.0%</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: 3-Polarizer Paradox -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: 3-Polarizer Paradox (Crossed $0^\circ$ &amp; $90^\circ$ + Middle at $\theta$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="wo4-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Middle Polarizer $\theta$: <input id="wo4-th" type="range" min="0" max="90" step="5" value="45" /><span id="wo4-thv">45°</span></label>
+          <span class="sim-readout" id="wo4-out">I_out / I_0 = (1/8)sin²(2θ) = 12.5% (Max at 45°!)</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Slab Shift in YDSE -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: YDSE Fringe Shift with Glass Slab ($\Delta y = \frac{\beta}{\lambda}(n-1)t$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="wo5-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Optical Path $(n-1)t / \lambda$: <input id="wo5-s" type="range" min="0" max="3" step="0.5" value="1.5" /><span id="wo5-sv">1.5 λ</span></label>
+          <span class="sim-readout" id="wo5-out">Central Maxima shifts by 1.5 fringes!</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Intensity Ratio</div><p>Two coherent sources have intensity ratio $9:1$. Find $I_{\max} / I_{\min}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\left(\frac{\sqrt{9}+1}{\sqrt{9}-1}\right)^2 = \left(\frac{4}{2}\right)^2 = 4:1$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — YDSE in Water</div><p>YDSE fringe width in air is $0.4\text{ mm}$. Entire apparatus is dipped in water ($n = 4/3$). Find new fringe width.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\beta_{\text{water}} = \frac{\beta_{\text{air}}}{n} = \frac{0.4}{4/3} = 0.3\text{ mm}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Slab Shift</div><p>In YDSE ($\lambda = 600\text{ nm}$), a glass plate ($n=1.5, t=6\,\mu\text{m}$) is placed in front of upper slit. How many fringes shift?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$N = \frac{(n-1)t}{\lambda} = \frac{0.5 \times 6\times 10^{-6}}{6\times 10^{-7}} = 5$ fringes upward!</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — 3 Polarizers</div><p>Unpolarized light ($I_0$) passes through three polarizers at $0^\circ, 45^\circ, 90^\circ$. Find final transmitted intensity.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$I_1 = I_0/2$. $I_2 = I_1\cos^2 45^\circ = I_0/4$. $I_3 = I_2\cos^2 45^\circ = I_0/8$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. Coherent vs Incoherent: Coherent adds amplitudes ($I_{\text{net}} = 4I_0\cos^2(\phi/2)$); Incoherent adds intensities ($I_1 + I_2$).</li>
+        <li>2. YDSE $\beta = \frac{\lambda D}{d}$ (in medium, $\beta' = \beta / n$).</li>
+        <li>3. Slab shift: $\Delta y = \frac{D}{d}(n-1)t$ (fringe width $\beta$ does NOT change!).</li>
+        <li>4. Diffraction minima: $a\sin\theta = n\lambda$ (opposite of YDSE maxima!).</li>
+        <li>5. Central diffraction width $= \frac{2\lambda D}{a}$.</li>
+        <li>6. Malus: $I = I_1\cos^2\theta$; Unpolarized $\to I_0/2$.</li>
+        <li>7. Brewster: $\tan i_B = n$, $i_B + r = 90^\circ$.</li>
+        <li>8. Polarization proves light is a <strong>transverse</strong> wave.</li>
+        <li>9. Thin film (normal incidence): $2nt = (m + 1/2)\lambda$ for bright in reflection (due to $\pi$ phase shift at denser boundary!).</li>
+        <li>10. Missing orders in YDSE with finite slit width $a$: $\frac{d}{a} = \frac{m}{n}$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Phenomenon proving transverse nature of light is: (a) Polarization (b) Interference (c) Diffraction (d) Refraction.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Polarization</strong>.</div></li>
+        <li>In YDSE, if slit separation $d$ is halved and $D$ is doubled, fringe width $\beta$ becomes: (a) $4\beta$ (b) $\beta$ (c) $2\beta$ (d) $\beta/4$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4β</strong>.</div></li>
+        <li>Two waves of intensities $I$ and $4I$ interfere. $I_{\max}$ is: (a) $9I$ (b) $5I$ (c) $16I$ (d) $25I$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 9I</strong> ($(\sqrt{I}+2\sqrt{I})^2 = 9I$).</div></li>
+        <li>In Q3, $I_{\min}$ is: (a) $I$ (b) $0$ (c) $3I$ (d) $4I$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) I</strong>.</div></li>
+        <li>Unpolarized light of intensity $I_0$ passes through a polaroid. Emergent intensity is: (a) $I_0/2$ (b) $I_0$ (c) $I_0/4$ (d) $0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $I_0/2$</strong>.</div></li>
+        <li>Brewster angle for medium of refractive index $\sqrt{3}$ is: (a) $60^\circ$ (b) $30^\circ$ (c) $45^\circ$ (d) $90^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $60^\circ$</strong>.</div></li>
+        <li>In single-slit diffraction, 1st minimum occurs at angle $\theta \approx$ (a) $\lambda/a$ (b) $\lambda/(2a)$ (c) $2\lambda/a$ (d) $\lambda/d$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\lambda/a$</strong>.</div></li>
+        <li>Path difference for destructive interference is: (a) $(2n-1)\lambda/2$ (b) $n\lambda$ (c) $2n\lambda$ (d) $n\lambda/2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>In YDSE with white light, the central fringe is: (a) White (b) Red (c) Violet (d) Dark.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) White</strong> ($\Delta x = 0$ for all $\lambda$).</div></li>
+        <li>Resolving power of a telescope increases when: (a) Aperture $D$ increases (b) $\lambda$ increases (c) $f_o$ decreases (d) $D$ decreases.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Two slits in YDSE have width ratio $1:4$. Ratio of amplitudes is: (a) 1:2 (b) 1:4 (c) 1:16 (d) 2:1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1:2</strong> ($I \propto w \propto A^2$).</div></li>
+        <li>Phase difference corresponding to path difference $\lambda/4$ is: (a) $\pi/2$ (b) $\pi$ (c) $2\pi$ (d) $\pi/4$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\pi/2$</strong>.</div></li>
+        <li>(Multi-Correct) In YDSE: (a) All bright fringes have equal intensity (b) Fringe width is uniform (c) Energy is conserved (redistributed) (d) Blue light gives narrower fringes than red.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Inserting a thin glass plate in front of one slit in YDSE: (a) Shifts fringe pattern (b) Leaves fringe width $\beta$ unchanged (c) Shifts central max towards the plate's slit (d) Reduces fringe width.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) At Brewster's angle $i_B$: (a) Reflected and refracted rays are at $90^\circ$ (b) Reflected light is 100% polarized (c) Refracted light is partially polarized (d) $\tan i_B = n$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Single-slit diffraction vs YDSE: (a) Diffraction fringes have unequal widths (b) Central diffraction max is $2\times$ wider (c) Secondary diffraction maxima rapidly drop in intensity (d) Both obey superposition.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Two sources are coherent if they have: (a) Same frequency (b) Constant phase difference (c) Same wavelength (d) Same amplitude.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong> (Amplitudes need not be equal!).</div></li>
+        <li>(Integer) YDSE has $\lambda = 500\text{ nm}, D = 2\text{ m}, d = 1\text{ mm}$. Fringe width $\beta$ in mm:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> ($5\times 10^{-7} \times 2 / 10^{-3} = 1\text{ mm}$).</div></li>
+        <li>(Integer) Two slits have $I_1 = I_2 = I_0$. Phase difference is $60^\circ$. Resultant intensity $I / I_0$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong> ($4I_0 \cos^2 30^\circ = 3I_0$).</div></li>
+        <li>(Integer) Polarized light of intensity $100\text{ W/m}^2$ passes through an analyzer at $60^\circ$. Emergent intensity ($\text{W/m}^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 25</strong> ($100 \times (0.5)^2 = 25$).</div></li>
+        <li>(Integer) Single slit of width $a = 0.2\text{ mm}$, $\lambda = 500\text{ nm}$, $D = 2\text{ m}$. Width of central max (mm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($2\lambda D / a = 2(5\times 10^{-7})(2) / 2\times 10^{-4} = 10\text{ mm}$).</div></li>
+        <li>(Integer) $I_1 = 16, I_2 = 1$. Ratio $I_{\max} / I_{\min}$ is $k / 9$. Find $k$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 25</strong> ($(4+1)^2 / (4-1)^2 = 25/9$).</div></li>
+        <li>(Integer) Number of fringes shifted when $t = 4\,\mu\text{m}$ ($n=1.5$) is placed in YDSE ($\lambda = 500\text{ nm}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($0.5 \times 4000 / 500 = 4$).</div></li>
+        <li>(Integer) In YDSE, 5th bright fringe is at $10\text{ mm}$ from center. Fringe width $\beta$ (mm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong>.</div></li>
+        <li>(Integer) Unpolarized light ($64\text{ W/m}^2$) passes through 3 polarizers at $0^\circ, 45^\circ, 90^\circ$. Output intensity ($\text{W/m}^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong> ($64 / 8 = 8$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>YDSE: $\beta = \frac{\lambda D}{d}$, $I = 4I_0\cos^2(\phi/2)$, Slab shift $= \frac{D}{d}(n-1)t$.</li>
+          <li>Diffraction: $a\sin\theta = n\lambda$ (minima), Central width $= \frac{2\lambda D}{a}$.</li>
+          <li>Polarization: $I = I_1\cos^2\theta$ (Malus); $\tan i_B = n$ (Brewster).</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./26-dual-nature.html">Chapter 26: Dual Nature of Matter &amp; Radiation</a> — Shows when light behaves as particles (photons) instead of waves!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./24-ray-optics.html"><span class="nav-label">← Previous</span><span class="nav-title">24. Ray Optics</span></a>
+        <a class="nav-card next" href="./26-dual-nature.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">26. Dual Nature</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uWo1() {
+        const l = +document.getElementById('wo1-l').value, d = +document.getElementById('wo1-d').value;
+        document.getElementById('wo1-lv').textContent = l + ' nm'; document.getElementById('wo1-dv').textContent = d.toFixed(1) + ' mm';
+        const b = (l * 1e-6 / d) * 1000;
+        document.getElementById('wo1-out').textContent = `Fringe Width β = ${b.toFixed(2)} mm (D = 1 m)`;
+        const c = document.getElementById('wo1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (let x = 20; x < 740; x += 2) {
+          const I = Math.pow(Math.cos((x - 380) / (b * 40) * Math.PI), 2);
+          ctx.fillStyle = `rgba(96, 165, 250, ${I})`; ctx.fillRect(x, 25, 2, 110);
+        }
+      }
+      ['wo1-l','wo1-d'].forEach(id=>document.getElementById(id).addEventListener('input', uWo1)); uWo1();
+
+      function uWo2() {
+        const a = +document.getElementById('wo2-a').value; document.getElementById('wo2-av').textContent = a.toFixed(1);
+        const c = document.getElementById('wo2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x = -300; x <= 300; x += 4) {
+          const al = x * 0.025 * a, I = al === 0 ? 1 : Math.pow(Math.sin(al)/al, 2);
+          const px = 380 + x, py = 140 - I*110;
+          if(x===-300)ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('wo2-a').addEventListener('input', uWo2); uWo2();
+
+      function uWo3() {
+        const th = +document.getElementById('wo3-th').value; document.getElementById('wo3-thv').textContent = th + '°';
+        const pct = 0.5 * Math.pow(Math.cos(th*Math.PI/180), 2) * 100;
+        document.getElementById('wo3-out').textContent = `Transmitted I / I_0 = ${pct.toFixed(1)}%`;
+        const c = document.getElementById('wo3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(140, 55, pct * 9, 36);
+      }
+      document.getElementById('wo3-th').addEventListener('input', uWo3); uWo3();
+
+      function uWo4() {
+        const th = +document.getElementById('wo4-th').value; document.getElementById('wo4-thv').textContent = th + '°';
+        const pct = 0.125 * Math.pow(Math.sin(2*th*Math.PI/180), 2) * 100;
+        document.getElementById('wo4-out').textContent = `I_out / I_0 = ${pct.toFixed(1)}%`;
+        const c = document.getElementById('wo4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#a78bfa'; ctx.fillRect(180, 50, pct * 25, 36);
+      }
+      document.getElementById('wo4-th').addEventListener('input', uWo4); uWo4();
+
+      function uWo5() {
+        const s = +document.getElementById('wo5-s').value; document.getElementById('wo5-sv').textContent = s.toFixed(1) + ' λ';
+        document.getElementById('wo5-out').textContent = `Central Maxima shifts by ${s.toFixed(1)} fringes!`;
+        const c = document.getElementById('wo5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (let i = -4; i <= 4; i++) {
+          const x = 380 + (i - s) * 45;
+          ctx.fillStyle = i === 0 ? '#facc15' : '#60a5fa';
+          ctx.fillRect(x - 6, 35, 12, 70);
+        }
+      }
+      document.getElementById('wo5-s').addEventListener('input', uWo5); uWo5();
+    });
+  </script>
+</body>
+</html>

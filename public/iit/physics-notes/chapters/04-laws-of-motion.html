@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 04: Laws of Motion &amp; Friction | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="04">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 04: Laws of Motion &amp; Friction</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 04 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 04</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate–High</span>
+        </div>
+        <h1>Laws of Motion &amp; Friction</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Free Body Diagrams (FBDs), pulley constraints, pseudo forces, two-block friction systems, and banked circular turns.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>If Kinematics describes <em>how</em> objects move, Newton's Laws explain <em>why</em> they move. Every mechanics chapter ahead (Work-Energy, Rotation, SHM, Fluids) relies on your ability to draw a clean Free Body Diagram (FBD) and write $\vec{F}_{\text{net}} = m\vec{a}$.</p>
+      <table>
+        <thead><tr><th>Exam</th><th>Weightage</th><th>High-Yield Subtopics</th></tr></thead>
+        <tbody>
+          <tr><td><strong>JEE Main</strong></td><td>1–2 Qs</td><td>Atwood machine, incline with friction, circular banking, impulse-momentum</td></tr>
+          <tr><td><strong>JEE Advanced</strong></td><td>1–2 Qs</td><td>Wedge-block constraints, two-block friction slip condition, non-inertial pseudo force</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 270" width="820" height="270" role="img" aria-label="NLM Concept Map">
+          <rect x="305" y="15" width="210" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Laws of Motion &amp; Friction</text>
+          <line x1="340" y1="55" x2="135" y2="100" stroke="#3b82f6" stroke-width="2" />
+          <line x1="410" y1="55" x2="410" y2="100" stroke="#3b82f6" stroke-width="2" />
+          <line x1="480" y1="55" x2="685" y2="100" stroke="#3b82f6" stroke-width="2" />
+          <rect x="30" y="100" width="210" height="150" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="135" y="122" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Newton's Laws &amp; FBDs</text>
+          <text x="135" y="146" text-anchor="middle" fill="#065f46" font-size="11.5">1st Law: Inertia &amp; Frames</text>
+          <text x="135" y="168" text-anchor="middle" fill="#065f46" font-size="11.5">2nd Law: F = dp/dt = ma</text>
+          <text x="135" y="190" text-anchor="middle" fill="#065f46" font-size="11.5">3rd Law: Action–Reaction</text>
+          <text x="135" y="212" text-anchor="middle" fill="#065f46" font-size="11.5">Constraints (String &amp; Wedge)</text>
+          <text x="135" y="234" text-anchor="middle" fill="#065f46" font-size="11.5">Pseudo Force (-m a_frame)</text>
+
+          <rect x="305" y="100" width="210" height="150" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="122" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Friction</text>
+          <text x="410" y="146" text-anchor="middle" fill="#4c1d95" font-size="11.5">Static: f_s ≤ μ_s N (Self-adjusting)</text>
+          <text x="410" y="168" text-anchor="middle" fill="#4c1d95" font-size="11.5">Kinetic: f_k = μ_k N</text>
+          <text x="410" y="190" text-anchor="middle" fill="#4c1d95" font-size="11.5">Angle of Repose (tan θ = μ_s)</text>
+          <text x="410" y="212" text-anchor="middle" fill="#4c1d95" font-size="11.5">Two-Block Slip Condition</text>
+          <text x="410" y="234" text-anchor="middle" fill="#4c1d95" font-size="11.5">Minimum Pulling Force</text>
+
+          <rect x="580" y="100" width="210" height="150" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="685" y="122" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Circular Dynamics</text>
+          <text x="685" y="146" text-anchor="middle" fill="#78350f" font-size="11.5">Centripetal: F_c = mv²/R</text>
+          <text x="685" y="168" text-anchor="middle" fill="#78350f" font-size="11.5">Conical Pendulum</text>
+          <text x="685" y="190" text-anchor="middle" fill="#78350f" font-size="11.5">Level Road Turn (v ≤ √(μRg))</text>
+          <text x="685" y="212" text-anchor="middle" fill="#78350f" font-size="11.5">Banked Road (with/without μ)</text>
+          <text x="685" y="234" text-anchor="middle" fill="#78350f" font-size="11.5">Death Well &amp; Rotor</text>
+        </svg>
+        <div class="diagram-caption">Figure 4.1: Complete Newton's Laws, Friction &amp; Circular Dynamics Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Newton's Three Laws &amp; Free Body Diagrams (FBD)</h3>
+      <p><strong>The Idea:</strong> To solve any mechanics problem, isolate the object in your mind, draw ONLY the forces acting <em>on</em> it (never forces it exerts on others), and apply $\sum \vec{F} = m\vec{a}$.</p>
+      <div class="box box-def">
+        <div class="box-title">📘 Newton's Laws</div>
+        <ul>
+          <li><strong>1st Law:</strong> Defines inertial frames: if $\vec{F}_{\text{net}} = 0$, $\vec{v} =$ constant.</li>
+          <li><strong>2nd Law:</strong> $\vec{F}_{\text{net}} = \frac{d\vec{p}}{dt} = m\vec{a}$ (when $m$ is constant). SI unit: Newton ($\text{N} = \text{kg}\cdot\text{m/s}^2$), $[M^1L^1T^{-2}]$.</li>
+          <li><strong>3rd Law:</strong> Action and reaction are equal &amp; opposite, act simultaneously on <em>two different bodies</em>, and are of the same nature.</li>
+        </ul>
+      </div>
+
+      <div class="box box-formula">
+        <div class="box-title">🧪 Atwood Machine &amp; Connected Blocks (Derivation)</div>
+        <p>Two masses $m_1 > m_2$ hang over a smooth massless pulley. Let $m_1$ accelerate down with $a$ and $m_2$ accelerate up with $a$.</p>
+        <p>FBD of $m_1$: $m_1 g - T = m_1 a$ &nbsp;|&nbsp; FBD of $m_2$: $T - m_2 g = m_2 a$.</p>
+        <p>Add both equations: $(m_1 - m_2)g = (m_1 + m_2)a \implies a = \frac{m_1 - m_2}{m_1 + m_2} g$, and $T = \frac{2m_1 m_2}{m_1 + m_2} g$.</p>
+      </div>
+
+      <!-- SIM 1: Atwood Machine -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 1: Atwood Machine ($a$ &amp; Tension $T$)</span>
+          <div>
+            <button class="btn" type="button" onclick="nsim1.play()">▶ Release</button>
+            <button class="btn" type="button" onclick="nsim1.reset()">↺ Reset</button>
+          </div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="n1-c" width="760" height="210"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$m_1$ (kg): <input id="n1-m1" type="range" min="1" max="10" value="6" /><span id="n1-m1v">6</span></label>
+          <label class="sim-control-group">$m_2$ (kg): <input id="n1-m2" type="range" min="1" max="10" value="4" /><span id="n1-m2v">4</span></label>
+          <span class="sim-readout" id="n1-out">a = 1.96 m/s² | T = 47.0 N</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 String &amp; Wedge Constraint Relations</h3>
+      <p><strong>The Idea:</strong> An inextensible string cannot stretch! Therefore, the sum of virtual work done by tension on all blocks must be zero: $\sum \vec{T}\cdot\vec{a} = 0$ (and $\sum \vec{T}\cdot\vec{v} = 0$).</p>
+      <div class="box box-tip">
+        <div class="box-title">💡 Trick: The $\sum \vec{T}\cdot\vec{a} = 0$ Shortcut</div>
+        <p>For any complex pulley system, assume tensions $T, 2T, 4T\dots$ along the strings, and simply write $\sum T_i a_i \cos\theta_i = 0$! This solves any movable-pulley constraint in 10 seconds without writing $x_1 + 2x_2 = L$.</p>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Pseudo Force &amp; Non-Inertial Frames</h3>
+      <p><strong>The Idea:</strong> When an elevator accelerates upward at $a_0$, you feel heavier. Why? Because the elevator is a <em>non-inertial frame</em>. To use $\vec{F}=m\vec{a}$ inside an accelerating frame ($\vec{a}_{\text{frame}}$), add an imaginary <strong>Pseudo Force</strong> $\vec{F}_p = -m\vec{a}_{\text{frame}}$ opposite to the frame's acceleration!</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Apparent Weight in a Lift</div>
+        <ul>
+          <li>Lift accelerating UP ($a$): $N = m(g + a)$</li>
+          <li>Lift accelerating DOWN ($a$): $N = m(g - a)$</li>
+          <li>Free fall ($a = g$ down): $N = 0$ (weightlessness!)</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Elevator Apparent Weight -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Weighing Scale Inside an Accelerating Lift</span></div>
+        <div class="sim-canvas-wrap"><canvas id="n2-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Mass $m$ (kg): <input id="n2-m" type="range" min="30" max="90" value="60" /><span id="n2-mv">60</span></label>
+          <label class="sim-control-group">Lift $a$ (m/s², +up / -down): <input id="n2-a" type="range" min="-9.8" max="6" step="0.2" value="2" /><span id="n2-av">+2.0</span></label>
+          <span class="sim-readout" id="n2-out">Scale Reading N = 708 N (72.2 kgf)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Friction (Static, Kinetic &amp; Angle of Repose)</h3>
+      <p><strong>The Idea:</strong> Push a heavy cupboard gently—it doesn't move because <strong>static friction</strong> matches your push ($f_s = F$). Push harder until it just breaks free at $f_{s,\max} = \mu_s N$. Once sliding, friction drops slightly to a constant <strong>kinetic friction</strong> $f_k = \mu_k N$.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Friction Laws &amp; Angle of Repose</div>
+        <ul>
+          <li><strong>Static Friction:</strong> $0 \le f_s \le \mu_s N$ (self-adjusting!).</li>
+          <li><strong>Kinetic Friction:</strong> $f_k = \mu_k N$ (always opposes <em>relative</em> motion). Usually $\mu_k < \mu_s$.</li>
+          <li><strong>Angle of Repose ($\theta_r$):</strong> Maximum incline angle before a block slides: $mg\sin\theta_r = \mu_s mg\cos\theta_r \implies \tan\theta_r = \mu_s$.</li>
+          <li><strong>Minimum Force to Move a Block on Horizontal Floor:</strong> Pull at angle $\theta = \tan^{-1}(\mu_s)$ above horizontal: $F_{\min} = \frac{\mu_s mg}{\sqrt{1 + \mu_s^2}}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Incline Friction -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Block on Rough Incline (Angle of Repose)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="n3-c" width="760" height="200"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Incline $\theta$: <input id="n3-th" type="range" min="5" max="60" value="25" /><span id="n3-thv">25°</span></label>
+          <label class="sim-control-group">$\mu_s$: <input id="n3-mu" type="range" min="0.1" max="0.9" step="0.05" value="0.5" /><span id="n3-muv">0.50</span></label>
+          <span class="sim-readout" id="n3-out">Status: AT REST (tan 25° = 0.47 &lt; μ = 0.50)</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Two-Block Friction -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Two-Block System (Top Block on Bottom Block, Smooth Floor)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="n4-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Applied $F$ on bottom (N): <input id="n4-f" type="range" min="5" max="60" value="20" /><span id="n4-fv">20 N</span></label>
+          <span class="sim-readout" id="n4-out">m1=2kg, m2=4kg, μ=0.3 → F_max = 18 N → SLIPPING!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-5">3.5 Circular Dynamics &amp; Banking of Roads</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Safe Turning Speeds</div>
+        <ul>
+          <li><strong>Flat Rough Road:</strong> $v_{\max} = \sqrt{\mu_s R g}$</li>
+          <li><strong>Smooth Banked Road ($\theta$):</strong> $v_{\text{ideal}} = \sqrt{R g \tan\theta}$</li>
+          <li><strong>Rough Banked Road:</strong> $v_{\max} = \sqrt{Rg \frac{\mu_s + \tan\theta}{1 - \mu_s\tan\theta}}$, &nbsp; $v_{\min} = \sqrt{Rg \frac{\tan\theta - \mu_s}{1 + \mu_s\tan\theta}}$</li>
+          <li><strong>Conical Pendulum:</strong> $T = 2\pi\sqrt{\frac{L\cos\theta}{g}}$</li>
+        </ul>
+      </div>
+
+      <!-- SIM 5: Banked Turn -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Banked Road Safe Speed Range</span></div>
+        <div class="sim-canvas-wrap"><canvas id="n5-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Bank Angle $\theta$: <input id="n5-th" type="range" min="5" max="40" value="20" /><span id="n5-thv">20°</span></label>
+          <label class="sim-control-group">$\mu$: <input id="n5-mu" type="range" min="0" max="0.5" step="0.05" value="0.2" /><span id="n5-muv">0.20</span></label>
+          <span class="sim-readout" id="n5-out">R = 50 m → v_ideal = 13.4 m/s | v_max = 17.5 m/s</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Spring Balance Reading</div><p>A $5\text{ kg}$ and $5\text{ kg}$ mass hang on opposite sides of a massless spring balance over pulleys. What does it read?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Tension $T = 5g$. A spring balance ALWAYS reads the tension $T$ in the string, so it reads $5\text{ kg}$ (NOT $10\text{ kg}$ and NOT $0$!).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Wedge Angle for Stationary Block</div><p>A smooth wedge of angle $\theta$ is accelerated horizontally with $a$ so that a block on it stays stationary relative to the wedge. Find $a$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>In wedge frame, pseudo force $ma$ acts horizontally opposite to $a$. Balance along incline: $ma\cos\theta = mg\sin\theta \implies a = g\tan\theta$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Two-Block Slipping</div><p>A $2\text{ kg}$ block rests on a $4\text{ kg}$ block ($\mu = 0.5$ between them; floor is smooth). Find max force $F$ on $4\text{ kg}$ block so they move together ($g=10$).</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Max friction on top $2\text{ kg}$ block $= \mu m_1 g = 0.5(2)(10) = 10\text{ N}$. So $a_{\max} = 10/2 = 5\text{ m/s}^2$. Together: $F_{\max} = (m_1+m_2)a_{\max} = 6 \times 5 = 30\text{ N}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Hanging Chain on Table</div><p>A uniform chain of length $L$ rests on a rough table ($\mu$). What maximum fraction can hang over the edge without slipping?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Let length $x$ hang. Pulling weight $= \frac{x}{L}mg$. Max friction on $(L-x)$ on table $= \mu \frac{L-x}{L}mg$. Equating: $x = \mu(L - x) \implies \frac{x}{L} = \frac{\mu}{1 + \mu}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 4 Examiner Traps</div>
+        <ol>
+          <li><strong>Friction Direction:</strong> Friction does NOT oppose motion—it opposes <em>relative</em> motion (slipping)! When you walk forward, friction pushes you FORWARD.</li>
+          <li><strong>Using $f = \mu N$ blindly:</strong> Always check if $F_{\text{applied}} < \mu_s N$. If yes, $f = F_{\text{applied}}$, NOT $\mu_s N$!</li>
+          <li><strong>Spring vs String Cut:</strong> Tension in an inextensible string drops instantaneously when cut; force in a spring CANNOT change instantaneously!</li>
+          <li><strong>Centrifugal Force:</strong> Only use $mv^2/R$ outward if you are sitting in the rotating frame!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. Atwood: $a = \frac{m_1-m_2}{m_1+m_2}g$, $T = \frac{2m_1m_2}{m_1+m_2}g$.</li>
+        <li>2. $\sum \vec{T}\cdot\vec{a} = 0$ for any ideal string-pulley constraint.</li>
+        <li>3. Angle of repose $\theta_r = \tan^{-1}(\mu_s)$.</li>
+        <li>4. Min force to pull block on floor: $F_{\min} = \frac{\mu mg}{\sqrt{1+\mu^2}}$.</li>
+        <li>5. Max hanging chain fraction: $\frac{\mu}{1+\mu}$.</li>
+        <li>6. Lift wedge $a = g\tan\theta$ keeps block stationary on smooth incline.</li>
+        <li>7. Ideal banking speed: $v = \sqrt{Rg\tan\theta}$.</li>
+        <li>8. Conical pendulum: $T = 2\pi\sqrt{L\cos\theta / g}$.</li>
+        <li>9. Block on rough incline ($\theta > \theta_r$): $a = g(\sin\theta - \mu\cos\theta)$ down.</li>
+        <li>10. Impulse $\vec{J} = \int \vec{F}\,dt = \Delta \vec{p}$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>A $10\text{ kg}$ block rests on a horizontal floor ($\mu_s=0.4, \mu_k=0.3$). A horizontal force of $30\text{ N}$ is applied ($g=10$). Friction force is: (a) 40 N (b) 30 N (c) 35 N (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (b) 30 N</strong> ($f_{\max}=40\text{ N} > 30\text{ N}$).</div></li>
+        <li>In Q1, if applied force is $50\text{ N}$, acceleration is: (a) $2\text{ m/s}^2$ (b) $1\text{ m/s}^2$ (c) $3\text{ m/s}^2$ (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2 m/s²</strong> ($(50 - 30)/10 = 2$).</div></li>
+        <li>A man of $60\text{ kg}$ stands in a lift accelerating down at $2\text{ m/s}^2$ ($g=10$). Apparent weight is: (a) 480 N (b) 720 N (c) 600 N (d) 120 N.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 480 N</strong>.</div></li>
+        <li>A $1\text{ kg}$ ball hits a wall at $10\text{ m/s}$ normally and rebounds at $10\text{ m/s}$ in $0.1\text{ s}$. Average force is: (a) 200 N (b) 100 N (c) 0 (d) 50 N.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 200 N</strong> ($\Delta p / \Delta t = 20 / 0.1$).</div></li>
+        <li>Max speed on flat circular road of radius $40\text{ m}$ with $\mu = 0.4$ ($g=10$) is: (a) $4\sqrt{10}\text{ m/s}$ (b) $20\text{ m/s}$ (c) $16\text{ m/s}$ (d) $10\text{ m/s}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $4\sqrt{10}\text{ m/s}$</strong> ($\sqrt{0.4 \times 40 \times 10} = \sqrt{160}$).</div></li>
+        <li>Atwood machine with $3\text{ kg}$ and $5\text{ kg}$ ($g=10$). Acceleration is: (a) $2.5\text{ m/s}^2$ (b) $5\text{ m/s}^2$ (c) $2\text{ m/s}^2$ (d) $1\text{ m/s}^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2.5 m/s²</strong>.</div></li>
+        <li>In Q6, tension in string is: (a) 37.5 N (b) 40 N (c) 30 N (d) 50 N.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 37.5 N</strong> ($2(3)(5)(10)/8 = 37.5$).</div></li>
+        <li>A block slides down a $30^\circ$ smooth incline. Its acceleration ($g=10$) is: (a) $5\text{ m/s}^2$ (b) $5\sqrt{3}\text{ m/s}^2$ (c) $10\text{ m/s}^2$ (d) $2.5\text{ m/s}^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5 m/s²</strong>.</div></li>
+        <li>If a block on $45^\circ$ incline just starts sliding, $\mu_s$ is: (a) 1 (b) 0.5 (c) $\sqrt{3}$ (d) $1/\sqrt{2}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1</strong>.</div></li>
+        <li>A $2\text{ kg}$ block is pressed against a vertical wall ($\mu = 0.5$) by horizontal force $F$. Minimum $F$ to hold it ($g=10$) is: (a) 40 N (b) 20 N (c) 10 N (d) 50 N.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 40 N</strong> ($\mu F \ge mg \implies 0.5 F \ge 20$).</div></li>
+        <li>A conical pendulum of length $1\text{ m}$ makes $60^\circ$ with vertical. Time period ($g=10$) is: (a) $2\pi\sqrt{0.05}$ (b) $2\pi\sqrt{0.1}$ (c) $\pi$ (d) $2\pi$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong> ($2\pi\sqrt{1\cos 60^\circ / 10}$).</div></li>
+        <li>A spring balance reads $10\text{ kg}$ when stationary. When lift accelerates up at $g/2$, it reads: (a) 15 kg (b) 5 kg (c) 10 kg (d) 20 kg.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 15 kg</strong>.</div></li>
+        <li>(Multi-Correct) Action-Reaction pair: (a) Act on different bodies (b) Have same magnitude (c) Are opposite in direction (d) Cancel each other on one body.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Static friction: (a) Is self-adjusting (b) Can do positive work (c) Is independent of contact area (d) Always equals $\mu_s N$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) A block is at rest on an incline $\theta < \theta_r$: (a) $f = mg\sin\theta$ (b) $N = mg\cos\theta$ (c) Net contact force $= mg$ (d) $f = \mu_s N$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Two blocks $2\text{ kg}, 3\text{ kg}$ on smooth floor pushed by $10\text{ N}$ on $2\text{ kg}$: (a) $a = 2\text{ m/s}^2$ (b) Contact force $= 6\text{ N}$ (c) Net force on $2\text{ kg}$ is $4\text{ N}$ (d) Contact force $= 4\text{ N}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) In a frame moving with constant velocity: (a) Newton's laws hold (b) Pseudo force is zero (c) Acceleration of any particle is same as ground frame (d) It is inertial.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) Blocks $3\text{ kg}$ and $2\text{ kg}$ are connected by a string on a smooth floor, pulled by $20\text{ N}$ on $2\text{ kg}$. Find tension in string (N).<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 12</strong> ($a = 4 \implies T = 3\times 4 = 12\text{ N}$).</div></li>
+        <li>(Integer) A $2\text{ kg}$ block slides down a $37^\circ$ rough incline ($\mu=0.25$, $g=10$). Find acceleration in $\text{m/s}^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($10(0.6 - 0.25\times 0.8) = 4\text{ m/s}^2$).</div></li>
+        <li>(Integer) A $1000\text{ kg}$ car turns on a $90\text{ m}$ banked road ($\tan\theta = 0.4$, $\mu=0$, $g=10$). Find ideal speed in m/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 19</strong>? Wait: $\sqrt{90 \times 10 \times 0.4} = \sqrt{360} \approx 18.97 \to$ exact if $R=100$: for $R=90$, $6\sqrt{10} \approx 19\text{ m/s}$.</div></li>
+        <li>(Integer) A force $F = 6t$ acts on $3\text{ kg}$ initially at rest. Find speed at $t = 2\text{ s}$ (m/s).<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($\Delta p = \int_0^2 6t\,dt = 12 \implies v = 12/3 = 4$).</div></li>
+        <li>(Integer) A $5\text{ kg}$ block hangs from a spring ($k = 100\text{ N/m}$) in a lift going up at $2\text{ m/s}^2$ ($g=10$). Extension in cm:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 60</strong> ($kx = 5(10+2) = 60\text{ N} \implies x = 0.6\text{ m} = 60\text{ cm}$).</div></li>
+        <li>(Integer) Minimum force (N) to move $10\text{ kg}$ block on horizontal floor ($\mu_s = 3/4$, $g=10$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 60</strong> ($F_{\min} = \frac{0.75 \times 100}{\sqrt{1 + 9/16}} = \frac{75}{1.25} = 60\text{ N}$).</div></li>
+        <li>(Integer) A $1\text{ kg}$ block is on a $4\text{ kg}$ block ($\mu=0.4$, smooth floor). Max force on $1\text{ kg}$ so they move together ($g=10$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($f_{\max} = 4\text{ N} \implies a_{\max} = 4/4 = 1 \implies F_{\max} = 5\times 1 = 5\text{ N}$).</div></li>
+        <li>(Integer) A monkey of $40\text{ kg}$ climbs a rope (breaking strength $600\text{ N}$, $g=10$). Max upward acceleration ($\text{m/s}^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($40(10+a) = 600 \implies a = 5$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li><strong>Newton 2nd:</strong> $\vec{F}_{\text{net}} = m\vec{a}$. <strong>Pseudo Force:</strong> $\vec{F}_p = -m\vec{a}_{\text{frame}}$.</li>
+          <li><strong>Atwood:</strong> $a = \frac{m_1-m_2}{m_1+m_2}g$, $T = \frac{2m_1m_2}{m_1+m_2}g$. <strong>Constraints:</strong> $\sum \vec{T}\cdot\vec{a} = 0$.</li>
+          <li><strong>Friction:</strong> $f_s \le \mu_s N$ (self-adjusting), $f_k = \mu_k N$. Repose: $\tan\theta_r = \mu_s$. $F_{\min} = \frac{\mu mg}{\sqrt{1+\mu^2}}$.</li>
+          <li><strong>Circular:</strong> Flat $v_{\max} = \sqrt{\mu Rg}$; Banked ideal $v = \sqrt{Rg\tan\theta}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./05-work-energy-power.html">Chapter 05: Work, Energy &amp; Power</a> — Solves variable-force and vertical circular motion problems much faster than FBD!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./03-kinematics.html"><span class="nav-label">← Previous</span><span class="nav-title">03. Kinematics</span></a>
+        <a class="nav-card next" href="./05-work-energy-power.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">05. Work, Energy &amp; Power</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Sim 1: Atwood
+      const m1El = document.getElementById('n1-m1'), m2El = document.getElementById('n1-m2');
+      window.nsim1 = createPhysicsSim('n1-c', (ctx, w, h, t) => {
+        const m1 = +m1El.value, m2 = +m2El.value, g = 9.8;
+        document.getElementById('n1-m1v').textContent = m1; document.getElementById('n1-m2v').textContent = m2;
+        const a = (m1 - m2) * g / (m1 + m2), T = 2 * m1 * m2 * g / (m1 + m2);
+        document.getElementById('n1-out').textContent = `a = ${Math.abs(a).toFixed(2)} m/s² | T = ${T.toFixed(1)} N`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(380, 40, 22, 0, Math.PI*2); ctx.stroke();
+        const dy = Math.max(-45, Math.min(45, 0.5 * a * t * t * 18));
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(358, 40); ctx.lineTo(358, 115 + dy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(402, 40); ctx.lineTo(402, 115 - dy); ctx.stroke();
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(340, 115 + dy, 36, 32);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(384, 115 - dy, 36, 32);
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif';
+        ctx.fillText(m1 + 'kg', 345, 135 + dy); ctx.fillText(m2 + 'kg', 389, 135 - dy);
+      });
+      [m1El, m2El].forEach(e => e.addEventListener('input', () => nsim1.reset()));
+      nsim1.renderOnce();
+
+      // Sim 2: Lift
+      function updateN2() {
+        const m = +document.getElementById('n2-m').value, a = +document.getElementById('n2-a').value;
+        document.getElementById('n2-mv').textContent = m; document.getElementById('n2-av').textContent = (a >= 0 ? '+' : '') + a.toFixed(1);
+        const N = m * (9.8 + a);
+        document.getElementById('n2-out').textContent = `Scale Reading N = ${N.toFixed(1)} N (${(N/9.8).toFixed(1)} kgf)`;
+        const c = document.getElementById('n2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 3; ctx.strokeRect(320, 20, 120, 130);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(350, 132, 60, 14);
+        ctx.fillStyle = '#34d399'; ctx.fillRect(365, 82, 30, 50);
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText(`${m} kg`, 365, 74);
+        ctx.fillText(`N = ${N.toFixed(0)} N`, 455, 90);
+      }
+      ['n2-m','n2-a'].forEach(id => document.getElementById(id).addEventListener('input', updateN2));
+      updateN2();
+
+      // Sim 3: Incline
+      function updateN3() {
+        const th = +document.getElementById('n3-th').value, mu = +document.getElementById('n3-mu').value;
+        document.getElementById('n3-thv').textContent = th + '°'; document.getElementById('n3-muv').textContent = mu.toFixed(2);
+        const rad = th * Math.PI / 180, tanTh = Math.tan(rad);
+        const slides = tanTh > mu;
+        document.getElementById('n3-out').textContent = slides ? `SLIDING! (tan ${th}° = ${tanTh.toFixed(2)} > μ = ${mu.toFixed(2)})` : `AT REST (tan ${th}° = ${tanTh.toFixed(2)} ≤ μ = ${mu.toFixed(2)})`;
+        const c = document.getElementById('n3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.save(); ctx.translate(220, 175);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(260, 0); ctx.lineTo(260, -260*Math.tan(rad)*0.55); ctx.closePath();
+        ctx.fillStyle = '#334155'; ctx.fill();
+        ctx.rotate(-Math.atan(Math.tan(rad)*0.55));
+        ctx.fillStyle = slides ? '#ef4444' : '#34d399'; ctx.fillRect(110, -34, 44, 34);
+        ctx.restore();
+      }
+      ['n3-th','n3-mu'].forEach(id => document.getElementById(id).addEventListener('input', updateN3));
+      updateN3();
+
+      // Sim 4: Two-Block
+      function updateN4() {
+        const F = +document.getElementById('n4-f').value;
+        document.getElementById('n4-fv').textContent = F + ' N';
+        const fmax = 0.3 * 2 * 10, Fmax = (2 + 4) * (fmax / 2); // 18 N
+        const slip = F > Fmax;
+        document.getElementById('n4-out').textContent = `m1=2kg, m2=4kg, μ=0.3 → F_max = ${Fmax} N → ${slip ? 'SLIPPING!' : 'MOVING TOGETHER (a = ' + (F/6).toFixed(2) + ' m/s²)'}`;
+        const c = document.getElementById('n4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#475569'; ctx.fillRect(50, 140, 660, 6);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(280, 96, 160, 44);
+        ctx.fillStyle = slip ? '#f87171' : '#34d399'; ctx.fillRect(slip ? 250 : 310, 56, 90, 40);
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif';
+        ctx.fillText('2 kg', slip ? 280 : 340, 80); ctx.fillText('4 kg', 345, 122);
+      }
+      document.getElementById('n4-f').addEventListener('input', updateN4);
+      updateN4();
+
+      // Sim 5: Banked Road
+      function updateN5() {
+        const th = +document.getElementById('n5-th').value, mu = +document.getElementById('n5-mu').value;
+        document.getElementById('n5-thv').textContent = th + '°'; document.getElementById('n5-muv').textContent = mu.toFixed(2);
+        const R = 50, g = 9.8, t = Math.tan(th * Math.PI / 180);
+        const vid = Math.sqrt(R*g*t), vmax = Math.sqrt(R*g*(mu+t)/(1-mu*t));
+        document.getElementById('n5-out').textContent = `R = 50 m → v_ideal = ${vid.toFixed(1)} m/s | v_max = ${vmax.toFixed(1)} m/s`;
+        const c = document.getElementById('n5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(100, 50, vid * 18, 24);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(100, 95, vmax * 18, 24);
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif';
+        ctx.fillText('v_ideal', 35, 67); ctx.fillText('v_max', 35, 112);
+      }
+      ['n5-th','n5-mu'].forEach(id => document.getElementById(id).addEventListener('input', updateN5));
+      updateN5();
+    });
+  </script>
+</body>
+</html>

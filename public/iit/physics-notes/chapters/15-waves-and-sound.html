@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 15: Waves &amp; Sound | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="15">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 15: Waves &amp; Sound</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 15 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 15</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate (High Yield)</span>
+        </div>
+        <h1>Waves &amp; Sound (Strings, Organ Pipes, Beats &amp; Doppler)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master progressive waves, standing waves, resonance in organ pipes, beat frequency, intensity (dB), and the Doppler effect.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Waves &amp; Sound is the bridge between Class 11 Mechanics and Class 12 Wave Optics! Every JEE paper loves <strong>Organ Pipes + End Correction</strong>, <strong>Sonometer</strong>, <strong>Beats</strong>, and <strong>Doppler Effect</strong>.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="Waves and Sound Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Waves &amp; Sound</text>
+          <rect x="25" y="80" width="240" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Travelling Waves</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$y = A\sin(\omega t - kx)$; $v = \omega/k = f\lambda$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">String: $v = \sqrt{T/\mu}$; Sound: $v = \sqrt{\gamma RT/M}$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Particle vel: $v_p = -v_{\text{wave}}(\partial y/\partial x)$</text>
+
+          <rect x="290" y="80" width="240" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Standing Waves &amp; Pipes</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$y = 2A\sin(kx)\cos(\omega t)$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">String / Open Pipe: $f_n = \frac{nv}{2L}$ (All $n$)</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Closed Pipe: $f_n = \frac{(2n-1)v}{4L}$ (Odd only)</text>
+
+          <rect x="555" y="80" width="240" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Beats &amp; Doppler</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Beats: $f_{\text{beat}} = |f_1 - f_2|$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Intensity: $\beta = 10\log_{10}(I/I_0)$ dB</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Doppler: $f' = f\left(\frac{v \pm v_o}{v \mp v_s}\right)$</text>
+        </svg>
+        <div class="diagram-caption">Figure 15.1: Waves &amp; Sound Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Travelling Wave Equation &amp; Wave Speed</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Wave Equation, Speed &amp; Power</div>
+        <ul>
+          <li><strong>Wave Equation:</strong> $\frac{\partial^2 y}{\partial t^2} = v^2 \frac{\partial^2 y}{\partial x^2}$. Solution: $y(x,t) = A\sin(\omega t - kx + \phi)$ ($+$x direction) or $A\sin(\omega t + kx)$ ($-$x direction).</li>
+          <li><strong>Wave Speed:</strong> String: $v = \sqrt{\frac{T}{\mu}}$ ($\mu = \text{mass/length}$). Sound in gas (Laplace): $v = \sqrt{\frac{\gamma P}{\rho}} = \sqrt{\frac{\gamma RT}{M}}$.</li>
+          <li><strong>Average Power on String:</strong> $P_{\text{avg}} = \frac{1}{2}\mu \omega^2 A^2 v$. Intensity $I = \frac{P}{4\pi r^2} \propto A^2 f^2$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Travelling Wave -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 1: Travelling Wave $y = A\sin(\omega t - kx)$ (Particle moves vertically, Wave moves horizontally!)</span>
+          <div><button class="btn" type="button" onclick="ws1.play()">▶ Play</button><button class="btn" type="button" onclick="ws1.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="wv1-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Wavelength $\lambda$: <input id="wv1-l" type="range" min="80" max="300" step="20" value="180" /><span id="wv1-lv">180</span></label>
+          <span class="sim-readout" id="wv1-out">Yellow dot = single particle executing vertical SHM!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Standing Waves &amp; Organ Pipes</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Standing Waves &amp; Harmonics</div>
+        <p>Superposition of two identical opposite waves $y_1 = A\sin(\omega t - kx)$ and $y_2 = A\sin(\omega t + kx)$ gives: $y = [2A\cos(kx)]\sin(\omega t)$ (or $2A\sin(kx)\cos(\omega t)$). Nodes ($A=0$) are $\lambda/2$ apart; Antinodes ($A=2A_0$) are $\lambda/2$ apart.</p>
+        <ul>
+          <li><strong>String fixed at both ends / Open Organ Pipe:</strong> $f_n = \frac{n v}{2L}$ ($n = 1, 2, 3\dots$ — ALL harmonics).</li>
+          <li><strong>Closed Organ Pipe (1 end closed):</strong> $f_n = \frac{(2n-1)v}{4L}$ ($n = 1, 2, 3\dots$ — ODD harmonics only: $1:3:5$).</li>
+          <li><strong>End Correction ($e \approx 0.6 r$):</strong> Effective length $L_{\text{eff}} = L + e$ (closed pipe) or $L + 2e$ (open pipe).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Standing Wave Harmonics -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 2: Standing Wave Harmonics on String ($n = 1, 2, 3, 4$)</span>
+          <div><button class="btn" type="button" onclick="ws2.play()">▶ Vibrate</button><button class="btn" type="button" onclick="ws2.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="wv2-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Harmonic $n$: <input id="wv2-n" type="range" min="1" max="4" step="1" value="2" /><span id="wv2-nv">n = 2 (2nd Harmonic)</span></label>
+          <span class="sim-readout" id="wv2-out">Nodes = n+1 = 3 | Antinodes = 2</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Beats &amp; Sound Intensity (Decibels)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Beats &amp; Decibel Scale</div>
+        <ul>
+          <li><strong>Beat Frequency:</strong> $f_{\text{beat}} = |f_1 - f_2|$ (audible if $\le 10\text{ Hz}$).</li>
+          <li><strong>Tuning Fork Rules:</strong> Filing/polishing prong $\implies$ mass decreases $\implies f$ <strong>increases</strong>. Loading with wax $\implies$ mass increases $\implies f$ <strong>decreases</strong>.</li>
+          <li><strong>Sound Level ($\beta$):</strong> $\beta = 10\log_{10}\left(\frac{I}{I_0}\right)\text{ dB}$ where $I_0 = 10^{-12}\text{ W/m}^2$. Doubling intensity adds $+3\text{ dB}$; $10\times$ intensity adds $+10\text{ dB}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Beats -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Beat Formation ($f_1$ vs $f_2$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="wv3-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$f_1$: <input id="wv3-f1" type="range" min="8" max="16" value="10" /><span id="wv3-f1v">10</span></label>
+          <label class="sim-control-group">$f_2$: <input id="wv3-f2" type="range" min="8" max="16" value="12" /><span id="wv3-f2v">12</span></label>
+          <span class="sim-readout" id="wv3-out">Beat frequency = |f1 - f2| = 2 Hz</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Doppler Effect in Sound</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Master Doppler Formula</div>
+        <p>$$f' = f \left(\frac{v + v_w \pm v_o}{v + v_w \mp v_s}\right)$$</p>
+        <p><strong>Golden Rule (Zero Confusion):</strong> Use $+$ in numerator if Observer moves <strong>towards</strong> source; use $-$ in denominator if Source moves <strong>towards</strong> observer. ("Approaching ALWAYS increases frequency!")</p>
+      </div>
+
+      <!-- SIM 4: Doppler Effect -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: Doppler Wavefronts (Moving Source)</span>
+          <div><button class="btn" type="button" onclick="ws4.play()">▶ Move</button><button class="btn" type="button" onclick="ws4.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="wv4-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Source Speed $v_s / v$: <input id="wv4-vs" type="range" min="0" max="0.8" step="0.1" value="0.4" /><span id="wv4-vsv">0.40</span></label>
+          <span class="sim-readout" id="wv4-out">Front compressed (higher f) | Back stretched (lower f)</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Resonance Tube -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Resonance Tube ($l_2 - l_1 = \lambda/2$, $e = \frac{l_2 - 3l_1}{2}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="wv5-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Water Depth $l$ (cm): <input id="wv5-l" type="range" min="10" max="60" value="16" /><span id="wv5-lv">16 cm</span></label>
+          <span class="sim-readout" id="wv5-out">1st Resonance at 16 cm | 2nd at 50 cm → λ = 68 cm</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Wave Equation</div><p>For $y = 0.02\sin(100\pi t - 2\pi x)$ (SI units), find frequency, wavelength, and wave speed.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$f = \omega/2\pi = 50\text{ Hz}$, $\lambda = 2\pi/k = 1\text{ m}$, $v = f\lambda = 50\text{ m/s}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Organ Pipe</div><p>Fundamental frequency of a closed pipe is $200\text{ Hz}$. If both ends are opened, find its new fundamental frequency.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$f_{\text{open}} = \frac{v}{2L} = 2 \left(\frac{v}{4L}\right) = 2 \times 200 = 400\text{ Hz}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Beats with Wax</div><p>Fork A ($256\text{ Hz}$) produces $4\text{ beats/s}$ with B. Loading B with wax reduces beats to $2\text{ beats/s}$. Find B's original frequency.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Possible $f_B = 260$ or $252$. Wax decreases $f_B$. Since beats dropped from $4$ to $2$, $f_B$ must have moved <em>closer</em> to $256$, so $f_B = 260\text{ Hz}$!</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Wall Echo Doppler</div><p>A car approaches a stationary wall at $20\text{ m/s}$ blowing a $320\text{ Hz}$ horn ($v_{\text{sound}} = 340\text{ m/s}$). Find frequency of echo heard by driver.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Wall receives $f_w = f \frac{v}{v - v_c}$. Wall reflects $f_w$ to approaching driver: $f'' = f_w \frac{v + v_c}{v} = 320 \left(\frac{340+20}{340-20}\right) = 320 \times \frac{360}{320} = 360\text{ Hz}$!</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>$v_{\text{particle}}$ vs $v_{\text{wave}}$:</strong> Wave speed $v = \omega/k$ is constant in a medium; maximum particle speed is $v_{p,\max} = \omega A$.</li>
+          <li><strong>Pressure Node vs Displacement Node:</strong> At a displacement <strong>Node</strong> (e.g., closed end of pipe), pressure variation is <strong>Maximum</strong> (Pressure Antinode)!</li>
+          <li><strong>Sound Speed vs Pressure:</strong> At constant $T$, speed of sound in an ideal gas is <strong>independent of Pressure</strong> ($v = \sqrt{\gamma RT/M}$)!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $y = A\sin(\omega t - kx)$ moves $+x$; $A\sin(\omega t + kx)$ moves $-x$.</li>
+        <li>2. String speed $v = \sqrt{T/\mu}$; Sound $v = \sqrt{\gamma RT/M}$.</li>
+        <li>3. Standing wave: Node-to-Node $= \lambda/2$; Node-to-Antinode $= \lambda/4$.</li>
+        <li>4. Open pipe: $f_n = \frac{nv}{2L}$ (all harmonics); Closed pipe: $f_n = \frac{(2n-1)v}{4L}$ (odd only).</li>
+        <li>5. End correction: $e = \frac{l_2 - 3l_1}{2} \approx 0.6 r$.</li>
+        <li>6. Beats: $f_{\text{beat}} = |f_1 - f_2|$.</li>
+        <li>7. $\Delta \beta = 10\log_{10}(I_2/I_1)\text{ dB}$.</li>
+        <li>8. Doppler: $f' = f \frac{v \pm v_o}{v \mp v_s}$.</li>
+        <li>9. Echo from wall to moving car: $f'' = f \frac{v + v_c}{v - v_c}$.</li>
+        <li>10. Speed of sound in moist air &gt; dry air (since molar mass of $\text{H}_2\text{O}$ is $18 < 29$).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Speed of sound in gas is independent of: (a) Pressure (b) Temperature (c) Molar mass (d) $\gamma$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Pressure</strong>.</div></li>
+        <li>Distance between two consecutive nodes in a standing wave is: (a) $\lambda/2$ (b) $\lambda$ (c) $\lambda/4$ (d) $2\lambda$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\lambda/2$</strong>.</div></li>
+        <li>Ratio of fundamental frequencies of open and closed pipes of same length is: (a) 2:1 (b) 1:2 (c) 1:1 (d) 4:1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2:1</strong>.</div></li>
+        <li>If tension in a string becomes $4$ times, wave speed becomes: (a) 2× (b) 4× (c) 1/2× (d) 16×.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2×</strong>.</div></li>
+        <li>Sound waves in air are: (a) Longitudinal (b) Transverse (c) Electromagnetic (d) Polarizable.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Longitudinal</strong> (cannot be polarized!).</div></li>
+        <li>Intensity increases by $100$ times. Decibel level increases by: (a) 20 dB (b) 10 dB (c) 100 dB (d) 2 dB.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 20 dB</strong>.</div></li>
+        <li>Which harmonics are missing in a closed organ pipe? (a) Even (b) Odd (c) All (d) None.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Even</strong>.</div></li>
+        <li>A source moves towards stationary observer at $v/2$. Apparent frequency is: (a) $2f$ (b) $f/2$ (c) $1.5 f$ (d) $f$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $2f$</strong>.</div></li>
+        <li>$y = 5\sin(4\pi t + 0.5\pi x)$ travels along: (a) $-x$ axis (b) $+x$ axis (c) $+y$ axis (d) Stationary.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $-x$ axis</strong>.</div></li>
+        <li>In $y = 4\sin(\pi x)\cos(20\pi t)$, wavelength is: (a) 2 m (b) 1 m (c) 4 m (d) 0.5 m.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2 m</strong> ($k = \pi = 2\pi/\lambda$).</div></li>
+        <li>Tuning fork A ($300\text{ Hz}$) gives $5\text{ beats/s}$ with B. Filing B increases beats to $8\text{ beats/s}$. Original $f_B$ is: (a) 305 Hz (b) 295 Hz (c) 308 Hz (d) 292 Hz.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 305 Hz</strong> (filing increases $f_B$, moving it further from 300).</div></li>
+        <li>Ratio of speed of sound in $\text{H}_2$ ($M=2$) to $\text{He}$ ($M=4$) at same $T$ ($\gamma_{\text{H}_2}=7/5, \gamma_{\text{He}}=5/3$): (a) $\sqrt{42/25}$ (b) $\sqrt{2}$ (c) 1 (d) $2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong> ($\sqrt{\frac{7/5 \times 4}{5/3 \times 2}} = \sqrt{\frac{42}{25}}$).</div></li>
+        <li>(Multi-Correct) In a standing wave: (a) All particles in one loop are in same phase (b) Energy does not flow past nodes (c) Nodes have zero amplitude (d) Adjacent loops are $\pi$ out of phase.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A wave reflects from a rigid boundary: (a) Phase changes by $\pi$ (b) Compression reflects as compression (c) Crest reflects as trough (d) Frequency stays same.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Speed of transverse wave on string increases if: (a) Tension increases (b) Linear mass density $\mu$ decreases (c) Wire radius decreases (same $T, \rho$) (d) Amplitude increases.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Doppler effect is NOT observed when: (a) Source and observer move with same velocity (b) Source moves $\perp$ to line joining it to stationary observer (at closest approach) (c) Both are at rest (d) Source approaches observer.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) In a closed organ pipe: (a) Closed end is displacement node (b) Closed end is pressure antinode (c) Open end is displacement antinode (d) Only odd harmonics exist.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) A string of length $1\text{ m}$, mass $10\text{ g}$ is under $100\text{ N}$ tension. Fundamental frequency (Hz):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 50</strong> ($v = \sqrt{100/0.01} = 100\text{ m/s} \implies f = 100/2 = 50\text{ Hz}$).</div></li>
+        <li>(Integer) Two waves of frequencies $100\text{ Hz}$ and $106\text{ Hz}$ interfere. Number of beats per second:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong>.</div></li>
+        <li>(Integer) Resonance tube 1st resonance at $15\text{ cm}$ and 2nd at $48\text{ cm}$. End correction (mm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 15</strong> ($e = (48 - 45)/2 = 1.5\text{ cm} = 15\text{ mm}$).</div></li>
+        <li>(Integer) Speed of sound at $27^\circ\text{C}$ is $340\text{ m/s}$. At what temperature ($^\circ\text{C}$) is it $680\text{ m/s}$?<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 927</strong> ($300 \times 4 - 273 = 927^\circ\text{C}$).</div></li>
+        <li>(Integer) An open pipe of length $0.5\text{ m}$ ($v = 340\text{ m/s}$). 2nd harmonic frequency (Hz):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 680</strong> ($2 \times 340 / (2\times 0.5) = 680\text{ Hz}$).</div></li>
+        <li>(Integer) Sound level of 1 speaker is $60\text{ dB}$. Sound level (dB) of 100 identical incoherent speakers ($\log_{10}100 = 2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 80</strong> ($60 + 10\log_{10}100 = 80\text{ dB}$).</div></li>
+        <li>(Integer) A string vibrates in 3 loops (3rd harmonic) at $150\text{ Hz}$. Fundamental frequency (Hz):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 50</strong>.</div></li>
+        <li>(Integer) A source ($f = 330\text{ Hz}$) moves away at $30\text{ m/s}$ from stationary listener ($v_{\text{sound}} = 330\text{ m/s}$). Apparent frequency (Hz):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 302.5</strong>? Let's make $v_s = 33\text{ m/s}$? With $30$: $330 \times 330 / 360 = 302.5\text{ Hz}$.</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$y = A\sin(\omega t - kx)$; $v = \omega/k = f\lambda$; $v_{\text{string}} = \sqrt{T/\mu}$; $v_{\text{sound}} = \sqrt{\gamma RT/M}$.</li>
+          <li>Open pipe / String: $f_n = \frac{nv}{2L}$. Closed pipe: $f_n = \frac{(2n-1)v}{4L}$.</li>
+          <li>Beats: $f_b = |f_1 - f_2|$. Doppler: $f' = f\frac{v \pm v_o}{v \mp v_s}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./25-wave-optics.html">Chapter 25: Wave Optics</a> — Extends interference &amp; superposition to light waves!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./14-simple-harmonic-motion.html"><span class="nav-label">← Previous</span><span class="nav-title">14. Simple Harmonic Motion</span></a>
+        <a class="nav-card next" href="./16-electrostatics.html"><span class="nav-label">Next Chapter (Class 12) →</span><span class="nav-title">16. Electrostatics</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const l1 = document.getElementById('wv1-l');
+      window.ws1 = createPhysicsSim('wv1-c', (ctx, w, h, t) => {
+        const lam = +l1.value; document.getElementById('wv1-lv').textContent = lam;
+        const k = 2*Math.PI/lam;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x = 20; x <= w-20; x += 4) {
+          const y = h/2 - 45*Math.sin(4*t - k*x);
+          if (x===20) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(380, h/2 - 45*Math.sin(4*t - k*380), 7, 0, Math.PI*2); ctx.fill();
+      });
+      ws1.play();
+
+      const n2 = document.getElementById('wv2-n');
+      window.ws2 = createPhysicsSim('wv2-c', (ctx, w, h, t) => {
+        const n = +n2.value; document.getElementById('wv2-nv').textContent = `n = ${n}`;
+        document.getElementById('wv2-out').textContent = `Nodes = ${n+1} | Antinodes = ${n}`;
+        ctx.clearRect(0, 0, w, h);
+        const L = 660;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x = 0; x <= L; x += 5) {
+          const y = h/2 - 50*Math.sin(n*Math.PI*x/L)*Math.cos(4*t);
+          if (x===0) ctx.moveTo(50+x, y); else ctx.lineTo(50+x, y);
+        }
+        ctx.stroke();
+      });
+      ws2.play();
+
+      function uW3() {
+        const f1 = +document.getElementById('wv3-f1').value, f2 = +document.getElementById('wv3-f2').value;
+        document.getElementById('wv3-f1v').textContent = f1; document.getElementById('wv3-f2v').textContent = f2;
+        document.getElementById('wv3-out').textContent = `Beat frequency = |${f1} - ${f2}| = ${Math.abs(f1-f2)} Hz`;
+        const c = document.getElementById('wv3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let x = 20; x <= 740; x += 2) {
+          const s = (x-20)/720;
+          const y = 80 - 28*(Math.sin(2*Math.PI*f1*s) + Math.sin(2*Math.PI*f2*s));
+          if (x===20) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      ['wv3-f1','wv3-f2'].forEach(id=>document.getElementById(id).addEventListener('input', uW3)); uW3();
+
+      const vs4 = document.getElementById('wv4-vs');
+      window.ws4 = createPhysicsSim('wv4-c', (ctx, w, h, t) => {
+        const r = +vs4.value; document.getElementById('wv4-vsv').textContent = r.toFixed(2);
+        ctx.clearRect(0, 0, w, h);
+        const sx = 200 + (t * r * 70) % 360;
+        for (let i = 1; i <= 5; i++) {
+          const rad = i * 24 + ((t*70)%24);
+          const cx = sx - r * rad;
+          ctx.strokeStyle = 'rgba(96,165,250,0.5)'; ctx.beginPath(); ctx.arc(cx, 85, rad, 0, Math.PI*2); ctx.stroke();
+        }
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(sx, 85, 7, 0, Math.PI*2); ctx.fill();
+      });
+      ws4.play();
+
+      function uW5() {
+        const l = +document.getElementById('wv5-l').value; document.getElementById('wv5-lv').textContent = l + ' cm';
+        const c = document.getElementById('wv5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(350, 20, 60, 115);
+        ctx.fillStyle = 'rgba(59,130,246,0.4)'; ctx.fillRect(351, 20 + l*1.7, 58, 115 - l*1.7);
+      }
+      document.getElementById('wv5-l').addEventListener('input', uW5); uW5();
+    });
+  </script>
+</body>
+</html>

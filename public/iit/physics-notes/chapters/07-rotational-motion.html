@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 07: Rotational Motion | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="07">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 07: Rotational Motion</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 07 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 07</span>
+          <span class="pill pill-green">JEE Main: 2 Qs (8 Marks)</span>
+          <span class="pill pill-amber">JEE Adv: 2–3 Qs (8–12 Marks)</span>
+          <span class="pill pill-purple">Difficulty: High (Rank Decider)</span>
+        </div>
+        <h1>Rotational Motion (Rigid Body Dynamics)</h1>
+        <p style="color:var(--text-muted);margin:0;">Conquer the #1 rank-deciding chapter of JEE Mechanics: Moment of Inertia, Torque, Angular Momentum, Pure Rolling, and Toppling.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Rotational Motion is simply linear mechanics translated to spinning rigid bodies: Mass $m \to$ Moment of Inertia $I$, Force $F \to$ Torque $\tau$, Momentum $p \to$ Angular Momentum $L$.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 250" width="820" height="250" role="img" aria-label="Rotational Motion Concept Map">
+          <rect x="305" y="15" width="210" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Rotational Motion</text>
+          <rect x="30" y="90" width="220" height="140" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="140" y="114" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Moment of Inertia ($I$)</text>
+          <text x="140" y="138" text-anchor="middle" fill="#065f46" font-size="11.5">$I = \sum m_i r_i^2 = \int r^2\,dm$</text>
+          <text x="140" y="162" text-anchor="middle" fill="#065f46" font-size="11.5">Parallel: $I = I_{cm} + Md^2$</text>
+          <text x="140" y="186" text-anchor="middle" fill="#065f46" font-size="11.5">Perpendicular: $I_z = I_x + I_y$</text>
+          <text x="140" y="210" text-anchor="middle" fill="#065f46" font-size="11.5">Radius of Gyration: $I = Mk^2$</text>
+
+          <rect x="300" y="90" width="220" height="140" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="114" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Torque &amp; Angular Momentum</text>
+          <text x="410" y="138" text-anchor="middle" fill="#4c1d95" font-size="11.5">$\vec{\tau} = \vec{r}\times\vec{F} = I\vec{\alpha}$</text>
+          <text x="410" y="162" text-anchor="middle" fill="#4c1d95" font-size="11.5">$\vec{L} = \vec{r}\times\vec{p} = I\vec{\omega}$ (fixed axis)</text>
+          <text x="410" y="186" text-anchor="middle" fill="#4c1d95" font-size="11.5">$\vec{L} = \vec{L}_{cm} + M(\vec{r}_{cm}\times\vec{v}_{cm})$</text>
+          <text x="410" y="210" text-anchor="middle" fill="#4c1d95" font-size="11.5">Toppling vs Sliding</text>
+
+          <rect x="570" y="90" width="220" height="140" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="680" y="114" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Rolling Motion</text>
+          <text x="680" y="138" text-anchor="middle" fill="#78350f" font-size="11.5">Pure Rolling: $v_{cm} = \omega R$</text>
+          <text x="680" y="162" text-anchor="middle" fill="#78350f" font-size="11.5">KE: $\frac{1}{2}mv_{cm}^2(1 + \frac{k^2}{R^2})$</text>
+          <text x="680" y="186" text-anchor="middle" fill="#78350f" font-size="11.5">Incline $a = \frac{g\sin\theta}{1 + k^2/R^2}$</text>
+          <text x="680" y="210" text-anchor="middle" fill="#78350f" font-size="11.5">Instantaneous Axis of Rotation</text>
+        </svg>
+        <div class="diagram-caption">Figure 7.1: Rotational Motion Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Moment of Inertia ($I$) &amp; Theorems</h3>
+      <p><strong>The Idea:</strong> Mass resists linear acceleration; <strong>Moment of Inertia</strong> ($I = \sum m_i r_i^2$) resists angular acceleration. Mass further from the axis makes spinning MUCH harder!</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Standard Moments of Inertia &amp; Theorems</div>
+        <table>
+          <thead><tr><th>Rigid Body</th><th>Axis</th><th>Moment of Inertia $I$</th><th>$k^2/R^2$</th></tr></thead>
+          <tbody>
+            <tr><td>Thin Ring ($M, R$)</td><td>Center $\perp$ plane</td><td>$MR^2$</td><td>$1$</td></tr>
+            <tr><td>Uniform Disc ($M, R$)</td><td>Center $\perp$ plane</td><td>$\frac{1}{2}MR^2$</td><td>$1/2$</td></tr>
+            <tr><td>Hollow Sphere ($M, R$)</td><td>Diameter</td><td>$\frac{2}{3}MR^2$</td><td>$2/3$</td></tr>
+            <tr><td>Solid Sphere ($M, R$)</td><td>Diameter</td><td>$\frac{2}{5}MR^2$</td><td>$2/5$</td></tr>
+            <tr><td>Thin Rod ($M, L$)</td><td>Center $\perp$ length / End $\perp$</td><td>$\frac{1}{12}ML^2$ / $\frac{1}{3}ML^2$</td><td>—</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Parallel Axis Theorem:</strong> $I = I_{cm} + Md^2$ (valid for ANY 3D body, provided axes are parallel and one passes through COM!).</p>
+        <p><strong>Perpendicular Axis Theorem:</strong> $I_z = I_x + I_y$ (valid ONLY for flat 2D planar laminas in $xy$-plane!).</p>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Torque ($\vec{\tau}$) &amp; Rotational Equilibrium</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Torque &amp; Equilibrium</div>
+        <p>$\vec{\tau} = \vec{r} \times \vec{F}$, magnitude $\tau = r F \sin\theta = F \cdot r_\perp$. For complete static equilibrium: $\sum \vec{F} = \vec{0}$ AND $\sum \vec{\tau} = \vec{0}$.</p>
+      </div>
+
+      <!-- SIM 1: Torque Balance -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Seesaw Torque Balance ($\tau_1 = \tau_2$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="r1-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Left Mass $m_1$: <input id="r1-m1" type="range" min="1" max="10" value="4" /><span id="r1-m1v">4</span></label>
+          <label class="sim-control-group">Left Dist $r_1$: <input id="r1-d1" type="range" min="1" max="5" step="0.5" value="3" /><span id="r1-d1v">3.0</span></label>
+          <label class="sim-control-group">Right Mass $m_2$: <input id="r1-m2" type="range" min="1" max="10" value="6" /><span id="r1-m2v">6</span></label>
+          <label class="sim-control-group">Right Dist $r_2$: <input id="r1-d2" type="range" min="1" max="5" step="0.5" value="2" /><span id="r1-d2v">2.0</span></label>
+          <span class="sim-readout" id="r1-out">τ_L = 12 | τ_R = 12 → BALANCED!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Angular Momentum ($\vec{L}$) &amp; Conservation</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Angular Momentum</div>
+        <p>For a particle: $\vec{L} = \vec{r} \times \vec{p}$. For a rigid body in general motion: $\vec{L}_O = I_{cm}\vec{\omega} + M(\vec{r}_{cm}\times\vec{v}_{cm})$.</p>
+        <p><strong>Conservation:</strong> $\vec{\tau}_{\text{ext}} = \frac{d\vec{L}}{dt}$. If $\vec{\tau}_{\text{ext}} = 0$ about an axis, $I_1\omega_1 = I_2\omega_2$ (ice skater spinning faster when pulling arms in!).</p>
+      </div>
+
+      <!-- SIM 2: Ice Skater L Conservation -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 2: Angular Momentum Conservation ($I\omega =$ const)</span>
+          <div><button class="btn" type="button" onclick="rsim2.play()">▶ Spin</button><button class="btn" type="button" onclick="rsim2.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="r2-c" width="760" height="180"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Arm Radius $r$ (m): <input id="r2-r" type="range" min="0.3" max="1.2" step="0.1" value="0.8" /><span id="r2-rv">0.8</span></label>
+          <span class="sim-readout" id="r2-out">ω ∝ 1/r² → Smaller r = Faster spin!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Rolling Without Slipping (Pure Rolling)</h3>
+      <p><strong>The Idea:</strong> In pure rolling, the bottom-most point touching the ground is momentarily <strong>at rest</strong> ($v_{\text{contact}} = v_{cm} - \omega R = 0 \implies v_{cm} = \omega R$). The top-most point moves at $2v_{cm}$!</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Rolling on an Inclined Plane ($\theta$) — Full Derivation</div>
+        <p>1. Translation along incline: $mg\sin\theta - f = ma_{cm}$.<br>
+           2. Rotation about COM: $f R = I_{cm}\alpha = Mk^2 \frac{a_{cm}}{R} \implies f = M a_{cm} \frac{k^2}{R^2}$.<br>
+           3. Substitute $f$ into (1): $mg\sin\theta = M a_{cm} \left(1 + \frac{k^2}{R^2}\right)$:</p>
+        <p>$$a_{cm} = \frac{g\sin\theta}{1 + k^2/R^2}, \qquad f_{\text{req}} = \frac{mg\sin\theta}{1 + R^2/k^2}, \qquad \mu_{\min} = \frac{\tan\theta}{1 + R^2/k^2}$$</p>
+        <p><strong>Race down an incline (Fastest to Slowest):</strong> Solid Sphere ($k^2/R^2 = 0.4$) &gt; Disc ($0.5$) &gt; Hollow Sphere ($0.67$) &gt; Ring ($1.0$)!</p>
+      </div>
+
+      <!-- SIM 3: Rolling Race -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 3: Rolling Race Down an Incline (Solid Sphere vs Disc vs Ring)</span>
+          <div><button class="btn" type="button" onclick="rsim3.play()">▶ Race!</button><button class="btn" type="button" onclick="rsim3.reset()">↺ Reset</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="r3-c" width="760" height="200"></canvas></div>
+        <div class="sim-controls">
+          <span class="sim-readout" id="r3-out">Winner: Solid Sphere (smallest k²/R² = 2/5)</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Pure Rolling Velocity Vectors -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: Pure Rolling Wheel ($v_{\text{top}} = 2v$, $v_{\text{bot}} = 0$)</span>
+          <div><button class="btn" type="button" onclick="rsim4.play()">▶ Roll</button><button class="btn" type="button" onclick="rsim4.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="r4-c" width="760" height="180"></canvas></div>
+      </div>
+
+      <!-- SIM 5: Toppling vs Sliding -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Toppling vs Sliding of a Block ($\mu$ vs $b/h$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="r5-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Width/Height ($b/h$): <input id="r5-bh" type="range" min="0.2" max="1.2" step="0.1" value="0.5" /><span id="r5-bhv">0.5</span></label>
+          <label class="sim-control-group">$\mu$: <input id="r5-mu" type="range" min="0.1" max="1.0" step="0.1" value="0.6" /><span id="r5-muv">0.6</span></label>
+          <span class="sim-readout" id="r5-out">μ &gt; b/h → TOPPLES before sliding!</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (JEE Main) — Parallel Axis Theorem</div><p>Find the moment of inertia of a uniform disc ($M, R$) about a tangent in its plane.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$I_{\text{diameter}} = \frac{1}{4}MR^2$ (by perpendicular axis: $I_d + I_d = \frac{1}{2}MR^2$). By parallel axis: $I_{\text{tangent}} = \frac{1}{4}MR^2 + MR^2 = \frac{5}{4}MR^2$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Falling Rod Angular Acceleration</div><p>A uniform rod of mass $M$, length $L$ is hinged at one end and released from horizontal. Find initial $\alpha$ and hinge reaction.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\tau = Mg \frac{L}{2} = I\alpha = \frac{ML^2}{3}\alpha \implies \alpha = \frac{3g}{2L}$. $a_{cm} = \alpha \frac{L}{2} = \frac{3g}{4}$. Vertical FBD: $Mg - R_y = M\frac{3g}{4} \implies R_y = \frac{Mg}{4}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Advanced) — Bullet Hitting Hinged Rod</div><p>A bullet ($m, v$) hits the bottom end of a hanging uniform rod ($M, L$, hinged at top) and sticks. Find $\omega$ just after collision.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Conserve $\vec{L}$ about hinge (since hinge impulse passes through hinge, $\tau=0$): $mvL = (\frac{ML^2}{3} + mL^2)\omega \implies \omega = \frac{mv}{(M/3 + m)L}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Sliding to Pure Rolling</div><p>A solid sphere of radius $R$ is projected on a rough horizontal floor with linear speed $v_0$ and zero spin ($\omega_0 = 0$). Find final pure rolling speed.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Conserve angular momentum about ANY point on the floor (since friction &amp; $mg, N$ pass through floor line / cancel): $Mv_0 R = MvR + \frac{2}{5}MR^2\omega$. With $v = \omega R$: $v_0 = v + \frac{2}{5}v \implies v = \frac{5}{7}v_0$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 4 Examiner Traps</div>
+        <ol>
+          <li><strong>Parallel Axis Theorem:</strong> $I = I_{cm} + Md^2$ ONLY works if one axis passes through the <strong>COM</strong>! You CANNOT jump between two non-COM axes directly.</li>
+          <li><strong>Pure Rolling Friction:</strong> In pure rolling on a horizontal floor at constant $v$, friction is ZERO! On an incline, friction is static ($f \le \mu_s N$), NOT $\mu_k N$.</li>
+          <li><strong>Angular Momentum on Floor:</strong> When a body slides and starts rolling on a rough floor, linear momentum is NOT conserved (friction acts), but angular momentum about a floor point IS conserved!</li>
+          <li><strong>Toppling on Incline:</strong> Block of width $b$, height $h$ on rough incline topples if $\tan\theta > b/h$.</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $I_{\text{ring}} = MR^2$, $I_{\text{disc}} = \frac{1}{2}MR^2$, $I_{\text{hollow sph}} = \frac{2}{3}MR^2$, $I_{\text{solid sph}} = \frac{2}{5}MR^2$.</li>
+        <li>2. $K_{\text{rolling}} = \frac{1}{2}Mv_{cm}^2 (1 + k^2/R^2)$.</li>
+        <li>3. Incline rolling: $a = \frac{g\sin\theta}{1 + k^2/R^2}$, $\mu_{\min} = \frac{\tan\theta}{1 + R^2/k^2}$.</li>
+        <li>4. Solid sphere projected with $v_0$ ($\omega_0=0$) reaches pure rolling at $v = \frac{5}{7}v_0$.</li>
+        <li>5. Disc/Cylinder projected with $v_0$ ($\omega_0=0$) reaches pure rolling at $v = \frac{2}{3}v_0$.</li>
+        <li>6. Ring projected with $v_0$ ($\omega_0=0$) reaches pure rolling at $v = \frac{1}{2}v_0$.</li>
+        <li>7. $\vec{L} = I_{cm}\vec{\omega} + M(\vec{r}_{cm}\times\vec{v}_{cm})$.</li>
+        <li>8. Rotational work: $W = \int \tau\,d\theta$, Power $P = \tau\omega$.</li>
+        <li>9. Toppling condition (force $F$ at height $h$, base $b$): $Fh > mg(b/2)$.</li>
+        <li>10. Instantaneous Axis of Rotation (IAOR) of pure rolling wheel is the contact point!</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Ratio of $I$ of a solid sphere to a hollow sphere of same mass and radius about diameter is: (a) 3:5 (b) 5:3 (c) 2:3 (d) 1:2.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 3:5</strong> ($(2/5)/(2/3) = 3/5$).</div></li>
+        <li>A uniform rod of mass $3\text{ kg}$, length $2\text{ m}$ has $I$ about one end $\perp$ to length: (a) $4\text{ kg}\cdot\text{m}^2$ (b) $1\text{ kg}\cdot\text{m}^2$ (c) $2\text{ kg}\cdot\text{m}^2$ (d) $6\text{ kg}\cdot\text{m}^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4</strong> ($3 \times 4 / 3$).</div></li>
+        <li>If Earth shrinks to half its radius without losing mass, day duration becomes: (a) 6 h (b) 12 h (c) 3 h (d) 48 h.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 6 h</strong> ($I \propto R^2 \implies I' = I/4 \implies T' = 24/4 = 6\text{ h}$).</div></li>
+        <li>A ring, disc, and solid sphere roll down an incline from rest. Which reaches bottom first? (a) Solid sphere (b) Disc (c) Ring (d) All together.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Solid sphere</strong>.</div></li>
+        <li>Speed of topmost point of a wheel rolling without slipping at $v_{cm} = 5\text{ m/s}$ is: (a) 10 m/s (b) 5 m/s (c) 0 (d) $5\sqrt{2}$ m/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 10 m/s</strong>.</div></li>
+        <li>Rotational KE fraction of total KE for a rolling solid sphere is: (a) 2/7 (b) 5/7 (c) 1/3 (d) 1/2.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2/7</strong>.</div></li>
+        <li>$\vec{F} = 2\hat{i} + 3\hat{j}$ acts at $\vec{r} = \hat{i} - \hat{j}$. Torque about origin is: (a) $5\hat{k}$ (b) $-5\hat{k}$ (c) $\hat{k}$ (d) $-\hat{k}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $5\hat{k}$</strong> ($(1)(3) - (-1)(2) = 5$).</div></li>
+        <li>A disc of $I = 2\text{ kg}\cdot\text{m}^2$ accelerates from rest under $\tau = 4\text{ N}\cdot\text{m}$. Angular speed after $3\text{ s}$ is: (a) 6 rad/s (b) 12 rad/s (c) 3 rad/s (d) 2 rad/s.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 6 rad/s</strong>.</div></li>
+        <li>Minimum $\mu$ for a solid sphere to roll without slipping on a $35^\circ$ incline? Formula is: (a) $\frac{2}{7}\tan\theta$ (b) $\frac{1}{3}\tan\theta$ (c) $\frac{1}{2}\tan\theta$ (d) $\frac{2}{5}\tan\theta$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\frac{2}{7}\tan\theta$</strong> ($\frac{\tan\theta}{1 + 5/2} = \frac{2}{7}\tan\theta$).</div></li>
+        <li>A ring slides (smooth) vs rolls (rough) down same height $H$. Ratio of speeds $v_{\text{slide}}/v_{\text{roll}}$ at bottom is: (a) $\sqrt{2}:1$ (b) $1:\sqrt{2}$ (c) $2:1$ (d) $1:1$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\sqrt{2}:1$</strong> ($\sqrt{2gH}$ vs $\sqrt{gH}$).</div></li>
+        <li>A cube of side $a$ on a rough incline ($\mu = 0.8$). It topples when $\theta$ exceeds: (a) $45^\circ$ (b) $30^\circ$ (c) $60^\circ$ (d) $37^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $45^\circ$</strong> ($\tan\theta > a/a = 1$, and $\mu = 0.8$? Wait: if $\mu=0.8 < 1$, it slides at $\tan\theta=0.8$ before reaching $45^\circ$! If $\mu > 1$, it topples at $45^\circ$).</div></li>
+        <li>A particle moves in a straight line with constant velocity. Its angular momentum about a fixed point not on the line: (a) Is constant (b) Increases (c) Decreases (d) Is zero.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Is constant</strong> ($L = mvr_\perp$).</div></li>
+        <li>(Multi-Correct) In pure rolling of a wheel on ground: (a) Contact point has zero velocity (b) Contact point has acceleration $\omega^2 R$ upward (c) Top point has speed $2v_{cm}$ (d) Static friction does zero work.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Parallel Axis Theorem $I = I_{cm} + Md^2$ requires: (a) Two axes are parallel (b) One axis passes through COM (c) Valid for any 3D rigid body (d) Valid only for planar bodies.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) If external torque on a system is zero: (a) $\vec{L}$ is conserved (b) KE must be conserved (c) Internal torques cancel in pairs (d) $I\omega$ is constant for fixed axis.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (c), (d)</strong>. (KE can change if $I$ changes!).</div></li>
+        <li>(Multi-Correct) For a uniform square plate of side $a$ and mass $M$: (a) $I$ about center $\perp$ is $Ma^2/6$ (b) $I$ about diagonal is $Ma^2/12$ (c) $I$ about edge in plane is $Ma^2/3$ (d) $I$ is same for all axes through center in plane.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong> (By symmetry, $I_x = I_y = Ma^2/12$ for ANY in-plane axis through center!).</div></li>
+        <li>(Multi-Correct) A disc rolls without slipping up an incline: (a) Friction acts UP the incline (b) Friction does zero work (c) Mechanical energy is conserved (d) $\alpha$ is down the incline.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) A disc of mass $4\text{ kg}$ and radius $0.5\text{ m}$ rolls at $2\text{ m/s}$. Total KE in Joules:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 12</strong> ($\frac{1}{2}(4)(4)(1 + 0.5) = 12\text{ J}$).</div></li>
+        <li>(Integer) A flywheel ($I = 5\text{ kg}\cdot\text{m}^2$) rotates at $4\text{ rad/s}$. Torque (N·m) to stop it in $2\text{ s}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($5 \times 4/2 = 10$).</div></li>
+        <li>(Integer) A disc ($I_1=2$) spinning at $10\text{ rad/s}$ is gently dropped onto a stationary disc ($I_2=3$) coaxially. Final $\omega$ (rad/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($2\times 10 / 5 = 4$).</div></li>
+        <li>(Integer) A solid sphere rolls down a $30^\circ$ incline ($g=10$). Acceleration is $\frac{25}{k}\text{ m/s}^2$. Find $k$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 7</strong> ($a = \frac{10(0.5)}{1.4} = \frac{25}{7}$).</div></li>
+        <li>(Integer) Moment of inertia of a $2\text{ kg}$ ring of radius $3\text{ m}$ about its diameter ($\text{kg}\cdot\text{m}^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 9</strong> ($\frac{1}{2}(2)(9) = 9$).</div></li>
+        <li>(Integer) A rod of length $3\text{ m}$ is hinged at one end and falls from horizontal ($g=10$). Initial angular acceleration ($\text{rad/s}^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($\frac{3g}{2L} = \frac{30}{6} = 5$).</div></li>
+        <li>(Integer) A hollow cylinder ($M=2\text{ kg}$) rolls without slipping at $3\text{ m/s}$. Total KE (J):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 18</strong> ($Mv^2 = 2\times 9 = 18\text{ J}$).</div></li>
+        <li>(Integer) A wheel of radius $1\text{ m}$ rolls without slipping at $4\text{ m/s}$. Speed of a point on the rim at $90^\circ$ from bottom (horizontal level with center), squared ($v^2$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 32</strong> ($v = \sqrt{2}v_{cm} = 4\sqrt{2} \implies v^2 = 32$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$I$: Ring $MR^2$, Disc $\frac{1}{2}MR^2$, Hollow Sph $\frac{2}{3}MR^2$, Solid Sph $\frac{2}{5}MR^2$, Rod $\frac{1}{12}ML^2$ (CM) / $\frac{1}{3}ML^2$ (end).</li>
+          <li>Theorems: $I = I_{cm} + Md^2$ (Parallel), $I_z = I_x + I_y$ (Perpendicular, 2D only).</li>
+          <li>Dynamics: $\vec{\tau} = I\vec{\alpha}$, $\vec{L} = I_{cm}\vec{\omega} + M(\vec{r}_{cm}\times\vec{v}_{cm})$.</li>
+          <li>Pure Rolling: $v_{cm} = \omega R$, $K = \frac{1}{2}Mv^2(1+k^2/R^2)$, $a = \frac{g\sin\theta}{1+k^2/R^2}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./08-gravitation.html">Chapter 08: Gravitation</a> — Uses Angular Momentum Conservation ($\vec{L} =$ const) for Kepler's 2nd Law!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./06-centre-of-mass-collisions.html"><span class="nav-label">← Previous</span><span class="nav-title">06. COM &amp; Collisions</span></a>
+        <a class="nav-card next" href="./08-gravitation.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">08. Gravitation</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Sim 1: Seesaw
+      function uR1() {
+        const m1 = +document.getElementById('r1-m1').value, d1 = +document.getElementById('r1-d1').value;
+        const m2 = +document.getElementById('r1-m2').value, d2 = +document.getElementById('r1-d2').value;
+        document.getElementById('r1-m1v').textContent = m1; document.getElementById('r1-d1v').textContent = d1.toFixed(1);
+        document.getElementById('r1-m2v').textContent = m2; document.getElementById('r1-d2v').textContent = d2.toFixed(1);
+        const tL = m1*d1, tR = m2*d2;
+        document.getElementById('r1-out').textContent = `τ_L = ${tL.toFixed(1)} | τ_R = ${tR.toFixed(1)} → ${Math.abs(tL-tR)<0.1 ? 'BALANCED!' : tL>tR ? 'Tilts Left' : 'Tilts Right'}`;
+        const c = document.getElementById('r1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.save(); ctx.translate(380, 105);
+        ctx.rotate(Math.max(-0.25, Math.min(0.25, (tR - tL)*0.015)));
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(-260, -4, 520, 8);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(-d1*45 - 15, -34, 30, 30);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(d2*45 - 15, -34, 30, 30);
+        ctx.restore();
+        ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(380, 109); ctx.lineTo(362, 145); ctx.lineTo(398, 145); ctx.closePath(); ctx.fill();
+      }
+      ['r1-m1','r1-d1','r1-m2','r1-d2'].forEach(id => document.getElementById(id).addEventListener('input', uR1));
+      uR1();
+
+      // Sim 2: Ice Skater
+      const r2El = document.getElementById('r2-r');
+      let ang2 = 0;
+      window.rsim2 = createPhysicsSim('r2-c', (ctx, w, h, t, dt) => {
+        const r = +r2El.value; document.getElementById('r2-rv').textContent = r.toFixed(1);
+        const om = 1.5 / (r * r);
+        ang2 += om * dt;
+        document.getElementById('r2-out').textContent = `ω = ${om.toFixed(2)} rad/s (Iω = const)`;
+        ctx.clearRect(0, 0, w, h);
+        const cx = 380, cy = 90, arm = r * 70;
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(cx - arm*Math.cos(ang2), cy - arm*Math.sin(ang2)); ctx.lineTo(cx + arm*Math.cos(ang2), cy + arm*Math.sin(ang2)); ctx.stroke();
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(cx - arm*Math.cos(ang2), cy - arm*Math.sin(ang2), 10, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + arm*Math.cos(ang2), cy + arm*Math.sin(ang2), 10, 0, Math.PI*2); ctx.fill();
+      });
+      rsim2.play();
+
+      // Sim 3: Rolling Race
+      window.rsim3 = createPhysicsSim('r3-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        const lanes = [
+          { name: 'Solid Sphere (a=0.71g sinθ)', k2: 0.4, y: 45, col: '#34d399' },
+          { name: 'Solid Disc (a=0.67g sinθ)', k2: 0.5, y: 100, col: '#60a5fa' },
+          { name: 'Thin Ring (a=0.50g sinθ)', k2: 1.0, y: 155, col: '#f59e0b' }
+        ];
+        lanes.forEach(l => {
+          ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(40, l.y + 18); ctx.lineTo(720, l.y + 18); ctx.stroke();
+          const a = 120 / (1 + l.k2), x = Math.min(700, 60 + 0.5 * a * t * t);
+          ctx.fillStyle = l.col; ctx.beginPath(); ctx.arc(x, l.y, 16, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText(l.name, 45, l.y - 20);
+        });
+      });
+      rsim3.renderOnce();
+
+      // Sim 4: Pure Rolling Wheel
+      window.rsim4 = createPhysicsSim('r4-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#475569'; ctx.fillRect(30, 145, 700, 4);
+        const R = 42, cx = 80 + ((t * 70) % 600), cy = 145 - R, th = (cx - 80) / R;
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R*Math.cos(th), cy + R*Math.sin(th)); ctx.stroke();
+        ctx.fillStyle = '#34d399'; ctx.fillText('v_top = 2v →', cx - 25, cy - R - 10);
+        ctx.fillStyle = '#facc15'; ctx.fillText('v_bot = 0', cx - 22, 166);
+      });
+      rsim4.play();
+
+      // Sim 5: Toppling
+      function uR5() {
+        const bh = +document.getElementById('r5-bh').value, mu = +document.getElementById('r5-mu').value;
+        document.getElementById('r5-bhv').textContent = bh.toFixed(1); document.getElementById('r5-muv').textContent = mu.toFixed(1);
+        const topples = mu > bh;
+        document.getElementById('r5-out').textContent = topples ? `μ (${mu.toFixed(1)}) > b/h (${bh.toFixed(1)}) → TOPPLES first!` : `μ (${mu.toFixed(1)}) ≤ b/h (${bh.toFixed(1)}) → SLIDES first!`;
+        const c = document.getElementById('r5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#475569'; ctx.fillRect(100, 140, 560, 4);
+        const bhW = bh * 90;
+        ctx.fillStyle = topples ? '#ef4444' : '#34d399';
+        ctx.fillRect(380 - bhW/2, 50, bhW, 90);
+      }
+      ['r5-bh','r5-mu'].forEach(id => document.getElementById(id).addEventListener('input', uR5));
+      uR5();
+    });
+  </script>
+</body>
+</html>

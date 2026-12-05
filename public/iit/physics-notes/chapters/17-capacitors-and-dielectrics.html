@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 17: Capacitors &amp; Dielectrics | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="17">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 17: Capacitors &amp; Dielectrics</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 17 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 17</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate (High Yield)</span>
+        </div>
+        <h1>Capacitors &amp; Dielectrics</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Parallel Plate Capacitors, Energy &amp; Plate Force, Dielectrics (Battery Connected vs Disconnected), Charge Sharing, and RC Circuits.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Capacitors are energy-storing buckets for electric charge ($Q = CV$). JEE loves testing what happens when a dielectric slab is slid in (with battery ON vs OFF) and transient $RC$ circuits at $t=0$ and $t=\infty$.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Capacitors Concept Map">
+          <rect x="305" y="15" width="210" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Capacitors &amp; Dielectrics</text>
+          <rect x="30" y="80" width="230" height="120" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Capacitance &amp; Energy</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$Q = CV$; Parallel: $C = \frac{\varepsilon_0 A}{d}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$U = \frac{1}{2}CV^2 = \frac{Q^2}{2C} = \frac{1}{2}QV$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Plate Force: $F = \frac{Q^2}{2A\varepsilon_0} = \frac{1}{2}QE$</text>
+
+          <rect x="295" y="80" width="230" height="120" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Dielectrics ($K$)</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">Slab $t$: $C = \frac{\varepsilon_0 A}{d - t + t/K}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Battery ON: $V$ const, $U \uparrow (K\times)$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Battery OFF: $Q$ const, $U \downarrow (1/K\times)$</text>
+
+          <rect x="560" y="80" width="230" height="120" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Circuits &amp; RC</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Series: $\frac{1}{C_{eq}}$; Parallel: $C_1+C_2$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Charging: $q(t) = CV(1 - e^{-t/RC})$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Time Constant $\tau = RC$</text>
+        </svg>
+        <div class="diagram-caption">Figure 17.1: Capacitors &amp; Dielectrics Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Capacitance, Geometries &amp; Force Between Plates</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Standard Capacitances &amp; Plate Force</div>
+        <ul>
+          <li><strong>Isolated Sphere ($R$):</strong> $C = 4\pi\varepsilon_0 R$.</li>
+          <li><strong>Parallel Plate ($A, d$):</strong> $C = \frac{\varepsilon_0 A}{d}$.</li>
+          <li><strong>Spherical Capacitor ($a < b$):</strong> $C = 4\pi\varepsilon_0 \frac{ab}{b - a}$.</li>
+          <li><strong>Cylindrical Capacitor ($a < b$, length $L$):</strong> $C = \frac{2\pi\varepsilon_0 L}{\ln(b/a)}$.</li>
+          <li><strong>Force between plates:</strong> Each plate is in the field $E_{\text{other}} = \frac{\sigma}{2\varepsilon_0}$ of the other plate (NOT $\frac{\sigma}{\varepsilon_0}$!). Thus $F = Q \left(\frac{\sigma}{2\varepsilon_0}\right) = \frac{Q^2}{2A\varepsilon_0} = \frac{1}{2}\varepsilon_0 A E^2$.</li>
+        </ul>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Dielectrics &amp; Battery Connected vs Disconnected</h3>
+      <table>
+        <thead><tr><th>Quantity (insert $K$)</th><th>Battery Connected ($V =$ const)</th><th>Battery Disconnected ($Q =$ const)</th></tr></thead>
+        <tbody>
+          <tr><td>Capacitance $C$</td><td>$K C_0$ ($\uparrow$)</td><td>$K C_0$ ($\uparrow$)</td></tr>
+          <tr><td>Charge $Q$</td><td>$K Q_0$ ($\uparrow$)</td><td>$Q_0$ (Same)</td></tr>
+          <tr><td>Voltage $V$</td><td>$V_0$ (Same)</td><td>$V_0 / K$ ($\downarrow$)</td></tr>
+          <tr><td>Electric Field $E$</td><td>$E_0$ (Same)</td><td>$E_0 / K$ ($\downarrow$)</td></tr>
+          <tr><td>Energy $U$</td><td>$K U_0$ ($\uparrow$)</td><td>$U_0 / K$ ($\downarrow$)</td></tr>
+        </tbody>
+      </table>
+
+      <!-- SIM 1: Parallel Plate & Dielectric -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Dielectric Slab Insertion ($C = \frac{\varepsilon_0 A}{d - t + t/K}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cp1-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Slab Thickness $t/d$: <input id="cp1-t" type="range" min="0" max="1" step="0.1" value="0.5" /><span id="cp1-tv">0.50</span></label>
+          <label class="sim-control-group">Dielectric $K$: <input id="cp1-k" type="range" min="1" max="8" step="0.5" value="4" /><span id="cp1-kv">4.0</span></label>
+          <span class="sim-readout" id="cp1-out">C = 1.60 C0</span>
+        </div>
+      </div>
+
+      <!-- SIM 2: Charge Sharing -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Charge Sharing &amp; Heat Loss ($\Delta U = \frac{1}{2}\frac{C_1C_2}{C_1+C_2}(V_1-V_2)^2$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cp2-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$V_1$ (V): <input id="cp2-v1" type="range" min="0" max="20" value="12" /><span id="cp2-v1v">12 V</span></label>
+          <label class="sim-control-group">$V_2$ (V): <input id="cp2-v2" type="range" min="0" max="20" value="4" /><span id="cp2-v2v">4 V</span></label>
+          <span class="sim-readout" id="cp2-out">C1=C2=2μF → V_common = 8.0 V | Heat = 64 μJ</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 RC Charging &amp; Discharging Circuits</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 RC Transient Equations ($\tau = RC$)</div>
+        <ul>
+          <li><strong>Charging:</strong> $q(t) = C\mathcal{E}(1 - e^{-t/\tau})$, &nbsp; $i(t) = \frac{\mathcal{E}}{R} e^{-t/\tau}$.</li>
+          <li><strong>At $t = 0$ (uncharged capacitor):</strong> $q = 0 \implies$ capacitor acts as a <strong>short circuit (plain wire)</strong>!</li>
+          <li><strong>At $t = \infty$ (steady state):</strong> $i = 0 \implies$ capacitor acts as an <strong>open circuit (broken wire)</strong>!</li>
+          <li><strong>Discharging:</strong> $q(t) = Q_0 e^{-t/\tau}$, &nbsp; $i(t) = -\frac{Q_0}{RC} e^{-t/\tau}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: RC Charging -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: RC Charging Curve ($q(t) = Q_{\max}(1 - e^{-t/RC})$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cp3-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Time Constant $\tau = RC$ (s): <input id="cp3-tau" type="range" min="0.5" max="4" step="0.5" value="1.5" /><span id="cp3-tauv">1.5 s</span></label>
+          <span class="sim-readout" id="cp3-out">At t = τ, capacitor reaches 63.2% of full charge!</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Series vs Parallel -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Series vs Parallel Capacitors ($C_1, C_2$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cp4-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$C_1$ ($\mu$F): <input id="cp4-c1" type="range" min="1" max="10" value="3" /><span id="cp4-c1v">3</span></label>
+          <label class="sim-control-group">$C_2$ ($\mu$F): <input id="cp4-c2" type="range" min="1" max="10" value="6" /><span id="cp4-c2v">6</span></label>
+          <span class="sim-readout" id="cp4-out">Series = 2.00 μF | Parallel = 9.00 μF</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Battery Work vs Heat -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Energy Split in Charging ($W_{\text{bat}} = CV^2$, $U = \frac{1}{2}CV^2$, Heat $= \frac{1}{2}CV^2$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cp5-c" width="760" height="130"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Voltage $V$: <input id="cp5-v" type="range" min="2" max="12" value="6" /><span id="cp5-vv">6 V</span></label>
+          <span class="sim-readout" id="cp5-out">50% stored in Capacitor, 50% lost as Heat in R!</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Metal Slab Insertion</div><p>A metallic slab ($K = \infty$) of thickness $t = d/2$ is inserted between plates of a parallel plate capacitor ($C_0$). Find new capacitance.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$C = \frac{\varepsilon_0 A}{d - t + t/\infty} = \frac{\varepsilon_0 A}{d - d/2} = 2 C_0$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Dielectric Half-Filled Parallel vs Series</div><p>A capacitor is half-filled with dielectric $K$: (a) vertically (side-by-side, area $A/2$ each), (b) horizontally (thickness $d/2$ each). Find $C_{\text{eq}}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>(a) Parallel: $C = \frac{\varepsilon_0 (A/2)}{d}(1 + K) = C_0 \frac{1+K}{2}$.<br>(b) Series: $C_1 = 2C_0, C_2 = 2KC_0 \implies C = C_0 \frac{2K}{1+K}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Advanced) — Force Pulling Dielectric Into Capacitor</div><p>A parallel plate capacitor (width $b$, separation $d$) is kept at constant voltage $V$. A dielectric slab ($K$) is partially inside. Find inward force pulling the slab.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$F = +\frac{dU}{dx} = \frac{1}{2}V^2 \frac{dC}{dx} = \frac{1}{2}V^2 \frac{\varepsilon_0 b (K - 1)}{d}$ (inward!).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — RC Circuit at $t=0$ &amp; $t=\infty$</div><p>In a circuit, a $2\,\mu\text{F}$ capacitor is in series with $3\,\Omega$, and both are in parallel with $6\,\Omega$, connected to a $12\text{ V}$ battery with internal resistance $2\,\Omega$. Find battery current at $t=0$ and $t=\infty$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>At $t=0$ (C is short): $3\,\Omega \parallel 6\,\Omega = 2\,\Omega$. $R_{\text{tot}} = 2 + 2 = 4\,\Omega \implies I(0) = 12/4 = 3\text{ A}$.<br>At $t=\infty$ (C is open): $3\,\Omega$ branch carries 0 current! $R_{\text{tot}} = 6 + 2 = 8\,\Omega \implies I(\infty) = 12/8 = 1.5\text{ A}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>50% Heat Loss Trap:</strong> When charging an uncharged capacitor with a battery, <strong>50% of battery work is ALWAYS lost as heat</strong>—regardless of $R$ (even if $R \to 0$)!</li>
+          <li><strong>Series vs Parallel:</strong> Capacitors add OPPOSITE to resistors! Series: $1/C_{eq}$; Parallel: $C_1+C_2$.</li>
+          <li><strong>Plate Force Factor of 1/2:</strong> $F = \frac{Q^2}{2A\varepsilon_0}$, NOT $\frac{Q^2}{A\varepsilon_0}$!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $C = \frac{\varepsilon_0 A}{d}$; $C_{\text{slab}} = \frac{\varepsilon_0 A}{d - t + t/K}$.</li>
+        <li>2. $U = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$; Energy density $u = \frac{1}{2}K\varepsilon_0 E^2$.</li>
+        <li>3. Force between plates: $F = \frac{Q^2}{2A\varepsilon_0}$.</li>
+        <li>4. $N$ plates with alternate connections: $C = (N-1)\frac{\varepsilon_0 A}{d}$.</li>
+        <li>5. Charge sharing: $V_c = \frac{C_1V_1 + C_2V_2}{C_1+C_2}$ (same polarity), $\Delta U = \frac{1}{2}\frac{C_1C_2}{C_1+C_2}(V_1-V_2)^2$.</li>
+        <li>6. Charging: $q = CV(1 - e^{-t/RC})$, $63.2\%$ at $t = RC$.</li>
+        <li>7. Discharging: $q = Q_0 e^{-t/RC}$, $36.8\%$ left at $t = RC$.</li>
+        <li>8. $t=0 \to$ C is short wire; $t=\infty \to$ C is open switch.</li>
+        <li>9. Induced bound charge on dielectric: $q_b = q(1 - 1/K)$.</li>
+        <li>10. Equivalent $\tau_{\text{eff}} = R_{\text{Th}} C$ (short battery, find $R$ across $C$!).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>$3\,\mu\text{F}$ and $6\,\mu\text{F}$ in series give $C_{\text{eq}} =$ (a) $2\,\mu\text{F}$ (b) $9\,\mu\text{F}$ (c) $4.5\,\mu\text{F}$ (d) $1.5\,\mu\text{F}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2 μF</strong>.</div></li>
+        <li>A capacitor of $10\,\mu\text{F}$ is charged to $100\text{ V}$. Energy stored is: (a) 0.05 J (b) 0.1 J (c) 50 J (d) 0.5 J.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0.05 J</strong>.</div></li>
+        <li>A dielectric ($K=5$) is inserted while battery stays connected. Energy stored becomes: (a) $5\times$ (b) $1/5\times$ (c) Same (d) $25\times$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5×</strong>.</div></li>
+        <li>In Q3, if battery was disconnected before inserting $K=5$, energy becomes: (a) $1/5\times$ (b) $5\times$ (c) Same (d) $1/25\times$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1/5×</strong>.</div></li>
+        <li>Time constant of $2\text{ M}\Omega$ and $3\,\mu\text{F}$ in series is: (a) 6 s (b) 1.5 s (c) 0.67 s (d) 6 ms.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 6 s</strong>.</div></li>
+        <li>5 identical plates are arranged with alternate plates connected. If adjacent plate capacitance is $C$, net capacitance is: (a) $4C$ (b) $5C$ (c) $2C$ (d) $C/4$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4C</strong> ($(N-1)C$).</div></li>
+        <li>Capacitance of Earth ($R = 6400\text{ km}$) is approximately: (a) $711\,\mu\text{F}$ (b) $1\text{ F}$ (c) $711\text{ pF}$ (d) $1\,\mu\text{F}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 711 μF</strong> ($R/k = 6.4\times 10^6 / 9\times 10^9$).</div></li>
+        <li>If plate separation $d$ is doubled (charge $Q$ constant), force between plates: (a) Stays same (b) Halves (c) Doubles (d) Quarters.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Stays same</strong> ($F = Q^2/(2A\varepsilon_0)$ is independent of $d$!).</div></li>
+        <li>In Q8, if voltage $V$ is kept constant and $d$ is doubled, force becomes: (a) $F/4$ (b) $F/2$ (c) $F$ (d) $4F$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $F/4$</strong> ($E = V/d \implies F \propto E^2 \propto 1/d^2$).</div></li>
+        <li>64 small drops each of capacitance $C$ coalesce into 1 big drop. New capacitance is: (a) $4C$ (b) $8C$ (c) $16C$ (d) $64C$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4C</strong> ($N^{1/3} C$).</div></li>
+        <li>In steady state ($t \to \infty$), current through a capacitor branch in DC circuit is: (a) 0 (b) $\mathcal{E}/R$ (c) $\infty$ (d) $\mathcal{E}/2R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>Work done by battery in charging $C$ to $V$ is $CV^2$. Heat dissipated in circuit is: (a) $\frac{1}{2}CV^2$ (b) $CV^2$ (c) $0$ (d) $\frac{1}{4}CV^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\frac{1}{2}CV^2$</strong>.</div></li>
+        <li>(Multi-Correct) In an isolated charged capacitor, inserting a dielectric ($K>1$): (a) $C$ increases (b) $V$ decreases (c) $E$ decreases (d) $U$ decreases.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Two capacitors $C_1, C_2$ in series across $V$: (a) Same charge $Q$ (b) $V_1/V_2 = C_2/C_1$ (c) $U_1/U_2 = C_2/C_1$ (d) Same voltage.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Two capacitors $C_1, C_2$ in parallel across $V$: (a) Same voltage $V$ (b) $Q_1/Q_2 = C_1/C_2$ (c) $U_1/U_2 = C_1/C_2$ (d) $C_{eq} = C_1+C_2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) In RC charging circuit: (a) Initial current is $\mathcal{E}/R$ (b) Final current is 0 (c) Half-life is $RC\ln 2$ (d) $\tau = RC$ has units of seconds.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A dielectric slab is pulled into a capacitor connected to battery: (a) Battery supplies extra charge (b) Work done by battery is positive (c) Energy of capacitor increases (d) Force on slab is inward.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) Three $6\,\mu\text{F}$ capacitors in series give $C_{\text{eq}}$ ($\mu\text{F}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong>.</div></li>
+        <li>(Integer) A $4\,\mu\text{F}$ capacitor at $10\text{ V}$ is connected to an uncharged $4\,\mu\text{F}$ capacitor. Common voltage (V):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong>.</div></li>
+        <li>(Integer) Heat lost ($\mu\text{J}$) in Q19:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 100</strong> ($\frac{1}{2}(2)(100) = 100\,\mu\text{J}$).</div></li>
+        <li>(Integer) Balanced Wheatstone bridge of five $4\,\mu\text{F}$ capacitors. $C_{\text{eq}}$ ($\mu\text{F}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong>.</div></li>
+        <li>(Integer) A $5\,\mu\text{F}$ capacitor has $Q = 100\,\mu\text{C}$. Voltage across it (V):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 20</strong>.</div></li>
+        <li>(Integer) $C_0 = 3\,\mu\text{F}$. Half area is filled with $K=3$ and other half with $K=1$ (parallel). New $C$ ($\mu\text{F}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong> ($3 \times \frac{1+3}{2} = 6\,\mu\text{F}$).</div></li>
+        <li>(Integer) A $10\,\mu\text{F}$ capacitor charges through $500\text{ k}\Omega$ resistor. Time constant $\tau$ (s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong>.</div></li>
+        <li>(Integer) Plate area $A$, separation $d$. A metal foil of negligible thickness is placed midway. Ratio $C_{\text{new}} / C_{\text{old}}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> (thickness $t \to 0 \implies$ no change!).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$C = \frac{\varepsilon_0 A}{d}$; $C_{\text{slab}} = \frac{\varepsilon_0 A}{d - t + t/K}$; $U = \frac{1}{2}CV^2 = \frac{Q^2}{2C}$; $F = \frac{Q^2}{2A\varepsilon_0}$.</li>
+          <li>RC: $q(t) = CV(1 - e^{-t/RC})$; $t=0$ short, $t=\infty$ open.</li>
+          <li>Charge sharing: $V_c = \frac{C_1V_1+C_2V_2}{C_1+C_2}$, $\Delta U = \frac{1}{2}\frac{C_1C_2}{C_1+C_2}(V_1-V_2)^2$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./18-current-electricity.html">Chapter 18: Current Electricity</a> — Uses Kirchhoff's laws for multi-loop RC circuits!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./16-electrostatics.html"><span class="nav-label">← Previous</span><span class="nav-title">16. Electrostatics</span></a>
+        <a class="nav-card next" href="./18-current-electricity.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">18. Current Electricity</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uCp1() {
+        const t = +document.getElementById('cp1-t').value, K = +document.getElementById('cp1-k').value;
+        document.getElementById('cp1-tv').textContent = t.toFixed(2); document.getElementById('cp1-kv').textContent = K.toFixed(1);
+        const C = 1 / (1 - t + t/K);
+        document.getElementById('cp1-out').textContent = `C = ${C.toFixed(2)} C0`;
+        const c = document.getElementById('cp1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(240, 20, 280, 12); ctx.fillRect(240, 128, 280, 12);
+        ctx.fillStyle = 'rgba(59,130,246,0.45)'; ctx.fillRect(240, 80 - t*48, 280, t*96);
+      }
+      ['cp1-t','cp1-k'].forEach(id=>document.getElementById(id).addEventListener('input', uCp1)); uCp1();
+
+      function uCp2() {
+        const v1 = +document.getElementById('cp2-v1').value, v2 = +document.getElementById('cp2-v2').value;
+        document.getElementById('cp2-v1v').textContent = v1 + ' V'; document.getElementById('cp2-v2v').textContent = v2 + ' V';
+        const vc = (v1 + v2)/2, h = 0.5 * 1 * Math.pow(v1-v2, 2);
+        document.getElementById('cp2-out').textContent = `C1=C2=2μF → V_c = ${vc.toFixed(1)} V | Heat = ${h.toFixed(0)} μJ`;
+        const c = document.getElementById('cp2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(160, 130 - v1*5, 60, v1*5);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(340, 130 - v2*5, 60, v2*5);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(520, 130 - vc*5, 60, vc*5);
+      }
+      ['cp2-v1','cp2-v2'].forEach(id=>document.getElementById(id).addEventListener('input', uCp2)); uCp2();
+
+      function uCp3() {
+        const tau = +document.getElementById('cp3-tau').value; document.getElementById('cp3-tauv').textContent = tau.toFixed(1) + ' s';
+        const c = document.getElementById('cp3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = 0; t <= 8; t += 0.1) {
+          const q = 1 - Math.exp(-t/tau), x = 60 + t*80, y = 140 - q*110;
+          if(t===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('cp3-tau').addEventListener('input', uCp3); uCp3();
+
+      function uCp4() {
+        const c1 = +document.getElementById('cp4-c1').value, c2 = +document.getElementById('cp4-c2').value;
+        document.getElementById('cp4-c1v').textContent = c1; document.getElementById('cp4-c2v').textContent = c2;
+        const cs = (c1*c2)/(c1+c2), cp = c1+c2;
+        document.getElementById('cp4-out').textContent = `Series = ${cs.toFixed(2)} μF | Parallel = ${cp.toFixed(2)} μF`;
+        const c = document.getElementById('cp4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(120, 35, cs*28, 28);
+        ctx.fillStyle = '#34d399'; ctx.fillRect(120, 80, cp*28, 28);
+      }
+      ['cp4-c1','cp4-c2'].forEach(id=>document.getElementById(id).addEventListener('input', uCp4)); uCp4();
+
+      function uCp5() {
+        const v = +document.getElementById('cp5-v').value; document.getElementById('cp5-vv').textContent = v + ' V';
+        const c = document.getElementById('cp5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const w = v*v*2.5;
+        ctx.fillStyle = '#10b981'; ctx.fillRect(160, 45, w/2, 40);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(160 + w/2, 45, w/2, 40);
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('50% Stored', 165, 70);
+      }
+      document.getElementById('cp5-v').addEventListener('input', uCp5); uCp5();
+    });
+  </script>
+</body>
+</html>

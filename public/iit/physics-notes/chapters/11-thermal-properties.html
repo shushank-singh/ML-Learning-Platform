@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 11: Thermal Properties &amp; Calorimetry | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="11">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 11: Thermal Properties &amp; Calorimetry</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 11 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 11</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1 Q</span>
+          <span class="pill pill-purple">Difficulty: Easy–Moderate</span>
+        </div>
+        <h1>Thermal Properties of Matter, Calorimetry &amp; Heat Transfer</h1>
+        <p style="color:var(--text-muted);margin:0;">Master thermal expansion, calorimetry mixtures, thermal conduction (series/parallel), Stefan-Boltzmann radiation, Wien's law, and Newton's cooling.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Heat transfer in Physics uses a brilliant trick: <strong>Thermal Conduction is 100% identical to Current Electricity</strong>! Temperature difference $\Delta T \leftrightarrow$ Voltage $\Delta V$, Heat current $H \leftrightarrow$ Current $I$, Thermal resistance $R_{\text{th}} = \frac{L}{kA} \leftrightarrow R = \frac{\rho L}{A}$.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="Thermal Properties Concept Map">
+          <rect x="295" y="15" width="230" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Thermal Properties &amp; Heat</text>
+          <rect x="30" y="80" width="230" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Expansion &amp; Calorimetry</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$\Delta L = L\alpha\Delta T$; $\gamma = 3\alpha = \frac{3}{2}\beta$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">Pendulum Error: $\frac{\Delta T}{T} = \frac{1}{2}\alpha\Delta\theta$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">$Q = mc\Delta T$, $Q = mL$ (Phase)</text>
+          <text x="145" y="192" text-anchor="middle" fill="#065f46" font-size="11.5">Heat Lost = Heat Gained</text>
+
+          <rect x="295" y="80" width="230" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Conduction</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$H = \frac{dQ}{dt} = \frac{kA\Delta T}{L} = \frac{\Delta T}{R_{\text{th}}}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Series: $R = R_1+R_2$; Parallel: $\frac{1}{R}$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Ice Growth: $t \propto (x_2^2 - x_1^2)$</text>
+
+          <rect x="560" y="80" width="230" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Radiation</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Stefan: $P = e\sigma A T^4$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Wien: $\lambda_m T = b$ ($2.898\times 10^{-3}$)</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Newton Cooling: $-\frac{dT}{dt} = K(T-T_0)$</text>
+        </svg>
+        <div class="diagram-caption">Figure 11.1: Thermal Properties &amp; Heat Transfer Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Thermal Expansion &amp; Apparent Liquid Expansion</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Expansion Formulas</div>
+        <ul>
+          <li>$\Delta L = L_0 \alpha \Delta T$, $\Delta A = A_0 \beta \Delta T$, $\Delta V = V_0 \gamma \Delta T$. For isotropic solids: $\alpha : \beta : \gamma = 1 : 2 : 3$.</li>
+          <li><strong>Apparent expansion of liquid in vessel:</strong> $\gamma_{\text{app}} = \gamma_{\text{liquid}} - \gamma_{\text{vessel}}$.</li>
+          <li><strong>Pendulum clock error:</strong> $T = 2\pi\sqrt{L/g} \implies \frac{\Delta T}{T} = \frac{1}{2}\frac{\Delta L}{L} = \frac{1}{2}\alpha\Delta\theta$. Time lost/gained per day $= \frac{1}{2}\alpha\Delta\theta \times 86400\text{ s}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Thermal Expansion -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Bimetallic Strip Bending ($\alpha_1 > \alpha_2$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="t1-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Temperature $\Delta T$ (°C): <input id="t1-dt" type="range" min="-50" max="100" value="40" /><span id="t1-dtv">+40 °C</span></label>
+          <span class="sim-readout" id="t1-out">Higher α metal stays on outer convex side!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Calorimetry &amp; Phase Change</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Calorimetry</div>
+        <p>$Q = m c \Delta T$ (temperature change) &nbsp;|&nbsp; $Q = m L$ (phase change at constant $T$).<br>
+        For water: $c_{\text{water}} = 1\text{ cal/g}\cdot^\circ\text{C} = 4186\text{ J/kg}\cdot\text{K}$, $c_{\text{ice}} = 0.5\text{ cal/g}\cdot^\circ\text{C}$, $L_f = 80\text{ cal/g}$, $L_v = 540\text{ cal/g}$.</p>
+      </div>
+
+      <!-- SIM 2: Heating Curve -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Ice-to-Steam Heating Curve ($T$ vs $Q$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="t2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Heat Added $Q$ (cal/g): <input id="t2-q" type="range" min="0" max="750" step="10" value="150" /><span id="t2-qv">150 cal/g</span></label>
+          <span class="sim-readout" id="t2-out">State: Water at 60 °C</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Heat Conduction &amp; Thermal Resistance</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Fourier's Law &amp; Electrical Analogy</div>
+        <p>$$H = \frac{dQ}{dt} = \frac{k A \Delta T}{L} = \frac{\Delta T}{R_{\text{th}}}, \qquad R_{\text{th}} = \frac{L}{kA}$$</p>
+        <ul>
+          <li><strong>Series ($R_{\text{eq}} = R_1 + R_2$):</strong> $k_{\text{eq}} = \frac{L_1 + L_2}{L_1/k_1 + L_2/k_2}$.</li>
+          <li><strong>Parallel ($1/R_{\text{eq}} = 1/R_1 + 1/R_2$):</strong> $k_{\text{eq}} = \frac{k_1 A_1 + k_2 A_2}{A_1 + A_2}$.</li>
+          <li><strong>Ice thickness growth on lake ($T_{\text{air}} = -\theta$):</strong> $t = \frac{\rho L}{2k\theta}(x_2^2 - x_1^2)$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Conduction Junction Temp -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Two Rods in Series — Junction Temperature $T_J$</span></div>
+        <div class="sim-canvas-wrap"><canvas id="t3-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$k_1 / k_2$: <input id="t3-r" type="range" min="0.2" max="5" step="0.2" value="2" /><span id="t3-rv">2.0</span></label>
+          <span class="sim-readout" id="t3-out">T1=100°C, T2=0°C → T_J = 66.7°C</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Radiation: Stefan–Boltzmann, Wien &amp; Newton's Cooling</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Radiation Laws</div>
+        <ul>
+          <li><strong>Kirchhoff's Law:</strong> Good absorbers are good emitters ($e_\lambda / a_\lambda = E_\lambda$, so $e = a$).</li>
+          <li><strong>Stefan–Boltzmann Law:</strong> Net radiated power $P_{\text{net}} = e \sigma A (T^4 - T_0^4)$ where $\sigma = 5.67\times 10^{-8}\text{ W/m}^2\text{K}^4$ and $T$ is in <strong>Kelvin</strong>!</li>
+          <li><strong>Wien's Displacement Law:</strong> $\lambda_m T = b = 2.898\times 10^{-3}\text{ m}\cdot\text{K}$.</li>
+          <li><strong>Newton's Law of Cooling (when $\Delta T \ll T_0$):</strong> $-\frac{dT}{dt} = K(T - T_0)$. Average form for JEE: $\frac{T_1 - T_2}{t} = K\left(\frac{T_1 + T_2}{2} - T_0\right)$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 4: Wien's Law -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Blackbody Radiation &amp; Wien's Law ($\lambda_m T = b$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="t4-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Temperature $T$ (K): <input id="t4-T" type="range" min="2000" max="8000" step="200" value="5000" /><span id="t4-Tv">5000 K</span></label>
+          <span class="sim-readout" id="t4-out">λ_max = 580 nm (Visible Green-Yellow)</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Newton's Cooling -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Newton's Law of Cooling ($T(t) = T_0 + (T_i - T_0)e^{-Kt}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="t5-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Cooling Constant $K$: <input id="t5-k" type="range" min="0.05" max="0.5" step="0.05" value="0.2" /><span id="t5-kv">0.20</span></label>
+          <span class="sim-readout" id="t5-out">Exponential decay toward T_room = 20°C</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Hole Expansion</div><p>A metal plate has a circular hole of radius $R$. When heated, does the hole shrink or expand?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>It <strong>expands</strong>! Thermal expansion acts like photographic enlargement—every linear dimension (including cavities) increases by $\Delta R = R\alpha\Delta T$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Ice + Water Mixture</div><p>$10\text{ g}$ of ice at $0^\circ\text{C}$ is mixed with $10\text{ g}$ of water at $50^\circ\text{C}$. Find final temperature.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Heat needed to melt all ice $= 10 \times 80 = 800\text{ cal}$. Max heat water can give $= 10 \times 1 \times 50 = 500\text{ cal}$. Since $500 < 800$, not all ice melts! Final temperature $= 0^\circ\text{C}$ (with $500/80 = 6.25\text{ g}$ melted, $3.75\text{ g}$ ice left).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Newton's Cooling</div><p>A body cools from $60^\circ\text{C}$ to $50^\circ\text{C}$ in $10\text{ min}$ (room $25^\circ\text{C}$). Find temperature after next $10\text{ min}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\frac{60-50}{10} = K(55 - 25) \implies K = \frac{1}{30}$. Next: $\frac{50 - T}{10} = \frac{1}{30}\left(\frac{50+T}{2} - 25\right) \implies 3(50-T) = \frac{T}{2} \implies 150 = 3.5 T \implies T \approx 42.86^\circ\text{C}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Ice Thickness on Lake</div><p>Ice takes $2\text{ h}$ to grow from $0$ to $1\text{ cm}$. How long to grow from $1\text{ cm}$ to $2\text{ cm}$?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$t \propto x_2^2 - x_1^2$. $t_1 \propto 1^2 - 0 = 1$, $t_2 \propto 2^2 - 1^2 = 3$. Thus $t_2 = 3 \times 2 = 6\text{ h}$!</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Kelvin in Stefan's Law:</strong> ALWAYS convert $^\circ\text{C}$ to Kelvin ($T = t + 273$) in $P = e\sigma A T^4$!</li>
+          <li><strong>Rate of Cooling vs Rate of Heat Loss:</strong> Rate of heat loss $\frac{dQ}{dt} \propto R^2$ (area); Rate of cooling $-\frac{dT}{dt} = \frac{1}{mc}\frac{dQ}{dt} \propto \frac{1}{R}$ (for solid sphere)!</li>
+          <li><strong>Calorimetry Phase Check:</strong> Always check if available heat is enough to melt/boil completely before assuming a final temperature!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $\gamma = 3\alpha = \frac{3}{2}\beta$.</li>
+        <li>2. $\frac{\Delta T}{T} = \frac{1}{2}\alpha\Delta\theta$ (pendulum clock).</li>
+        <li>3. $R_{\text{th}} = \frac{L}{kA}$.</li>
+        <li>4. Ice growth: $t_1 : t_2 : t_3 = 1 : 3 : 5$ for equal thickness steps.</li>
+        <li>5. $P = e\sigma A T^4$; $\lambda_m T = b$.</li>
+        <li>6. Newton's cooling: $\frac{T_1-T_2}{t} = K(\frac{T_1+T_2}{2} - T_0)$.</li>
+        <li>7. Water max density at $4^\circ\text{C}$.</li>
+        <li>8. $T_F = \frac{9}{5}T_C + 32$; $-40^\circ\text{C} = -40^\circ\text{F}$.</li>
+        <li>9. Solar constant $S = \sigma T_s^4 (R_s / r)^2 \approx 1400\text{ W/m}^2$.</li>
+        <li>10. Hollow vs solid sphere cooling: hollow cools faster ($m$ is smaller for same area $A$).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>If $\alpha = 1.2\times 10^{-5}/^\circ\text{C}$, $\gamma$ is: (a) $3.6\times 10^{-5}$ (b) $2.4\times 10^{-5}$ (c) $1.2\times 10^{-5}$ (d) $0.4\times 10^{-5}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>A metal disc with a hole is heated. Hole diameter: (a) Increases (b) Decreases (c) Same (d) Depends on $\alpha$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Increases</strong>.</div></li>
+        <li>At what temperature do Celsius and Fahrenheit scales read the same? (a) $-40$ (b) $0$ (c) $32$ (d) $-273$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) -40</strong>.</div></li>
+        <li>SI unit of thermal conductivity $k$ is: (a) $\text{W/m}\cdot\text{K}$ (b) $\text{W/m}^2\text{K}$ (c) $\text{J/m}\cdot\text{K}$ (d) $\text{W}\cdot\text{m/K}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Two identical rods ($k_1, k_2$) in series have $k_{\text{eq}}$ equal to: (a) $\frac{2k_1k_2}{k_1+k_2}$ (b) $\frac{k_1+k_2}{2}$ (c) $k_1+k_2$ (d) $\sqrt{k_1k_2}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>If absolute temperature of a blackbody doubles, radiated power becomes: (a) 16× (b) 8× (c) 4× (d) 2×.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 16×</strong>.</div></li>
+        <li>Star A is blue, Star B is red. Which is hotter? (a) A (b) B (c) Same (d) Cannot tell.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) A</strong> ($\lambda_{\text{blue}} < \lambda_{\text{red}} \implies T_A > T_B$).</div></li>
+        <li>$10\text{ g}$ steam at $100^\circ\text{C}$ condenses to water at $100^\circ\text{C}$. Heat released is: (a) 5400 cal (b) 800 cal (c) 1000 cal (d) 540 cal.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5400 cal</strong>.</div></li>
+        <li>Water has maximum density at: (a) $4^\circ\text{C}$ (b) $0^\circ\text{C}$ (c) $100^\circ\text{C}$ (d) $-4^\circ\text{C}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $4^\circ\text{C}$</strong>.</div></li>
+        <li>Wien's constant $b$ has dimensions of: (a) $[L K]$ (b) $[L T]$ (c) $[M L K]$ (d) $[L K^{-1}]$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $[L K]$</strong> ($\lambda_m T = b$).</div></li>
+        <li>A pendulum clock runs fast in winter because: (a) $L$ decreases, $T$ decreases (b) $L$ increases (c) $g$ increases (d) Air density increases.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Two spheres of same material, radii $R$ and $2R$, at same $T$. Ratio of cooling rates $(dT/dt)_1 / (dT/dt)_2$ is: (a) 2:1 (b) 1:2 (c) 4:1 (d) 1:4.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2:1</strong> ($dT/dt \propto 1/R$).</div></li>
+        <li>(Multi-Correct) Heat transfer modes needing NO medium: (a) Radiation (b) Conduction (c) Convection (d) EM waves.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (d)</strong>.</div></li>
+        <li>(Multi-Correct) For a blackbody: (a) $a = 1$ (b) $e = 1$ (c) Reflectivity $r = 0$ (d) Transmissivity $t = 0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) When water is heated from $0^\circ\text{C}$ to $10^\circ\text{C}$: (a) Volume first decreases then increases (b) Density first increases then decreases (c) $\gamma$ is negative from $0$ to $4^\circ\text{C}$ (d) Density max at $4^\circ\text{C}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Two rods in parallel between same temperatures $T_1, T_2$: (a) Same $\Delta T$ across both (b) $H_{\text{total}} = H_1 + H_2$ (c) $k_{\text{eq}} = \frac{k_1A_1+k_2A_2}{A_1+A_2}$ (d) Same heat current.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) During melting of ice at $0^\circ\text{C}$: (a) Temperature stays constant (b) Heat absorbed increases PE of molecules (c) Volume decreases (d) Specific heat is effectively $\infty$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) $20\text{ g}$ water at $80^\circ\text{C}$ is mixed with $20\text{ g}$ water at $20^\circ\text{C}$. Final temp ($^\circ\text{C}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 50</strong>.</div></li>
+        <li>(Integer) Two identical rods ($k=100, 300$) in series between $100^\circ\text{C}$ and $0^\circ\text{C}$. Junction temp ($^\circ\text{C}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 25</strong> ($100(100-T)=300(T-0) \implies 100=4T \implies T=25$).</div></li>
+        <li>(Integer) $\lambda_m$ of a star at $3000\text{ K}$ is $1000\text{ nm}$. Find $\lambda_m$ (nm) for a star at $6000\text{ K}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 500</strong>.</div></li>
+        <li>(Integer) Ice grows from $0$ to $2\text{ cm}$ in $4\text{ hours}$. Time (hours) to grow from $2\text{ cm}$ to $4\text{ cm}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 12</strong> ($4 \times (16-4)/4 = 12\text{ h}$).</div></li>
+        <li>(Integer) A $10\text{ m}$ steel rail ($\alpha = 10^{-5}/^\circ\text{C}$) heated by $50^\circ\text{C}$ expands by how many mm?<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($10\times 10^{-5}\times 50 = 5\times 10^{-3}\text{ m} = 5\text{ mm}$).</div></li>
+        <li>(Integer) $5\text{ g}$ ice at $0^\circ\text{C}$ is dropped into $40\text{ g}$ water at $10^\circ\text{C}$. Final temp ($^\circ\text{C}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 0</strong> ($5\times 80 = 400\text{ cal}$ needed; water gives $40\times 10 = 400\text{ cal}$ exactly!).</div></li>
+        <li>(Integer) Radiated power of a body at $300\text{ K}$ is $10\text{ W}$. At $600\text{ K}$ it is (W):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 160</strong> ($10 \times 2^4 = 160\text{ W}$).</div></li>
+        <li>(Integer) A body cools from $80^\circ\text{C}$ to $60^\circ\text{C}$ in $4\text{ min}$ (surroundings $20^\circ\text{C}$). Find $K^{-1}$ in minutes ($20/4 = K(70-20)$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($5 = K(50) \implies K = 0.1 \implies K^{-1} = 10\text{ min}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$\Delta L = L\alpha\Delta T$, $\gamma=3\alpha=1.5\beta$. Pendulum: $\Delta T/T = \frac{1}{2}\alpha\Delta\theta$.</li>
+          <li>$Q = mc\Delta T$, $Q = mL$. $H = \frac{kA\Delta T}{L} = \frac{\Delta T}{R_{\text{th}}}$.</li>
+          <li>$P = e\sigma A(T^4 - T_0^4)$, $\lambda_m T = b$, $\frac{T_1-T_2}{t} = K(\frac{T_1+T_2}{2}-T_0)$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./12-kinetic-theory-of-gases.html">Chapter 12: Kinetic Theory of Gases</a> — Explains temperature and internal energy at the molecular level!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./10-fluid-mechanics.html"><span class="nav-label">← Previous</span><span class="nav-title">10. Fluid Mechanics</span></a>
+        <a class="nav-card next" href="./12-kinetic-theory-of-gases.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">12. Kinetic Theory of Gases</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uT1() {
+        const dt = +document.getElementById('t1-dt').value;
+        document.getElementById('t1-dtv').textContent = (dt>=0?'+':'') + dt + ' °C';
+        const c = document.getElementById('t1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 8; ctx.beginPath();
+        ctx.moveTo(180, 80); ctx.quadraticCurveTo(380, 80 - dt*0.45, 580, 80 - dt*0.7); ctx.stroke();
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 8; ctx.beginPath();
+        ctx.moveTo(180, 88); ctx.quadraticCurveTo(380, 88 - dt*0.45, 580, 88 - dt*0.7); ctx.stroke();
+      }
+      document.getElementById('t1-dt').addEventListener('input', uT1); uT1();
+
+      function uT2() {
+        const Q = +document.getElementById('t2-q').value;
+        document.getElementById('t2-qv').textContent = Q + ' cal/g';
+        let T = 0, st = '';
+        if (Q <= 10) { T = -20 + 2*Q; st = 'Ice'; }
+        else if (Q <= 90) { T = 0; st = 'Ice + Water Melting'; }
+        else if (Q <= 190) { T = Q - 90; st = 'Liquid Water'; }
+        else if (Q <= 730) { T = 100; st = 'Water + Steam Boiling'; }
+        else { T = 100 + 2*(Q-730); st = 'Superheated Steam'; }
+        document.getElementById('t2-out').textContent = `State: ${st} at ${T.toFixed(1)} °C`;
+        const c = document.getElementById('t2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        const pts = [[0,-20],[10,0],[90,0],[190,100],[730,100],[750,140]];
+        pts.forEach((p,i)=>{ const x=60+p[0]*0.85, y=130-(p[1]+20)*0.7; if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(60+Q*0.85, 130-(T+20)*0.7, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('t2-q').addEventListener('input', uT2); uT2();
+
+      function uT3() {
+        const r = +document.getElementById('t3-r').value;
+        document.getElementById('t3-rv').textContent = r.toFixed(1);
+        const Tj = (r*100) / (r + 1);
+        document.getElementById('t3-out').textContent = `T1=100°C, T2=0°C → T_J = ${Tj.toFixed(1)}°C`;
+        const c = document.getElementById('t3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(140, 50, 240, 40);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(380, 50, 240, 40);
+        ctx.fillStyle = '#fff'; ctx.font = '13px sans-serif';
+        ctx.fillText('100°C', 148, 75); ctx.fillText(`T_J = ${Tj.toFixed(1)}°C`, 345, 38); ctx.fillText('0°C', 590, 75);
+      }
+      document.getElementById('t3-r').addEventListener('input', uT3); uT3();
+
+      function uT4() {
+        const T = +document.getElementById('t4-T').value;
+        document.getElementById('t4-Tv').textContent = T + ' K';
+        const lm = (2.898e6 / T);
+        document.getElementById('t4-out').textContent = `λ_max = ${lm.toFixed(0)} nm`;
+        const c = document.getElementById('t4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const px = Math.min(700, 60 + lm * 0.4);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5; ctx.beginPath();
+        ctx.moveTo(60, 140); ctx.quadraticCurveTo(px, 20, 720, 140); ctx.stroke();
+      }
+      document.getElementById('t4-T').addEventListener('input', uT4); uT4();
+
+      function uT5() {
+        const k = +document.getElementById('t5-k').value;
+        document.getElementById('t5-kv').textContent = k.toFixed(2);
+        const c = document.getElementById('t5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = 0; t <= 15; t += 0.3) {
+          const T = 20 + 80 * Math.exp(-k * t);
+          const x = 60 + t * 42, y = 145 - T * 1.1;
+          if (t===0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('t5-k').addEventListener('input', uT5); uT5();
+    });
+  </script>
+</body>
+</html>

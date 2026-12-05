@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 01: Units &amp; Measurements, Dimensions, Errors | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="01">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 01: Units, Measurements &amp; Errors</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 01 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 01</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs (4–8 Marks)</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs (3–8 Marks)</span>
+          <span class="pill pill-purple">Difficulty: Easy–Moderate (High ROI)</span>
+        </div>
+        <h1>Units &amp; Measurements, Dimensions, and Error Analysis</h1>
+        <p style="color:var(--text-muted);margin:0;">A complete, zero-gap guide from fundamental SI units to JEE Advanced Vernier/Screw Gauge and error propagation traps.</p>
+      </div>
+
+      <!-- SECTION 1: OVERVIEW -->
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Welcome to your very first chapter of IIT-JEE Physics! Think of this chapter as the <strong>grammar of physics</strong>. Before you write equations of motion or electricity, you must know how to measure quantities, check if an equation is physically valid, and report how accurate your measurement is.</p>
+      <table>
+        <thead>
+          <tr><th>Exam</th><th>Typical Weightage</th><th>Most Tested Subtopics</th><th>Target Time</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>JEE Main</strong></td><td>1 to 2 questions every shift (~4% of Physics)</td><td>Dimensional formula of new quantities, error propagation ($\%\Delta X$), Vernier &amp; Screw Gauge least count</td><td>6–8 hours</td></tr>
+          <tr><td><strong>JEE Advanced</strong></td><td>1 to 2 questions (often linked with experiments)</td><td>Dimensional analysis to guess formula, zero error in Vernier/Screw Gauge, significant figures in multi-step lab data</td><td>8–10 hours</td></tr>
+        </tbody>
+      </table>
+      <div class="box box-tip">
+        <div class="box-title">📌 Prerequisites &amp; Study Roadmap</div>
+        <p><strong>Prerequisites:</strong> Basic algebra, exponents ($a^m \cdot a^n = a^{m+n}$), basic percentages, and elementary trigonometry ($\sin\theta, \cos\theta$).</p>
+        <p><strong>Roadmap:</strong> Physical Quantities &amp; SI Units → Dimensional Analysis &amp; Homogeneity → Significant Figures &amp; Rounding → Error Analysis &amp; Propagation → Vernier Calipers → Screw Gauge.</p>
+      </div>
+
+      <!-- SECTION 2: CONCEPT MAP -->
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Concept Map for Units and Measurements">
+          <defs>
+            <marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#3b82f6" />
+            </marker>
+          </defs>
+          <rect x="295" y="15" width="230" height="44" rx="10" fill="#2563eb" />
+          <text x="410" y="42" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Units &amp; Measurements</text>
+
+          <line x1="340" y1="59" x2="130" y2="115" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr1)" />
+          <line x1="410" y1="59" x2="410" y2="115" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr1)" />
+          <line x1="480" y1="59" x2="690" y2="115" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr1)" />
+
+          <rect x="30" y="120" width="200" height="42" rx="8" fill="#10b981" />
+          <text x="130" y="146" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">1. SI Units &amp; Dimensions</text>
+
+          <rect x="310" y="120" width="200" height="42" rx="8" fill="#8b5cf6" />
+          <text x="410" y="146" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">2. Errors &amp; Sig. Figures</text>
+
+          <rect x="590" y="120" width="200" height="42" rx="8" fill="#f59e0b" />
+          <text x="690" y="146" text-anchor="middle" fill="#fff" font-weight="700" font-size="13">3. Measuring Instruments</text>
+
+          <rect x="20" y="195" width="220" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+          <text x="130" y="218" text-anchor="middle" fill="#065f46" font-weight="700" font-size="12">7 Base + 2 Supp. Units</text>
+          <text x="130" y="240" text-anchor="middle" fill="#065f46" font-size="11.5">Principle of Homogeneity</text>
+          <text x="130" y="262" text-anchor="middle" fill="#065f46" font-size="11.5">Unit Conversion ($n_1u_1 = n_2u_2$)</text>
+          <text x="130" y="284" text-anchor="middle" fill="#065f46" font-size="11.5">Deriving Relations</text>
+          <text x="130" y="306" text-anchor="middle" fill="#065f46" font-size="11.5">Limitations (Constants, Logs)</text>
+
+          <rect x="300" y="195" width="220" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" />
+          <text x="410" y="218" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="12">Accuracy vs Precision</text>
+          <text x="410" y="240" text-anchor="middle" fill="#4c1d95" font-size="11.5">Absolute, Relative, % Error</text>
+          <text x="410" y="262" text-anchor="middle" fill="#4c1d95" font-size="11.5">Sum/Diff: Add Absolute Errors</text>
+          <text x="410" y="284" text-anchor="middle" fill="#4c1d95" font-size="11.5">Prod/Div/Pow: Add % Errors</text>
+          <text x="410" y="306" text-anchor="middle" fill="#4c1d95" font-size="11.5">Significant Figures &amp; Rounding</text>
+
+          <rect x="580" y="195" width="220" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" stroke-width="1.5" />
+          <text x="690" y="218" text-anchor="middle" fill="#78350f" font-weight="700" font-size="12">Vernier Calipers</text>
+          <text x="690" y="240" text-anchor="middle" fill="#78350f" font-size="11.5">LC = 1 MSD − 1 VSD</text>
+          <text x="690" y="262" text-anchor="middle" fill="#78350f" font-size="11.5">Screw Gauge (Micrometer)</text>
+          <text x="690" y="284" text-anchor="middle" fill="#78350f" font-size="11.5">LC = Pitch / N_CSD</text>
+          <text x="690" y="306" text-anchor="middle" fill="#78350f" font-size="11.5">True = Observed − Zero Error</text>
+        </svg>
+        <div class="diagram-caption">Figure 1.1: Complete roadmap of Chapter 01 — every branch is a guaranteed JEE scoring zone.</div>
+      </div>
+
+      <!-- SECTION 3: TOPIC-WISE THEORY -->
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <!-- SUBTOPIC 3.1 -->
+      <h3 id="subtopic-1">3.1 Physical Quantities &amp; The SI System</h3>
+      <p><strong>The Idea:</strong> Imagine telling a shopkeeper, "Give me 5." Five what? Five kilograms of rice, or five litres of milk? A number alone is meaningless in physics without a <strong>unit</strong>. Any quantity that can be measured by an instrument and used to express laws of physics is a <em>physical quantity</em>.</p>
+
+      <div class="box box-def">
+        <div class="box-title">📘 Definition: Physical Quantity &amp; Measurement</div>
+        <p>A <strong>physical quantity</strong> $Q$ is expressed as the product of a numerical value ($n$) and a unit ($u$): $Q = n \cdot u$. Fundamental (base) quantities are independent of each other, while derived quantities are formed by combining base quantities.</p>
+      </div>
+
+      <div class="box box-formula">
+        <div class="box-title">🧪 Formula: Unit Conversion Law</div>
+        <p>$$n_1 u_1 = n_2 u_2$$</p>
+        <ul>
+          <li>$n_1, n_2$: numerical values in system 1 and system 2 (dimensionless)</li>
+          <li>$u_1, u_2$: sizes of the units in system 1 and system 2</li>
+          <li><strong>Key takeaway:</strong> Larger the unit, smaller the numerical value ($n \propto 1/u$).</li>
+        </ul>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Base Quantity</th><th>SI Unit</th><th>Symbol</th><th>Dimension</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Length</td><td>metre</td><td>m</td><td>$[L]$</td></tr>
+          <tr><td>Mass</td><td>kilogram</td><td>kg</td><td>$[M]$</td></tr>
+          <tr><td>Time</td><td>second</td><td>s</td><td>$[T]$</td></tr>
+          <tr><td>Electric Current</td><td>ampere</td><td>A</td><td>$[A]$ or $[I]$</td></tr>
+          <tr><td>Thermodynamic Temperature</td><td>kelvin</td><td>K</td><td>$[K]$ or $[\Theta]$</td></tr>
+          <tr><td>Amount of Substance</td><td>mole</td><td>mol</td><td>$[mol]$</td></tr>
+          <tr><td>Luminous Intensity</td><td>candela</td><td>cd</td><td>$[cd]$</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Supplementary Units (Dimensionless!):</strong> Plane angle $\theta = \text{arc}/\text{radius}$ in <strong>radian (rad)</strong>, and solid angle $\Omega = \text{Area}/r^2$ in <strong>steradian (sr)</strong>.</p>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 600 170" width="600" height="170" role="img" aria-label="Radian and Steradian geometry">
+          <circle cx="150" cy="90" r="60" fill="none" stroke="#3b82f6" stroke-width="2" />
+          <line x1="150" y1="90" x2="210" y2="90" stroke="#0f172a" stroke-width="2" />
+          <line x1="150" y1="90" x2="185" y2="41" stroke="#0f172a" stroke-width="2" />
+          <path d="M 210 90 A 60 60 0 0 0 185 41" fill="none" stroke="#ef4444" stroke-width="3" />
+          <text x="172" y="80" font-size="13" font-weight="700" fill="#2563eb">θ</text>
+          <text x="175" y="106" font-size="12" fill="#475569">r</text>
+          <text x="208" y="62" font-size="12" font-weight="700" fill="#ef4444">s = rθ</text>
+          <text x="150" y="164" text-anchor="middle" font-size="12" font-weight="700">Plane Angle: θ = s/r (rad)</text>
+
+          <path d="M 380 120 L 460 45 A 55 20 0 0 1 510 75 Z" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2" />
+          <ellipse cx="485" cy="60" rx="28" ry="14" transform="rotate(32 485 60)" fill="rgba(16,185,129,0.35)" stroke="#059669" stroke-width="2" />
+          <text x="415" y="100" font-size="13" font-weight="700" fill="#059669">Ω</text>
+          <text x="515" y="55" font-size="12" font-weight="700" fill="#059669">dA</text>
+          <text x="455" y="164" text-anchor="middle" font-size="12" font-weight="700">Solid Angle: dΩ = dA⊥ / r² (sr)</text>
+        </svg>
+        <div class="diagram-caption">Figure 1.2: Plane angle (2D) vs Solid angle (3D). Both have units (rad, sr) but NO dimensions!</div>
+      </div>
+
+      <div class="box box-tip">
+        <div class="box-title">💡 Trick: Supplementary Units</div>
+        <p>Remember: A quantity can have a <strong>unit</strong> without having <strong>dimensions</strong> (e.g., plane angle in rad, solid angle in sr). However, a quantity with non-zero dimensions <em>must</em> have a unit.</p>
+      </div>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Common Mistake</div>
+        <p>Writing $1^\circ = 1\text{ rad}$! Always convert degrees to radians before using $s = r\theta$: $180^\circ = \pi\text{ rad}$, so $1^\circ = \frac{\pi}{180}\text{ rad} \approx 0.01745\text{ rad}$.</p>
+      </div>
+
+      <!-- SUBTOPIC 3.2 -->
+      <h3 id="subtopic-2">3.2 Dimensional Analysis &amp; Principle of Homogeneity</h3>
+      <p><strong>The Idea:</strong> You cannot add 5 kg of apples to 3 metres of rope. Why? Because they have different dimensions! In any valid physical equation, every term separated by $+$, $-$, or $=$ must have the exact same dimensions.</p>
+
+      <div class="box box-def">
+        <div class="box-title">📘 Definition: Dimensions &amp; Dimensional Formula</div>
+        <p><strong>Dimensions</strong> of a physical quantity are the powers to which the base quantities ($M, L, T, A, K, \text{mol}, \text{cd}$) must be raised to represent that quantity. An expression showing these powers in square brackets, like $[M^1 L^1 T^{-2}]$ for Force, is its <strong>dimensional formula</strong>.</p>
+      </div>
+
+      <div class="box box-formula">
+        <div class="box-title">🧪 Formula: Unit Conversion via Dimensions</div>
+        <p>If quantity $Q$ has dimensional formula $[M^a L^b T^c]$, then converting from system 1 $(M_1, L_1, T_1)$ to system 2 $(M_2, L_2, T_2)$ gives:</p>
+        <p>$$n_2 = n_1 \left(\frac{M_1}{M_2}\right)^a \left(\frac{L_1}{L_2}\right)^b \left(\frac{T_1}{T_2}\right)^c$$</p>
+        <p><strong>Derivation:</strong> Since $Q = n_1 u_1 = n_2 u_2$, substitute $u_1 = M_1^a L_1^b T_1^c$ and $u_2 = M_2^a L_2^b T_2^c$. Dividing both sides by $u_2$ immediately yields $n_2 = n_1 (M_1/M_2)^a (L_1/L_2)^b (T_1/T_2)^c$.</p>
+      </div>
+
+      <h4>Three Golden Applications (with Step-by-Step Derivation)</h4>
+      <ol>
+        <li><strong>Checking Equation Correctness:</strong> Check $s = ut + \frac{1}{2}at^2$. LHS: $[s] = [L]$. RHS term 1: $[u][t] = [LT^{-1}][T] = [L]$. RHS term 2: $[a][t^2] = [LT^{-2}][T^2] = [L]$. All terms match!</li>
+        <li><strong>Converting Units:</strong> Convert $1\text{ N}$ to dynes. Force $= [M^1 L^1 T^{-2}]$, so $a=1, b=1, c=-2$. $n_2 = 1 \cdot (\frac{1\text{ kg}}{1\text{ g}})^1 (\frac{1\text{ m}}{1\text{ cm}})^1 (\frac{1\text{ s}}{1\text{ s}})^{-2} = 10^3 \times 10^2 \times 1 = 10^5\text{ dynes}$.</li>
+        <li><strong>Deriving New Formulas:</strong> Suppose time period $T$ of a simple pendulum depends on mass $m$, length $l$, and gravity $g$. Write $T = k \, m^a l^b g^c$ where $k$ is dimensionless.
+          <br>Step 1: Equate dimensions: $[M^0 L^0 T^1] = [M]^a [L]^b [LT^{-2}]^c = [M^a L^{b+c} T^{-2c}]$.
+          <br>Step 2: Compare powers: $a = 0$, $-2c = 1 \Rightarrow c = -\frac{1}{2}$, and $b + c = 0 \Rightarrow b = \frac{1}{2}$.
+          <br>Step 3: Substitute back: $T = k \sqrt{\frac{l}{g}}$. (Experiments give $k = 2\pi$.)</li>
+      </ol>
+
+      <div class="box box-tip">
+        <div class="box-title">💡 Trick: Arguments of Transcendental Functions</div>
+        <p>Inside $\sin(\dots)$, $\cos(\dots)$, $e^{(\dots)}$, $\ln(\dots)$, the entire argument MUST be <strong>dimensionless</strong> ($[M^0L^0T^0]$), and the output of the function is also dimensionless! Example: in $y = A \sin(\omega t - kx)$, both $\omega t$ and $kx$ are $[M^0L^0T^0]$, so $[\omega] = [T^{-1}]$ and $[k] = [L^{-1}]$.</p>
+      </div>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Limitations of Dimensional Analysis</div>
+        <p>1. It cannot find dimensionless constants like $2\pi$ or $1/2$.<br>
+           2. It fails if a quantity depends on <em>more than 3</em> independent variables (in mechanics, we only have 3 equations from $M, L, T$).<br>
+           3. It cannot derive formulas with $+$ or $-$ signs (like $v^2 = u^2 + 2as$) or trig/log functions.</p>
+      </div>
+
+      <!-- INTERACTIVE SIM 1: Dimensional Explorer -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Interactive Simulation 1: Pendulum Dimensional Law Explorer ($T = 2\pi \sqrt{l/g}$)</span>
+          <div>
+            <button class="btn" type="button" onclick="sim1.play()">▶ Play</button>
+            <button class="btn" type="button" onclick="sim1.pause()">⏸ Pause</button>
+            <button class="btn" type="button" onclick="sim1.reset()">↺ Reset</button>
+          </div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="sim1-canvas" width="760" height="220"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Length $l$ (m): <input id="s1-len" type="range" min="0.5" max="4" step="0.1" value="1.5" /><span id="s1-len-val">1.5</span></label>
+          <label class="sim-control-group">Mass $m$ (kg): <input id="s1-mass" type="range" min="1" max="10" step="1" value="2" /><span id="s1-mass-val">2</span></label>
+          <label class="sim-control-group">Gravity $g$ (m/s²): <input id="s1-g" type="range" min="2" max="20" step="0.5" value="9.8" /><span id="s1-g-val">9.8</span></label>
+          <span class="sim-readout" id="s1-readout">T = 2.46 s (Notice m has NO effect!)</span>
+        </div>
+      </div>
+
+      <!-- SUBTOPIC 3.3 -->
+      <h3 id="subtopic-3">3.3 Significant Figures &amp; Rounding Off</h3>
+      <p><strong>The Idea:</strong> If your ruler only shows centimetres, claiming a pencil is $12.3489\text{ cm}$ long is lying! Significant figures tell the reader how trustworthy your measurement is.</p>
+
+      <div class="box box-def">
+        <div class="box-title">📘 Rules for Counting Significant Figures (SF)</div>
+        <ol>
+          <li>All <strong>non-zero digits</strong> are significant ($123.4 \to 4$ SF).</li>
+          <li><strong>Trapped zeros</strong> between non-zero digits are significant ($1002 \to 4$ SF).</li>
+          <li><strong>Leading zeros</strong> are NEVER significant ($0.0045 \to 2$ SF).</li>
+          <li><strong>Trailing zeros after a decimal point</strong> ARE significant ($2.500 \to 4$ SF).</li>
+          <li><strong>Trailing zeros in a whole number without decimal</strong> are NOT significant ($4500 \to 2$ SF), unless written in scientific notation ($4.50 \times 10^3 \to 3$ SF).</li>
+          <li>Exact numbers &amp; unit conversions do NOT change SF ($1.5\text{ m} = 150\text{ cm}$ still has $2$ SF!).</li>
+        </ol>
+      </div>
+
+      <div class="box box-formula">
+        <div class="box-title">🧪 Arithmetic Rules for Significant Figures</div>
+        <ul>
+          <li><strong>Addition / Subtraction:</strong> Result has the same number of <strong>decimal places</strong> as the measurement with the <em>least decimal places</em>. Example: $12.11 + 18.0 = 30.11 \to 30.1$ (1 decimal place).</li>
+          <li><strong>Multiplication / Division:</strong> Result has the same number of <strong>significant figures</strong> as the measurement with the <em>least significant figures</em>. Example: $2.5 \times 1.25 = 3.125 \to 3.1$ (2 SF).</li>
+        </ul>
+      </div>
+
+      <div class="box box-tip">
+        <div class="box-title">💡 Rounding Rule for the Digit 5</div>
+        <p>If the digit to be dropped is $5$ followed only by zeros (or nothing):<br>
+        • If the preceding digit is <strong>even</strong>, leave it unchanged ($3.25 \to 3.2$).<br>
+        • If the preceding digit is <strong>odd</strong>, raise it by 1 ($3.35 \to 3.4$).</p>
+      </div>
+
+      <!-- SUBTOPIC 3.4 -->
+      <h3 id="subtopic-4">3.4 Error Analysis &amp; Error Propagation</h3>
+      <p><strong>The Idea:</strong> Every real measurement has some uncertainty. If you measure a square's side with a $1\%$ error, its area ($A = L^2$) will have a $2\%$ error! Let's derive why.</p>
+
+      <div class="box box-def">
+        <div class="box-title">📘 Accuracy vs Precision</div>
+        <p><strong>Accuracy</strong> is how close your measurement is to the true value. <strong>Precision</strong> is how closely repeated measurements agree with each other (and depends on the instrument's least count).</p>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 660 180" width="660" height="180" role="img" aria-label="Accuracy vs Precision bullseye diagram">
+          <g transform="translate(110,90)">
+            <circle r="60" fill="#fef2f2" stroke="#ef4444" stroke-width="2" />
+            <circle r="35" fill="#fff" stroke="#ef4444" stroke-width="1.5" />
+            <circle r="10" fill="#ef4444" />
+            <circle cx="4" cy="-3" r="3.5" fill="#1d4ed8" /><circle cx="-3" cy="4" r="3.5" fill="#1d4ed8" /><circle cx="2" cy="3" r="3.5" fill="#1d4ed8" />
+            <text y="80" text-anchor="middle" font-size="12" font-weight="700">High Accuracy, High Precision</text>
+          </g>
+          <g transform="translate(330,90)">
+            <circle r="60" fill="#fefce8" stroke="#eab308" stroke-width="2" />
+            <circle r="35" fill="#fff" stroke="#eab308" stroke-width="1.5" />
+            <circle r="10" fill="#eab308" />
+            <circle cx="32" cy="-22" r="3.5" fill="#1d4ed8" /><circle cx="36" cy="-18" r="3.5" fill="#1d4ed8" /><circle cx="30" cy="-17" r="3.5" fill="#1d4ed8" />
+            <text y="80" text-anchor="middle" font-size="12" font-weight="700">Low Accuracy, High Precision</text>
+          </g>
+          <g transform="translate(550,90)">
+            <circle r="60" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+            <circle r="35" fill="#fff" stroke="#3b82f6" stroke-width="1.5" />
+            <circle r="10" fill="#3b82f6" />
+            <circle cx="-35" cy="-25" r="3.5" fill="#1d4ed8" /><circle cx="38" cy="20" r="3.5" fill="#1d4ed8" /><circle cx="-12" cy="42" r="3.5" fill="#1d4ed8" />
+            <text y="80" text-anchor="middle" font-size="12" font-weight="700">Low Accuracy, Low Precision</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Figure 1.3: Systematic errors ruin accuracy (off-center cluster); random errors ruin precision (scattered).</div>
+      </div>
+
+      <div class="box box-formula">
+        <div class="box-title">🧪 Complete Error Formulas</div>
+        <p>Given $N$ readings $a_1, a_2, \dots, a_N$:</p>
+        <ul>
+          <li><strong>Mean (Best Value):</strong> $a_m = \frac{a_1 + a_2 + \dots + a_N}{N}$</li>
+          <li><strong>Absolute Error:</strong> $\Delta a_i = |a_m - a_i|$</li>
+          <li><strong>Mean Absolute Error:</strong> $\Delta a_m = \frac{|\Delta a_1| + |\Delta a_2| + \dots + |\Delta a_N|}{N}$</li>
+          <li><strong>Relative Error:</strong> $\frac{\Delta a_m}{a_m}$ &nbsp;|&nbsp; <strong>Percentage Error:</strong> $\frac{\Delta a_m}{a_m} \times 100\%$</li>
+        </ul>
+      </div>
+
+      <h4>Step-by-Step Derivation of Error Propagation</h4>
+      <p><strong>Case 1: Sum or Difference ($Z = A + B$ or $Z = A - B$)</strong><br>
+      Let $Z \pm \Delta Z = (A \pm \Delta A) - (B \pm \Delta B) = (A - B) \pm \Delta A \mp \Delta B$.<br>
+      To find the <em>maximum possible</em> error, take the worst-case combination where both errors add up:</p>
+      <p>$$\Delta Z_{\max} = \Delta A + \Delta B$$</p>
+      <p><em>Notice:</em> Even when you SUBTRACT two quantities ($A - B$), their absolute errors still ADD!</p>
+
+      <p><strong>Case 2: Product, Quotient &amp; Powers ($Z = \frac{A^p B^q}{C^r}$)</strong><br>
+      Step 1: Take natural log on both sides: $\ln Z = p \ln A + q \ln B - r \ln C$.<br>
+      Step 2: Differentiate: $\frac{dZ}{Z} = p \frac{dA}{A} + q \frac{dB}{B} - r \frac{dC}{C}$.<br>
+      Step 3: For maximum fractional error, replace differentials with positive error magnitudes and make all signs $+$:</p>
+      <p>$$\frac{\Delta Z}{Z} = p\frac{\Delta A}{A} + q\frac{\Delta B}{B} + r\frac{\Delta C}{C}$$</p>
+
+      <!-- INTERACTIVE SIM 2: Error Propagation Visualizer -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Interactive Simulation 2: Error Propagation in $g = 4\pi^2 L / T^2$</span>
+          <button class="btn" type="button" onclick="sim2Update()">↻ Recalculate</button>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="sim2-canvas" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">% Error in $L$: <input id="s2-dl" type="range" min="0.5" max="5" step="0.5" value="1" /><span id="s2-dl-val">1.0%</span></label>
+          <label class="sim-control-group">% Error in $T$: <input id="s2-dt" type="range" min="0.5" max="5" step="0.5" value="2" /><span id="s2-dt-val">2.0%</span></label>
+          <span class="sim-readout" id="s2-readout">Max % Error in g = 1.0% + 2×2.0% = 5.0%</span>
+        </div>
+      </div>
+
+      <!-- SUBTOPIC 3.5 -->
+      <h3 id="subtopic-5">3.5 Vernier Calipers</h3>
+      <p><strong>The Idea:</strong> A normal ruler cannot read smaller than $1\text{ mm}$. Pierre Vernier placed a second sliding scale (Vernier Scale) next to the Main Scale whose divisions are slightly smaller than $1\text{ mm}$. The tiny difference between 1 MSD and 1 VSD lets us measure down to $0.1\text{ mm}$ (or $0.02\text{ mm}$)!</p>
+
+      <div class="box box-formula">
+        <div class="box-title">🧪 Vernier Calipers Formulas</div>
+        <ul>
+          <li><strong>Least Count (LC):</strong> $\text{LC} = 1\text{ MSD} - 1\text{ VSD}$. If $n\text{ VSD} = (n-1)\text{ MSD}$, then $\text{LC} = \frac{1\text{ MSD}}{n}$.</li>
+          <li><strong>Measured Reading:</strong> $\text{OR} = \text{MSR} + (\text{VSR} \times \text{LC})$</li>
+          <li><strong>True Reading:</strong> $\text{TR} = \text{OR} - \text{Zero Error (with sign)}$</li>
+        </ul>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 700 175" width="700" height="175" role="img" aria-label="Vernier Calipers Scale Diagram">
+          <rect x="30" y="25" width="640" height="45" fill="#e2e8f0" stroke="#475569" stroke-width="1.5" />
+          <text x="42" y="42" font-size="11" font-weight="700" fill="#0f172a">Main Scale (cm)</text>
+          <!-- Main scale ticks -->
+          <g stroke="#0f172a" stroke-width="1.5">
+            <line x1="60" y1="70" x2="60" y2="52" /><text x="56" y="48" font-size="11">1</text>
+            <line x1="90" y1="70" x2="90" y2="58" /><line x1="120" y1="70" x2="120" y2="58" />
+            <line x1="150" y1="70" x2="150" y2="58" /><line x1="180" y1="70" x2="180" y2="58" />
+            <line x1="210" y1="70" x2="210" y2="54" />
+            <line x1="240" y1="70" x2="240" y2="58" /><line x1="270" y1="70" x2="270" y2="58" />
+            <line x1="300" y1="70" x2="300" y2="58" /><line x1="330" y1="70" x2="330" y2="58" />
+            <line x1="360" y1="70" x2="360" y2="52" /><text x="356" y="48" font-size="11">2</text>
+            <line x1="390" y1="70" x2="390" y2="58" /><line x1="420" y1="70" x2="420" y2="58" />
+            <line x1="450" y1="70" x2="450" y2="58" /><line x1="480" y1="70" x2="480" y2="58" />
+            <line x1="510" y1="70" x2="510" y2="54" />
+          </g>
+          <!-- Vernier scale -->
+          <rect x="135" y="75" width="290" height="45" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+          <text x="280" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">Vernier Scale (10 VSD = 9 MSD = 9 mm)</text>
+          <g stroke="#1d4ed8" stroke-width="1.5">
+            <line x1="138" y1="75" x2="138" y2="92" /><text x="135" y="102" font-size="10" fill="#1d4ed8">0</text>
+            <line x1="165" y1="75" x2="165" y2="90" />
+            <line x1="192" y1="75" x2="192" y2="90" />
+            <line x1="219" y1="75" x2="219" y2="90" />
+            <line x1="246" y1="75" x2="246" y2="90" />
+            <line x1="273" y1="75" x2="273" y2="90" />
+            <line x1="300" y1="75" x2="300" y2="92" stroke="#ef4444" stroke-width="2.5" />
+            <text x="296" y="102" font-size="10" font-weight="700" fill="#ef4444">6</text>
+            <line x1="327" y1="75" x2="327" y2="90" />
+            <line x1="354" y1="75" x2="354" y2="90" />
+            <line x1="381" y1="75" x2="381" y2="90" />
+            <line x1="408" y1="75" x2="408" y2="92" /><text x="403" y="102" font-size="10" fill="#1d4ed8">10</text>
+          </g>
+          <text x="350" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Example: MSR = 1.2 cm, VSR = 6th division coincides ⇒ Reading = 1.2 + 6(0.01) = 1.26 cm</text>
+        </svg>
+        <div class="diagram-caption">Figure 1.4: Vernier Calipers reading — 0 of Vernier lies between 1.2 cm and 1.3 cm, and 6th VSD aligns with MSD.</div>
+      </div>
+
+      <!-- INTERACTIVE SIM 3: Vernier Calipers Simulator -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Interactive Simulation 3: Live Vernier Calipers Simulator</span>
+          <button class="btn" type="button" onclick="sim3Reset()">↺ Reset</button>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="sim3-canvas" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Object Width (mm): <input id="s3-pos" type="range" min="0" max="25" step="0.1" value="12.6" /><span id="s3-pos-val">12.6</span></label>
+          <label class="sim-control-group">Zero Error (mm): <input id="s3-ze" type="range" min="-0.5" max="0.5" step="0.1" value="0" /><span id="s3-ze-val">0.0</span></label>
+          <span class="sim-readout" id="s3-readout">MSR = 12 mm | VSR = 6 | OR = 12.6 mm</span>
+        </div>
+      </div>
+
+      <!-- SUBTOPIC 3.6 -->
+      <h3 id="subtopic-6">3.6 Screw Gauge (Micrometer)</h3>
+      <p><strong>The Idea:</strong> When you turn a screw by one full rotation, it moves forward by a tiny fixed distance called the <strong>Pitch</strong> (typically $1\text{ mm}$ or $0.5\text{ mm}$). Divide that rotation into 50 or 100 equal marks on a circular drum, and you can measure down to $0.01\text{ mm}$!</p>
+
+      <div class="box box-formula">
+        <div class="box-title">🧪 Screw Gauge Formulas</div>
+        <ul>
+          <li><strong>Pitch:</strong> $\text{Pitch} = \frac{\text{Distance moved by screw}}{\text{Number of full rotations}}$</li>
+          <li><strong>Least Count:</strong> $\text{LC} = \frac{\text{Pitch}}{\text{Total divisions on Circular Scale } (N)}$</li>
+          <li><strong>Observed Reading:</strong> $\text{OR} = \text{MSR} + (\text{CSR} \times \text{LC})$</li>
+          <li><strong>True Reading:</strong> $\text{TR} = \text{OR} - \text{Zero Error}$</li>
+        </ul>
+      </div>
+
+      <div class="box box-warn">
+        <div class="box-title">⚠️ JEE Trap: Negative Zero Error in Screw Gauge</div>
+        <p>When jaws are closed and the 0 of the Circular Scale stays <strong>below</strong> the reference line, the zero error is <strong>Positive</strong> ($+k \times \text{LC}$).<br>
+        When the 0 of the Circular Scale crosses <strong>above</strong> the reference line (say the 96th division of a 100-div scale aligns), the zero error is <strong>Negative</strong>: $\text{ZE} = -(100 - 96) \times \text{LC} = -4 \times \text{LC}$, NOT $+96 \times \text{LC}$!</p>
+      </div>
+
+      <!-- INTERACTIVE SIM 4: Screw Gauge Simulator -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Interactive Simulation 4: Live Screw Gauge Simulator (Pitch = 0.5 mm, 50 CSD, LC = 0.01 mm)</span>
+          <button class="btn" type="button" onclick="sim4Reset()">↺ Reset</button>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="sim4-canvas" width="760" height="180"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Wire Diameter (mm): <input id="s4-pos" type="range" min="0" max="6" step="0.01" value="2.34" /><span id="s4-pos-val">2.34</span></label>
+          <span class="sim-readout" id="s4-readout">MSR = 2.0 mm | CSR = 34 | Reading = 2.34 mm</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE SIM 5: Significant Figures & Rounding Tester -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Interactive Simulation 5: Significant Figures &amp; Error Visualizer</span>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="sim5-canvas" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Measured $a$: <input id="s5-a" type="range" min="1" max="10" step="0.1" value="4.0" /><span id="s5-a-val">4.0</span></label>
+          <label class="sim-control-group">$\Delta a$: <input id="s5-da" type="range" min="0.05" max="0.5" step="0.05" value="0.2" /><span id="s5-da-val">0.20</span></label>
+          <span class="sim-readout" id="s5-readout">a = 4.0 ± 0.20 (5.0% error)</span>
+        </div>
+      </div>
+
+      <!-- SECTION 4: SOLVED EXAMPLES -->
+      <h2 id="solved-examples">4. ✍️ Solved Examples (4+ per Subtopic)</h2>
+
+      <h3>Subtopic 3.1: Physical Quantities &amp; Units</h3>
+      <div class="box box-example">
+        <div class="box-title">Example 1 (Easy) — Unit Conversion</div>
+        <p>Convert an acceleration of $10\text{ m/s}^2$ into $\text{km/h}^2$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$1\text{ m} = 10^{-3}\text{ km}$ and $1\text{ s} = \frac{1}{3600}\text{ h}$.<br>
+          $10\text{ m/s}^2 = 10 \times \frac{10^{-3}\text{ km}}{(1/3600\text{ h})^2} = 10 \times 10^{-3} \times (3600)^2 = 129600\text{ km/h}^2 = 1.296 \times 10^5\text{ km/h}^2$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 2 (Easy) — Astronomical Units</div>
+        <p>How many astronomical units (AU) make 1 parsec? ($1\text{ AU} = 1.496 \times 10^{11}\text{ m}$, $1\text{ parsec} = 3.086 \times 10^{16}\text{ m}$)</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>By definition, $1\text{ parsec}$ is the distance at which $1\text{ AU}$ subtends $1\text{ arcsecond}$ ($1'' = \frac{\pi}{180 \times 3600}\text{ rad}$).<br>
+          $\frac{1\text{ parsec}}{1\text{ AU}} = \frac{1}{\theta} = \frac{180 \times 3600}{\pi} \approx 2.06 \times 10^5\text{ AU}$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 3 (JEE Main) — Non-Standard Units</div>
+        <p>In a new system, the unit of mass is $\alpha\text{ kg}$, length is $\beta\text{ m}$, and time is $\gamma\text{ s}$. Find the value of $5\text{ J}$ in this new system.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>Energy $= [M^1 L^2 T^{-2}]$. Using $n_2 = n_1 (M_1/M_2)^1 (L_1/L_2)^2 (T_1/T_2)^{-2}$:<br>
+          $n_2 = 5 \left(\frac{1\text{ kg}}{\alpha\text{ kg}}\right)^1 \left(\frac{1\text{ m}}{\beta\text{ m}}\right)^2 \left(\frac{1\text{ s}}{\gamma\text{ s}}\right)^{-2} = \frac{5\gamma^2}{\alpha\beta^2}$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 4 (JEE Advanced) — Solid Angle</div>
+        <p>A point source of light emits uniformly in all directions. Find the solid angle subtended by a circular disc of radius $R$ placed at a perpendicular distance $d$ from the source ($R \ll d$).</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>Since $R \ll d$, the disc is nearly perpendicular to the radial rays. Area $A = \pi R^2$.<br>
+          $\Omega \approx \frac{A}{d^2} = \frac{\pi R^2}{d^2}\text{ steradian}$.</p>
+        </div>
+      </div>
+
+      <h3>Subtopic 3.2: Dimensional Analysis</h3>
+      <div class="box box-example">
+        <div class="box-title">Example 5 (Easy) — Van der Waals Constants</div>
+        <p>In $(P + \frac{a}{V^2})(V - b) = RT$, find the dimensions of $a$ and $b$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>By homogeneity: $[b] = [V] = [L^3]$.<br>
+          $[a/V^2] = [P] \Rightarrow [a] = [P][V^2] = [ML^{-1}T^{-2}][L^6] = [M^1 L^5 T^{-2}]$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 6 (JEE Main) — Transcendental Argument</div>
+        <p>Given $F = A \cos(Bx) + C \sin(Dt)$ where $F$ is force, $x$ is distance, $t$ is time. Find $[D/B]$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$Bx$ is dimensionless $\Rightarrow [B] = [L^{-1}]$. $Dt$ is dimensionless $\Rightarrow [D] = [T^{-1}]$.<br>
+          $[D/B] = [T^{-1}]/[L^{-1}] = [LT^{-1}]$ (dimensions of velocity).</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 7 (JEE Main) — Force, Velocity, Time as Base</div>
+        <p>If Force ($F$), Velocity ($V$), and Time ($T$) are chosen as fundamental quantities, find the dimensional formula of Mass ($M$).</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>We know $F = ma = m \frac{V}{T} \Rightarrow m = \frac{FT}{V} = [F^1 V^{-1} T^1]$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 8 (JEE Advanced) — Plank Length</div>
+        <p>Construct a quantity with dimensions of length using universal gravitational constant $G$, Planck's constant $h$, and speed of light $c$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>Let $L \propto G^a h^b c^d$. Dimensions: $[G] = [M^{-1}L^3T^{-2}]$, $[h] = [ML^2T^{-1}]$, $[c] = [LT^{-1}]$.<br>
+          Equating powers of $M, L, T$: $-a + b = 0 \Rightarrow a = b$.<br>
+          $3a + 2b + d = 1 \Rightarrow 5a + d = 1$.<br>
+          $-2a - b - d = 0 \Rightarrow -3a - d = 0 \Rightarrow d = -3a$.<br>
+          Substitute: $5a - 3a = 1 \Rightarrow a = 1/2, b = 1/2, d = -3/2$.<br>
+          Thus $L_{\text{Planck}} = \sqrt{\frac{Gh}{c^3}}$.</p>
+        </div>
+      </div>
+
+      <h3>Subtopic 3.3: Significant Figures &amp; Rounding</h3>
+      <div class="box box-example">
+        <div class="box-title">Example 9 (Easy) — Counting SF</div>
+        <p>State the number of significant figures in: (a) $0.005060$, (b) $6.022 \times 10^{23}$, (c) $3400\text{ m}$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>(a) $4$ SF (leading zeros don't count, trapped &amp; trailing zeros after decimal do).<br>
+          (b) $4$ SF ($10^{23}$ is order of magnitude).<br>
+          (c) $2$ SF (trailing zeros without decimal in a number don't count).</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 10 (Easy) — Subtraction with SF</div>
+        <p>Subtract $2.345$ from $15.6$ and report to proper significant figures.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$15.6 - 2.345 = 13.255$. Least decimal places is $1$ (from $15.6$). Rounding $13.255$ to 1 decimal place gives $13.3$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 11 (JEE Main) — Density Calculation</div>
+        <p>Mass of a body is $5.74\text{ g}$ and volume is $1.2\text{ cm}^3$. Find density with correct significant figures.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$\rho = \frac{5.74}{1.2} = 4.7833\dots\text{ g/cm}^3$. Least SF is $2$ (from $1.2$). Rounding to 2 SF gives $4.8\text{ g/cm}^3$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 12 (JEE Advanced) — Rounding Rule Trap</div>
+        <p>Find the area of a rectangle of length $L = 16.2\text{ cm}$ and breadth $B = 10.1\text{ cm}$ and report with correct SF and uncertainty if LC is $0.1\text{ cm}$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$A = 16.2 \times 10.1 = 163.62\text{ cm}^2 \to 164\text{ cm}^2$ (3 SF).<br>
+          $\Delta A = A (\frac{\Delta L}{L} + \frac{\Delta B}{B}) = 163.62 (\frac{0.1}{16.2} + \frac{0.1}{10.1}) \approx 2.63 \to 3\text{ cm}^2$.<br>
+          Answer: $(164 \pm 3)\text{ cm}^2$.</p>
+        </div>
+      </div>
+
+      <h3>Subtopic 3.4: Error Analysis</h3>
+      <div class="box box-example">
+        <div class="box-title">Example 13 (Easy) — Mean Absolute Error</div>
+        <p>Five readings of a rod's length are $2.48, 2.46, 2.49, 2.50, 2.47\text{ m}$. Express the result as $L \pm \Delta L$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>Mean $L_m = \frac{12.40}{5} = 2.48\text{ m}$.<br>
+          $|\Delta L_i| = 0.00, 0.02, 0.01, 0.02, 0.01$.<br>
+          $\Delta L_m = \frac{0.06}{5} = 0.012 \approx 0.01\text{ m}$. Result: $(2.48 \pm 0.01)\text{ m}$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 14 (JEE Main) — Power Propagation</div>
+        <p>A physical quantity $P = \frac{a^3 b^2}{\sqrt{c} d}$. The percentage errors in $a, b, c, d$ are $1\%, 3\%, 4\%, 2\%$ respectively. Find the maximum percentage error in $P$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$\%\Delta P = 3(\%\Delta a) + 2(\%\Delta b) + \frac{1}{2}(\%\Delta c) + 1(\%\Delta d)$<br>
+          $= 3(1\%) + 2(3\%) + \frac{1}{2}(4\%) + 2\% = 3 + 6 + 2 + 2 = 13\%$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 15 (JEE Main) — Parallel Resistance Error</div>
+        <p>Two resistors $R_1 = (100 \pm 3)\,\Omega$ and $R_2 = (200 \pm 4)\,\Omega$ are connected in parallel. Find the percentage error in equivalent resistance $R_{eq}$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} \Rightarrow R_{eq} = \frac{100 \times 200}{300} = \frac{200}{3}\,\Omega$.<br>
+          Differentiating: $\frac{\Delta R_{eq}}{R_{eq}^2} = \frac{\Delta R_1}{R_1^2} + \frac{\Delta R_2}{R_2^2}$.<br>
+          $\frac{\Delta R_{eq}}{R_{eq}} = R_{eq} \left(\frac{3}{100^2} + \frac{4}{200^2}\right) = \frac{200}{3}(0.0003 + 0.0001) = \frac{200}{3}(0.0004) = \frac{0.08}{3} \approx 2.67\%$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 16 (JEE Advanced) — Lens Formula Error</div>
+        <p>In an experiment to find focal length $f$ of a convex lens, $u = 30.0 \pm 0.1\text{ cm}$ and $v = 60.0 \pm 0.2\text{ cm}$. Find $\Delta f / f$.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>Using magnitudes: $\frac{1}{f} = \frac{1}{v} + \frac{1}{u} = \frac{1}{60} + \frac{1}{30} = \frac{1}{20} \Rightarrow f = 20\text{ cm}$.<br>
+          $\frac{\Delta f}{f^2} = \frac{\Delta v}{v^2} + \frac{\Delta u}{u^2} \Rightarrow \frac{\Delta f}{f} = 20\left(\frac{0.2}{3600} + \frac{0.1}{900}\right) = 20\left(\frac{0.6}{3600}\right) = \frac{1}{300} \approx 0.33\%$.</p>
+        </div>
+      </div>
+
+      <h3>Subtopic 3.5 &amp; 3.6: Vernier Calipers &amp; Screw Gauge</h3>
+      <div class="box box-example">
+        <div class="box-title">Example 17 (Easy) — Vernier Least Count</div>
+        <p>$1\text{ MSD} = 0.1\text{ cm}$. $20\text{ VSD}$ coincide with $19\text{ MSD}$. Find the Least Count.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$1\text{ VSD} = \frac{19}{20}\text{ MSD}$. $\text{LC} = 1\text{ MSD} - 1\text{ VSD} = \frac{1}{20}\text{ MSD} = \frac{0.1\text{ cm}}{20} = 0.005\text{ cm}$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 18 (JEE Main) — Non-Standard Vernier ($N\text{ VSD} = (N-2)\text{ MSD}$)</div>
+        <p>In a Vernier caliper, $1\text{ MSD} = 1\text{ mm}$ and $10\text{ VSD} = 8\text{ MSD}$. Find LC.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$1\text{ VSD} = 0.8\text{ mm}$. $\text{LC} = 1\text{ MSD} - 1\text{ VSD} = 1 - 0.8 = 0.2\text{ mm}$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 19 (JEE Main) — Screw Gauge with Negative Zero Error</div>
+        <p>A screw gauge has pitch $1\text{ mm}$ and $100$ divisions on circular scale. When jaws touch, the $95$th division coincides with the reference line (zero of CS is above the line). While measuring a wire, MSR $= 2\text{ mm}$ and CSR $= 45$. Find the true diameter.</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$\text{LC} = \frac{1\text{ mm}}{100} = 0.01\text{ mm}$.<br>
+          Negative Zero Error $= -(100 - 95) \times 0.01 = -0.05\text{ mm}$.<br>
+          Observed Reading $= 2 + 45 \times 0.01 = 2.45\text{ mm}$.<br>
+          True Reading $= 2.45 - (-0.05) = 2.50\text{ mm}$.</p>
+        </div>
+      </div>
+      <div class="box box-example">
+        <div class="box-title">Example 20 (JEE Advanced) — Special Vernier ($N\text{ VSD} = (N+1)\text{ MSD}$)</div>
+        <p>A Vernier scale has $10$ divisions matching $11$ main scale divisions ($1\text{ MSD} = 1\text{ mm}$). What is the LC, and how is VSR read?</p>
+        <button class="sol-toggle" type="button">Show Solution</button>
+        <div class="sol-body">
+          <p>$1\text{ VSD} = 1.1\text{ mm} > 1\text{ MSD}$! So $|\text{LC}| = 1.1 - 1.0 = 0.1\text{ mm}$. Because Vernier divisions are <em>larger</em> than MSD, the reading is $\text{MSR} + (10 - \text{VSR}) \times 0.1\text{ mm}$ (counting backwards from 10!).</p>
+        </div>
+      </div>
+
+      <!-- SECTION 5: JEE SPECIAL -->
+      <h2 id="jee-special">5. 🔥 JEE Special: PYQ Patterns, Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 5 Examiner Traps in This Chapter</div>
+        <ol>
+          <li><strong>Adding vs Subtracting Errors:</strong> In $Z = A - B$, students subtract $\Delta A - \Delta B$. NEVER! Errors ALWAYS add: $\Delta Z = \Delta A + \Delta B$.</li>
+          <li><strong>Percentage Error vs Relative Error:</strong> Always check if the question asks for $\frac{\Delta Z}{Z}$ (fractional) or $\frac{\Delta Z}{Z}\times 100$ (percentage).</li>
+          <li><strong>Dimensionless vs Unitless:</strong> Angle ($\theta$) and solid angle ($\Omega$) have SI units (rad, sr) but NO dimensions.</li>
+          <li><strong>Negative Zero Error:</strong> In Vernier/Screw Gauge, if 0 of VSD/CSD is to the left/above the main zero, count from $N$ backwards: $-(N - k)\times\text{LC}$.</li>
+          <li><strong>$\Delta Z / Z$ for Large Errors:</strong> The log-differentiation formula $\frac{\Delta Z}{Z} = p\frac{\Delta A}{A}$ is ONLY valid for small errors ($<5\%$). If a side increases by $50\%$, calculate directly: $(1.5)^2 - 1 = 125\%$, NOT $2 \times 50\% = 100\%$!</li>
+        </ol>
+      </div>
+
+      <h3>10 Must-Remember Dimensional Formulas</h3>
+      <table>
+        <thead><tr><th>Quantity</th><th>Formula</th><th>Dimensional Formula</th></tr></thead>
+        <tbody>
+          <tr><td>Force ($F$)</td><td>$ma$</td><td>$[M^1 L^1 T^{-2}]$</td></tr>
+          <tr><td>Work / Energy / Torque</td><td>$F \cdot d$</td><td>$[M^1 L^2 T^{-2}]$</td></tr>
+          <tr><td>Power ($P$)</td><td>$W/t$</td><td>$[M^1 L^2 T^{-3}]$</td></tr>
+          <tr><td>Pressure / Stress / Modulus ($Y$)</td><td>$F/A$</td><td>$[M^1 L^{-1} T^{-2}]$</td></tr>
+          <tr><td>Universal Gravitation Const. ($G$)</td><td>$Fr^2/m^2$</td><td>$[M^{-1} L^3 T^{-2}]$</td></tr>
+          <tr><td>Planck's Constant ($h$) &amp; Angular Momentum ($L$)</td><td>$E/\nu$</td><td>$[M^1 L^2 T^{-1}]$</td></tr>
+          <tr><td>Coefficient of Viscosity ($\eta$)</td><td>$F/(6\pi r v)$</td><td>$[M^1 L^{-1} T^{-1}]$</td></tr>
+          <tr><td>Surface Tension ($S$) &amp; Spring Constant ($k$)</td><td>$F/l$</td><td>$[M^1 L^0 T^{-2}]$</td></tr>
+          <tr><td>Stefan's Constant ($\sigma$)</td><td>$P/(AT^4)$</td><td>$[M^1 L^0 T^{-3} K^{-4}]$</td></tr>
+          <tr><td>$RC$, $L/R$, $\sqrt{LC}$ (Time Constants)</td><td>$t$</td><td>$[M^0 L^0 T^1]$</td></tr>
+        </tbody>
+      </table>
+
+      <!-- SECTION 6: PRACTICE QUESTIONS -->
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+
+      <h4>Part A: Single Correct (Q1 – Q12)</h4>
+      <ol>
+        <li>Which pair has the same dimensions? (a) Torque &amp; Force (b) Angular momentum &amp; Planck's constant (c) Impulse &amp; Energy (d) Surface tension &amp; Stress.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (b)</strong> $[L] = [h] = [ML^2T^{-1}]$.</div></li>
+        <li>If $E, M, J, G$ denote energy, mass, angular momentum, and gravitational constant, what are the dimensions of $\frac{E J^2}{M^5 G^2}$? (a) Angle (b) Length (c) Mass (d) Time.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a) Dimensionless (Angle).</strong> Substitute $[ML^2T^{-2}][ML^2T^{-1}]^2 / [M^5][M^{-1}L^3T^{-2}]^2 = [M^0L^0T^0]$.</div></li>
+        <li>A student measures $g$ using $T = 2\pi\sqrt{L/g}$. If $L = 20.0\text{ cm}$ (known to $1\text{ mm}$) and $100$ oscillations take $90\text{ s}$ (1 s resolution), % error in $g$ is: (a) $2.7\%$ (b) $1.5\%$ (c) $4.5\%$ (d) $3.2\%$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a)</strong> $\frac{\Delta L}{L} = \frac{0.1}{20} = 0.5\%$. $\frac{\Delta T}{T} = \frac{\Delta t}{t} = \frac{1}{90} = 1.11\%$. Total $= 0.5 + 2(1.11) = 2.72\%$.</div></li>
+        <li>The number of significant figures in $0.06900$ is: (a) 5 (b) 4 (c) 2 (d) 3.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (b) 4</strong> (6, 9, 0, 0).</div></li>
+        <li>If $x = a t + b t^2$, where $x$ is in metres and $t$ in hours, the unit of $b$ is: (a) $\text{m/s}^2$ (b) $\text{m/h}$ (c) $\text{m/h}^2$ (d) $\text{m}$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (c) $\text{m/h}^2$</strong>.</div></li>
+        <li>In a screw gauge, 5 full rotations move the spindle by $2.5\text{ mm}$. Circular scale has 50 divisions. LC is: (a) $0.01\text{ mm}$ (b) $0.02\text{ mm}$ (c) $0.005\text{ mm}$ (d) $0.1\text{ mm}$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a)</strong> Pitch $= 2.5/5 = 0.5\text{ mm}$. LC $= 0.5/50 = 0.01\text{ mm}$.</div></li>
+        <li>Which of the following is NOT a unit of time? (a) Shake (b) Leap year (c) Light year (d) Lunar month.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (c) Light year</strong> is a unit of distance ($\approx 9.46 \times 10^{15}\text{ m}$).</div></li>
+        <li>$Z = A^4 B^{1/3} / (C D^{3/2})$. Relative error in $Z$ is: (a) $4\frac{\Delta A}{A} + \frac{1}{3}\frac{\Delta B}{B} - \frac{\Delta C}{C} - \frac{3}{2}\frac{\Delta D}{D}$ (b) $4\frac{\Delta A}{A} + \frac{1}{3}\frac{\Delta B}{B} + \frac{\Delta C}{C} + \frac{3}{2}\frac{\Delta D}{D}$ (c) $\frac{\Delta A}{A} + \dots$ (d) None.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (b)</strong> All terms add with positive signs.</div></li>
+        <li>Dimensions of $\frac{1}{\sqrt{\mu_0 \varepsilon_0}}$ are same as: (a) Acceleration (b) Velocity (c) Force (d) Energy.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (b) Velocity</strong> ($c = 1/\sqrt{\mu_0\varepsilon_0}$).</div></li>
+        <li>If momentum ($p$), area ($A$), and time ($T$) are fundamental, dimensions of energy are: (a) $[p A^{1/2} T^{-1}]$ (b) $[p^2 A T^{-1}]$ (c) $[p A^{-1/2} T]$ (d) $[p A T^{-1}]$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a)</strong> $E \sim F \cdot L \sim \frac{p}{T} \cdot \sqrt{A} = [p A^{1/2} T^{-1}]$.</div></li>
+        <li>Sum of $436.32$, $227.2$, and $0.301$ to correct significant figures is: (a) $663.821$ (b) $663.8$ (c) $664$ (d) $663.82$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (b) 663.8</strong> (1 decimal place from $227.2$).</div></li>
+        <li>A Vernier caliper has $1\text{ MSD} = 0.5\text{ mm}$ and $25\text{ VSD} = 24\text{ MSD}$. Its LC is: (a) $0.02\text{ mm}$ (b) $0.01\text{ mm}$ (c) $0.05\text{ mm}$ (d) $0.04\text{ mm}$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a)</strong> $\text{LC} = 0.5 / 25 = 0.02\text{ mm}$.</div></li>
+      </ol>
+
+      <h4>Part B: Multiple Correct (Q13 – Q17)</h4>
+      <ol start="13">
+        <li>Which pairs have identical dimensions? (a) Work &amp; Torque (b) Pressure &amp; Energy density (c) Latent heat &amp; Gravitational potential (d) Force &amp; Impulse.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a), (b), (c).</strong> Energy density $= E/V = [ML^{-1}T^{-2}] = \text{Pressure}$. Latent heat $= Q/m = [L^2T^{-2}] = V_g$.</div></li>
+        <li>Which of the following quantities are dimensionless? (a) Reynolds number (b) Strain (c) Refractive index (d) Specific heat.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a), (b), (c).</strong></div></li>
+        <li>If length is measured with $2\%$ error and mass with $3\%$ error, then: (a) Density of cube has $9\%$ error (b) Volume of cube has $6\%$ error (c) Surface area has $4\%$ error (d) Density has $5\%$ error.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a), (b), (c).</strong> $\rho = m/L^3 \Rightarrow 3\% + 3(2\%) = 9\%$.</div></li>
+        <li>Regarding zero error in Vernier Calipers: (a) Positive zero error is subtracted from observed reading (b) Negative zero error is added in magnitude (c) Zero error affects accuracy (d) Zero error is a random error.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a), (b), (c).</strong> Zero error is a systematic error, not random.</div></li>
+        <li>In $y = A e^{-kt} \sin(\omega t - \phi)$, which statements are true? (a) $[kt] = [M^0L^0T^0]$ (b) $[\omega/k] = [M^0L^0T^0]$ (c) $[y] = [A]$ (d) $[\phi] = [T]$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: (a), (b), (c).</strong> Both $k$ and $\omega$ have $[T^{-1}]$, so $\omega/k$ is dimensionless. $\phi$ is dimensionless.</div></li>
+      </ol>
+
+      <h4>Part C: Integer &amp; Numerical Type (Q18 – Q25)</h4>
+      <ol start="18">
+        <li>The density of a cube is measured by measuring its mass and length of its sides. If the maximum errors in mass and length are $4\%$ and $3\%$ respectively, find the maximum % error in density.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: 13</strong> ($4 + 3\times 3 = 13\%$).</div></li>
+        <li>A Vernier caliper has $1\text{ MSD} = 1\text{ mm}$. $10\text{ VSD} = 9\text{ MSD}$. When jaws are closed, 0 of Vernier is to the right of 0 of MS and 4th VSD coincides. For a cylinder, MSR $= 24\text{ mm}$ and 7th VSD coincides. Find true diameter in mm.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: 24.3 mm</strong>. $\text{ZE} = +0.4\text{ mm}$. $\text{OR} = 24.7\text{ mm}$. $\text{TR} = 24.7 - 0.4 = 24.3\text{ mm}$.</div></li>
+        <li>If $C = 3 \times 10^8\text{ m/s}$, $G = 6.67 \times 10^{-11}\text{ SI}$, and $e^2/(4\pi\varepsilon_0) = 2.3 \times 10^{-28}\text{ SI}$, find the power of $c$ in the dimensional formula of length formed by $G, c, k e^2$ (where $k = 1/4\pi\varepsilon_0$). (Give magnitude)
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: 2</strong>. $[k e^2] = [Fr^2] = [ML^3T^{-2}]$. $L = G^{1/2} (ke^2)^{1/2} c^{-2}$. Magnitude of power of $c$ is $2$.</div></li>
+        <li>The radius of a sphere is $2.10\text{ cm}$. Calculate its surface area ($4\pi r^2$) in $\text{cm}^2$ to correct significant figures ($\pi = 3.142$).
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: 55.4 cm²</strong>. $4 \times 3.142 \times 2.10^2 = 55.424\dots \to 55.4$ (3 SF).</div></li>
+        <li>A screw gauge of pitch $0.5\text{ mm}$ has 50 circular divisions. If MSR $= 3.5\text{ mm}$ and CSR $= 28$ (no zero error), find the reading in mm.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: 3.78 mm</strong>. $3.5 + 28(0.01) = 3.78\text{ mm}$.</div></li>
+        <li>Resistance $R = V/I$ where $V = (100 \pm 5)\text{ V}$ and $I = (10 \pm 0.2)\text{ A}$. Find total % error in $R$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: 7</strong> ($5\% + 2\% = 7\%$).</div></li>
+        <li>If the speed of light ($c$), acceleration due to gravity ($g$), and pressure ($P$) are taken as fundamental units, find the dimension of gravitational constant $G$ as $[c^a g^b P^d]$. Find $|a + b + d|$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: 1</strong>. $[G] = [c^0 g^2 P^{-1}] \Rightarrow a=0, b=2, d=-1 \Rightarrow |0+2-1| = 1$.</div></li>
+        <li>A thin wire has length $L = 10.0\text{ cm}$ and radius $r = 0.50\text{ mm}$. If $\Delta L = 0.1\text{ cm}$ and $\Delta r = 0.01\text{ mm}$, find maximum % error in its volume $\pi r^2 L$.
+          <br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button>
+          <div class="sol-body"><strong>Ans: 5</strong> ($2 \times \frac{0.01}{0.50}\times 100 + \frac{0.1}{10.0}\times 100 = 4\% + 1\% = 5\%$).</div></li>
+      </ol>
+
+      <!-- SECTION 7: QUICK REVISION SHEET -->
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li><strong>Unit Conversion:</strong> $n_1 u_1 = n_2 u_2 \Rightarrow n_2 = n_1 (M_1/M_2)^a (L_1/L_2)^b (T_1/T_2)^c$.</li>
+          <li><strong>Homogeneity:</strong> Only identical dimensions can be added, subtracted, or equated. Arguments of $\sin, \cos, e^x, \ln x$ are $[M^0L^0T^0]$.</li>
+          <li><strong>Significant Figures:</strong> $+,- \to$ least decimal places; $\times, \div \to$ least SF.</li>
+          <li><strong>Error Propagation:</strong> $Z = A \pm B \Rightarrow \Delta Z = \Delta A + \Delta B$. &nbsp; $Z = \frac{A^p B^q}{C^r} \Rightarrow \frac{\Delta Z}{Z} = p\frac{\Delta A}{A} + q\frac{\Delta B}{B} + r\frac{\Delta C}{C}$.</li>
+          <li><strong>Vernier Calipers:</strong> $\text{LC} = 1\text{ MSD} - 1\text{ VSD}$. Reading $= \text{MSR} + \text{VSR}\times\text{LC} - \text{ZE}$.</li>
+          <li><strong>Screw Gauge:</strong> $\text{LC} = \text{Pitch}/N_{\text{CSD}}$. Reading $= \text{MSR} + \text{CSR}\times\text{LC} - \text{ZE}$.</li>
+        </ul>
+      </div>
+
+      <!-- SECTION 8: LINKS TO OTHER CHAPTERS -->
+      <h2 id="links">8. 🔗 Links to Other Chapters &amp; Extensions</h2>
+      <ul>
+        <li><a href="./02-vectors-and-basic-maths.html">Chapter 02: Vectors &amp; Basic Maths</a> — Uses calculus ($dZ/Z$) that powers error propagation.</li>
+        <li><a href="./30-experimental-physics.html">Chapter 30: Experimental Physics &amp; Error Analysis</a> — Deep dive into Searle's apparatus, Meter Bridge, Resonance Tube, and Optical Bench errors.</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="../index.html"><span class="nav-label">← Home</span><span class="nav-title">All Physics Chapters</span></a>
+        <a class="nav-card next" href="./02-vectors-and-basic-maths.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">02. Vectors &amp; Basic Maths</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      // Sim 1: Pendulum
+      const s1L = document.getElementById('s1-len'), s1M = document.getElementById('s1-mass'), s1G = document.getElementById('s1-g');
+      window.sim1 = createPhysicsSim('sim1-canvas', (ctx, w, h, t) => {
+        const L = parseFloat(s1L.value), m = parseFloat(s1M.value), g = parseFloat(s1G.value);
+        document.getElementById('s1-len-val').textContent = L.toFixed(1);
+        document.getElementById('s1-mass-val').textContent = m;
+        document.getElementById('s1-g-val').textContent = g.toFixed(1);
+        const T = 2 * Math.PI * Math.sqrt(L / g);
+        document.getElementById('s1-readout').textContent = `T = ${T.toFixed(2)} s (m has 0 effect!)`;
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(w/2 - 60, 12, 120, 6);
+        const omega = 2 * Math.PI / T;
+        const theta = 0.38 * Math.cos(omega * t);
+        const px = w / 2, py = 18, lenPx = 42 * L;
+        const bx = px + lenPx * Math.sin(theta), by = py + lenPx * Math.cos(theta);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath(); ctx.arc(bx, by, 10 + m * 1.4, 0, Math.PI * 2); ctx.fill();
+      });
+      [s1L, s1M, s1G].forEach(el => el.addEventListener('input', () => sim1.renderOnce()));
+      sim1.play();
+
+      // Sim 2: Error Bar
+      window.sim2Update = function () {
+        const dl = parseFloat(document.getElementById('s2-dl').value);
+        const dt = parseFloat(document.getElementById('s2-dt').value);
+        document.getElementById('s2-dl-val').textContent = dl.toFixed(1) + '%';
+        document.getElementById('s2-dt-val').textContent = dt.toFixed(1) + '%';
+        const total = dl + 2 * dt;
+        document.getElementById('s2-readout').textContent = `Max % Error in g = ${dl.toFixed(1)}% + 2×${dt.toFixed(1)}% = ${total.toFixed(1)}%`;
+        const c = document.getElementById('sim2-canvas'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const drawBar = (y, label, val, col) => {
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '13px sans-serif'; ctx.fillText(label, 20, y + 16);
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(220, y, 480, 22);
+          ctx.fillStyle = col; ctx.fillRect(220, y, Math.min(480, val * 30), 22);
+          ctx.fillStyle = '#fff'; ctx.fillText(val.toFixed(1) + '%', 228 + Math.min(430, val * 30), y + 16);
+        };
+        drawBar(25, 'Contribution from L (×1):', dl, '#3b82f6');
+        drawBar(68, 'Contribution from T (×2):', 2 * dt, '#f59e0b');
+        drawBar(112, 'Total Max Error in g:', total, '#ef4444');
+      };
+      document.getElementById('s2-dl').addEventListener('input', sim2Update);
+      document.getElementById('s2-dt').addEventListener('input', sim2Update);
+      sim2Update();
+
+      // Sim 3: Vernier
+      function drawVernier() {
+        const pos = parseFloat(document.getElementById('s3-pos').value);
+        const ze = parseFloat(document.getElementById('s3-ze').value);
+        document.getElementById('s3-pos-val').textContent = pos.toFixed(1);
+        document.getElementById('s3-ze-val').textContent = ze.toFixed(1);
+        const obs = pos + ze;
+        const msr = Math.floor(obs + 1e-6);
+        const vsr = Math.round((obs - msr) * 10);
+        document.getElementById('s3-readout').textContent = `MSR = ${msr} mm | VSR = ${vsr} | Obs = ${obs.toFixed(1)} mm | True = ${pos.toFixed(1)} mm`;
+        const c = document.getElementById('sim3-canvas'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(40, 25, 680, 45);
+        ctx.strokeStyle = '#0f172a'; ctx.fillStyle = '#0f172a'; ctx.font = '11px sans-serif';
+        for (let mm = 0; mm <= 30; mm++) {
+          const x = 60 + mm * 20;
+          const h = mm % 10 === 0 ? 20 : mm % 5 === 0 ? 15 : 10;
+          ctx.beginPath(); ctx.moveTo(x, 70); ctx.lineTo(x, 70 - h); ctx.stroke();
+          if (mm % 5 === 0) ctx.fillText(mm, x - 4, 42);
+        }
+        const vx0 = 60 + obs * 20;
+        ctx.fillStyle = '#93c5fd'; ctx.fillRect(vx0 - 10, 76, 200, 45);
+        ctx.strokeStyle = '#1d4ed8';
+        for (let v = 0; v <= 10; v++) {
+          const x = vx0 + v * 18;
+          ctx.strokeStyle = v === vsr ? '#ef4444' : '#1d4ed8';
+          ctx.lineWidth = v === vsr ? 2.5 : 1.2;
+          ctx.beginPath(); ctx.moveTo(x, 76); ctx.lineTo(x, 96); ctx.stroke();
+          ctx.fillStyle = v === vsr ? '#ef4444' : '#1e3a8a';
+          ctx.fillText(v, x - 3, 112);
+        }
+      }
+      window.sim3Reset = () => { document.getElementById('s3-pos').value = 12.6; document.getElementById('s3-ze').value = 0; drawVernier(); };
+      document.getElementById('s3-pos').addEventListener('input', drawVernier);
+      document.getElementById('s3-ze').addEventListener('input', drawVernier);
+      drawVernier();
+
+      // Sim 4: Screw Gauge
+      function drawScrew() {
+        const val = parseFloat(document.getElementById('s4-pos').value);
+        document.getElementById('s4-pos-val').textContent = val.toFixed(2);
+        const msr = Math.floor(val * 2) / 2;
+        const csr = Math.round((val - msr) * 100);
+        document.getElementById('s4-readout').textContent = `MSR = ${msr.toFixed(1)} mm | CSR = ${csr} | Reading = ${val.toFixed(2)} mm`;
+        const c = document.getElementById('sim4-canvas'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(80, 65, 300, 50);
+        ctx.strokeStyle = '#0f172a'; ctx.beginPath(); ctx.moveTo(80, 90); ctx.lineTo(380, 90); ctx.stroke();
+        for (let m = 0; m <= 6; m += 0.5) {
+          const x = 100 + m * 40;
+          ctx.beginPath(); ctx.moveTo(x, 90); ctx.lineTo(x, m % 1 === 0 ? 72 : 102); ctx.stroke();
+          if (m % 1 === 0) { ctx.fillStyle = '#0f172a'; ctx.fillText(m, x - 3, 68); }
+        }
+        const tx = 100 + val * 40;
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(tx, 45, 160, 90);
+        ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif';
+        for (let d = -3; d <= 3; d++) {
+          const mark = (csr + d + 50) % 50;
+          const y = 90 - d * 12;
+          ctx.fillText(mark, tx + 16, y + 4);
+          ctx.beginPath(); ctx.moveTo(tx, y); ctx.lineTo(tx + 12, y); ctx.stroke();
+        }
+      }
+      window.sim4Reset = () => { document.getElementById('s4-pos').value = 2.34; drawScrew(); };
+      document.getElementById('s4-pos').addEventListener('input', drawScrew);
+      drawScrew();
+
+      // Sim 5: Error Interval
+      function drawSim5() {
+        const a = parseFloat(document.getElementById('s5-a').value);
+        const da = parseFloat(document.getElementById('s5-da').value);
+        document.getElementById('s5-a-val').textContent = a.toFixed(1);
+        document.getElementById('s5-da-val').textContent = da.toFixed(2);
+        const pct = (da / a) * 100;
+        document.getElementById('s5-readout').textContent = `a = ${a.toFixed(1)} ± ${da.toFixed(2)} (${pct.toFixed(1)}% error)`;
+        const c = document.getElementById('sim5-canvas'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(40, 80); ctx.lineTo(720, 80); ctx.stroke();
+        const cx = 40 + (a / 11) * 660;
+        const dx = (da / 11) * 660;
+        ctx.fillStyle = 'rgba(59,130,246,0.35)'; ctx.fillRect(cx - dx, 62, 2 * dx, 36);
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(cx, 80, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif';
+        ctx.fillText(`[${(a - da).toFixed(2)}, ${(a + da).toFixed(2)}]`, cx - 40, 48);
+      }
+      document.getElementById('s5-a').addEventListener('input', drawSim5);
+      document.getElementById('s5-da').addEventListener('input', drawSim5);
+      drawSim5();
+    });
+  </script>
+</body>
+</html>

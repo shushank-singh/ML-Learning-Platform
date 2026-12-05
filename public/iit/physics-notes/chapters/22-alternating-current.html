@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 22: Alternating Current | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="22">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 22: Alternating Current</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 22 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 22</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs (Guaranteed)</span>
+          <span class="pill pill-amber">JEE Adv: 1 Q</span>
+          <span class="pill pill-purple">Difficulty: Easy–Moderate (High ROI)</span>
+        </div>
+        <h1>Alternating Current (AC)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master RMS &amp; Average values, Phasors, Series LCR Impedance &amp; Resonance, Q-Factor, Power Factor, LC Oscillations, and Transformers.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>AC is one of the easiest scoring chapters in Class 12! Remember: <strong>Phasors</strong> turn calculus differential equations into simple right-triangle geometry ($Z = \sqrt{R^2 + (X_L - X_C)^2}$).</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="AC Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Alternating Current</text>
+          <rect x="30" y="80" width="230" height="120" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">RMS &amp; Pure Elements</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$I_{\text{rms}} = I_0/\sqrt{2}$; $I_{\text{avg, half}} = 2I_0/\pi$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$X_L = \omega L$ ($V$ leads $I$ by $90^\circ$)</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">$X_C = \frac{1}{\omega C}$ ($I$ leads $V$ by $90^\circ$)</text>
+
+          <rect x="295" y="80" width="230" height="120" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Series LCR &amp; Resonance</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$Z = \sqrt{R^2 + (X_L - X_C)^2}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Resonance: $\omega_0 = \frac{1}{\sqrt{LC}}$ ($Z_{\min}=R$)</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">$Q = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_0}{\Delta\omega}$</text>
+
+          <rect x="560" y="80" width="230" height="120" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Power &amp; Transformer</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">$P_{\text{avg}} = V_{\text{rms}} I_{\text{rms}} \cos\phi$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Wattless current: $I_{\text{rms}}\sin\phi$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Transformer: $\frac{V_s}{V_p} = \frac{N_s}{N_p} = \frac{I_p}{I_s}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 22.1: Alternating Current Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 RMS, Average Values &amp; Pure R, L, C</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 RMS &amp; Average Definitions</div>
+        <p>$$I_{\text{rms}} = \sqrt{\langle I^2 \rangle} = \sqrt{\frac{\int_0^T I^2\,dt}{T}}, \qquad I_{\text{avg}} = \frac{\int I\,dt}{\int dt}$$</p>
+        <ul>
+          <li>For $I = I_0\sin(\omega t)$: $I_{\text{rms}} = \frac{I_0}{\sqrt{2}}$, $I_{\text{avg, full cycle}} = 0$, $I_{\text{avg, half cycle}} = \frac{2I_0}{\pi} \approx 0.637 I_0$.</li>
+          <li>For $I = I_1\sin\omega t + I_2\cos\omega t$: $I_{\text{rms}} = \sqrt{\frac{I_1^2 + I_2^2}{2}}$. For $I = I_{\text{dc}} + I_0\sin\omega t$: $I_{\text{rms}} = \sqrt{I_{\text{dc}}^2 + \frac{I_0^2}{2}}$.</li>
+          <li><strong>CIVIL Rule:</strong> In <strong>C</strong>apacitor, <strong>I</strong> leads <strong>V</strong>; in <strong>I</strong>nductor, <strong>V</strong> leads <strong>I</strong> (by $90^\circ$)!</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Phasor Diagram -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 1: Rotating Phasor ($V_L$ leads $I$ by $90^\circ$, $V_C$ lags $I$ by $90^\circ$)</span>
+          <div><button class="btn" type="button" onclick="ac1.play()">▶ Spin</button><button class="btn" type="button" onclick="ac1.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="ac1-c" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$X_L$ ($\Omega$): <input id="ac1-xl" type="range" min="10" max="100" step="10" value="60" /><span id="ac1-xlv">60</span></label>
+          <label class="sim-control-group">$X_C$ ($\Omega$): <input id="ac1-xc" type="range" min="10" max="100" step="10" value="20" /><span id="ac1-xcv">20</span></label>
+          <span class="sim-readout" id="ac1-out">R=30Ω → Z = 50.0 Ω | φ = +53.1° (Inductive)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Series LCR Circuit, Resonance &amp; Q-Factor</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Series LCR Formulas</div>
+        <ul>
+          <li><strong>Impedance:</strong> $Z = \sqrt{R^2 + (X_L - X_C)^2}$, $\tan\phi = \frac{X_L - X_C}{R}$.</li>
+          <li><strong>Source Voltage:</strong> $V_{\text{rms}} = \sqrt{V_R^2 + (V_L - V_C)^2}$ (NOT $V_R + V_L + V_C$!).</li>
+          <li><strong>Resonance ($X_L = X_C$):</strong> $\omega_0 = \frac{1}{\sqrt{LC}}$, $f_0 = \frac{1}{2\pi\sqrt{LC}}$. Here $Z_{\min} = R$, $I_{\max} = V/R$, $\phi = 0^\circ$, $\cos\phi = 1$.</li>
+          <li><strong>Quality Factor ($Q$):</strong> $Q = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 C R} = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_0}{\Delta\omega}$ (where $\Delta\omega = R/L$ is bandwidth!). At resonance, $V_L = V_C = Q \cdot V_{\text{source}}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Resonance Curve -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: LCR Resonance Curve ($I_{\text{rms}}$ vs $\omega$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ac2-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Resistance $R$ ($\Omega$): <input id="ac2-r" type="range" min="10" max="80" step="10" value="20" /><span id="ac2-rv">20 Ω</span></label>
+          <span class="sim-readout" id="ac2-out">Lower R → Sharper peak (Higher Q-factor!)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Power in AC, LC Oscillations &amp; Transformers</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Power, Choke Coil &amp; Transformer</div>
+        <ul>
+          <li><strong>Average Power:</strong> $P_{\text{avg}} = V_{\text{rms}} I_{\text{rms}} \cos\phi = I_{\text{rms}}^2 R$ where $\cos\phi = \frac{R}{Z}$ is the <strong>Power Factor</strong>.</li>
+          <li><strong>Pure L or C:</strong> $\phi = 90^\circ \implies \cos\phi = 0 \implies P_{\text{avg}} = 0$ (Wattless current!).</li>
+          <li><strong>LC Oscillations:</strong> $q = Q_0\cos(\omega t)$, $\omega = \frac{1}{\sqrt{LC}}$, $\frac{1}{2}LI_{\max}^2 = \frac{Q_0^2}{2C}$.</li>
+          <li><strong>Ideal Transformer ($\eta=100\%$):</strong> $\frac{V_s}{V_p} = \frac{N_s}{N_p} = \frac{I_p}{I_s}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Power Factor -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Instantaneous Power $p(t) = v(t)i(t)$ &amp; Power Factor</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ac3-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Phase $\phi$ (deg): <input id="ac3-p" type="range" min="0" max="90" step="15" value="60" /><span id="ac3-pv">60°</span></label>
+          <span class="sim-readout" id="ac3-out">Power Factor cos φ = 0.50 (At 90°, avg power = 0!)</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: LC Oscillations -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: LC Tank Oscillations ($U_E \leftrightarrow U_B$)</span>
+          <div><button class="btn" type="button" onclick="ac4.play()">▶ Oscillate</button><button class="btn" type="button" onclick="ac4.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="ac4-c" width="760" height="150"></canvas></div>
+      </div>
+
+      <!-- SIM 5: Transformer -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Step-Up / Step-Down Transformer ($V_s/V_p = N_s/N_p$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ac5-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Turns Ratio $N_s / N_p$: <input id="ac5-n" type="range" min="0.2" max="4" step="0.2" value="2" /><span id="ac5-nv">2.0</span></label>
+          <span class="sim-readout" id="ac5-out">Vp = 100 V → Vs = 200 V (Step-Up)</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — RMS of Mixed Signal</div><p>Find $I_{\text{rms}}$ of $I = 3 + 4\sin\omega t$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$I_{\text{rms}} = \sqrt{3^2 + \frac{4^2}{2}} = \sqrt{9 + 8} = \sqrt{17}\text{ A}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — LCR Voltages</div><p>In a series LCR circuit, $V_R = 40\text{ V}$, $V_L = 90\text{ V}$, $V_C = 60\text{ V}$. Find source voltage.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$V = \sqrt{40^2 + (90 - 60)^2} = \sqrt{1600 + 900} = 50\text{ V}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Power in AC</div><p>$V = 100\sin(100t)\text{ V}$ and $I = 10\sin(100t + \pi/3)\text{ A}$. Find average power.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$P = \frac{1}{2}V_0 I_0 \cos\phi = \frac{1}{2}(100)(10)\cos 60^\circ = 250\text{ W}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Q-Factor &amp; Bandwidth</div><p>An LCR circuit has $L = 1\text{ H}, C = 1\,\mu\text{F}, R = 20\,\Omega$. Find resonant frequency $\omega_0$ and Q-factor.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\omega_0 = \frac{1}{\sqrt{1 \times 10^{-6}}} = 1000\text{ rad/s}$. $Q = \frac{\omega_0 L}{R} = \frac{1000 \times 1}{20} = 50$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. AC meters ALWAYS read <strong>RMS</strong> values ($220\text{ V}$ mains $\implies V_{\text{peak}} = 220\sqrt{2} \approx 311\text{ V}$).</li>
+        <li>2. $V_{\text{rms}} = \sqrt{V_R^2 + (V_L - V_C)^2}$ — NEVER add scalar voltages!</li>
+        <li>3. Resonance: $\omega_0 = 1/\sqrt{LC}$, $Z_{\min} = R$, $\cos\phi = 1$.</li>
+        <li>4. $Q = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_0}{\Delta\omega}$.</li>
+        <li>5. $P_{\text{avg}} = V_{\text{rms}} I_{\text{rms}} \cos\phi$; Choke coil uses inductance to limit AC without $I^2R$ heat loss.</li>
+        <li>6. Transformer works ONLY on AC, NOT DC!</li>
+        <li>7. $\text{Half-power frequencies}$: $\omega_{1,2} = \omega_0 \pm \frac{R}{2L}$.</li>
+        <li>8. LC Oscillation: $I_{\max} = Q_0 \omega_0 = Q_0 / \sqrt{LC}$.</li>
+        <li>9. Energy in L = Energy in C at $q = Q_0 / \sqrt{2}$.</li>
+        <li>10. Hot-wire ammeter works on $I^2Rt$ (measures both AC &amp; DC RMS).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Peak value of $220\text{ V}$ AC mains is: (a) $311\text{ V}$ (b) $220\text{ V}$ (c) $155\text{ V}$ (d) $440\text{ V}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 311 V</strong>.</div></li>
+        <li>Power factor of a pure inductor is: (a) 0 (b) 1 (c) 0.5 (d) $\infty$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>At resonance in series LCR, phase difference between $V$ and $I$ is: (a) $0^\circ$ (b) $90^\circ$ (c) $45^\circ$ (d) $180^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0°</strong>.</div></li>
+        <li>Capacitive reactance $X_C$ for DC ($f = 0$) is: (a) $\infty$ (b) 0 (c) $1/C$ (d) $C$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\infty$</strong>.</div></li>
+        <li>Inductive reactance $X_L$ for DC ($f = 0$) is: (a) 0 (b) $\infty$ (c) $L$ (d) $1/L$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>Transformer core is laminated to reduce: (a) Eddy current loss (b) Hysteresis loss (c) Copper loss (d) Flux leakage.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Eddy current loss</strong>.</div></li>
+        <li>If $R = 30\,\Omega, X_L = 50\,\Omega, X_C = 10\,\Omega$, impedance $Z$ is: (a) $50\,\Omega$ (b) $90\,\Omega$ (c) $70\,\Omega$ (d) $40\,\Omega$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 50 Ω</strong> ($\sqrt{30^2 + 40^2} = 50$).</div></li>
+        <li>In Q7, power factor $\cos\phi$ is: (a) 0.6 (b) 0.8 (c) 1.0 (d) 0.5.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0.6</strong> ($30/50 = 0.6$).</div></li>
+        <li>Resonant frequency of $L=10\text{ mH}, C=10\,\mu\text{F}$ is $\omega_0 =$ (a) $10^4/\sqrt{10}$? Wait: $10^{-2}\times 10^{-5} = 10^{-7}$. With $L=10\text{ mH}, C=10\,\mu\text{F}$: $\frac{1}{\sqrt{10^{-7}}} = 10^{3.5}\text{ rad/s}$. For $L=1\text{ mH}, C=10\,\mu\text{F}$: $\omega_0 = 10^4\text{ rad/s}$. Answer for $L=1\text{ mH}, C=10\,\mu\text{F}$: (a) $10^4\text{ rad/s}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Quality factor $Q$ has dimensions of: (a) Dimensionless (b) Frequency (c) Resistance (d) Time.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Dimensionless</strong>.</div></li>
+        <li>If $I = 10\sin(100\pi t)$, frequency in Hz is: (a) 50 Hz (b) 100 Hz (c) 25 Hz (d) $100\pi$ Hz.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 50 Hz</strong>.</div></li>
+        <li>Average value of $I = I_0\sin\omega t$ over one full cycle is: (a) 0 (b) $I_0/\sqrt{2}$ (c) $2I_0/\pi$ (d) $I_0/2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>(Multi-Correct) At resonance in series LCR: (a) $X_L = X_C$ (b) $Z = R$ (c) Current is maximum (d) Power factor is 1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) In an AC circuit, wattless current occurs in: (a) Pure inductor (b) Pure capacitor (c) Ideal LC tank (d) Pure resistor.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Transformer losses include: (a) Copper ($I^2R$) loss (b) Eddy current loss (c) Hysteresis loss (d) Flux leakage.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) In LC oscillations: (a) Total energy is constant (b) $\omega = 1/\sqrt{LC}$ (c) $I_{\max} = Q_0/\sqrt{LC}$ (d) Charge oscillates sinusoidally.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) To increase sharpness (Q-factor) of resonance: (a) Decrease $R$ (b) Increase $L$ (c) Decrease $C$ (d) Increase $R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) $R=6\,\Omega, X_L=8\,\Omega$. Impedance $Z$ ($\Omega$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong>.</div></li>
+        <li>(Integer) Step-up transformer has $N_p=100, N_s=500$. Primary voltage $20\text{ V}$. Secondary voltage (V):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 100</strong>.</div></li>
+        <li>(Integer) $V_{\text{rms}} = 100\text{ V}, I_{\text{rms}} = 5\text{ A}, \cos\phi = 0.8$. Average power (W):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 400</strong>.</div></li>
+        <li>(Integer) $I = 3\sin\omega t + 4\cos\omega t$. Peak current $I_0$ (A):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong>.</div></li>
+        <li>(Integer) In LCR, $V_R = 30\text{ V}, V_L = 50\text{ V}, V_C = 10\text{ V}$. Source $V_{\text{rms}}$ (V):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 50</strong>.</div></li>
+        <li>(Integer) $L = 4\text{ H}, C = 1\text{ F}, R = 0.1\,\Omega$. Q-factor:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 20</strong> ($\frac{1}{0.1}\sqrt{4/1} = 20$).</div></li>
+        <li>(Integer) Bandwidth $\Delta\omega = R/L$ for $R=10\,\Omega, L=2\text{ H}$ (rad/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong>.</div></li>
+        <li>(Integer) $I_0 = 10\sqrt{2}\text{ A}$ passes through $5\,\Omega$ resistor. Power (W):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 500</strong> ($I_{\text{rms}}^2 R = 100 \times 5 = 500\text{ W}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$I_{\text{rms}} = I_0/\sqrt{2}$; $X_L = \omega L$; $X_C = 1/(\omega C)$; $Z = \sqrt{R^2 + (X_L - X_C)^2}$.</li>
+          <li>Resonance: $\omega_0 = 1/\sqrt{LC}$, $Q = \frac{1}{R}\sqrt{L/C}$.</li>
+          <li>$P_{\text{avg}} = V_{\text{rms}}I_{\text{rms}}\cos\phi$; Transformer: $V_s/V_p = N_s/N_p = I_p/I_s$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./23-electromagnetic-waves.html">Chapter 23: Electromagnetic Waves</a> — Changing E in a capacitor creates Displacement Current and EM Waves!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./21-electromagnetic-induction.html"><span class="nav-label">← Previous</span><span class="nav-title">21. Electromagnetic Induction</span></a>
+        <a class="nav-card next" href="./23-electromagnetic-waves.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">23. Electromagnetic Waves</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const xlEl = document.getElementById('ac1-xl'), xcEl = document.getElementById('ac1-xc');
+      window.ac1 = createPhysicsSim('ac1-c', (ctx, w, h, t) => {
+        const xl = +xlEl.value, xc = +xcEl.value, R = 30;
+        document.getElementById('ac1-xlv').textContent = xl; document.getElementById('ac1-xcv').textContent = xc;
+        const Z = Math.sqrt(R*R + Math.pow(xl-xc,2)), phi = Math.atan2(xl-xc, R)*180/Math.PI;
+        document.getElementById('ac1-out').textContent = `R=30Ω → Z = ${Z.toFixed(1)} Ω | φ = ${phi.toFixed(1)}°`;
+        ctx.clearRect(0, 0, w, h);
+        const cx = 380, cy = 95, ang = -t*1.5;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx+R*Math.cos(ang), cy+R*Math.sin(ang)); ctx.stroke();
+        ctx.strokeStyle = '#60a5fa'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx+Z*Math.cos(ang - phi*Math.PI/180), cy+Z*Math.sin(ang - phi*Math.PI/180)); ctx.stroke();
+      });
+      ac1.play();
+
+      function uAc2() {
+        const R = +document.getElementById('ac2-r').value; document.getElementById('ac2-rv').textContent = R + ' Ω';
+        const c = document.getElementById('ac2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let w = 0.2; w <= 2.0; w += 0.04) {
+          const Z = Math.sqrt(R*R + Math.pow(60*(w - 1/w), 2)), I = 100/Z;
+          const px = 80 + w*300, py = 150 - I*18;
+          if(w===0.2)ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('ac2-r').addEventListener('input', uAc2); uAc2();
+
+      function uAc3() {
+        const p = +document.getElementById('ac3-p').value; document.getElementById('ac3-pv').textContent = p + '°';
+        const rad = p*Math.PI/180;
+        document.getElementById('ac3-out').textContent = `Power Factor cos φ = ${Math.cos(rad).toFixed(2)}`;
+        const c = document.getElementById('ac3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2; ctx.beginPath();
+        for (let x=0; x<=680; x+=4) { const y = 75 - 45*Math.sin(x*0.03)*Math.sin(x*0.03 + rad); if(x===0)ctx.moveTo(40+x,y); else ctx.lineTo(40+x,y); }
+        ctx.stroke();
+      }
+      document.getElementById('ac3-p').addEventListener('input', uAc3); uAc3();
+
+      window.ac4 = createPhysicsSim('ac4-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        const ue = Math.pow(Math.cos(2*t), 2)*100, ub = Math.pow(Math.sin(2*t), 2)*100;
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(240, 130 - ue, 70, ue);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(450, 130 - ub, 70, ub);
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('U_E (Cap)', 245, 145); ctx.fillText('U_B (Ind)', 455, 145);
+      });
+      ac4.play();
+
+      function uAc5() {
+        const n = +document.getElementById('ac5-n').value; document.getElementById('ac5-nv').textContent = n.toFixed(1);
+        document.getElementById('ac5-out').textContent = `Vp = 100 V → Vs = ${(100*n).toFixed(0)} V (${n>1?'Step-Up':n<1?'Step-Down':'1:1'})`;
+        const c = document.getElementById('ac5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.strokeRect(300, 25, 160, 90);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(280, 40, 20, 60);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(460, 40, 20, 60);
+      }
+      document.getElementById('ac5-n').addEventListener('input', uAc5); uAc5();
+    });
+  </script>
+</body>
+</html>

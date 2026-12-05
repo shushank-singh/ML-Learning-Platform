@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 20: Magnetism &amp; Matter | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="20">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 20: Magnetism &amp; Matter</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 20 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 20</span>
+          <span class="pill pill-green">JEE Main: 1 Q (Quick Score)</span>
+          <span class="pill pill-amber">JEE Adv: 0–1 Q</span>
+          <span class="pill pill-purple">Difficulty: Easy (Memory + Conceptual)</span>
+        </div>
+        <h1>Magnetism &amp; Matter</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Bar Magnets, Magnetic Dipoles, Earth's Magnetism (Dip &amp; Apparent Dip), Dia/Para/Ferromagnetic Materials, Curie's Law, and Hysteresis.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Magnetism &amp; Matter is a short, super-scoring JEE Main chapter! Every bar magnet formula is a direct copy of an Electric Dipole ($p \to M$, $\frac{1}{4\pi\varepsilon_0} \to \frac{\mu_0}{4\pi}$).</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Magnetism and Matter Concept Map">
+          <rect x="305" y="15" width="210" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Magnetism &amp; Matter</text>
+          <rect x="30" y="80" width="230" height="120" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Bar Magnet &amp; Gauss</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$M = m \cdot 2l$; $B_{\text{ax}} = \frac{\mu_0}{4\pi}\frac{2M}{r^3}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$B_{\text{eq}} = \frac{\mu_0}{4\pi}\frac{M}{r^3}$; $\oint \vec{B}\cdot d\vec{A} = 0$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Oscillation: $T = 2\pi\sqrt{I/(MB)}$</text>
+
+          <rect x="295" y="80" width="230" height="120" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Earth's Magnetism</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$B_H = B\cos\delta$, $B_V = B\sin\delta$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">$\tan\delta = B_V / B_H$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Apparent Dip: $\cot^2\delta = \cot^2\delta_1 + \cot^2\delta_2$</text>
+
+          <rect x="560" y="80" width="230" height="120" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Magnetic Materials</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">$\mu_r = 1 + \chi$; $B = \mu_0(H + I)$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Dia ($\chi < 0$), Para ($\chi \propto 1/T$)</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Ferro: $\chi \gg 1$, Hysteresis</text>
+        </svg>
+        <div class="diagram-caption">Figure 20.1: Magnetism &amp; Matter Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Bar Magnet, Gauss's Law &amp; Vibration Magnetometer</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Bar Magnet Formulas</div>
+        <ul>
+          <li><strong>Magnetic Moment:</strong> $M = m \cdot (2l)$ (from South to North). Cutting magnet along length into $n$ parts: $M' = M/n$. Cutting $\perp$ to length: $M' = M/n$ too!</li>
+          <li><strong>Gauss's Law in Magnetism:</strong> $\oint \vec{B}\cdot d\vec{A} = 0$ (Magnetic monopoles do NOT exist!).</li>
+          <li><strong>Vibration Magnetometer:</strong> $T = 2\pi\sqrt{\frac{I}{MB}}$. Comparing two magnets: $\frac{M_1}{M_2} = \frac{T_2^2 + T_1^2}{T_2^2 - T_1^2}$ (sum-difference method).</li>
+        </ul>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Earth's Magnetism (Dip &amp; Declination)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Elements of Earth's Magnetic Field</div>
+        <ul>
+          <li>$B_H = B_E\cos\delta$, $B_V = B_E\sin\delta$, $\tan\delta = \frac{B_V}{B_H}$.</li>
+          <li>At Magnetic Equator: $\delta = 0^\circ$ ($B_V = 0$). At Magnetic Poles: $\delta = 90^\circ$ ($B_H = 0$).</li>
+          <li><strong>Two perpendicular vertical planes (apparent dips $\delta_1, \delta_2$):</strong> $\cot^2\delta = \cot^2\delta_1 + \cot^2\delta_2$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Earth's Dip -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Earth's Dip Needle ($B_H = B\cos\delta, B_V = B\sin\delta$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="mm1-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Dip Angle $\delta$: <input id="mm1-d" type="range" min="0" max="90" value="37" /><span id="mm1-dv">37°</span></label>
+          <span class="sim-readout" id="mm1-out">B_H = 0.80 B | B_V = 0.60 B</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Dia-, Para- &amp; Ferromagnetic Materials</h3>
+      <table>
+        <thead><tr><th>Property</th><th>Diamagnetic</th><th>Paramagnetic</th><th>Ferromagnetic</th></tr></thead>
+        <tbody>
+          <tr><td>Susceptibility $\chi$</td><td>Small &amp; Negative ($-10^{-5}$)</td><td>Small &amp; Positive ($+10^{-5}$)</td><td>Very Large Positive ($10^3$–$10^5$)</td></tr>
+          <tr><td>Relative Permeability $\mu_r$</td><td>$0 \le \mu_r < 1$</td><td>$\mu_r > 1$</td><td>$\mu_r \gg 1$</td></tr>
+          <tr><td>Temp Dependence</td><td>Independent of $T$</td><td>Curie Law: $\chi = C/T$</td><td>Curie-Weiss: $\chi = \frac{C}{T - T_c}$ ($T > T_c$)</td></tr>
+          <tr><td>In non-uniform $\vec{B}$</td><td>Moves Strong $\to$ Weak</td><td>Moves Weak $\to$ Strong</td><td>Moves Weak $\to$ Strong strongly</td></tr>
+          <tr><td>Examples</td><td>Bi, Cu, Water, Superconductor ($\chi=-1$)</td><td>Al, Na, $\text{O}_2$, Pt</td><td>Fe, Co, Ni, Gadolinium</td></tr>
+        </tbody>
+      </table>
+
+      <!-- SIM 2: Curie Law -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Curie's Law ($\chi \propto 1/T$) &amp; Curie-Weiss ($\chi \propto \frac{1}{T-T_c}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="mm2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Temp $T$ (K): <input id="mm2-t" type="range" min="100" max="600" step="20" value="300" /><span id="mm2-tv">300 K</span></label>
+          <span class="sim-readout" id="mm2-out">Paramagnetic susceptibility drops as 1/T</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: Hysteresis -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Hysteresis Loop ($B$ vs $H$) — Soft Iron vs Steel</span></div>
+        <div class="sim-canvas-wrap"><canvas id="mm3-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Material: <select id="mm3-m"><option value="soft">Soft Iron (Narrow loop → Transformer core)</option><option value="steel">Hard Steel (Wide loop → Permanent magnet)</option></select></label>
+          <span class="sim-readout" id="mm3-out">Area of B-H loop = Energy lost per unit vol per cycle</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Bar Magnet Dipole -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 4: Bar Magnet Oscillation ($T = 2\pi\sqrt{I/(MB)}$)</span>
+          <div><button class="btn" type="button" onclick="mmsim4.play()">▶ Oscillate</button><button class="btn" type="button" onclick="mmsim4.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="mm4-c" width="760" height="150"></canvas></div>
+      </div>
+
+      <!-- SIM 5: Magnetic Moment of Bent Magnet -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Bending a Bar Magnet ($M_{\text{new}} = M\sin(\theta/2)$ / $\frac{2M}{\pi}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="mm5-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Bend Angle $\theta$ (deg): <input id="mm5-th" type="range" min="30" max="180" step="15" value="60" /><span id="mm5-thv">60°</span></label>
+          <span class="sim-readout" id="mm5-out">V-bent bar magnet at 60° → M_net = 0.50 M</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Bending Magnet into Semicircle</div><p>A bar magnet of magnetic moment $M$ is bent into a semicircular arc. Find its new magnetic moment.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Length $L = \pi R \implies R = L/\pi$. Distance between poles $= 2R = \frac{2L}{\pi}$. Thus $M_{\text{new}} = m(2R) = \frac{2M}{\pi}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Earth's Horizontal Component</div><p>At a place, $B_H = \sqrt{3} B_V$. Find the angle of dip $\delta$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\tan\delta = \frac{B_V}{B_H} = \frac{1}{\sqrt{3}} \implies \delta = 30^\circ$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Susceptibility &amp; Permeability</div><p>A material has $\chi = 399$. Find its relative permeability $\mu_r$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\mu_r = 1 + \chi = 400$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Apparent Dip</div><p>A dip circle shows $30^\circ$ in a plane, and $60^\circ$ in a perpendicular vertical plane. Find true dip $\delta$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\cot^2\delta = \cot^2 30^\circ + \cot^2 60^\circ = 3 + \frac{1}{3} = \frac{10}{3} \implies \tan\delta = \sqrt{3/10}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. $\oint \vec{B}\cdot d\vec{A} = 0$ (no magnetic monopoles).</li>
+        <li>2. $\mu_r = 1 + \chi$; $B = \mu_0(H + I) = \mu_0 \mu_r H$.</li>
+        <li>3. Superconductor: perfect diamagnet ($\chi = -1$, $\mu_r = 0$, Meissner effect!).</li>
+        <li>4. Curie Law (para): $\chi = C/T$. Above Curie temp $T_c$, ferro becomes para.</li>
+        <li>5. Soft iron: high permeability, low retentivity, low coercivity (electromagnets/transformers).</li>
+        <li>6. Steel: high retentivity, high coercivity (permanent magnets).</li>
+        <li>7. $\tan\delta = B_V / B_H$; $\cot^2\delta = \cot^2\delta_1 + \cot^2\delta_2$.</li>
+        <li>8. Bent into semicircle: $M_{\text{new}} = 2M/\pi$.</li>
+        <li>9. Bent at angle $\theta$ at midpoint: $M_{\text{new}} = M\sin(\theta/2)$.</li>
+        <li>10. $T = 2\pi\sqrt{I/(MB)}$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Gauss's law in magnetism states $\oint \vec{B}\cdot d\vec{A} =$ (a) 0 (b) $\mu_0 I$ (c) $q/\varepsilon_0$ (d) $\infty$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>Susceptibility $\chi$ of a superconductor is: (a) $-1$ (b) $0$ (c) $+1$ (d) $\infty$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) -1</strong>.</div></li>
+        <li>At magnetic poles, angle of dip is: (a) $90^\circ$ (b) $0^\circ$ (c) $45^\circ$ (d) $60^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $90^\circ$</strong>.</div></li>
+        <li>Curie's law applies to: (a) Paramagnetic (b) Diamagnetic (c) Superconductors (d) Vacuum.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Paramagnetic</strong>.</div></li>
+        <li>SI unit of magnetic dipole moment $M$ is: (a) $\text{A}\cdot\text{m}^2$ (b) $\text{T}\cdot\text{m}$ (c) $\text{Wb}$ (d) $\text{A/m}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\text{A}\cdot\text{m}^2$</strong>.</div></li>
+        <li>Material best suited for transformer core: (a) Soft iron (b) Steel (c) Copper (d) Bismuth.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Soft iron</strong>.</div></li>
+        <li>If $B_H = B_V$, angle of dip is: (a) $45^\circ$ (b) $30^\circ$ (c) $60^\circ$ (d) $90^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $45^\circ$</strong>.</div></li>
+        <li>For a diamagnetic material: (a) $\mu_r < 1$ (b) $\mu_r > 1$ (c) $\chi > 0$ (d) $\mu_r \gg 1$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\mu_r < 1$</strong>.</div></li>
+        <li>Area of hysteresis loop represents: (a) Energy loss per unit vol per cycle (b) Retentivity (c) Coercivity (d) Susceptibility.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Above Curie temperature, a ferromagnetic material becomes: (a) Paramagnetic (b) Diamagnetic (c) Superconductor (d) Non-magnetic.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Paramagnetic</strong>.</div></li>
+        <li>A bar magnet of moment $M$ is cut into 2 equal halves along its length. Moment of each half is: (a) $M/2$ (b) $M$ (c) $2M$ (d) $M/4$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $M/2$</strong>.</div></li>
+        <li>SI unit of magnetic intensity $H$ is: (a) $\text{A/m}$ (b) $\text{Tesla}$ (c) $\text{Wb}$ (d) $\text{J/T}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) A/m</strong>.</div></li>
+        <li>(Multi-Correct) Diamagnetic substances: (a) Are repelled by magnets (b) Have negative $\chi$ (c) $\chi$ is independent of $T$ (d) Move from strong to weak field.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) At magnetic equator: (a) $\delta = 0^\circ$ (b) $B_V = 0$ (c) Dip needle stays horizontal (d) $B_H = B_{\text{earth}}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Permanent magnets should have: (a) High retentivity (b) High coercivity (c) High permeability (d) Zero hysteresis.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Magnetic field lines of a bar magnet: (a) Form closed loops (b) Go N to S outside (c) Go S to N inside (d) Never intersect.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) For a paramagnetic sample: (a) $\chi > 0$ (b) $\chi \propto 1/T$ (c) Moves weak to strong field (d) Shows hysteresis.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) If $\chi = 49$, find $\mu_r$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 50</strong>.</div></li>
+        <li>(Integer) A magnet ($M=10$) is bent at midpoint to $60^\circ$ angle between halves. New moment:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($10\sin 30^\circ = 5$).</div></li>
+        <li>(Integer) $B_H = 3\text{ G}, B_V = 4\text{ G}$. Net Earth field (G):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong>.</div></li>
+        <li>(Integer) Susceptibility of a paramagnet is $0.004$ at $300\text{ K}$. Find $1000\chi$ at $150\text{ K}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong> ($\chi = 0.008$).</div></li>
+        <li>(Integer) Two magnets ($M, 2M$) are joined with like poles together. Net moment in terms of $M$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong>.</div></li>
+        <li>(Integer) In Q22, if opposite poles are joined (antiparallel), net moment in terms of $M$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong>.</div></li>
+        <li>(Integer) If $B$ doubles, oscillation time period $T$ of a magnet becomes $T/\sqrt{k}$. Find $k$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong>.</div></li>
+        <li>(Integer) A bar magnet of $M = 4\text{ A}\cdot\text{m}^2$ is in $B = 0.5\text{ T}$ at $90^\circ$. Torque (N·m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong>.</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$\oint \vec{B}\cdot d\vec{A} = 0$; $T = 2\pi\sqrt{I/(MB)}$; $B_{\text{ax}} = 2B_{\text{eq}}$.</li>
+          <li>Earth: $B_H = B\cos\delta$, $B_V = B\sin\delta$, $\tan\delta = B_V/B_H$.</li>
+          <li>$\mu_r = 1 + \chi$; Dia ($\chi<0$), Para ($\chi=C/T$), Ferro ($\chi \gg 1$, hysteresis).</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./21-electromagnetic-induction.html">Chapter 21: Electromagnetic Induction</a> — Changing magnetic flux induces EMF!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./19-moving-charges-magnetism.html"><span class="nav-label">← Previous</span><span class="nav-title">19. Moving Charges</span></a>
+        <a class="nav-card next" href="./21-electromagnetic-induction.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">21. Electromagnetic Induction</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uMm1() {
+        const d = +document.getElementById('mm1-d').value; document.getElementById('mm1-dv').textContent = d + '°';
+        const rad = d*Math.PI/180;
+        document.getElementById('mm1-out').textContent = `B_H = ${Math.cos(rad).toFixed(2)} B | B_V = ${Math.sin(rad).toFixed(2)} B`;
+        const c = document.getElementById('mm1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(260, 80); ctx.lineTo(500, 80); ctx.stroke();
+        ctx.save(); ctx.translate(380, 80); ctx.rotate(rad);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(0, -4, 55, 8);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(-55, -4, 55, 8);
+        ctx.restore();
+      }
+      document.getElementById('mm1-d').addEventListener('input', uMm1); uMm1();
+
+      function uMm2() {
+        const T = +document.getElementById('mm2-t').value; document.getElementById('mm2-tv').textContent = T + ' K';
+        const c = document.getElementById('mm2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let t = 80; t <= 600; t += 10) {
+          const x = 60 + t, y = 145 - 10000/t;
+          if(t===80)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(60+T, 145-10000/T, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('mm2-t').addEventListener('input', uMm2); uMm2();
+
+      function uMm3() {
+        const m = document.getElementById('mm3-m').value;
+        const c = document.getElementById('mm3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const w = m === 'soft' ? 22 : 70;
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(380, 85, w, 55, -0.35, 0, Math.PI*2); ctx.stroke();
+      }
+      document.getElementById('mm3-m').addEventListener('change', uMm3); uMm3();
+
+      window.mmsim4 = createPhysicsSim('mm4-c', (ctx, w, h, t) => {
+        ctx.clearRect(0, 0, w, h);
+        const th = 0.35 * Math.cos(3*t);
+        ctx.save(); ctx.translate(380, 75); ctx.rotate(th);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(0, -10, 60, 20);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(-60, -10, 60, 20);
+        ctx.restore();
+      });
+      mmsim4.play();
+
+      function uMm5() {
+        const th = +document.getElementById('mm5-th').value; document.getElementById('mm5-thv').textContent = th + '°';
+        const m = Math.sin((th/2)*Math.PI/180);
+        document.getElementById('mm5-out').textContent = `V-bent at ${th}° → M_net = ${m.toFixed(2)} M`;
+        const c = document.getElementById('mm5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const rad = (th/2)*Math.PI/180;
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6; ctx.beginPath();
+        ctx.moveTo(380 - 90*Math.sin(rad), 110 - 90*Math.cos(rad));
+        ctx.lineTo(380, 110);
+        ctx.lineTo(380 + 90*Math.sin(rad), 110 - 90*Math.cos(rad));
+        ctx.stroke();
+      }
+      document.getElementById('mm5-th').addEventListener('input', uMm5); uMm5();
+    });
+  </script>
+</body>
+</html>

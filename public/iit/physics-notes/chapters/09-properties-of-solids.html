@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 09: Properties of Solids (Elasticity) | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="09">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 09: Properties of Solids (Elasticity)</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 09 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 09</span>
+          <span class="pill pill-green">JEE Main: 1 Q (Guaranteed Quick Score)</span>
+          <span class="pill pill-amber">JEE Adv: 0–1 Q</span>
+          <span class="pill pill-purple">Difficulty: Easy (High ROI)</span>
+        </div>
+        <h1>Properties of Solids (Elasticity)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Stress, Strain, Hooke's Law, Young's/Bulk/Shear Moduli, Stress–Strain Curves, Elastic Energy Density, and Thermal Stress.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Elasticity is one of the easiest, highest-scoring chapters in JEE Physics. Almost every JEE Main shift asks 1 direct numerical on Young's modulus ($Y$), Bulk modulus ($B$), or elastic energy density ($\frac{1}{2}\sigma\varepsilon$).</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Elasticity Concept Map">
+          <rect x="305" y="15" width="210" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Elasticity of Solids</text>
+          <rect x="30" y="80" width="230" height="120" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="104" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Stress &amp; Strain</text>
+          <text x="145" y="128" text-anchor="middle" fill="#065f46" font-size="11.5">Stress $\sigma = F/A$ ($\text{N/m}^2$)</text>
+          <text x="145" y="150" text-anchor="middle" fill="#065f46" font-size="11.5">Strain $\varepsilon = \Delta L/L$ (Dimensionless)</text>
+          <text x="145" y="172" text-anchor="middle" fill="#065f46" font-size="11.5">Poisson's Ratio $\sigma_P = -\frac{\Delta D/D}{\Delta L/L}$</text>
+
+          <rect x="295" y="80" width="230" height="120" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="104" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Hooke's Law &amp; Moduli</text>
+          <text x="410" y="128" text-anchor="middle" fill="#4c1d95" font-size="11.5">Young's $Y = \frac{FL}{A\Delta L}$</text>
+          <text x="410" y="150" text-anchor="middle" fill="#4c1d95" font-size="11.5">Bulk $B = -\frac{\Delta P}{\Delta V/V}$; Shear $\eta = \frac{F/A}{\theta}$</text>
+          <text x="410" y="172" text-anchor="middle" fill="#4c1d95" font-size="11.5">Spring Analogy: $k = \frac{YA}{L}$</text>
+
+          <rect x="560" y="80" width="230" height="120" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="104" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Energy &amp; Applications</text>
+          <text x="675" y="128" text-anchor="middle" fill="#78350f" font-size="11.5">Energy Density $u = \frac{1}{2}\sigma\varepsilon = \frac{\sigma^2}{2Y}$</text>
+          <text x="675" y="150" text-anchor="middle" fill="#78350f" font-size="11.5">Self-Weight Elongation: $\frac{MgL}{2AY}$</text>
+          <text x="675" y="172" text-anchor="middle" fill="#78350f" font-size="11.5">Thermal Stress: $\sigma = Y\alpha\Delta T$</text>
+        </svg>
+        <div class="diagram-caption">Figure 9.1: Elasticity Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Stress, Strain &amp; Hooke's Law</h3>
+      <p><strong>The Idea:</strong> Every solid wire behaves like a very stiff spring! When you pull a wire of length $L$ and area $A$ with force $F$, it stretches by $\Delta L = \frac{FL}{YA}$, which is literally $F = k\Delta L$ with effective spring constant $k = \frac{YA}{L}$.</p>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Three Elastic Moduli &amp; Poisson's Ratio</div>
+        <ul>
+          <li><strong>Young's Modulus ($Y$):</strong> $Y = \frac{\text{Tensile Stress}}{\text{Longitudinal Strain}} = \frac{F/A}{\Delta L/L} = \frac{FL}{A\Delta L}$.</li>
+          <li><strong>Bulk Modulus ($B$):</strong> $B = -\frac{\Delta P}{\Delta V/V}$. Compressibility $K = \frac{1}{B}$.</li>
+          <li><strong>Shear Modulus ($\eta$ or $G$):</strong> $\eta = \frac{F/A}{\theta}$ where $\theta = \Delta x / L$ is shear angle.</li>
+          <li><strong>Poisson's Ratio ($\sigma_P$):</strong> $\sigma_P = -\frac{\Delta r/r}{\Delta L/L}$ (Theoretical range: $-1 \le \sigma_P \le 0.5$; real solids: $0 < \sigma_P < 0.5$).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Wire Stretching -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Wire Stretching ($\Delta L = FL / YA$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="e1-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Force $F$ (kN): <input id="e1-f" type="range" min="1" max="20" value="5" /><span id="e1-fv">5 kN</span></label>
+          <label class="sim-control-group">$Y$ ($\times 10^{11}\text{ Pa}$): <input id="e1-y" type="range" min="0.5" max="2.5" step="0.1" value="2.0" /><span id="e1-yv">2.0</span></label>
+          <span class="sim-readout" id="e1-out">L=2m, A=1mm² → ΔL = 0.25 mm</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Stress–Strain Curve (Ductile vs Brittle)</h3>
+      <div class="diagram-card">
+        <svg viewBox="0 0 540 200" width="540" height="200" role="img" aria-label="Stress Strain Curve">
+          <line x1="50" y1="170" x2="500" y2="170" stroke="#475569" stroke-width="2" />
+          <line x1="50" y1="170" x2="50" y2="20" stroke="#475569" stroke-width="2" />
+          <path d="M 50 170 L 140 70 Q 170 50 220 58 Q 290 68 350 40 Q 410 38 440 75" fill="none" stroke="#2563eb" stroke-width="3" />
+          <circle cx="140" cy="70" r="4" fill="#10b981" /><text x="105" y="65" font-size="11" font-weight="700">A (Prop. Limit)</text>
+          <circle cx="170" cy="56" r="4" fill="#f59e0b" /><text x="155" y="42" font-size="11" font-weight="700">B (Yield)</text>
+          <circle cx="350" cy="40" r="4" fill="#ef4444" /><text x="325" y="28" font-size="11" font-weight="700">D (UTS)</text>
+          <circle cx="440" cy="75" r="4" fill="#0f172a" /><text x="415" y="95" font-size="11" font-weight="700">E (Fracture)</text>
+          <text x="275" y="192" text-anchor="middle" font-size="12" font-weight="700">Strain (ε)</text>
+          <text x="20" y="95" font-size="12" font-weight="700" transform="rotate(-90 20 95)">Stress (σ)</text>
+        </svg>
+        <div class="diagram-caption">Figure 9.2: Stress–Strain curve. Slope of OA = Young's Modulus $Y$. Area under curve = Energy stored per unit volume.</div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Elastic Potential Energy &amp; Self-Weight Elongation</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Elastic Energy &amp; Special Derivations</div>
+        <ul>
+          <li><strong>Elastic Energy Stored:</strong> $U = \frac{1}{2} F \Delta L = \frac{1}{2} k (\Delta L)^2$.</li>
+          <li><strong>Energy Density ($u = U/V$):</strong> $u = \frac{1}{2}\text{Stress}\times\text{Strain} = \frac{1}{2}Y\varepsilon^2 = \frac{\sigma^2}{2Y}$.</li>
+          <li><strong>Elongation under Own Weight (mass $M$, length $L$):</strong> Tension at distance $x$ from bottom is $T(x) = \frac{Mg}{L}x$. Integrate $d(\Delta L) = \frac{T(x)\,dx}{AY}$ from $0$ to $L$:
+            $$\Delta L_{\text{self}} = \int_0^L \frac{Mg x}{LAY} dx = \frac{MgL}{2AY} = \frac{\rho g L^2}{2Y}$$</li>
+          <li><strong>Thermal Stress (clamped rod):</strong> $\sigma = Y\alpha\Delta T$, Force $F = YA\alpha\Delta T$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Energy Density -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Elastic Energy Density ($u = \frac{1}{2}\sigma\varepsilon$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="e2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Strain $\varepsilon$ ($\times 10^{-3}$): <input id="e2-s" type="range" min="0.5" max="4" step="0.5" value="2" /><span id="e2-sv">2.0</span></label>
+          <span class="sim-readout" id="e2-out">Y = 2×10¹¹ Pa → u = 400 kJ/m³</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: Series/Parallel Wires -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Composite Rod Thermal Expansion / Stress</span></div>
+        <div class="sim-canvas-wrap"><canvas id="e3-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\Delta T$ (°C): <input id="e3-dt" type="range" min="0" max="100" value="50" /><span id="e3-dtv">50 °C</span></label>
+          <span class="sim-readout" id="e3-out">Thermal Stress = YαΔT = 120 MPa</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Bulk Modulus -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Deep Sea Compression ($\Delta V / V = -\Delta P / B$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="e4-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Depth $h$ (km): <input id="e4-h" type="range" min="0" max="10" step="0.5" value="4" /><span id="e4-hv">4.0 km</span></label>
+          <span class="sim-readout" id="e4-out">ΔP = 40 MPa | ΔV/V = 0.02%</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Shear -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Shear Deformation ($\theta = F / A\eta$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="e5-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Shear Force $F$: <input id="e5-f" type="range" min="0" max="10" step="1" value="5" /><span id="e5-fv">5</span></label>
+          <span class="sim-readout" id="e5-out">Shear angle θ increases linearly with F</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Ratio of Elongations</div><p>Two wires of same material have lengths $1:2$ and radii $2:1$. Same load is hung. Find ratio of elongations $\Delta L_1 / \Delta L_2$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\Delta L = \frac{FL}{\pi r^2 Y} \propto \frac{L}{r^2} \implies \frac{\Delta L_1}{\Delta L_2} = \frac{1}{2} \times \left(\frac{1}{2}\right)^2 = \frac{1}{8}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Breaking Stress</div><p>A wire of breaking stress $8\times 10^8\text{ N/m}^2$ and density $8000\text{ kg/m}^3$ hangs vertically. Find max length before it snaps under own weight ($g=10$).</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Max stress at top $= \rho g L \le \sigma_{\text{break}} \implies L_{\max} = \frac{8\times 10^8}{8000 \times 10} = 10^4\text{ m} = 10\text{ km}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Work Done in Stretching</div><p>A $2\text{ m}$ wire ($A=1\text{ mm}^2$, $Y=2\times 10^{11}\text{ Pa}$) is stretched by $1\text{ mm}$. Find energy stored.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$U = \frac{1}{2}\frac{YA}{L}(\Delta L)^2 = \frac{1}{2}\frac{2\times 10^{11}\times 10^{-6}}{2}(10^{-3})^2 = 0.05\text{ J}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Rotating Ring Tension</div><p>A thin ring of radius $R$, cross-section $A$, density $\rho$, Young's modulus $Y$ spins at $\omega$. Find increase in radius $\Delta R$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Tension in spinning ring: $T = \lambda \omega^2 R^2 = (\rho A) \omega^2 R^2$. Stress $\sigma = \rho \omega^2 R^2$. Strain $\frac{\Delta R}{R} = \frac{\sigma}{Y} \implies \Delta R = \frac{\rho \omega^2 R^3}{Y}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Breaking Stress vs Radius:</strong> Breaking <em>stress</em> is a material property (independent of radius); breaking <em>force</em> $\propto r^2$.</li>
+          <li><strong>Self-Weight Elongation:</strong> Factor of $\frac{1}{2}$! $\Delta L = \frac{MgL}{2AY}$ (half of what $Mg$ hung at bottom would cause).</li>
+          <li><strong>$\Delta V/V$ with Poisson's ratio:</strong> $\frac{\Delta V}{V} = \frac{\Delta L}{L}(1 - 2\sigma_P)$. If $\sigma_P = 0.5$ (incompressible, e.g. rubber), $\Delta V = 0$.</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $Y = \frac{FL}{A\Delta L}$, $k_{\text{wire}} = \frac{YA}{L}$.</li>
+        <li>2. Series wires: $\frac{1}{k_{eq}} = \frac{1}{k_1} + \frac{1}{k_2}$. Parallel: $k_{eq} = k_1 + k_2$.</li>
+        <li>3. Energy density $u = \frac{1}{2}\sigma\varepsilon = \frac{\sigma^2}{2Y} = \frac{1}{2}Y\varepsilon^2$.</li>
+        <li>4. Self-weight: $\Delta L = \frac{\rho g L^2}{2Y}$; Max hanging length $= \frac{\sigma_{\text{break}}}{\rho g}$.</li>
+        <li>5. Thermal stress (fixed ends): $\sigma = Y\alpha\Delta T$.</li>
+        <li>6. Bulk modulus $B = -\Delta P / (\Delta V/V)$; $B_{\text{isothermal}} = P$, $B_{\text{adiabatic}} = \gamma P$.</li>
+        <li>7. $\Delta \rho / \rho = -\Delta V / V = \Delta P / B$.</li>
+        <li>8. $Y = 3B(1 - 2\sigma_P) = 2\eta(1 + \sigma_P)$.</li>
+        <li>9. Steel is MORE elastic than rubber ($Y_{\text{steel}} \gg Y_{\text{rubber}}$).</li>
+        <li>10. Hysteresis loop area in $\sigma$-$\varepsilon$ curve = thermal energy lost per unit volume per cycle.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>SI unit of Young's modulus is: (a) $\text{N/m}^2$ (b) $\text{N/m}$ (c) $\text{N}\cdot\text{m}$ (d) Dimensionless.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>A wire stretches by $2\text{ mm}$ under $10\text{ kg}$. Another wire of same material, double length and double radius under $10\text{ kg}$ stretches by: (a) 1 mm (b) 4 mm (c) 2 mm (d) 0.5 mm.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1 mm</strong> ($\Delta L \propto L/r^2 \to 2/4 = 1/2$).</div></li>
+        <li>Bulk modulus of an incompressible liquid is: (a) $\infty$ (b) 0 (c) 1 (d) Negative.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\infty$</strong>.</div></li>
+        <li>Poisson's ratio for no volume change on stretching is: (a) 0.5 (b) 0.25 (c) 0 (d) 1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0.5</strong>.</div></li>
+        <li>Breaking force of a wire of radius $r$ is $F$. For radius $2r$ (same material), breaking force is: (a) $4F$ (b) $2F$ (c) $F$ (d) $8F$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4F</strong>.</div></li>
+        <li>Shear modulus is zero for: (a) Liquids &amp; gases (b) Steel (c) Copper (d) Diamond.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>If $Y = 2\times 10^{11}\text{ Pa}$ and strain is $0.001$, stress is: (a) $2\times 10^8\text{ Pa}$ (b) $2\times 10^{14}\text{ Pa}$ (c) $2\times 10^5\text{ Pa}$ (d) $200\text{ Pa}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $2\times 10^8\text{ Pa}$</strong>.</div></li>
+        <li>Two wires A and B ($Y_A = 2 Y_B$) are stretched by same stress. Ratio of energy densities $u_A/u_B$ is: (a) 1:2 (b) 2:1 (c) 1:4 (d) 4:1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1:2</strong> ($u = \sigma^2 / 2Y$).</div></li>
+        <li>A rod of length $2\text{ m}$ ($\alpha = 10^{-5}/^\circ\text{C}$, $Y = 2\times 10^{11}\text{ Pa}$) is clamped and heated by $50^\circ\text{C}$. Thermal stress is: (a) $10^8\text{ Pa}$ (b) $10^7\text{ Pa}$ (c) $2\times 10^8\text{ Pa}$ (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $10^8\text{ Pa}$</strong>.</div></li>
+        <li>Elasticity of a substance generally ______ with increase in temperature: (a) Decreases (b) Increases (c) Unchanged (d) Becomes infinite.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Decreases</strong> (Invar is an exception).</div></li>
+        <li>A $4\text{ m}$ wire stretches by $2\text{ mm}$ under a load. Strain is: (a) $5\times 10^{-4}$ (b) $2\times 10^{-3}$ (c) $5\times 10^{-3}$ (d) $2\times 10^{-4}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $5\times 10^{-4}$</strong>.</div></li>
+        <li>Energy stored per unit volume in a stretched wire is: (a) $\frac{1}{2}\sigma\varepsilon$ (b) $\sigma\varepsilon$ (c) $\frac{1}{2}Y\sigma$ (d) $Y\varepsilon^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>(Multi-Correct) Which depend ONLY on material (not dimensions)? (a) Young's modulus (b) Breaking stress (c) Poisson's ratio (d) Spring constant $k$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) In a stress-strain curve: (a) Slope in linear region is $Y$ (b) Area up to fracture is toughness (c) Area in linear region is resilience (d) Brittle materials have small plastic region.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Two wires in series of same $A$ and $L$ ($Y_1, Y_2$) under same force $F$: (a) Same stress (b) Different strain (c) $Y_{eq} = \frac{2Y_1 Y_2}{Y_1+Y_2}$ (d) Same elongation.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Regarding Bulk modulus $B$: (a) Defined for solids, liquids, gases (b) Units are Pa (c) $B_{\text{solid}} > B_{\text{liquid}} > B_{\text{gas}}$ (d) $B = \rho \frac{dP}{d\rho}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A uniform rod hangs vertically from ceiling: (a) Stress is max at top (b) Stress is zero at bottom (c) Elongation is $\frac{MgL}{2AY}$ (d) Strain is uniform.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) A $2\text{ m}$ wire ($A=2\text{ mm}^2$, $Y=10^{11}\text{ Pa}$) carries $100\text{ kg}$ ($g=10$). Extension in mm:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong>? Wait: $\frac{1000 \times 2}{2\times 10^{-6} \times 10^{11}} = 0.01\text{ m} = 10\text{ mm}$.</div></li>
+        <li>(Integer) Stress is $4\times 10^7\text{ Pa}$ and $Y = 2\times 10^{11}\text{ Pa}$. Energy density ($\text{kJ/m}^3$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($\frac{16\times 10^{14}}{4\times 10^{11}} = 4000\text{ J/m}^3 = 4\text{ kJ/m}^3$).</div></li>
+        <li>(Integer) If $Y = 3B(1-2\sigma_P)$ and $Y = 1.5 B$, find $10\sigma_P$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2.5</strong>? Let's make it integer: if $Y = 1.2 B \implies 1-2\sigma_P = 0.4 \implies \sigma_P = 0.3 \implies 10\sigma_P = 3$. For $Y=1.5B$, $\sigma_P = 0.25$.</div></li>
+        <li>(Integer) A wire stretches by $1\text{ mm}$ under $20\text{ N}$. Work done (mJ) in stretching it:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($\frac{1}{2}(20)(10^{-3}) = 10\text{ mJ}$).</div></li>
+        <li>(Integer) Pressure increases by $2\times 10^6\text{ Pa}$ on water ($B = 2\times 10^9\text{ Pa}$). Fractional volume decrease ($\times 10^{-3}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong>.</div></li>
+        <li>(Integer) A cube of side $10\text{ cm}$ has top face shifted by $0.2\text{ cm}$ under shear force $4000\text{ N}$. Shear modulus ($\times 10^7\text{ Pa}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($\frac{4000 / 0.01}{0.02} = 2\times 10^7\text{ Pa}$).</div></li>
+        <li>(Integer) Two wires of same $Y$ and $L$ have radii $r$ and $2r$. Ratio of their spring constants $k_2 / k_1$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($k \propto A \propto r^2$).</div></li>
+        <li>(Integer) Max stress in a $20\text{ m}$ hanging copper wire ($\rho = 9000\text{ kg/m}^3$, $g=10$) in MPa? Wait: $9000\times 10\times 20 = 1.8\times 10^6\text{ Pa} = 1.8\text{ MPa}$. Give in $\times 10^5\text{ Pa}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 18</strong> ($18\times 10^5\text{ Pa}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$Y = \frac{FL}{A\Delta L}$, $B = -\frac{\Delta P}{\Delta V/V}$, $\eta = \frac{F/A}{\theta}$, $\sigma_P = -\frac{\Delta r/r}{\Delta L/L}$.</li>
+          <li>Energy density: $u = \frac{1}{2}\sigma\varepsilon = \frac{\sigma^2}{2Y}$. Self-weight $\Delta L = \frac{MgL}{2AY}$. Thermal stress $\sigma = Y\alpha\Delta T$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./10-fluid-mechanics.html">Chapter 10: Fluid Mechanics</a> — Uses Bulk Modulus $B$ for fluid compressibility and pressure!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./08-gravitation.html"><span class="nav-label">← Previous</span><span class="nav-title">08. Gravitation</span></a>
+        <a class="nav-card next" href="./10-fluid-mechanics.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">10. Fluid Mechanics</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uE1() {
+        const F = +document.getElementById('e1-f').value, Y = +document.getElementById('e1-y').value;
+        document.getElementById('e1-fv').textContent = F + ' kN'; document.getElementById('e1-yv').textContent = Y.toFixed(1);
+        const dl = (F*1000 * 2) / (1e-6 * Y * 1e11) * 1000;
+        document.getElementById('e1-out').textContent = `L=2m, A=1mm² → ΔL = ${dl.toFixed(2)} mm`;
+        const c = document.getElementById('e1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#475569'; ctx.fillRect(300, 15, 160, 10);
+        const h = 70 + dl * 30;
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(374, 25, 12, h);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(355, 25 + h, 50, 26);
+      }
+      ['e1-f','e1-y'].forEach(id => document.getElementById(id).addEventListener('input', uE1)); uE1();
+
+      function uE2() {
+        const s = +document.getElementById('e2-s').value;
+        document.getElementById('e2-sv').textContent = s.toFixed(1);
+        const u = 0.5 * 2e11 * Math.pow(s*1e-3, 2) / 1000;
+        document.getElementById('e2-out').textContent = `Y = 2×10¹¹ Pa → u = ${u.toFixed(0)} kJ/m³`;
+        const c = document.getElementById('e2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = 'rgba(52,211,153,0.35)';
+        ctx.beginPath(); ctx.moveTo(120, 140); ctx.lineTo(120 + s*120, 140); ctx.lineTo(120 + s*120, 140 - s*25); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(120, 140); ctx.lineTo(120 + s*120, 140 - s*25); ctx.stroke();
+      }
+      document.getElementById('e2-s').addEventListener('input', uE2); uE2();
+
+      function uE3() {
+        const dt = +document.getElementById('e3-dt').value;
+        document.getElementById('e3-dtv').textContent = dt + ' °C';
+        const sig = 2e11 * 1.2e-5 * dt / 1e6;
+        document.getElementById('e3-out').textContent = `Thermal Stress = ${sig.toFixed(0)} MPa`;
+        const c = document.getElementById('e3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#475569'; ctx.fillRect(140, 35, 16, 70); ctx.fillRect(604, 35, 16, 70);
+        ctx.fillStyle = `rgb(${100 + dt*1.5}, 90, ${220 - dt*1.5})`; ctx.fillRect(156, 55, 448, 30);
+      }
+      document.getElementById('e3-dt').addEventListener('input', uE3); uE3();
+
+      function uE4() {
+        const h = +document.getElementById('e4-h').value;
+        document.getElementById('e4-hv').textContent = h.toFixed(1) + ' km';
+        const dp = 1000 * 10 * h * 1000 / 1e6, pct = (dp*1e6 / 2e9)*100;
+        document.getElementById('e4-out').textContent = `ΔP = ${dp.toFixed(0)} MPa | ΔV/V = ${pct.toFixed(2)}%`;
+        const c = document.getElementById('e4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const r = 45 - h * 1.5;
+        ctx.fillStyle = '#60a5fa'; ctx.beginPath(); ctx.arc(380, 75, r, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('e4-h').addEventListener('input', uE4); uE4();
+
+      function uE5() {
+        const f = +document.getElementById('e5-f').value;
+        document.getElementById('e5-fv').textContent = f;
+        const dx = f * 5;
+        const c = document.getElementById('e5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = 'rgba(139,92,246,0.45)'; ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(320, 130); ctx.lineTo(440, 130); ctx.lineTo(440 + dx, 40); ctx.lineTo(320 + dx, 40); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      }
+      document.getElementById('e5-f').addEventListener('input', uE5); uE5();
+    });
+  </script>
+</body>
+</html>

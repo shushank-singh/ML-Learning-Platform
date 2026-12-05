@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 18: Current Electricity | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="18">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 18: Current Electricity</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 18 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 18</span>
+          <span class="pill pill-green">JEE Main: 2–3 Qs (8–12 Marks!)</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate (Highest ROI in Class 12)</span>
+        </div>
+        <h1>Current Electricity</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Drift Velocity, Ohm's Law, Kirchhoff's Laws, Symmetry Circuits, Cells, Maximum Power Transfer, Ammeter/Voltmeter, Meter Bridge &amp; Potentiometer.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Current Electricity is the <strong>#1 highest-yielding chapter in JEE Main</strong> (often 2–3 questions per shift!) and a staple in JEE Advanced (instruments &amp; circuits).</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="Current Electricity Concept Map">
+          <rect x="305" y="15" width="210" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Current Electricity</text>
+          <rect x="25" y="80" width="240" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Microscopic &amp; Ohm</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$I = n e A v_d$; $v_d = \frac{eE\tau}{m}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$R = \frac{\rho L}{A}$; $\rho = \frac{m}{ne^2\tau}$; $\vec{J} = \sigma\vec{E}$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Wire Stretch ($V=$const): $R \propto L^2$</text>
+
+          <rect x="290" y="80" width="240" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Circuits &amp; Power</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">KCL ($\sum I = 0$) &amp; KVL ($\sum \Delta V = 0$)</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Cell: $V = \mathcal{E} - Ir$; $P_{\max}$ at $R=r$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Parallel Cells: $\mathcal{E}_{eq} = \frac{\sum \mathcal{E}_i/r_i}{\sum 1/r_i}$</text>
+
+          <rect x="555" y="80" width="240" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Instruments</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Ammeter: Shunt $S = \frac{I_g G}{I - I_g}$ (Parallel)</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Voltmeter: $R = \frac{V}{I_g} - G$ (Series)</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Meter Bridge &amp; Potentiometer</text>
+        </svg>
+        <div class="diagram-caption">Figure 18.1: Current Electricity Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Drift Velocity, Current Density &amp; Stretching of Wire</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Microscopic Ohm's Law</div>
+        <ul>
+          <li><strong>Drift Velocity:</strong> $v_d = \frac{e E \tau}{m} = \mu E$ ($\tau$: relaxation time, $\mu$: mobility).</li>
+          <li><strong>Current:</strong> $I = n e A v_d$, Current density $J = \frac{I}{A} = n e v_d = \sigma E$ ($\sigma = 1/\rho$).</li>
+          <li><strong>Wire stretched to $n$ times length (volume $AL =$ const):</strong> $A$ becomes $A/n$, so $R' = \rho \frac{nL}{A/n} = n^2 R$!</li>
+          <li><strong>Temperature Dependence:</strong> $R_T = R_0(1 + \alpha \Delta T)$. Metals: $\alpha > 0$ ($\tau$ drops as $T\uparrow$). Semiconductors: $\alpha < 0$ ($n$ shoots up!).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Wire Stretching -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Wire Stretching ($R \propto L^2 \propto 1/r^4$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ce1-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Stretch Factor $n = L'/L$: <input id="ce1-n" type="range" min="1" max="3" step="0.2" value="2" /><span id="ce1-nv">2.0×</span></label>
+          <span class="sim-readout" id="ce1-out">New Resistance = 4.00 R0</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Kirchhoff's Laws, Cells &amp; Maximum Power Transfer</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 KCL, KVL &amp; Cell Combinations</div>
+        <ul>
+          <li><strong>KCL:</strong> $\sum I_{\text{in}} = \sum I_{\text{out}}$ (Conservation of Charge).</li>
+          <li><strong>KVL:</strong> $\sum \Delta V = 0$ around any closed loop (Conservation of Energy).</li>
+          <li><strong>Parallel Cells ($\mathcal{E}_1, r_1$ and $\mathcal{E}_2, r_2$):</strong> $\mathcal{E}_{\text{eq}} = \frac{\mathcal{E}_1/r_1 + \mathcal{E}_2/r_2}{1/r_1 + 1/r_2}$, $\frac{1}{r_{\text{eq}}} = \frac{1}{r_1} + \frac{1}{r_2}$.</li>
+          <li><strong>Max Power Transfer:</strong> Power in external load $R$ is $P = \left(\frac{\mathcal{E}}{R+r}\right)^2 R$. Setting $dP/dR = 0 \implies R = r$, giving $P_{\max} = \frac{\mathcal{E}^2}{4r}$ (at 50% efficiency!).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Max Power Transfer -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Maximum Power Transfer Theorem ($P$ vs $R/r$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ce2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Load Ratio $R / r$: <input id="ce2-r" type="range" min="0.2" max="4" step="0.2" value="1" /><span id="ce2-rv">1.0</span></label>
+          <span class="sim-readout" id="ce2-out">P = 100% P_max (Peak at R = r!)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Electrical Instruments (Ammeter, Voltmeter, Meter Bridge, Potentiometer)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Instrument Conversion &amp; Bridges</div>
+        <ul>
+          <li><strong>Galvanometer ($G, I_g$) → Ammeter (range $I$):</strong> Connect small <strong>Shunt $S$ in parallel</strong>: $I_g G = (I - I_g)S \implies S = \frac{I_g G}{I - I_g}$.</li>
+          <li><strong>Galvanometer ($G, I_g$) → Voltmeter (range $V$):</strong> Connect large <strong>$R$ in series</strong>: $V = I_g(G + R) \implies R = \frac{V}{I_g} - G$.</li>
+          <li><strong>Meter Bridge (Balanced Wheatstone):</strong> $\frac{P}{Q} = \frac{l}{100 - l}$.</li>
+          <li><strong>Potentiometer:</strong> Potential gradient $x = \frac{V}{L}$. Comparing EMFs: $\frac{\mathcal{E}_1}{\mathcal{E}_2} = \frac{l_1}{l_2}$. Internal resistance: $r = R\left(\frac{l_1}{l_2} - 1\right)$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Wheatstone / Meter Bridge -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Meter Bridge Null Point ($P/Q = l/(100-l)$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ce3-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Unknown $X$ ($\Omega$): <input id="ce3-x" type="range" min="1" max="15" step="1" value="6" /><span id="ce3-xv">6 Ω</span></label>
+          <label class="sim-control-group">Known $R$ ($\Omega$): <input id="ce3-r" type="range" min="1" max="15" step="1" value="4" /><span id="ce3-rv">4 Ω</span></label>
+          <span class="sim-readout" id="ce3-out">Null point l = 60.0 cm</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Ammeter Shunt -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Galvanometer to Ammeter Shunt Calculator</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ce4-c" width="760" height="130"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Target Range $I$ (A): <input id="ce4-i" type="range" min="1" max="10" step="1" value="5" /><span id="ce4-iv">5 A</span></label>
+          <span class="sim-readout" id="ce4-out">G=100Ω, Ig=0.01A → Shunt S = 0.200 Ω</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Bulb Brightness -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Bulb Brightness (40W vs 100W in Series vs Parallel)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ce5-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Mode: <select id="ce5-m"><option value="series">Series (Same I → P ∝ R)</option><option value="parallel">Parallel (Same V → P ∝ 1/R)</option></select></label>
+          <span class="sim-readout" id="ce5-out">Series: 40W bulb glows BRIGHTER! (Higher R)</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Wire Stretching</div><p>A $10\,\Omega$ wire is stretched to double its length. Find new resistance.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$R' = n^2 R = 2^2 \times 10 = 40\,\Omega$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Bulb Fuse Trap</div><p>A $25\text{ W}, 220\text{ V}$ bulb and $100\text{ W}, 220\text{ V}$ bulb are in series across $440\text{ V}$. Which one fuses?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$R = V^2/P$, so $R_{25} = 4 R_{100}$. In series, voltage divides as $R$, so $25\text{ W}$ bulb gets $\frac{4}{5}(440) = 352\text{ V} > 220\text{ V}$ and <strong>fuses</strong>!</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Potentiometer Internal Resistance</div><p>A cell balances at $60\text{ cm}$ in open circuit and at $50\text{ cm}$ when shunted by $10\,\Omega$. Find internal resistance $r$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$r = R(\frac{l_1}{l_2} - 1) = 10(\frac{60}{50} - 1) = 2\,\Omega$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Cube Edge Resistance</div><p>12 identical resistors of $R$ each form a cube. Find $R_{\text{eq}}$ across (a) body diagonal, (b) face diagonal, (c) adjacent corners.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>(a) Body diagonal: $\frac{5}{6}R$. (b) Face diagonal: $\frac{3}{4}R$. (c) Adjacent corners: $\frac{7}{12}R$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Charging vs Discharging Cell:</strong> Discharging: $V = \mathcal{E} - Ir$; Charging: $V = \mathcal{E} + Ir$!</li>
+          <li><strong>Series Bulb Brightness:</strong> Lower wattage rated bulb has HIGHER resistance ($R = V^2/P$), so it glows BRIGHTER in series!</li>
+          <li><strong>Ideal Ammeter/Voltmeter:</strong> Ideal ammeter has $R=0$ (short); Ideal voltmeter has $R=\infty$ (open).</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $I = neAv_d$; $R = \rho L/A$; $R' = n^2 R$ on stretching.</li>
+        <li>2. $P = VI = I^2R = V^2/R$.</li>
+        <li>3. $P_{\max}$ at $R = r$: $P_{\max} = \mathcal{E}^2/(4r)$.</li>
+        <li>4. Parallel cells: $\mathcal{E}_{\text{eq}} = \frac{\mathcal{E}_1 r_2 + \mathcal{E}_2 r_1}{r_1 + r_2}$.</li>
+        <li>5. Ammeter shunt: $S = \frac{I_g G}{I - I_g}$; Voltmeter: $R = \frac{V}{I_g} - G$.</li>
+        <li>6. Cube $R_{\text{eq}}$: Body $\frac{5}{6}R$, Face $\frac{3}{4}R$, Edge $\frac{7}{12}R$.</li>
+        <li>7. Infinite ladder ($R_1$ series, $R_2$ shunt): $R_{\text{eq}} = \frac{R_1 + \sqrt{R_1^2 + 4R_1R_2}}{2}$.</li>
+        <li>8. Potentiometer $r = R(l_1/l_2 - 1)$.</li>
+        <li>9. Fuse wire: $I_{\text{safe}}^2 \propto r^3$ (independent of length!).</li>
+        <li>10. Color code: BB ROY of Great Britain had Very Good Wife (0–9).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>SI unit of current density $J$ is: (a) $\text{A/m}^2$ (b) $\text{A/m}$ (c) $\text{A}\cdot\text{m}$ (d) $\text{V/m}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>KCL is based on conservation of: (a) Charge (b) Energy (c) Momentum (d) Mass.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Charge</strong>.</div></li>
+        <li>KVL is based on conservation of: (a) Energy (b) Charge (c) Momentum (d) Force.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Energy</strong>.</div></li>
+        <li>A $4\,\Omega$ wire is stretched to $3\times$ its length. New resistance is: (a) $36\,\Omega$ (b) $12\,\Omega$ (c) $4\,\Omega$ (d) $108\,\Omega$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 36 Ω</strong>.</div></li>
+        <li>To convert a galvanometer into an ammeter, we connect a: (a) Low $R$ in parallel (b) High $R$ in series (c) Low $R$ in series (d) High $R$ in parallel.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>A cell of EMF $10\text{ V}$, $r = 2\,\Omega$ is connected to $R = 3\,\Omega$. Terminal voltage is: (a) 6 V (b) 10 V (c) 4 V (d) 8 V.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 6 V</strong> ($I=2\text{ A} \implies V = 10 - 2(2) = 6\text{ V}$).</div></li>
+        <li>Max power is delivered to $R$ by a cell of internal resistance $2\,\Omega$ when $R =$ (a) $2\,\Omega$ (b) $4\,\Omega$ (c) $1\,\Omega$ (d) $0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2 Ω</strong>.</div></li>
+        <li>Two bulbs $60\text{ W}$ and $100\text{ W}$ (both $220\text{ V}$) are in parallel across $220\text{ V}$. Which glows brighter? (a) 100 W (b) 60 W (c) Same (d) Neither.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 100 W</strong>.</div></li>
+        <li>In Q8, if connected in series across $220\text{ V}$, which glows brighter? (a) 60 W (b) 100 W (c) Same (d) Neither.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 60 W</strong>.</div></li>
+        <li>Potentiometer measures EMF accurately because at null point it draws: (a) Zero current (b) Max current (c) $1\text{ A}$ (d) Constant current.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Zero current</strong>.</div></li>
+        <li>Drift speed of electrons in copper wire is typically of order: (a) $10^{-4}\text{ m/s}$ (b) $10^6\text{ m/s}$ (c) $3\times 10^8\text{ m/s}$ (d) $10^2\text{ m/s}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $10^{-4}\text{ m/s}$</strong>.</div></li>
+        <li>If $n$ identical cells ($\mathcal{E}, r$) are in series, short-circuit current is: (a) $\mathcal{E}/r$ (b) $n\mathcal{E}/r$ (c) $\mathcal{E}/nr$ (d) $0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\mathcal{E}/r$</strong>.</div></li>
+        <li>(Multi-Correct) In a balanced Wheatstone bridge: (a) $R_1/R_2 = R_3/R_4$ (b) No current in galvanometer (c) Swapping battery and galvanometer keeps it balanced (d) Potential at middle nodes is equal.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) When temperature increases: (a) $\rho$ of metals increases (b) $\rho$ of semiconductors decreases (c) Relaxation time $\tau$ decreases (d) Drift speed decreases for same $E$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) A current flows through a non-uniform cross-section wire: (a) Current $I$ is same everywhere (b) Current density $J$ is higher at narrow end (c) $E$ is higher at narrow end (d) Drift speed $v_d$ is higher at narrow end.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Regarding a cell of EMF $\mathcal{E}$ and internal resistance $r$: (a) $V = \mathcal{E}$ when $I=0$ (b) $V < \mathcal{E}$ while discharging (c) $V > \mathcal{E}$ while charging (d) Max current $= \mathcal{E}/r$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Sensitivity of a potentiometer increases if: (a) Length $L$ increases (b) Potential gradient decreases (c) Current in primary wire decreases (d) Thick wire is used.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) $12$ resistors of $12\,\Omega$ each form a cube. $R_{\text{eq}}$ ($\Omega$) across body diagonal:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong> ($\frac{5}{6}\times 12 = 10\,\Omega$).</div></li>
+        <li>(Integer) Same cube of $12\,\Omega$ resistors: $R_{\text{eq}}$ ($\Omega$) across face diagonal:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 9</strong> ($\frac{3}{4}\times 12 = 9\,\Omega$).</div></li>
+        <li>(Integer) Same cube of $12\,\Omega$ resistors: $R_{\text{eq}}$ ($\Omega$) across an edge:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 7</strong> ($\frac{7}{12}\times 12 = 7\,\Omega$).</div></li>
+        <li>(Integer) A $10\text{ V}$ cell ($r=1\,\Omega$) delivers max power to $R=1\,\Omega$. Find max power (W):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 25</strong> ($100 / 4 = 25\text{ W}$).</div></li>
+        <li>(Integer) Two cells ($4\text{ V}, 1\,\Omega$) and ($8\text{ V}, 1\,\Omega$) in parallel (same polarity). Equivalent EMF (V):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong>.</div></li>
+        <li>(Integer) Meter bridge balances at $l = 40\text{ cm}$ with $R = 6\,\Omega$ in right gap. Unknown $X$ ($\Omega$) in left gap:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($X/6 = 40/60 \implies X = 4\,\Omega$).</div></li>
+        <li>(Integer) Galvanometer ($G=99\,\Omega, I_g=1\text{ mA}$) converted to $0.1\text{ A}$ ammeter. Shunt resistance ($\Omega$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> ($0.001\times 99 / 0.099 = 1\,\Omega$).</div></li>
+        <li>(Integer) Heat produced (J) in $5\,\Omega$ resistor carrying $2\text{ A}$ for $10\text{ s}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 200</strong> ($4 \times 5 \times 10 = 200\text{ J}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$I = neAv_d$; $R = \rho L/A$; $R' = n^2R$ (stretch). $V = \mathcal{E} - Ir$.</li>
+          <li>$P_{\max} = \mathcal{E}^2/(4r)$ at $R = r$.</li>
+          <li>Ammeter: $S = \frac{I_g G}{I - I_g}$. Voltmeter: $R = \frac{V}{I_g} - G$. Potentiometer: $r = R(\frac{l_1}{l_2}-1)$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./19-moving-charges-magnetism.html">Chapter 19: Moving Charges &amp; Magnetism</a> — Currents create magnetic fields and experience Lorentz force!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./17-capacitors-and-dielectrics.html"><span class="nav-label">← Previous</span><span class="nav-title">17. Capacitors</span></a>
+        <a class="nav-card next" href="./19-moving-charges-magnetism.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">19. Moving Charges &amp; Magnetism</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uCe1() {
+        const n = +document.getElementById('ce1-n').value; document.getElementById('ce1-nv').textContent = n.toFixed(1) + '×';
+        document.getElementById('ce1-out').textContent = `New Resistance = ${(n*n).toFixed(2)} R0`;
+        const c = document.getElementById('ce1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(100, 70 - 15/n, 160*n, 30/n);
+      }
+      document.getElementById('ce1-n').addEventListener('input', uCe1); uCe1();
+
+      function uCe2() {
+        const r = +document.getElementById('ce2-r').value; document.getElementById('ce2-rv').textContent = r.toFixed(1);
+        const p = (4*r)/Math.pow(1+r,2)*100;
+        document.getElementById('ce2-out').textContent = `P = ${p.toFixed(1)}% P_max`;
+        const c = document.getElementById('ce2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x=0.1; x<=4; x+=0.1) {
+          const px=80+x*150, py=145 - (4*x/Math.pow(1+x,2))*110;
+          if(x===0.1)ctx.moveTo(px,py); else ctx.lineTo(px,py);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(80+r*150, 145-(p/100)*110, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('ce2-r').addEventListener('input', uCe2); uCe2();
+
+      function uCe3() {
+        const X = +document.getElementById('ce3-x').value, R = +document.getElementById('ce3-r').value;
+        document.getElementById('ce3-xv').textContent = X + ' Ω'; document.getElementById('ce3-rv').textContent = R + ' Ω';
+        const l = 100 * X / (X + R);
+        document.getElementById('ce3-out').textContent = `Null point l = ${l.toFixed(1)} cm`;
+        const c = document.getElementById('ce3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(80, 90); ctx.lineTo(680, 90); ctx.stroke();
+        const jx = 80 + (l/100)*600;
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(jx, 85); ctx.lineTo(jx-10, 55); ctx.lineTo(jx+10, 55); ctx.closePath(); ctx.fill();
+      }
+      ['ce3-x','ce3-r'].forEach(id=>document.getElementById(id).addEventListener('input', uCe3)); uCe3();
+
+      function uCe4() {
+        const I = +document.getElementById('ce4-i').value; document.getElementById('ce4-iv').textContent = I + ' A';
+        const S = (0.01*100)/(I - 0.01);
+        document.getElementById('ce4-out').textContent = `G=100Ω, Ig=0.01A → Shunt S = ${S.toFixed(3)} Ω`;
+        const c = document.getElementById('ce4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2; ctx.strokeRect(280, 30, 200, 70);
+        ctx.fillStyle = '#fff'; ctx.font = '13px sans-serif'; ctx.fillText(`G = 100 Ω`, 345, 36); ctx.fillText(`Shunt S = ${S.toFixed(3)} Ω`, 320, 108);
+      }
+      document.getElementById('ce4-i').addEventListener('input', uCe4); uCe4();
+
+      function uCe5() {
+        const m = document.getElementById('ce5-m').value;
+        document.getElementById('ce5-out').textContent = m === 'series' ? 'Series: 40W bulb glows BRIGHTER! (Higher R)' : 'Parallel: 100W bulb glows BRIGHTER! (Lower R)';
+        const c = document.getElementById('ce5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = m === 'series' ? '#facc15' : '#64748b'; ctx.beginPath(); ctx.arc(260, 70, 28, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = m === 'parallel' ? '#facc15' : '#64748b'; ctx.beginPath(); ctx.arc(500, 70, 28, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('40W', 248, 118); ctx.fillText('100W', 485, 118);
+      }
+      document.getElementById('ce5-m').addEventListener('change', uCe5); uCe5();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 24: Ray Optics &amp; Optical Instruments | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="24">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 24: Ray Optics</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 24 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 24</span>
+          <span class="pill pill-green">JEE Main: 2 Qs (8 Marks)</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs</span>
+          <span class="pill pill-purple">Difficulty: Moderate–High</span>
+        </div>
+        <h1>Ray Optics &amp; Optical Instruments</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Reflection (Mirrors), Refraction, TIR, Prisms, Thin Lenses, Silvered Lenses, and Microscopes/Telescopes with zero sign-convention errors.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Ray Optics is all about <strong>sign convention discipline</strong>: always take the direction of incident light as POSITIVE ($+$) and measure all distances from the Pole / Optical Center!</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 225" width="820" height="225" role="img" aria-label="Ray Optics Concept Map">
+          <rect x="305" y="15" width="210" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Ray Optics &amp; Instruments</text>
+          <rect x="25" y="80" width="240" height="125" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Mirrors &amp; Refraction</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$\frac{1}{v} + \frac{1}{u} = \frac{1}{f}$; $m = -\frac{v}{u}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">Snell: $n_1\sin i = n_2\sin r$; TIR: $\sin C = \frac{n_r}{n_d}$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Apparent Depth: $d' = d / n_{\text{rel}}$</text>
+
+          <rect x="290" y="80" width="240" height="125" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Prisms &amp; Lenses</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">Prism: $\delta = i + e - A$; $n = \frac{\sin((A+\delta_m)/2)}{\sin(A/2)}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Curved: $\frac{n_2}{v} - \frac{n_1}{u} = \frac{n_2 - n_1}{R}$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Lens: $\frac{1}{f} = (n_{\text{rel}}-1)(\frac{1}{R_1}-\frac{1}{R_2})$</text>
+
+          <rect x="555" y="80" width="240" height="125" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Optical Instruments</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Simple Magnifier: $M = \frac{D}{f}$ to $1+\frac{D}{f}$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Compound: $M = m_o \cdot m_e \approx -\frac{L}{f_o}\frac{D}{f_e}$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Telescope: $M = -\frac{f_o}{f_e}$, $L = f_o + f_e$</text>
+        </svg>
+        <div class="diagram-caption">Figure 24.1: Ray Optics Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Plane &amp; Spherical Mirrors</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Mirror Formulas</div>
+        <ul>
+          <li><strong>Plane Mirror:</strong> Number of images for angle $\theta$: let $n = 360^\circ/\theta$. If $n$ is even: $n - 1$. If $n$ is odd: $n-1$ (symmetric) or $n$ (asymmetric).</li>
+          <li><strong>Spherical Mirror:</strong> $\frac{1}{v} + \frac{1}{u} = \frac{1}{f}$ ($f = R/2$). Magnification $m = -\frac{v}{u} = \frac{f}{f-u}$.</li>
+          <li><strong>Image Speed along axis:</strong> $v_{i,\text{mirror}} = -m^2 v_{o,\text{mirror}}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Concave Mirror Ray Diagram -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Concave Mirror Image Formation ($f = -100$ px)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ro1-c" width="760" height="190"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Object Distance $|u|$: <input id="ro1-u" type="range" min="40" max="320" step="10" value="250" /><span id="ro1-uv">250</span></label>
+          <span class="sim-readout" id="ro1-out">Real, Inverted, Diminished</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Refraction, Apparent Depth &amp; Total Internal Reflection (TIR)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Snell's Law, Shift &amp; TIR</div>
+        <ul>
+          <li><strong>Snell's Law:</strong> $n_1\sin i = n_2\sin r$.</li>
+          <li><strong>Slab Normal Shift:</strong> $\Delta t = t\left(1 - \frac{1}{n}\right)$ in the direction of incident ray!</li>
+          <li><strong>TIR (Denser $\to$ Rarer):</strong> Critical angle $\sin C = \frac{n_r}{n_d}$. Circle of illuminance radius at depth $h$: $R = \frac{h}{\sqrt{n^2 - 1}}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Snell's Law & TIR -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Glass-to-Air Refraction &amp; Total Internal Reflection ($n = 1.5 \implies C = 41.8^\circ$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ro2-c" width="760" height="180"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Incidence Angle $i$: <input id="ro2-i" type="range" min="5" max="75" step="1" value="30" /><span id="ro2-iv">30°</span></label>
+          <span class="sim-readout" id="ro2-out">Refracted r = 48.6°</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Refraction Through a Prism</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Prism Equations</div>
+        <p>$$r_1 + r_2 = A, \qquad \delta = i + e - A$$</p>
+        <ul>
+          <li><strong>Minimum Deviation ($\delta_m$):</strong> Occurs when $i = e$ and $r_1 = r_2 = A/2$: $n = \frac{\sin\left(\frac{A+\delta_m}{2}\right)}{\sin(A/2)}$.</li>
+          <li><strong>Thin Prism ($A \le 10^\circ$):</strong> $\delta = (n - 1)A$. Dispersion: $\theta = (n_v - n_r)A$.</li>
+          <li><strong>No Emergence Condition:</strong> $A > 2C$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Prism Deviation -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Prism Deviation $\delta(i)$ ($A = 60^\circ, n = 1.5$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ro3-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Angle of Incidence $i$: <input id="ro3-i" type="range" min="30" max="80" value="49" /><span id="ro3-iv">49°</span></label>
+          <span class="sim-readout" id="ro3-out">Deviation δ = 37.2° (Minimum near 48.6°!)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Thin Lenses, Combinations &amp; Optical Instruments</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Lens Maker's, Power &amp; Silvered Lens</div>
+        <ul>
+          <li><strong>Lens Maker's Formula:</strong> $\frac{1}{f} = \left(\frac{n_L}{n_M} - 1\right)\left(\frac{1}{R_1} - \frac{1}{R_2}\right)$.</li>
+          <li><strong>Thin Lens:</strong> $\frac{1}{v} - \frac{1}{u} = \frac{1}{f}$, $m = \frac{v}{u}$. Power $P = \frac{1}{f(\text{m})}$ Dioptre.</li>
+          <li><strong>Two Lenses separated by $d$:</strong> $P_{\text{eq}} = P_1 + P_2 - d P_1 P_2$ (or $\frac{1}{f} = \frac{1}{f_1} + \frac{1}{f_2} - \frac{d}{f_1 f_2}$).</li>
+          <li><strong>Silvered Lens (Power Trick!):</strong> Acts as a mirror of power $P_{\text{mirror}} = 2 P_{\text{lens}} + P_{\text{back mirror}}$, with $f_{\text{eq}} = -\frac{1}{P_{\text{eq}}}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 4: Convex Lens -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Convex Lens Ray Diagram ($f = +100$ px)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ro4-c" width="760" height="180"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Object Distance $|u|$: <input id="ro4-u" type="range" min="50" max="300" step="10" value="200" /><span id="ro4-uv">200</span></label>
+          <span class="sim-readout" id="ro4-out">v = +200 | m = -1.0 (At 2F!)</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Telescope -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Astronomical Telescope ($M = f_o / f_e$, $L = f_o + f_e$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ro5-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$f_o$ (cm): <input id="ro5-fo" type="range" min="50" max="200" step="10" value="100" /><span id="ro5-fov">100</span></label>
+          <label class="sim-control-group">$f_e$ (cm): <input id="ro5-fe" type="range" min="2" max="10" step="1" value="5" /><span id="ro5-fev">5</span></label>
+          <span class="sim-readout" id="ro5-out">Magnification |M| = 20× | Tube L = 105 cm</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Plane Mirror Rotation</div><p>A plane mirror is rotated by $10^\circ$ while incident ray is fixed. By what angle does the reflected ray rotate?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$2\theta = 20^\circ$ in the same sense.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Lens Immersed in Water</div><p>A glass lens ($n_g = 1.5$) has $f = 20\text{ cm}$ in air. Find its focal length in water ($n_w = 4/3$).</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\frac{f_w}{f_a} = \frac{n_g - 1}{(n_g/n_w) - 1} = \frac{0.5}{9/8 - 1} = \frac{0.5}{1/8} = 4 \implies f_w = 80\text{ cm}$!</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Displacement Method</div><p>Screen is $90\text{ cm}$ from object. Sharp image is formed at two lens positions $30\text{ cm}$ apart. Find $f$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$f = \frac{D^2 - d^2}{4D} = \frac{90^2 - 30^2}{4(90)} = \frac{7200}{360} = 20\text{ cm}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Silvered Equiconvex Lens</div><p>An equiconvex lens ($f = 20\text{ cm}$, $R = 20\text{ cm}$, $n=1.5$) has one face silvered. Find equivalent focal length.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$P_{\text{eq}} = 2 P_{\text{lens}} + P_{\text{mirror}} = \frac{2}{20} + \frac{2}{20} = \frac{4}{20} = \frac{1}{5}\text{ cm}^{-1}$. Thus $f_{\text{eq}} = -5\text{ cm}$ (behaves like concave mirror of $f=5\text{ cm}$).</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. Mirror: $\frac{1}{v}+\frac{1}{u}=\frac{1}{f}$; Lens: $\frac{1}{v}-\frac{1}{u}=\frac{1}{f}$.</li>
+        <li>2. Slab shift: $t(1 - 1/n)$.</li>
+        <li>3. TIR: $\sin C = n_r/n_d$; Fish circle radius $R = \frac{h}{\sqrt{n^2-1}}$.</li>
+        <li>4. Prism: $\delta = i+e-A$; Thin prism $\delta = (n-1)A$.</li>
+        <li>5. Glass lens ($n=1.5$) in water ($n=4/3$): $f_{\text{water}} = 4 f_{\text{air}}$.</li>
+        <li>6. Displacement method: $f = \frac{D^2 - d^2}{4D}$ ($D \ge 4f$), $h_o = \sqrt{h_1 h_2}$.</li>
+        <li>7. Cutting lens $\perp$ to axis: $f$ doubles ($P$ halves). Cutting along axis: $f$ unchanged!</li>
+        <li>8. Silvered lens: $P_{\text{eq}} = 2P_L + P_M$.</li>
+        <li>9. Telescope (normal adj): $M = -f_o/f_e$, $L = f_o + f_e$.</li>
+        <li>10. Achromatic doublet: $\frac{\omega_1}{f_1} + \frac{\omega_2}{f_2} = 0$.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Focal length of a plane mirror is: (a) $\infty$ (b) 0 (c) 1 m (d) $-1\text{ m}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\infty$</strong>.</div></li>
+        <li>Minimum distance between object and real image for a convex lens of focal length $f$ is: (a) $4f$ (b) $2f$ (c) $f$ (d) $0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $4f$</strong>.</div></li>
+        <li>Critical angle for glass ($n=2$) to air is: (a) $30^\circ$ (b) $45^\circ$ (c) $60^\circ$ (d) $90^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $30^\circ$</strong>.</div></li>
+        <li>Two lenses $+5\text{ D}$ and $-3\text{ D}$ in contact have combined focal length: (a) $+50\text{ cm}$ (b) $-50\text{ cm}$ (c) $+20\text{ cm}$ (d) $+12.5\text{ cm}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $+50\text{ cm}$</strong> ($P=+2\text{ D}$).</div></li>
+        <li>A convex lens ($n=1.5$) is dipped in liquid of $n=1.5$. It behaves as: (a) Plane glass plate ($f=\infty$) (b) Diverging lens (c) Converging lens (d) Mirror.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>If a convex lens is cut into two halves along the principal axis, focal length of each half is: (a) $f$ (b) $2f$ (c) $f/2$ (d) $\infty$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $f$</strong>.</div></li>
+        <li>In Q6, if cut perpendicular to principal axis into two symmetric halves, focal length of each is: (a) $2f$ (b) $f$ (c) $f/2$ (d) $4f$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $2f$</strong>.</div></li>
+        <li>Ray enters equilateral prism ($A=60^\circ, n=\sqrt{2}$) at minimum deviation. $\delta_m$ is: (a) $30^\circ$ (b) $60^\circ$ (c) $45^\circ$ (d) $15^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $30^\circ$</strong> ($\sin((60+\delta_m)/2) = \sqrt{2}\sin 30^\circ = 1/\sqrt{2} \implies 60+\delta_m = 90$).</div></li>
+        <li>A mirror forms an erect magnified image. The mirror is: (a) Concave (b) Convex (c) Plane (d) None.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Concave</strong> (object between F and P).</div></li>
+        <li>Telescope objective has $f_o = 100\text{ cm}$, eyepiece $f_e = 5\text{ cm}$. Tube length for normal adjustment is: (a) 105 cm (b) 95 cm (c) 20 cm (d) 500 cm.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 105 cm</strong>.</div></li>
+        <li>Optical fibers work on the principle of: (a) TIR (b) Diffraction (c) Polarization (d) Scattering.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) TIR</strong>.</div></li>
+        <li>Blue color of sky is due to: (a) Rayleigh scattering (b) TIR (c) Dispersion (d) Interference.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>(Multi-Correct) Total Internal Reflection occurs when: (a) Light goes denser to rarer (b) $i > C$ (c) 100% light is reflected (d) Light goes rarer to denser.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) When light goes from air into glass: (a) Frequency stays constant (b) Wavelength decreases (c) Speed decreases (d) Phase changes.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) A convex mirror always forms an image (for real object) that is: (a) Virtual (b) Erect (c) Diminished (d) Between P and F.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) At minimum deviation in a prism: (a) $i = e$ (b) $r_1 = r_2 = A/2$ (c) Ray inside is parallel to base (for isosceles prism) (d) $\delta$ is minimum.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Spherical aberration in lenses can be reduced by: (a) Using stops (apertures) (b) Using crossed lenses (c) Using two lenses separated by $d = f_1 - f_2$ (d) Increasing aperture.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b)</strong>.</div></li>
+        <li>(Integer) Object is $30\text{ cm}$ in front of concave mirror ($f = 15\text{ cm}$). Image distance $|v|$ (cm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 30</strong> (at $2F = C$).</div></li>
+        <li>(Integer) Two plane mirrors at $60^\circ$. Number of images formed:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($360/60 - 1 = 5$).</div></li>
+        <li>(Integer) A coin lies at bottom of $12\text{ cm}$ deep water ($n = 4/3$). Apparent depth (cm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 9</strong> ($12 / (4/3) = 9\text{ cm}$).</div></li>
+        <li>(Integer) Power (D) of a convex lens of focal length $25\text{ cm}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong> ($100/25 = 4\text{ D}$).</div></li>
+        <li>(Integer) Thin prism of $A = 6^\circ$ and $n = 1.5$. Deviation $\delta$ (deg):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong> ($(1.5-1)\times 6 = 3^\circ$).</div></li>
+        <li>(Integer) A man runs towards a plane mirror at $4\text{ m/s}$. Speed of image relative to man (m/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 8</strong>.</div></li>
+        <li>(Integer) Equiconvex lens ($n=1.5$) has $R_1 = +20\text{ cm}, R_2 = -20\text{ cm}$. Focal length (cm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 20</strong>.</div></li>
+        <li>(Integer) Simple microscope with $f = 5\text{ cm}$ ($D = 25\text{ cm}$). Max magnifying power:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong> ($1 + 25/5 = 6$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>Mirror: $\frac{1}{v}+\frac{1}{u}=\frac{1}{f}$; Lens: $\frac{1}{v}-\frac{1}{u}=\frac{1}{f} = (n-1)(\frac{1}{R_1}-\frac{1}{R_2})$.</li>
+          <li>TIR: $\sin C = n_r/n_d$. Prism: $\delta = i+e-A$. Thin: $\delta = (n-1)A$.</li>
+          <li>Telescope: $M = -f_o/f_e$, $L = f_o+f_e$. Microscope: $M \approx -\frac{L}{f_o}\frac{D}{f_e}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./25-wave-optics.html">Chapter 25: Wave Optics</a> — Explains interference, diffraction, and resolving power of telescopes!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./23-electromagnetic-waves.html"><span class="nav-label">← Previous</span><span class="nav-title">23. Electromagnetic Waves</span></a>
+        <a class="nav-card next" href="./25-wave-optics.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">25. Wave Optics</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uRo1() {
+        const uMag = +document.getElementById('ro1-u').value; document.getElementById('ro1-uv').textContent = uMag;
+        const u = -uMag, f = -100, v = 1/(1/f - 1/u);
+        document.getElementById('ro1-out').textContent = v < 0 ? `Real, Inverted | v = ${v.toFixed(0)}` : `Virtual, Erect | v = +${v.toFixed(0)}`;
+        const c = document.getElementById('ro1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(40, 100); ctx.lineTo(720, 100); ctx.stroke();
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(520, 100, 120, -0.5, 0.5); ctx.stroke();
+        const px = 640, ox = px + u;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ox, 100); ctx.lineTo(ox, 60); ctx.stroke();
+        const ix = px + v, ih = 40 * (-v/u);
+        ctx.strokeStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(ix, 100); ctx.lineTo(ix, 100 - ih); ctx.stroke();
+      }
+      document.getElementById('ro1-u').addEventListener('input', uRo1); uRo1();
+
+      function uRo2() {
+        const i = +document.getElementById('ro2-i').value; document.getElementById('ro2-iv').textContent = i + '°';
+        const s = 1.5 * Math.sin(i*Math.PI/180);
+        const tir = s > 1;
+        document.getElementById('ro2-out').textContent = tir ? `TOTAL INTERNAL REFLECTION! (i > 41.8°)` : `Refracted r = ${(Math.asin(s)*180/Math.PI).toFixed(1)}°`;
+        const c = document.getElementById('ro2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = 'rgba(59,130,246,0.22)'; ctx.fillRect(40, 90, 680, 80);
+        const rad = i*Math.PI/180;
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(380 - 80*Math.sin(rad), 90 + 80*Math.cos(rad)); ctx.lineTo(380, 90);
+        if (tir) { ctx.lineTo(380 + 80*Math.sin(rad), 90 + 80*Math.cos(rad)); }
+        else { const rrad = Math.asin(s); ctx.lineTo(380 + 80*Math.sin(rrad), 90 - 80*Math.cos(rrad)); }
+        ctx.stroke();
+      }
+      document.getElementById('ro2-i').addEventListener('input', uRo2); uRo2();
+
+      function uRo3() {
+        const i = +document.getElementById('ro3-i').value; document.getElementById('ro3-iv').textContent = i + '°';
+        const r1 = Math.asin(Math.sin(i*Math.PI/180)/1.5), r2 = (60*Math.PI/180) - r1;
+        const se = 1.5*Math.sin(r2);
+        const d = se <= 1 ? (i + Math.asin(se)*180/Math.PI - 60) : 99;
+        document.getElementById('ro3-out').textContent = d < 90 ? `Deviation δ = ${d.toFixed(1)}°` : 'TIR on 2nd face!';
+        const c = document.getElementById('ro3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(310, 145); ctx.lineTo(380, 30); ctx.lineTo(450, 145); ctx.closePath(); ctx.stroke();
+      }
+      document.getElementById('ro3-i').addEventListener('input', uRo3); uRo3();
+
+      function uRo4() {
+        const uMag = +document.getElementById('ro4-u').value; document.getElementById('ro4-uv').textContent = uMag;
+        const u = -uMag, f = 100, v = 1/(1/f + 1/u);
+        document.getElementById('ro4-out').textContent = `v = ${v>0?'+':''}${v.toFixed(0)} | m = ${(v/u).toFixed(2)}`;
+        const c = document.getElementById('ro4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(40, 90); ctx.lineTo(720, 90); ctx.stroke();
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(380, 25); ctx.lineTo(380, 155); ctx.stroke();
+        ctx.strokeStyle = '#34d399'; ctx.beginPath(); ctx.moveTo(380+u, 90); ctx.lineTo(380+u, 55); ctx.stroke();
+        ctx.strokeStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(380+v, 90); ctx.lineTo(380+v, 90 - 35*(v/u)); ctx.stroke();
+      }
+      document.getElementById('ro4-u').addEventListener('input', uRo4); uRo4();
+
+      function uRo5() {
+        const fo = +document.getElementById('ro5-fo').value, fe = +document.getElementById('ro5-fe').value;
+        document.getElementById('ro5-fov').textContent = fo; document.getElementById('ro5-fev').textContent = fe;
+        document.getElementById('ro5-out').textContent = `|M| = ${(fo/fe).toFixed(1)}× | Tube L = ${fo+fe} cm`;
+        const c = document.getElementById('ro5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(140, 25); ctx.lineTo(140, 125); ctx.stroke();
+        ctx.strokeStyle = '#34d399'; ctx.beginPath(); ctx.moveTo(140 + (fo+fe)*2.2, 45); ctx.lineTo(140 + (fo+fe)*2.2, 105); ctx.stroke();
+      }
+      ['ro5-fo','ro5-fe'].forEach(id=>document.getElementById(id).addEventListener('input', uRo5)); uRo5();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 26: Dual Nature of Matter &amp; Radiation | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="26">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 26: Dual Nature of Matter &amp; Radiation</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 26 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 26</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs (Guaranteed)</span>
+          <span class="pill pill-amber">JEE Adv: 1 Q</span>
+          <span class="pill pill-purple">Difficulty: Easy (Super High ROI)</span>
+        </div>
+        <h1>Dual Nature of Matter &amp; Radiation</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Photon Energy &amp; Momentum, Einstein's Photoelectric Equation, Stopping Potential Graphs, and de Broglie Matter Waves.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Dual Nature is one of the fastest, highest-scoring chapters in Modern Physics. Use the golden shortcut $hc \approx 1240\text{ eV}\cdot\text{nm} = 12400\text{ eV}\cdot\text{\AA}$ to solve photon energy problems in 5 seconds!</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 215" width="820" height="215" role="img" aria-label="Dual Nature Concept Map">
+          <rect x="295" y="15" width="230" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Dual Nature of Matter &amp; Light</text>
+          <rect x="30" y="80" width="230" height="115" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Photons</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$E = h\nu = \frac{hc}{\lambda} \approx \frac{1240\text{ eV}\cdot\text{nm}}{\lambda(\text{nm})}$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">Momentum: $p = \frac{E}{c} = \frac{h}{\lambda}$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Photons/s: $n = \frac{P\lambda}{hc}$</text>
+
+          <rect x="295" y="80" width="230" height="115" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Photoelectric Effect</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$K_{\max} = eV_s = h\nu - \phi_0$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">$V_s = \frac{h}{e}\nu - \frac{\phi_0}{e}$ (Slope $= h/e$)</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Threshold: $\nu \ge \nu_0$, $\lambda \le \lambda_0$</text>
+
+          <rect x="560" y="80" width="230" height="115" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">de Broglie Waves</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">$\lambda = \frac{h}{p} = \frac{h}{\sqrt{2mK}} = \frac{h}{\sqrt{2mqV}}$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Electron: $\lambda \approx \frac{12.27}{\sqrt{V}}\text{ \AA}$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Thermal ($3/2 k_B T$): $\lambda = \frac{h}{\sqrt{3mk_B T}}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 26.1: Dual Nature Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Photon Picture &amp; Photoelectric Effect</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Einstein's Photoelectric Equation</div>
+        <p>$$K_{\max} = eV_s = h\nu - \phi_0 = \frac{hc}{\lambda} - \frac{hc}{\lambda_0}$$</p>
+        <ul>
+          <li><strong>Intensity ($I$)</strong> controls the <em>number of photons/sec</em> $\implies$ controls <strong>Saturation Current ($I_{\text{sat}}$)</strong>, NOT $K_{\max}$ or $V_s$!</li>
+          <li><strong>Frequency ($\nu$)</strong> controls <em>energy per photon</em> $\implies$ controls <strong>$K_{\max}$ and Stopping Potential ($V_s$)</strong>!</li>
+          <li><strong>Slope of $V_s$ vs $\nu$ graph:</strong> $\frac{h}{e}$ (universal constant, same for ALL metals!).</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: Photoelectric Lab -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Photoelectric Effect Lab ($\phi_0 = 2.1\text{ eV}$ Cesium)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="dn1-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Wavelength $\lambda$ (nm): <input id="dn1-l" type="range" min="250" max="700" step="10" value="400" /><span id="dn1-lv">400 nm</span></label>
+          <span class="sim-readout" id="dn1-out">E_photon = 3.10 eV → K_max = 1.00 eV (Electrons emitted!)</span>
+        </div>
+      </div>
+
+      <!-- SIM 2: Vs vs Frequency -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Stopping Potential $V_s$ vs Frequency $\nu$ (Parallel lines for different metals!)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="dn2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Work Function $\phi_0$ (eV): <input id="dn2-phi" type="range" min="1.5" max="5.0" step="0.5" value="2.5" /><span id="dn2-phiv">2.5 eV</span></label>
+          <span class="sim-readout" id="dn2-out">Slope = h/e (constant) | Intercept = -φ0/e</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 de Broglie Matter Waves</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 de Broglie Wavelength Formulas</div>
+        <ul>
+          <li>$\lambda = \frac{h}{p} = \frac{h}{mv} = \frac{h}{\sqrt{2mK}} = \frac{h}{\sqrt{2mqV}}$.</li>
+          <li><strong>Electron accelerated by $V$ volts:</strong> $\lambda_e = \frac{12.27}{\sqrt{V}}\text{ \AA}$.</li>
+          <li><strong>Proton:</strong> $\lambda_p = \frac{0.286}{\sqrt{V}}\text{ \AA}$. &nbsp; <strong>$\alpha$-particle:</strong> $\lambda_\alpha = \frac{0.101}{\sqrt{V}}\text{ \AA}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: de Broglie Electron -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: de Broglie Wavelength of Electron ($\lambda = 12.27/\sqrt{V}\text{ \AA}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="dn3-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Accelerating Voltage $V$ (V): <input id="dn3-v" type="range" min="25" max="400" step="25" value="100" /><span id="dn3-vv">100 V</span></label>
+          <span class="sim-readout" id="dn3-out">λ = 1.23 Å</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: I-V Curve -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Photocurrent $I$ vs Collector Voltage $V$</span></div>
+        <div class="sim-canvas-wrap"><canvas id="dn4-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Intensity $I_0$: <input id="dn4-i" type="range" min="1" max="3" step="1" value="2" /><span id="dn4-iv">2×</span></label>
+          <span class="sim-readout" id="dn4-out">Higher Intensity → Higher I_sat, SAME Stopping Potential!</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Photon Pressure -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Photon Momentum &amp; Force ($F = \frac{P}{c}(1+R)$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="dn5-c" width="760" height="130"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Laser Power $P$ (MW): <input id="dn5-p" type="range" min="1" max="15" value="3" /><span id="dn5-pv">3 MW</span></label>
+          <span class="sim-readout" id="dn5-out">Absorbed Force = 10 mN | Reflected Force = 20 mN</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — Photon Energy Shortcut</div><p>Find the energy in eV of a $310\text{ nm}$ photon.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$E = \frac{1240\text{ eV}\cdot\text{nm}}{310\text{ nm}} = 4.0\text{ eV}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Stopping Potential</div><p>Light of $310\text{ nm}$ falls on a metal of work function $2.5\text{ eV}$. Find stopping potential $V_s$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$E = 4.0\text{ eV}$. $eV_s = 4.0 - 2.5 = 1.5\text{ eV} \implies V_s = 1.5\text{ V}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Same Kinetic Energy de Broglie</div><p>A proton and an $\alpha$-particle have the same KE. Find ratio $\lambda_p / \lambda_\alpha$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\lambda = \frac{h}{\sqrt{2mK}} \implies \lambda \propto \frac{1}{\sqrt{m}}$. $\frac{\lambda_p}{\lambda_\alpha} = \sqrt{\frac{4}{1}} = 2:1$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Photons vs Distance</div><p>A point source of light is moved from $1\text{ m}$ to $2\text{ m}$ from a photocell. What happens to $I_{\text{sat}}$ and $V_s$?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Intensity $I \propto 1/r^2$ drops to $1/4$, so <strong>saturation current drops to $1/4$</strong>. Photon energy $h\nu$ is unchanged, so <strong>stopping potential $V_s$ stays unchanged</strong>!</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. $E(\text{eV}) \approx \frac{1240}{\lambda(\text{nm})} = \frac{12400}{\lambda(\text{\AA})}$.</li>
+        <li>2. $K_{\max} = eV_s = h\nu - \phi_0$.</li>
+        <li>3. Intensity $\to$ $I_{\text{sat}}$; Frequency $\to$ $V_s$.</li>
+        <li>4. Slope of $V_s$ vs $\nu$ is $h/e$ (same for all metals).</li>
+        <li>5. Electron: $\lambda = \frac{12.27}{\sqrt{V}}\text{ \AA}$.</li>
+        <li>6. Same KE: $\lambda \propto 1/\sqrt{m}$. Same $V$: $\lambda \propto 1/\sqrt{mq}$.</li>
+        <li>7. Photon rest mass $= 0$, charge $= 0$, momentum $p = h/\lambda$.</li>
+        <li>8. Photoelectric emission is instantaneous ($< 10^{-9}\text{ s}$).</li>
+        <li>9. Not every photon ejects an electron (quantum efficiency $< 1$).</li>
+        <li>10. Davisson–Germer experiment verified de Broglie waves of electrons.</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Rest mass of a photon is: (a) 0 (b) $h\nu/c^2$ (c) $h/(c\lambda)$ (d) $m_e$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>Slope of $V_s$ vs $\nu$ graph is: (a) $h/e$ (b) $h$ (c) $e/h$ (d) $\phi_0/e$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $h/e$</strong>.</div></li>
+        <li>If intensity of incident light doubles ($\nu > \nu_0$), stopping potential: (a) Stays same (b) Doubles (c) Halves (d) Quadruples.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Stays same</strong>.</div></li>
+        <li>de Broglie wavelength of an electron accelerated through $144\text{ V}$ is approx: (a) $1.02\text{ \AA}$ (b) $12.27\text{ \AA}$ (c) $0.1\text{ \AA}$ (d) $10\text{ \AA}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $1.02\text{ \AA}$</strong> ($12.27/12$).</div></li>
+        <li>Threshold wavelength of a metal with $\phi_0 = 2.0\text{ eV}$ is: (a) $620\text{ nm}$ (b) $310\text{ nm}$ (c) $1240\text{ nm}$ (d) $400\text{ nm}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 620 nm</strong> ($1240/2$).</div></li>
+        <li>If KE of a particle becomes $4$ times, its de Broglie wavelength becomes: (a) Half (b) Double (c) 4× (d) 1/4×.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Half</strong>.</div></li>
+        <li>Photoelectric effect was explained by Einstein using: (a) Quantum theory (b) Wave theory (c) Relativity (d) Thermodynamics.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Momentum of a photon of wavelength $663\text{ nm}$ ($h = 6.63\times 10^{-34}$) is: (a) $10^{-27}\text{ kg}\cdot\text{m/s}$ (b) $10^{-28}$ (c) $10^{-26}$ (d) $10^{-25}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $10^{-27}$</strong>.</div></li>
+        <li>An electron and photon have same wavelength $\lambda$. Which has more energy? (a) Photon (b) Electron (c) Same (d) Depends on $\lambda$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Photon</strong> ($pc$ vs $p^2/2m$, and $v < c \implies E_{\text{ph}} > E_e$).</div></li>
+        <li>If wavelength of light is halved, $K_{\max}$ of photoelectrons: (a) Increases by MORE than double (b) Doubles (c) Halves (d) Stays same.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong> ($2h\nu - \phi_0 > 2(h\nu - \phi_0)$).</div></li>
+        <li>Work function depends on: (a) Nature of metal (b) Frequency of light (c) Intensity (d) Applied voltage.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Ratio of de Broglie wavelengths of proton and $\alpha$-particle accelerated through same $V$ is: (a) $2\sqrt{2}:1$ (b) $2:1$ (c) $1:2$ (d) $4:1$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $2\sqrt{2}:1$</strong> ($\sqrt{m_\alpha q_\alpha / (m_p q_p)} = \sqrt{8}$).</div></li>
+        <li>(Multi-Correct) In photoelectric effect: (a) $K_{\max}$ increases linearly with $\nu$ (b) $I_{\text{sat}} \propto$ Intensity (c) No emission if $\nu < \nu_0$ (d) Time lag is negligible.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Photons: (a) Travel at $c$ in vacuum (b) Are electrically neutral (c) Are not deflected by $\vec{E}$ or $\vec{B}$ (d) Have momentum $h/\lambda$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) If $V$ accelerates a charged particle: (a) $K = qV$ (b) $p = \sqrt{2mqV}$ (c) $\lambda = h/\sqrt{2mqV}$ (d) $\lambda \propto 1/\sqrt{V}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Metals with low work function (used in photocells): (a) Cesium (b) Potassium (c) Sodium (d) Platinum.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Moving a light source closer to a photocell: (a) Increases intensity (b) Increases saturation current (c) Keeps $V_s$ unchanged (d) Increases $K_{\max}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) Photon of $6.2\text{ eV}$ hits metal ($\phi_0 = 4.2\text{ eV}$). Stopping potential (V):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong>.</div></li>
+        <li>(Integer) Wavelength (nm) of photon of energy $2\text{ eV}$ ($hc = 1240\text{ eV}\cdot\text{nm}$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 620</strong>.</div></li>
+        <li>(Integer) Threshold wavelength is $400\text{ nm}$. Find work function $\phi_0$ in $\times 10^{-1}\text{ eV}$ ($hc = 1240$):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 31</strong> ($3.1\text{ eV} = 31 \times 10^{-1}\text{ eV}$).</div></li>
+        <li>(Integer) Electron accelerated by $100\text{ V}$. $\lambda$ in $\times 10^{-2}\text{ \AA}$ (use $12.27/\sqrt{V}$ rounded):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 123</strong> ($1.227\text{ \AA} \approx 123 \times 10^{-2}\text{ \AA}$).</div></li>
+        <li>(Integer) A $2\text{ mW}$ laser emits photons of energy $2\text{ eV}$ ($3.2\times 10^{-19}\text{ J}$). Number of photons per second $= k \times 10^{15}$. Find $k$? ($2\times 10^{-3} / 3.2\times 10^{-19} = 6.25\times 10^{15}$). For $4\text{ mW}$? Let's say $3.2\text{ mW}$: $3.2\times 10^{-3}/3.2\times 10^{-19} = 10^{16}$. For $2\text{ mW}$: $k = 6.25$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6.25</strong>.</div></li>
+        <li>(Integer) Proton and electron have same de Broglie wavelength. Ratio of their momenta $p_p / p_e$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> ($p = h/\lambda$).</div></li>
+        <li>(Integer) Stopping potential is $3\text{ V}$. Max KE of photoelectrons in eV:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong>.</div></li>
+        <li>(Integer) If $\lambda_1 = 200\text{ nm}$ gives $K_1$, and $\phi_0 = 3.2\text{ eV}$, find $K_1$ (eV) using $hc=1240$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 3</strong> ($6.2 - 3.2 = 3\text{ eV}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$E = h\nu = hc/\lambda \approx 1240/\lambda(\text{nm})\text{ eV}$; $p = h/\lambda$.</li>
+          <li>$K_{\max} = eV_s = h\nu - \phi_0$.</li>
+          <li>$\lambda = \frac{h}{p} = \frac{h}{\sqrt{2mK}}$; Electron: $\lambda = \frac{12.27}{\sqrt{V}}\text{ \AA}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./27-atoms-and-nuclei.html">Chapter 27: Atoms &amp; Nuclei</a> — Uses de Broglie standing waves ($2\pi r = n\lambda$) to explain Bohr's quantization!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./25-wave-optics.html"><span class="nav-label">← Previous</span><span class="nav-title">25. Wave Optics</span></a>
+        <a class="nav-card next" href="./27-atoms-and-nuclei.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">27. Atoms &amp; Nuclei</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uDn1() {
+        const l = +document.getElementById('dn1-l').value; document.getElementById('dn1-lv').textContent = l + ' nm';
+        const E = 1240 / l, K = E - 2.1;
+        document.getElementById('dn1-out').textContent = `E = ${E.toFixed(2)} eV → ${K > 0 ? 'K_max = ' + K.toFixed(2) + ' eV (Emitted!)' : 'Below threshold (No emission)'}`;
+        const c = document.getElementById('dn1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#475569'; ctx.fillRect(140, 30, 20, 100);
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(600, 30, 20, 100);
+        if (K > 0) {
+          ctx.fillStyle = '#34d399';
+          for (let i=0; i<5; i++) { ctx.beginPath(); ctx.arc(220+i*85, 50+i*15, 5, 0, Math.PI*2); ctx.fill(); }
+        }
+      }
+      document.getElementById('dn1-l').addEventListener('input', uDn1); uDn1();
+
+      function uDn2() {
+        const phi = +document.getElementById('dn2-phi').value; document.getElementById('dn2-phiv').textContent = phi.toFixed(1) + ' eV';
+        const c = document.getElementById('dn2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(80, 130); ctx.lineTo(700, 130); ctx.stroke();
+        const x0 = 80 + phi * 70;
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x0, 130); ctx.lineTo(x0 + 260, 20); ctx.stroke();
+      }
+      document.getElementById('dn2-phi').addEventListener('input', uDn2); uDn2();
+
+      function uDn3() {
+        const v = +document.getElementById('dn3-v').value; document.getElementById('dn3-vv').textContent = v + ' V';
+        const lam = 12.27 / Math.sqrt(v);
+        document.getElementById('dn3-out').textContent = `λ = ${lam.toFixed(2)} Å`;
+        const c = document.getElementById('dn3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x=40; x<=720; x+=4) { const y = 70 - 35*Math.sin(x * 0.08 / lam); if(x===40)ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+        ctx.stroke();
+      }
+      document.getElementById('dn3-v').addEventListener('input', uDn3); uDn3();
+
+      function uDn4() {
+        const i = +document.getElementById('dn4-i').value; document.getElementById('dn4-iv').textContent = i + '×';
+        const c = document.getElementById('dn4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(80, 130); ctx.lineTo(700, 130); ctx.moveTo(320, 15); ctx.lineTo(320, 140); ctx.stroke();
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        ctx.moveTo(200, 130); ctx.quadraticCurveTo(320, 130 - i*28, 680, 130 - i*32); ctx.stroke();
+      }
+      document.getElementById('dn4-i').addEventListener('input', uDn4); uDn4();
+
+      function uDn5() {
+        const p = +document.getElementById('dn5-p').value; document.getElementById('dn5-pv').textContent = p + ' MW';
+        const f = (p*1e6 / 3e8) * 1000;
+        document.getElementById('dn5-out').textContent = `Absorbed Force = ${f.toFixed(1)} mN | Reflected Force = ${(2*f).toFixed(1)} mN`;
+        const c = document.getElementById('dn5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(160, 35, f*8, 25);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(160, 75, 2*f*8, 25);
+      }
+      document.getElementById('dn5-p').addEventListener('input', uDn5); uDn5();
+    });
+  </script>
+</body>
+</html>

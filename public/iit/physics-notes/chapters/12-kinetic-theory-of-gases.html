@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 12: Kinetic Theory of Gases | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="12">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 12: Kinetic Theory of Gases</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 12 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 11 · Chapter 12</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1 Q</span>
+          <span class="pill pill-purple">Difficulty: Easy–Moderate (High ROI)</span>
+        </div>
+        <h1>Kinetic Theory of Gases (KTG)</h1>
+        <p style="color:var(--text-muted);margin:0;">Bridge microscopic molecular collisions to macroscopic Pressure &amp; Temperature: Ideal gas law, RMS/Avg/MP speeds, Degrees of Freedom, Gas Mixtures, and Mean Free Path.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>KTG is pure gold for JEE: short formulas, zero messy geometry, and guaranteed questions in every paper—especially on $v_{\text{rms}}$, internal energy $U = \frac{f}{2}nRT$, and $\gamma_{\text{mix}}$.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="KTG Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Kinetic Theory of Gases</text>
+          <rect x="30" y="80" width="230" height="120" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Gas Laws &amp; Pressure</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">$PV = nRT = Nk_B T$</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">$P = \frac{1}{3}\rho v_{\text{rms}}^2 = \frac{2}{3} E_{\text{trans}}/V$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">$\text{KE}_{\text{avg}} = \frac{3}{2} k_B T$ (per molecule)</text>
+
+          <rect x="295" y="80" width="230" height="120" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Molecular Speeds</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$v_{\text{rms}} = \sqrt{3RT/M}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">$v_{\text{avg}} = \sqrt{8RT/\pi M}$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">$v_{\text{mp}} = \sqrt{2RT/M}$ ($v_{\text{rms}} > v_{\text{avg}} > v_{\text{mp}}$)</text>
+
+          <rect x="560" y="80" width="230" height="120" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Equipartition &amp; MFP</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">$U = \frac{f}{2}nRT$; $C_V = \frac{f}{2}R$; $\gamma = 1 + \frac{2}{f}$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Mixture: $C_{V,\text{mix}} = \frac{n_1 C_{V1}+n_2 C_{V2}}{n_1+n_2}$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Mean Free Path: $\lambda = \frac{1}{\sqrt{2}\pi d^2 n}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 12.1: Kinetic Theory of Gases Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Ideal Gas Pressure &amp; Kinetic Interpretation of Temperature</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Pressure Derivation &amp; Gas Constant</div>
+        <p>Consider $N$ molecules of mass $m$ in a cube of side $L$. A molecule hitting the wall with $v_x$ rebounds elastically ($\Delta p_x = 2mv_x$) every $\Delta t = 2L/v_x$. Force $F_x = \frac{mv_x^2}{L}$. Summing over all $N$ molecules and using $v_x^2 = \frac{1}{3}v^2$ by isotropy:</p>
+        <p>$$P = \frac{1}{3}\frac{Nm}{V} v_{\text{rms}}^2 = \frac{1}{3}\rho v_{\text{rms}}^2$$</p>
+        <p>Comparing with $PV = N k_B T$: $\frac{1}{2}m v_{\text{rms}}^2 = \frac{3}{2} k_B T$ (where $k_B = R/N_A = 1.38\times 10^{-23}\text{ J/K}$). Thus <strong>Temperature is a direct measure of average translational KE</strong>!</p>
+      </div>
+
+      <!-- SIM 1: Gas Box -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 1: Ideal Gas Molecules ($P \propto T/V$)</span>
+          <div><button class="btn" type="button" onclick="ks1.play()">▶ Run</button><button class="btn" type="button" onclick="ks1.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="kt1-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Temp $T$ (K): <input id="kt1-T" type="range" min="150" max="600" step="50" value="300" /><span id="kt1-Tv">300 K</span></label>
+          <span class="sim-readout" id="kt1-out">Higher T → Faster molecules → Higher Pressure!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Maxwell–Boltzmann Speed Distribution</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Three Characteristic Speeds</div>
+        <ul>
+          <li><strong>RMS Speed:</strong> $v_{\text{rms}} = \sqrt{\frac{3RT}{M}} = \sqrt{\frac{3P}{\rho}} \approx 1.732\sqrt{\frac{RT}{M}}$</li>
+          <li><strong>Average Speed:</strong> $v_{\text{avg}} = \sqrt{\frac{8RT}{\pi M}} \approx 1.596\sqrt{\frac{RT}{M}}$</li>
+          <li><strong>Most Probable Speed:</strong> $v_{\text{mp}} = \sqrt{\frac{2RT}{M}} \approx 1.414\sqrt{\frac{RT}{M}}$</li>
+          <li><strong>Ratio:</strong> $v_{\text{mp}} : v_{\text{avg}} : v_{\text{rms}} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3} = 1 : 1.128 : 1.224$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Speed Distribution -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Maxwell Speed Curve ($T$ shifts peak right &amp; flattens)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="kt2-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Temp $T$ (K): <input id="kt2-T" type="range" min="200" max="800" step="50" value="300" /><span id="kt2-Tv">300 K</span></label>
+          <span class="sim-readout" id="kt2-out">v_mp < v_avg < v_rms</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Degrees of Freedom ($f$), Equipartition &amp; Gas Mixtures</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Degrees of Freedom &amp; Specific Heats</div>
+        <table>
+          <thead><tr><th>Gas Type</th><th>$f$ (at room $T$)</th><th>$C_V = \frac{f}{2}R$</th><th>$C_P = (\frac{f}{2}+1)R$</th><th>$\gamma = C_P/C_V = 1 + \frac{2}{f}$</th></tr></thead>
+          <tbody>
+            <tr><td>Monoatomic (He, Ne, Ar)</td><td>$3$</td><td>$\frac{3}{2}R$</td><td>$\frac{5}{2}R$</td><td>$5/3 \approx 1.67$</td></tr>
+            <tr><td>Diatomic / Linear (H₂, N₂, O₂)</td><td>$5$ (3 trans + 2 rot)</td><td>$\frac{5}{2}R$</td><td>$\frac{7}{2}R$</td><td>$7/5 = 1.40$</td></tr>
+            <tr><td>Non-linear Polyatomic (H₂O, CH₄)</td><td>$6$ (3 trans + 3 rot)</td><td>$3R$</td><td>$4R$</td><td>$4/3 \approx 1.33$</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Gas Mixture ($n_1, n_2$ moles):</strong> $U_{\text{mix}} = U_1 + U_2 \implies C_{V,\text{mix}} = \frac{n_1 C_{V1} + n_2 C_{V2}}{n_1 + n_2}$, $C_{P,\text{mix}} = C_{V,\text{mix}} + R$, $\gamma_{\text{mix}} = \frac{C_{P,\text{mix}}}{C_{V,\text{mix}}}$.</p>
+      </div>
+
+      <!-- SIM 3: Gas Mixture Calculator -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Gas Mixture $\gamma_{\text{mix}}$ Explorer (Monoatomic + Diatomic)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="kt3-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Moles Mono $n_1$: <input id="kt3-n1" type="range" min="1" max="5" value="1" /><span id="kt3-n1v">1</span></label>
+          <label class="sim-control-group">Moles Di $n_2$: <input id="kt3-n2" type="range" min="1" max="5" value="1" /><span id="kt3-n2v">1</span></label>
+          <span class="sim-readout" id="kt3-out">C_V = 2.00 R | γ_mix = 1.50</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Mean Free Path ($\lambda$)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Mean Free Path</div>
+        <p>$$\lambda = \frac{1}{\sqrt{2}\pi d^2 n} = \frac{k_B T}{\sqrt{2}\pi d^2 P}$$</p>
+        <p>where $d$ is molecular diameter and $n = N/V$ is number density. At constant $V$, $\lambda$ is independent of $T$; at constant $P$, $\lambda \propto T$.</p>
+      </div>
+
+      <!-- SIM 4: Mean Free Path -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Mean Free Path vs Density ($n$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="kt4-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Number Density $n$: <input id="kt4-n" type="range" min="1" max="10" value="3" /><span id="kt4-nv">3</span></label>
+          <span class="sim-readout" id="kt4-out">Higher density → Shorter mean free path λ</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Equipartition Energy Split -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Equipartition of Energy ($f$ Modes × $\frac{1}{2}RT$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="kt5-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Degrees of Freedom $f$: <input id="kt5-f" type="range" min="3" max="7" value="5" /><span id="kt5-fv">5</span></label>
+          <span class="sim-readout" id="kt5-out">U = 2.5 RT | γ = 1.40</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — RMS Speed Ratio</div><p>Find the ratio of $v_{\text{rms}}$ of $\text{H}_2$ ($M=2$) to $\text{O}_2$ ($M=32$) at the same temperature.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$v_{\text{rms}} \propto 1/\sqrt{M} \implies \frac{v_{\text{H}_2}}{v_{\text{O}_2}} = \sqrt{\frac{32}{2}} = 4:1$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Gas Mixture $\gamma$</div><p>$1\text{ mole}$ of monoatomic gas is mixed with $1\text{ mole}$ of diatomic gas. Find $\gamma_{\text{mix}}$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$C_{V,\text{mix}} = \frac{1(1.5R) + 1(2.5R)}{2} = 2R$. $C_{P,\text{mix}} = 3R$. $\gamma_{\text{mix}} = \frac{3R}{2R} = 1.5$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Moving Container Stopped</div><p>A thermally insulated box containing $n$ moles of monoatomic gas moves at speed $v_0$ and suddenly stops. Find rise in temperature $\Delta T$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Bulk KE converts to internal energy: $\frac{1}{2}(nM)v_0^2 = n C_V \Delta T = n \left(\frac{3}{2}R\right)\Delta T \implies \Delta T = \frac{M v_0^2}{3R}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Connecting Two Vessels</div><p>Vessel A ($V_1, P_1, T_1$) and Vessel B ($V_2, P_2, T_2$) contain same ideal gas and are connected. If final temp is $T$, find final pressure $P$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Total moles conserved: $n = n_1 + n_2 \implies \frac{P(V_1+V_2)}{RT} = \frac{P_1 V_1}{RT_1} + \frac{P_2 V_2}{RT_2} \implies P = \frac{T}{V_1+V_2}\left(\frac{P_1 V_1}{T_1} + \frac{P_2 V_2}{T_2}\right)$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Molar Mass $M$ in kg/mol:</strong> In $v_{\text{rms}} = \sqrt{3RT/M}$, $M$ MUST be in $\text{kg/mol}$ (e.g., $\text{O}_2$ is $0.032\text{ kg/mol}$, NOT $32$)!</li>
+          <li><strong>Average KE per molecule vs per mole:</strong> Per molecule $= \frac{f}{2}k_B T$; Per mole $= \frac{f}{2}RT$.</li>
+          <li><strong>$\gamma_{\text{mix}}$ Trap:</strong> NEVER average $\gamma$ directly as $\frac{n_1\gamma_1 + n_2\gamma_2}{n_1+n_2}$! Always average $C_V$ first!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $PV = nRT = Nk_B T$.</li>
+        <li>2. $P = \frac{1}{3}\rho v_{\text{rms}}^2 = \frac{2}{3}(\text{Trans KE per unit vol})$.</li>
+        <li>3. $v_{\text{rms}} = \sqrt{3RT/M} > v_{\text{avg}} = \sqrt{8RT/\pi M} > v_{\text{mp}} = \sqrt{2RT/M}$.</li>
+        <li>4. $U = \frac{f}{2}nRT$ (depends ONLY on $T$ for ideal gas!).</li>
+        <li>5. $C_V = \frac{f}{2}R$, $C_P = (\frac{f}{2}+1)R$, $\gamma = 1 + \frac{2}{f}$.</li>
+        <li>6. Mono: $f=3, \gamma=5/3$; Diatomic: $f=5, \gamma=7/5$; Poly: $f=6, \gamma=4/3$.</li>
+        <li>7. At high $T$, diatomic gas gains 2 vibrational modes ($f = 7, \gamma = 9/7$).</li>
+        <li>8. $\lambda = \frac{1}{\sqrt{2}\pi d^2 n}$.</li>
+        <li>9. Sound speed in gas: $v_s = \sqrt{\frac{\gamma RT}{M}} = \sqrt{\frac{\gamma}{3}} v_{\text{rms}}$.</li>
+        <li>10. Escape from planet atmosphere if $v_{\text{rms}} \gtrsim v_e$ (why Moon has no atmosphere and Earth has little H₂).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>At what temperature will $v_{\text{rms}}$ of $\text{O}_2$ be double its value at $27^\circ\text{C}$? (a) $927^\circ\text{C}$ (b) $54^\circ\text{C}$ (c) $600^\circ\text{C}$ (d) $1200\text{ K}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 927°C</strong> ($4 \times 300\text{ K} = 1200\text{ K} = 927^\circ\text{C}$).</div></li>
+        <li>Internal energy of $2\text{ moles}$ of monoatomic gas at $300\text{ K}$ is: (a) $900 R$ (b) $300 R$ (c) $1500 R$ (d) $600 R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 900 R</strong> ($2 \times 1.5 R \times 300$).</div></li>
+        <li>If $P$ of a gas doubles at constant $T$, $v_{\text{rms}}$ becomes: (a) Same (b) Double (c) $\sqrt{2}$ times (d) Half.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Same</strong> ($v_{\text{rms}}$ depends only on $T$).</div></li>
+        <li>Degree of freedom of a rigid diatomic molecule at room temp is: (a) 5 (b) 3 (c) 6 (d) 7.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5</strong>.</div></li>
+        <li>Ratio of $C_P/C_V$ for He is: (a) $5/3$ (b) $7/5$ (c) $4/3$ (d) $3/2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 5/3</strong>.</div></li>
+        <li>Boltzmann constant $k_B = R / N_A$ has units: (a) $\text{J/K}$ (b) $\text{J/mol}\cdot\text{K}$ (c) $\text{W/K}$ (d) $\text{J}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) J/K</strong>.</div></li>
+        <li>Mean free path $\lambda$ is inversely proportional to: (a) $d^2$ (b) $d$ (c) $d^3$ (d) $\sqrt{d}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $d^2$</strong>.</div></li>
+        <li>Average translational KE of 1 molecule of ANY ideal gas at $T$ is: (a) $\frac{3}{2}k_B T$ (b) $\frac{5}{2}k_B T$ (c) $\frac{1}{2}k_B T$ (d) $\frac{3}{2}RT$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\frac{3}{2}k_B T$</strong>.</div></li>
+        <li>If $v_{\text{rms}}$ of $\text{H}_2$ at $T$ equals $v_{\text{rms}}$ of $\text{O}_2$ at $1600\text{ K}$, then $T =$ (a) $100\text{ K}$ (b) $400\text{ K}$ (c) $800\text{ K}$ (d) $200\text{ K}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 100 K</strong> ($T/2 = 1600/32$).</div></li>
+        <li>Pressure of gas with KE per unit volume $E$ is: (a) $\frac{2}{3}E$ (b) $\frac{3}{2}E$ (c) $E$ (d) $\frac{1}{3}E$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\frac{2}{3}E$</strong>.</div></li>
+        <li>Boyle's law holds when: (a) $T$ is constant (b) $P$ is constant (c) $V$ is constant (d) $Q=0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $T$ is constant</strong>.</div></li>
+        <li>$v_{\text{mp}} / v_{\text{rms}}$ equals: (a) $\sqrt{2/3}$ (b) $\sqrt{3/2}$ (c) $2/3$ (d) $3/2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\sqrt{2/3}$</strong>.</div></li>
+        <li>(Multi-Correct) Ideal gas assumptions: (a) Molecules are point masses (b) No intermolecular forces (c) Collisions are elastic (d) Collision time is negligible.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Equal volumes of $\text{H}_2$ and $\text{O}_2$ at same $P, T$: (a) Same number of molecules (b) Same avg translational KE (c) $\text{H}_2$ has 4× $v_{\text{rms}}$ (d) Same density.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) For a diatomic gas with vibration active ($f=7$): (a) $C_V = 3.5 R$ (b) $C_P = 4.5 R$ (c) $\gamma = 9/7$ (d) $U = 3.5 nRT$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) At constant volume, when $T$ increases: (a) $P \propto T$ (b) $v_{\text{rms}} \propto \sqrt{T}$ (c) $\lambda$ stays constant (d) Collision frequency $\propto \sqrt{T}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Which depend ONLY on $T$ for an ideal gas? (a) $U$ (b) $v_{\text{rms}}$ (c) $C_V$ (d) $P$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b)</strong>.</div></li>
+        <li>(Integer) $2\text{ moles}$ of He and $2\text{ moles}$ of $\text{N}_2$ are mixed. Find $C_{V,\text{mix}} / R$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($\frac{2(1.5)+2(2.5)}{4} = 2$).</div></li>
+        <li>(Integer) If $\gamma = 1.4$, find degrees of freedom $f$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong>.</div></li>
+        <li>(Integer) $v_{\text{rms}}$ of a gas at $100\text{ K}$ is $200\text{ m/s}$. Find $v_{\text{rms}}$ (m/s) at $400\text{ K}$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 400</strong>.</div></li>
+        <li>(Integer) A $10\text{ L}$ vessel at $2\text{ atm}$ is connected to an evacuated $10\text{ L}$ vessel at same $T$. Final pressure (atm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong>.</div></li>
+        <li>(Integer) Number of degrees of freedom of a non-linear triatomic molecule ($\text{H}_2\text{O}$) at room temperature:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong>.</div></li>
+        <li>(Integer) If $v_{\text{rms}}^2$ of a gas is $900\text{ m}^2/\text{s}^2$ and density is $2\text{ kg/m}^3$, find pressure (Pa):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 600</strong> ($\frac{1}{3}(2)(900) = 600\text{ Pa}$).</div></li>
+        <li>(Integer) $3\text{ moles}$ of $\text{O}_2$ at $T = 200\text{ K}$ has internal energy $k R$. Find $k$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1500</strong> ($3 \times 2.5 \times 200 = 1500$).</div></li>
+        <li>(Integer) Mean free path is $10\text{ cm}$ at pressure $P$. At $2P$ (constant $T$), mean free path in cm:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($\lambda \propto 1/P$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$PV = nRT$; $P = \frac{1}{3}\rho v_{\text{rms}}^2$; $\text{KE}_{\text{avg}} = \frac{3}{2}k_B T$.</li>
+          <li>$v_{\text{rms}} = \sqrt{3RT/M}$, $v_{\text{avg}} = \sqrt{8RT/\pi M}$, $v_{\text{mp}} = \sqrt{2RT/M}$.</li>
+          <li>$U = \frac{f}{2}nRT$, $C_V = \frac{f}{2}R$, $C_P = C_V + R$, $\gamma = 1 + \frac{2}{f}$.</li>
+          <li>$\lambda = \frac{1}{\sqrt{2}\pi d^2 n}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./13-thermodynamics.html">Chapter 13: Thermodynamics</a> — Uses $U = \frac{f}{2}nRT$, $C_V$, and $C_P$ in every process!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./11-thermal-properties.html"><span class="nav-label">← Previous</span><span class="nav-title">11. Thermal Properties</span></a>
+        <a class="nav-card next" href="./13-thermodynamics.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">13. Thermodynamics</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const T1 = document.getElementById('kt1-T');
+      const parts = Array.from({length: 18}, (_,i)=>({x:40+Math.random()*680, y:20+Math.random()*130, vx:(Math.random()-0.5)*2, vy:(Math.random()-0.5)*2}));
+      window.ks1 = createPhysicsSim('kt1-c', (ctx, w, h, t, dt) => {
+        const T = +T1.value; document.getElementById('kt1-Tv').textContent = T + ' K';
+        const sp = Math.sqrt(T/300) * 140;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#475569'; ctx.strokeRect(20, 10, w-40, h-20);
+        parts.forEach(p => {
+          p.x += p.vx * sp * dt; p.y += p.vy * sp * dt;
+          if (p.x < 26 || p.x > w-26) p.vx *= -1;
+          if (p.y < 16 || p.y > h-16) p.vy *= -1;
+          ctx.fillStyle = T > 400 ? '#f87171' : '#60a5fa';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI*2); ctx.fill();
+        });
+      });
+      ks1.play();
+
+      function uK2() {
+        const T = +document.getElementById('kt2-T').value; document.getElementById('kt2-Tv').textContent = T + ' K';
+        const c = document.getElementById('kt2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let v = 0; v <= 10; v += 0.2) {
+          const k = 300 / T;
+          const f = v * v * Math.exp(-k * v * v * 0.12) * Math.pow(k, 1.5);
+          const x = 60 + v * 64, y = 150 - f * 35;
+          if (v===0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('kt2-T').addEventListener('input', uK2); uK2();
+
+      function uK3() {
+        const n1 = +document.getElementById('kt3-n1').value, n2 = +document.getElementById('kt3-n2').value;
+        document.getElementById('kt3-n1v').textContent = n1; document.getElementById('kt3-n2v').textContent = n2;
+        const cv = (n1*1.5 + n2*2.5)/(n1+n2), gam = (cv + 1)/cv;
+        document.getElementById('kt3-out').textContent = `C_V = ${cv.toFixed(2)} R | γ_mix = ${gam.toFixed(2)}`;
+        const c = document.getElementById('kt3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(100, 50, gam * 250, 34);
+        ctx.fillStyle = '#fff'; ctx.font = '13px sans-serif'; ctx.fillText(`γ_mix = ${gam.toFixed(2)}`, 115, 72);
+      }
+      ['kt3-n1','kt3-n2'].forEach(id=>document.getElementById(id).addEventListener('input', uK3)); uK3();
+
+      function uK4() {
+        const n = +document.getElementById('kt4-n').value; document.getElementById('kt4-nv').textContent = n;
+        const c = document.getElementById('kt4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        const step = 120 / n;
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.beginPath();
+        let x = 40, y = 70; ctx.moveTo(x, y);
+        for (let i = 0; i < 12; i++) {
+          x += step; y = 30 + ((i*37)%80);
+          ctx.lineTo(x, y);
+          ctx.fillStyle = '#60a5fa'; ctx.fillRect(x-3, y-3, 6, 6);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('kt4-n').addEventListener('input', uK4); uK4();
+
+      function uK5() {
+        const f = +document.getElementById('kt5-f').value; document.getElementById('kt5-fv').textContent = f;
+        document.getElementById('kt5-out').textContent = `U = ${(f/2).toFixed(1)} RT | γ = ${(1 + 2/f).toFixed(2)}`;
+        const c = document.getElementById('kt5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (let i = 0; i < f; i++) {
+          ctx.fillStyle = i < 3 ? '#3b82f6' : i < 5 ? '#10b981' : '#f59e0b';
+          ctx.fillRect(80 + i*85, 40, 70, 55);
+          ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText('½ RT', 98 + i*85, 72);
+        }
+      }
+      document.getElementById('kt5-f').addEventListener('input', uK5); uK5();
+    });
+  </script>
+</body>
+</html>

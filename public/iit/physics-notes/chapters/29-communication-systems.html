@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 29: Communication Systems | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="29">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 29: Communication Systems</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 29 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 29</span>
+          <span class="pill pill-green">JEE Main: 1 Q (Bonus 4 Marks)</span>
+          <span class="pill pill-amber">JEE Adv: Not in Syllabus</span>
+          <span class="pill pill-purple">Difficulty: Easy (Formula-based)</span>
+        </div>
+        <h1>Communication Systems</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Signal Bandwidth, Ground/Sky/Space Wave Propagation, Line-of-Sight Range, and Amplitude Modulation (AM).</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Communication Systems is a short, high-yield JEE Main topic. Master just <strong>3 formula clusters</strong>: Line-of-Sight Range ($d = \sqrt{2Rh}$), Amplitude Modulation ($P_t = P_c(1 + \mu^2/2)$), and Bandwidth ($2f_m$).</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 210" width="820" height="210" role="img" aria-label="Communication Systems Concept Map">
+          <rect x="300" y="15" width="220" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Communication Systems</text>
+          <rect x="30" y="80" width="230" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Propagation</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">Ground: &lt; 2 MHz; Sky: 3–30 MHz</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">Space (LOS): $d_T = \sqrt{2Rh_T}$</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Max LOS: $\sqrt{2Rh_T} + \sqrt{2Rh_R}$</text>
+
+          <rect x="295" y="80" width="230" height="110" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Amplitude Modulation</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">$\mu = \frac{A_m}{A_c} = \frac{A_{\max} - A_{\min}}{A_{\max} + A_{\min}}$</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Sidebands: $f_c \pm f_m$; BW $= 2f_m$</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">$P_t = P_c\left(1 + \frac{\mu^2}{2}\right)$</text>
+
+          <rect x="560" y="80" width="230" height="110" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Antenna &amp; Bandwidth</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Min Antenna Length $= \lambda / 4$</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Speech BW: $2.8\text{ kHz}$; TV: $6\text{ MHz}$</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Critical freq: $f_c = 9\sqrt{N_{\max}}$</text>
+        </svg>
+        <div class="diagram-caption">Figure 29.1: Communication Systems Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Propagation of EM Waves &amp; Line-of-Sight Range</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Propagation Formulas</div>
+        <ul>
+          <li><strong>Ground Wave ($< 2\text{ MHz}$):</strong> Follows Earth's curvature; attenuation increases with frequency.</li>
+          <li><strong>Sky Wave ($3\text{–}30\text{ MHz}$):</strong> Reflected by Ionosphere. Critical frequency $f_c = 9\sqrt{N_{\max}}$.</li>
+          <li><strong>Space Wave ($> 40\text{ MHz}$, LOS):</strong> Antenna height $h_T$ covers radius $d_T = \sqrt{2 R h_T}$ ($R = 6400\text{ km}$). Population covered $= \pi d_T^2 \times \text{pop density}$.</li>
+          <li><strong>Transmitter + Receiver ($h_T, h_R$):</strong> $d_{\max} = \sqrt{2R h_T} + \sqrt{2R h_R}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: LOS Tower -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Line-of-Sight Tower Range ($d = \sqrt{2Rh}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cm1-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Tower Height $h$ (m): <input id="cm1-h" type="range" min="20" max="320" step="20" value="80" /><span id="cm1-hv">80 m</span></label>
+          <span class="sim-readout" id="cm1-out">Range d = 32.0 km</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Amplitude Modulation (AM) &amp; Power</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 AM Equations</div>
+        <ul>
+          <li><strong>AM Wave:</strong> $c_m(t) = A_c(1 + \mu\sin\omega_m t)\sin\omega_c t$ where $\mu = \frac{A_m}{A_c} \le 1$ (to avoid distortion/overmodulation!).</li>
+          <li><strong>From Oscilloscope:</strong> $\mu = \frac{A_{\max} - A_{\min}}{A_{\max} + A_{\min}}$.</li>
+          <li><strong>Frequencies present:</strong> Carrier $f_c$, Upper Sideband ($f_c + f_m$), Lower Sideband ($f_c - f_m$). Bandwidth $= 2 f_m$.</li>
+          <li><strong>Total Power:</strong> $P_t = P_c\left(1 + \frac{\mu^2}{2}\right)$. Sideband power $P_{\text{SB}} = P_c \frac{\mu^2}{2}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: AM Wave -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Amplitude Modulated (AM) Wave ($\mu = A_m / A_c$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cm2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Modulation Index $\mu$: <input id="cm2-mu" type="range" min="0" max="1.2" step="0.1" value="0.6" /><span id="cm2-muv">0.6</span></label>
+          <span class="sim-readout" id="cm2-out">P_total = 1.18 P_c (μ > 1 causes distortion!)</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: AM Power Split -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: AM Power Efficiency ($\eta = \frac{\mu^2}{2 + \mu^2}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cm3-c" width="760" height="130"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$\mu$: <input id="cm3-mu" type="range" min="0" max="1" step="0.1" value="1.0" /><span id="cm3-muv">1.0</span></label>
+          <span class="sim-readout" id="cm3-out">Max Efficiency at μ=1 is only 33.3%!</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: Antenna Length -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Why We Modulate! (Antenna Size $L = \lambda / 4$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cm4-c" width="760" height="130"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Carrier $f_c$ (MHz): <input id="cm4-f" type="range" min="1" max="100" value="10" /><span id="cm4-fv">10 MHz</span></label>
+          <span class="sim-readout" id="cm4-out">λ = 30 m → Antenna L = 7.5 m</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Frequency Spectrum -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: AM Frequency Spectrum ($f_c - f_m$, $f_c$, $f_c + f_m$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="cm5-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Message $f_m$ (kHz): <input id="cm5-fm" type="range" min="2" max="20" step="2" value="10" /><span id="cm5-fmv">10 kHz</span></label>
+          <span class="sim-readout" id="cm5-out">Bandwidth = 2 fm = 20 kHz</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (Easy) — AM Modulation Index</div><p>An AM wave varies between $V_{\max} = 10\text{ V}$ and $V_{\min} = 2\text{ V}$. Find $\mu$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\mu = \frac{10 - 2}{10 + 2} = \frac{8}{12} = 0.67$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — AM Power</div><p>A carrier of $1000\text{ W}$ is modulated to $\mu = 0.8$. Find total transmitted power.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$P_t = 1000(1 + \frac{0.64}{2}) = 1320\text{ W}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Main) — Tower Range</div><p>A TV tower has height $80\text{ m}$. Find max distance covered ($R = 6400\text{ km}$).</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$d = \sqrt{2 \times 6.4\times 10^6 \times 80} = \sqrt{1.024\times 10^9} = 32\text{ km}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Main) — Antenna Length</div><p>Find minimum antenna length for transmitting a $3\text{ MHz}$ signal.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\lambda = \frac{3\times 10^8}{3\times 10^6} = 100\text{ m}$. $L_{\min} = \lambda/4 = 25\text{ m}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: 10 Must-Remember Results</h2>
+      <ul>
+        <li>1. $d = \sqrt{2Rh}$.</li>
+        <li>2. $d_{\max} = \sqrt{2Rh_T} + \sqrt{2Rh_R}$.</li>
+        <li>3. Min antenna length $= \lambda/4$.</li>
+        <li>4. $\mu = \frac{A_m}{A_c} = \frac{A_{\max}-A_{\min}}{A_{\max}+A_{\min}} \le 1$.</li>
+        <li>5. $P_t = P_c(1 + \mu^2/2)$; $I_t = I_c\sqrt{1 + \mu^2/2}$.</li>
+        <li>6. AM Bandwidth $= 2 f_m$.</li>
+        <li>7. Multiple modulating waves: $\mu_{\text{eff}} = \sqrt{\mu_1^2 + \mu_2^2 + \dots}$.</li>
+        <li>8. Max AM efficiency (at $\mu=1$) $= 33.3\%$.</li>
+        <li>9. Sky wave uses Ionosphere ($3\text{–}30\text{ MHz}$).</li>
+        <li>10. Optical fiber uses TIR (huge bandwidth!).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Minimum length of antenna for wavelength $\lambda$ is: (a) $\lambda/4$ (b) $\lambda/2$ (c) $\lambda$ (d) $2\lambda$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\lambda/4$</strong>.</div></li>
+        <li>AM wave bandwidth for message frequency $f_m$ is: (a) $2f_m$ (b) $f_m$ (c) $f_c$ (d) $f_c + f_m$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $2f_m$</strong>.</div></li>
+        <li>To avoid distortion in AM, modulation index $\mu$ must be: (a) $\le 1$ (b) $> 1$ (c) $= 2$ (d) $\infty$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $\le 1$</strong>.</div></li>
+        <li>Sky wave propagation uses: (a) Ionosphere (b) Troposphere (c) Stratosphere (d) Ocean.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Ionosphere</strong>.</div></li>
+        <li>If tower height becomes $4$ times, LOS range becomes: (a) 2× (b) 4× (c) 16× (d) $\sqrt{2}$×.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2×</strong>.</div></li>
+        <li>In Q5, area covered becomes: (a) 4× (b) 2× (c) 16× (d) 8×.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 4×</strong> ($\pi d^2 = 2\pi R h$).</div></li>
+        <li>At $\mu = 1$, what % of total AM power is in sidebands? (a) 33.3% (b) 50% (c) 66.7% (d) 100%.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 33.3%</strong>.</div></li>
+        <li>Which converts sound to electrical signal? (a) Transducer (b) Repeater (c) Amplifier (d) Attenuator.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Transducer</strong>.</div></li>
+        <li>Device that boosts signal strength during transmission is: (a) Repeater / Amplifier (b) Modulator (c) Demodulator (d) Rectifier.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>If $A_{\max} = 12\text{ V}$ and $A_{\min} = 4\text{ V}$, $\mu$ is: (a) 0.5 (b) 0.33 (c) 0.67 (d) 0.25.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0.5</strong>.</div></li>
+        <li>Carrier $100\text{ kHz}$ modulated by $5\text{ kHz}$. Sidebands are at: (a) 105 &amp; 95 kHz (b) 100 &amp; 5 kHz (c) 110 &amp; 90 kHz (d) 50 kHz.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 105 &amp; 95 kHz</strong>.</div></li>
+        <li>Bandwidth required for TV signal is roughly: (a) 6 MHz (b) 3 kHz (c) 20 kHz (d) 100 Hz.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 6 MHz</strong>.</div></li>
+        <li>(Multi-Correct) Reasons for modulation: (a) Practical antenna height (b) Avoid mixing of signals (c) Increase effective radiated power (d) Reduce frequency.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Space wave propagation is used in: (a) TV broadcast (b) Satellite communication (c) Microwave links (d) AM radio.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) In AM: (a) Carrier amplitude varies (b) Carrier frequency stays constant (c) Sidebands carry information (d) $\mu = A_m/A_c$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Basic elements of a communication system: (a) Transmitter (b) Channel (c) Receiver (d) Noise (unwanted).<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) FM vs AM: (a) FM is less noisy (b) FM needs larger bandwidth (c) FM has constant amplitude (d) FM is used for high-quality music.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) Carrier power $400\text{ W}$, $\mu = 1$. Total AM power (W):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 600</strong> ($400(1 + 0.5) = 600\text{ W}$).</div></li>
+        <li>(Integer) Audio signal $15\text{ kHz}$ modulates a carrier. AM bandwidth (kHz):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 30</strong>.</div></li>
+        <li>(Integer) Two waves with $\mu_1 = 0.6, \mu_2 = 0.8$ modulate a carrier. Effective $\mu$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> ($\sqrt{0.36 + 0.64} = 1$).</div></li>
+        <li>(Integer) Tower height $20\text{ m}$ ($R = 6400\text{ km}$). Range (km):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 16</strong> ($\sqrt{2\times 6.4\times 10^6 \times 20} = 16\text{ km}$).</div></li>
+        <li>(Integer) Frequency $15\text{ MHz}$. Min antenna length (m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($\lambda = 20\text{ m} \implies L = 5\text{ m}$).</div></li>
+        <li>(Integer) $A_m = 6\text{ V}, A_c = 10\text{ V}$. Find $10\mu$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong>.</div></li>
+        <li>(Integer) $I_c = 10\text{ A}$, $\mu = 0$. Total current $I_t$ (A):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 10</strong>.</div></li>
+        <li>(Integer) $N_{\max} = 10^{12}\text{ m}^{-3}$ in ionosphere. Critical frequency $f_c = 9\sqrt{N_{\max}}$ in MHz:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 9</strong> ($9\times 10^6\text{ Hz} = 9\text{ MHz}$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$d = \sqrt{2Rh}$; $L_{\min} = \lambda/4$.</li>
+          <li>$\mu = \frac{A_{\max}-A_{\min}}{A_{\max}+A_{\min}}$; $P_t = P_c(1 + \mu^2/2)$; BW $= 2f_m$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./30-experimental-physics.html">Chapter 30: Experimental Physics &amp; Error Analysis</a> — Final chapter covering all JEE Advanced lab practicals!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./28-semiconductors.html"><span class="nav-label">← Previous</span><span class="nav-title">28. Semiconductors</span></a>
+        <a class="nav-card next" href="./30-experimental-physics.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">30. Experimental Physics</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uCm1() {
+        const h = +document.getElementById('cm1-h').value; document.getElementById('cm1-hv').textContent = h + ' m';
+        const d = Math.sqrt(2 * 6400000 * h) / 1000;
+        document.getElementById('cm1-out').textContent = `Range d = ${d.toFixed(1)} km`;
+        const c = document.getElementById('cm1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(380, 480, 360, -2.2, -0.9); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.fillRect(377, 120 - h*0.25, 6, h*0.25);
+      }
+      document.getElementById('cm1-h').addEventListener('input', uCm1); uCm1();
+
+      function uCm2() {
+        const mu = +document.getElementById('cm2-mu').value; document.getElementById('cm2-muv').textContent = mu.toFixed(1);
+        document.getElementById('cm2-out').textContent = `P_total = ${(1 + mu*mu/2).toFixed(2)} P_c ${mu>1?'(OVERMODULATED!)':''}`;
+        const c = document.getElementById('cm2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.8; ctx.beginPath();
+        for (let x=40; x<=720; x+=2) {
+          const env = 35*(1 + mu*Math.sin(x*0.02)), y = 80 - env*Math.sin(x*0.25);
+          if(x===40)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      document.getElementById('cm2-mu').addEventListener('input', uCm2); uCm2();
+
+      function uCm3() {
+        const mu = +document.getElementById('cm3-mu').value; document.getElementById('cm3-muv').textContent = mu.toFixed(1);
+        const eff = (mu*mu)/(2 + mu*mu)*100;
+        document.getElementById('cm3-out').textContent = `Sideband Efficiency = ${eff.toFixed(1)}%`;
+        const c = document.getElementById('cm3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#3b82f6'; ctx.fillRect(140, 45, 300, 36);
+        ctx.fillStyle = '#10b981'; ctx.fillRect(440, 45, eff*4.5, 36);
+      }
+      document.getElementById('cm3-mu').addEventListener('input', uCm3); uCm3();
+
+      function uCm4() {
+        const f = +document.getElementById('cm4-f').value; document.getElementById('cm4-fv').textContent = f + ' MHz';
+        const lam = 300 / f, L = lam / 4;
+        document.getElementById('cm4-out').textContent = `λ = ${lam.toFixed(1)} m → Antenna L = ${L.toFixed(2)} m`;
+        const c = document.getElementById('cm4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#facc15'; ctx.fillRect(376, 115 - Math.min(95, L*2), 8, Math.min(95, L*2));
+      }
+      document.getElementById('cm4-f').addEventListener('input', uCm4); uCm4();
+
+      function uCm5() {
+        const fm = +document.getElementById('cm5-fm').value; document.getElementById('cm5-fmv').textContent = fm + ' kHz';
+        document.getElementById('cm5-out').textContent = `Bandwidth = 2 fm = ${2*fm} kHz`;
+        const c = document.getElementById('cm5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(376, 30, 8, 90);
+        ctx.fillStyle = '#34d399'; ctx.fillRect(376 - fm*10, 65, 8, 55); ctx.fillRect(376 + fm*10, 65, 8, 55);
+      }
+      document.getElementById('cm5-fm').addEventListener('input', uCm5); uCm5();
+    });
+  </script>
+</body>
+</html>

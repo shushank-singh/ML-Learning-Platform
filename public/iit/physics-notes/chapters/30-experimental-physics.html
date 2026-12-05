@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 30: Experimental Physics &amp; Error Analysis | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="30">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 30: Experimental Physics</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 30 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 30</span>
+          <span class="pill pill-green">JEE Main: 1–2 Qs</span>
+          <span class="pill pill-amber">JEE Adv: 1–2 Qs (Practical Syllabus)</span>
+          <span class="pill pill-purple">Difficulty: Moderate (High ROI)</span>
+        </div>
+        <h1>Experimental Physics &amp; Error Analysis (JEE Practicals)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master every official JEE Physics practical: Searle's Apparatus, Resonance Tube, Meter Bridge, Post Office Box, Optical Bench ($u$-$v$ &amp; Parallax), and Travelling Microscope.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Every year, JEE Advanced &amp; JEE Main ask questions directly from the <strong>official Physics Practicals syllabus</strong>—combining apparatus setup with <strong>Error Propagation</strong> ($\Delta Y/Y$, $\Delta f/f$, $\Delta R/R$).</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 220" width="820" height="220" role="img" aria-label="Experimental Physics Concept Map">
+          <rect x="295" y="15" width="230" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">JEE Experimental Physics</text>
+          <rect x="25" y="80" width="240" height="120" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="145" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="13">Mechanics &amp; Waves</text>
+          <text x="145" y="126" text-anchor="middle" fill="#065f46" font-size="11.5">Vernier &amp; Screw Gauge (LC &amp; ZE)</text>
+          <text x="145" y="148" text-anchor="middle" fill="#065f46" font-size="11.5">Searle's Apparatus ($Y = \frac{4MgL}{\pi d^2 l}$)</text>
+          <text x="145" y="170" text-anchor="middle" fill="#065f46" font-size="11.5">Resonance Tube ($v = 2f(l_2 - l_1)$)</text>
+
+          <rect x="290" y="80" width="240" height="120" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="410" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="13">Electricity</text>
+          <text x="410" y="126" text-anchor="middle" fill="#4c1d95" font-size="11.5">Meter Bridge ($\frac{\Delta X}{X}$ min at $l=50\text{ cm}$)</text>
+          <text x="410" y="148" text-anchor="middle" fill="#4c1d95" font-size="11.5">Post Office Box ($P/Q = R/X$)</text>
+          <text x="410" y="170" text-anchor="middle" fill="#4c1d95" font-size="11.5">Ohm's Law &amp; Galvanometer Half-Deflection</text>
+
+          <rect x="555" y="80" width="240" height="120" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="675" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="13">Optics</text>
+          <text x="675" y="126" text-anchor="middle" fill="#78350f" font-size="11.5">Optical Bench ($u$-$v$ &amp; $1/u$-$1/v$ graphs)</text>
+          <text x="675" y="148" text-anchor="middle" fill="#78350f" font-size="11.5">Travelling Microscope ($n = \frac{R_3 - R_1}{R_3 - R_2}$)</text>
+          <text x="675" y="170" text-anchor="middle" fill="#78350f" font-size="11.5">Index Error (Bench correction)</text>
+        </svg>
+        <div class="diagram-caption">Figure 30.1: JEE Experimental Physics Concept Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Searle's Apparatus (Young's Modulus $Y$)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Searle's Formula &amp; Error</div>
+        <p>$$Y = \frac{4 M g L}{\pi d^2 l}, \qquad \frac{\Delta Y}{Y} = \frac{\Delta L}{L} + 2\frac{\Delta d}{d} + \frac{\Delta l}{l}$$</p>
+        <p>Uses two identical wires (reference + test) to cancel out <strong>temperature changes</strong> and <strong>ceiling sag</strong>! Diameter $d$ is measured by screw gauge (least count $\sim 0.01\text{ mm}$), and extension $l$ by spherometer/micrometer.</p>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Resonance Tube (Speed of Sound $v$ &amp; End Correction $e$)</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Resonance Tube Formulas</div>
+        <p>$l_1 + e = \frac{\lambda}{4}$ and $l_2 + e = \frac{3\lambda}{4}$. Subtracting eliminates $e$:</p>
+        <p>$$v = 2 f (l_2 - l_1), \qquad e = \frac{l_2 - 3 l_1}{2} \approx 0.6 r$$</p>
+        <p>Error in speed: $\Delta v = 2 f (\Delta l_1 + \Delta l_2)$ (where $\Delta l$ is typically $0.1\text{ cm}$).</p>
+      </div>
+
+      <!-- SIM 1: Meter Bridge Optimal Null Point -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Meter Bridge Percentage Error ($\frac{\Delta X}{X} \propto \frac{100}{l(100-l)}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ex1-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Null Point $l$ (cm): <input id="ex1-l" type="range" min="10" max="90" step="5" value="50" /><span id="ex1-lv">50 cm</span></label>
+          <span class="sim-readout" id="ex1-out">Error minimized at l = 50 cm!</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Meter Bridge, Post Office Box &amp; Half-Deflection Galvanometer</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Electrical Practicals</div>
+        <ul>
+          <li><strong>Meter Bridge Error Minimization:</strong> $X = R \frac{l}{100-l} \implies \frac{\Delta X}{X} = \frac{100\,\Delta l}{l(100-l)}$. Since $l(100-l)$ is maximum at $l = 50\text{ cm}$, <strong>error is MINIMUM when null point is near the middle ($50\text{ cm}$)</strong>!</li>
+          <li><strong>Half-Deflection Method for Galvanometer ($G$):</strong> Close $K_1$ (high $R$ gives $\theta$); then close $K_2$ and adjust shunt $S$ for $\theta/2$: $G = \frac{R S}{R - S} \approx S$ (for $R \gg S$).</li>
+        </ul>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Optical Bench ($u$-$v$ Method) &amp; Travelling Microscope</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Optics Practicals</div>
+        <ul>
+          <li><strong>Index Error (Bench Correction):</strong> If actual distance is $d_{\text{act}}$ and scale reading is $d_{\text{obs}}$, Index Error $= d_{\text{obs}} - d_{\text{act}}$. Always subtract Index Error!</li>
+          <li><strong>$1/v$ vs $1/u$ Graph:</strong> Straight line with intercepts $1/f$ on both axes!</li>
+          <li><strong>Travelling Microscope (Refractive Index of Glass Slab):</strong>
+            $R_1$: ink mark without slab; $R_2$: ink mark through slab; $R_3$: lycopodium powder on top of slab.<br>
+            Real thickness $= R_3 - R_1$, Apparent thickness $= R_3 - R_2 \implies n = \frac{R_3 - R_1}{R_3 - R_2}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Travelling Microscope -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Travelling Microscope Refractive Index ($n = \frac{R_3-R_1}{R_3-R_2}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ex2-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Refractive Index $n$: <input id="ex2-n" type="range" min="1.2" max="2.0" step="0.05" value="1.5" /><span id="ex2-nv">1.50</span></label>
+          <span class="sim-readout" id="ex2-out">R1=1.0cm, R3=4.0cm → R2 = 2.00 cm</span>
+        </div>
+      </div>
+
+      <!-- SIM 3: Half-Deflection -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Galvanometer Half-Deflection ($G = \frac{RS}{R-S}$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ex3-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Shunt $S$ ($\Omega$): <input id="ex3-s" type="range" min="20" max="200" step="10" value="100" /><span id="ex3-sv">100 Ω</span></label>
+          <span class="sim-readout" id="ex3-out">R = 5000 Ω → G = 102.0 Ω</span>
+        </div>
+      </div>
+
+      <!-- SIM 4: 1/v vs 1/u -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: $1/v$ vs $1/|u|$ Graph for Convex Lens ($f = 1/c$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ex4-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Focal Length $f$ (cm): <input id="ex4-f" type="range" min="10" max="40" step="5" value="20" /><span id="ex4-fv">20 cm</span></label>
+          <span class="sim-readout" id="ex4-out">Intercept = 1/f = 0.050 cm⁻¹</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Searle Error Dominance -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 5: Searle's Apparatus Error ($\Delta d$ has $2\times$ weight!)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="ex5-c" width="760" height="140"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">% Error in $d$: <input id="ex5-dd" type="range" min="0.5" max="4" step="0.5" value="1.5" /><span id="ex5-ddv">1.5%</span></label>
+          <span class="sim-readout" id="ex5-out">2(Δd/d) = 3.0% (Dominant error term!)</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (JEE Main) — Travelling Microscope</div><p>$R_1 = 2.00\text{ cm}$, $R_2 = 3.00\text{ cm}$, $R_3 = 5.00\text{ cm}$. Find refractive index $n$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$n = \frac{5.00 - 2.00}{5.00 - 3.00} = \frac{3.00}{2.00} = 1.50$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Resonance Tube</div><p>Using a $500\text{ Hz}$ fork, 1st resonance is at $16.0\text{ cm}$ and 2nd at $50.0\text{ cm}$. Find speed of sound and end correction.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$v = 2(500)(0.50 - 0.16) = 340\text{ m/s}$. $e = \frac{50 - 3(16)}{2} = 1.0\text{ cm}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Advanced) — Searle's Experiment Error</div><p>In Searle's experiment: $L = 200\text{ cm}$ (to $0.1\text{ cm}$), $d = 1.00\text{ mm}$ (to $0.01\text{ mm}$), $l = 0.50\text{ mm}$ (to $0.01\text{ mm}$). Find max % error in $Y$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$\frac{\Delta L}{L} = 0.05\%$, $2\frac{\Delta d}{d} = 2(1\%) = 2\%$, $\frac{\Delta l}{l} = 2\%$. Total $= 4.05\%$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Meter Bridge End Error</div><p>Why do we swap $X$ and $R$ in a meter bridge and average the readings?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>To eliminate <strong>end resistance errors</strong> (contact resistances at the copper strips at $0\text{ cm}$ and $100\text{ cm}$)!</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: 10 Must-Remember Practical Results</h2>
+      <ul>
+        <li>1. Searle's: $Y = \frac{4MgL}{\pi d^2 l}$, $\frac{\Delta Y}{Y} = \frac{\Delta L}{L} + 2\frac{\Delta d}{d} + \frac{\Delta l}{l}$.</li>
+        <li>2. Resonance tube: $v = 2f(l_2 - l_1)$, $e = \frac{l_2 - 3l_1}{2}$.</li>
+        <li>3. Meter bridge: minimum % error at $l = 50\text{ cm}$.</li>
+        <li>4. Half-deflection: $G = \frac{RS}{R-S}$.</li>
+        <li>5. Travelling microscope: $n = \frac{R_3 - R_1}{R_3 - R_2}$.</li>
+        <li>6. Optical bench: Index Error $= \text{Observed} - \text{Actual}$.</li>
+        <li>7. Simple pendulum: $g = 4\pi^2 L / T^2$; measure $N$ oscillations to cut $\Delta T/T$ by $N$!</li>
+        <li>8. Spherometer radius of curvature: $R = \frac{l^2}{6h} + \frac{h}{2}$.</li>
+        <li>9. Post Office Box: $P/Q$ can be $10:10$, $100:10$, or $1000:10$ (gives $0.01\,\Omega$ precision!).</li>
+        <li>10. Parallax removal: Eye moves sideways $\implies$ image &amp; pin move together!</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>In Meter Bridge, % error in unknown resistance is minimum when null point is at: (a) 50 cm (b) 10 cm (c) 90 cm (d) 25 cm.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 50 cm</strong>.</div></li>
+        <li>Swapping $R$ and $X$ in a meter bridge eliminates: (a) End resistance error (b) Heating error (c) Parallax (d) Zero error.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) End resistance error</strong>.</div></li>
+        <li>In Searle's apparatus, the second reference wire is used to compensate for: (a) Temperature &amp; support sag (b) Air drag (c) Gravity variation (d) Friction.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>In $u$-$v$ method for convex lens, graph of $1/v$ vs $1/u$ is a: (a) Straight line (b) Parabola (c) Hyperbola (d) Circle.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Straight line</strong>.</div></li>
+        <li>Lycopodium powder is sprinkled on glass slab in travelling microscope experiment to focus on: (a) Top surface of slab (b) Bottom mark (c) Microscope lens (d) Air.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Top surface</strong>.</div></li>
+        <li>In half-deflection method ($R=4000\,\Omega, S=100\,\Omega$), $G$ is approx: (a) $102.6\,\Omega$ (b) $4000\,\Omega$ (c) $50\,\Omega$ (d) $200\,\Omega$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong> ($4000\times 100 / 3900 = 102.6\,\Omega$).</div></li>
+        <li>In resonance tube, end correction $e$ is roughly: (a) $0.6 r$ (b) $2r$ (c) $0.1 r$ (d) $r^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $0.6 r$</strong>.</div></li>
+        <li>If 20 oscillations of pendulum take $40\text{ s}$ with stopwatch LC $= 1\text{ s}$, % error in $T$ is: (a) 2.5% (b) 5% (c) 1% (d) 0.5%.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2.5%</strong> ($1/40 \times 100\%$).</div></li>
+        <li>In Post Office Box, battery key $K_1$ is pressed _____ galvanometer key $K_2$: (a) Before (b) After (c) Never (d) Simultaneously only.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Before</strong> (to avoid self-induction kick!).</div></li>
+        <li>Spherometer is used to measure: (a) Radius of curvature of spherical surface (b) Resistance (c) Refractive index (d) Sound speed.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>In Zener diode characteristic curve, breakdown voltage is in: (a) 3rd quadrant (reverse) (b) 1st quadrant (c) 2nd quadrant (d) Origin.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 3rd quadrant</strong>.</div></li>
+        <li>If object pin and image move in opposite directions when eye moves sideways, image is: (a) At different position (parallax exists) (b) Coincident (c) Virtual (d) Inverted.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>(Multi-Correct) In resonance tube experiment: (a) $l_2 \approx 3 l_1$ (b) $v = 2f(l_2 - l_1)$ (c) Antinode forms slightly above open end (d) End correction cancels in $l_2 - l_1$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) In Vernier &amp; Screw Gauge: (a) Positive zero error is subtracted (b) Negative zero error is added in magnitude (c) Backlash error is avoided by turning screw in one direction (d) Zero error is random.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) In Ohm's law practical ($V$ vs $I$): (a) Small current is used to avoid Joule heating (b) Slope of $V$-$I$ graph is $R$ (c) Voltmeter is in parallel (d) Ammeter is in series.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) For a concave mirror $u$-$v$ experiment: (a) $|u| > f$ gives real image (b) Graph of $u$ vs $v$ is rectangular hyperbola (c) $1/v$ vs $1/u$ is straight line with slope $-1$ (d) Line $u=v$ intersects at $2f$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) In Searle's experiment: (a) Diameter $d$ should be measured at multiple perpendicular places (b) Load is increased &amp; decreased to check elastic limit (c) $d$ error contributes $2\Delta d/d$ (d) $L$ is measured by meter scale.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Integer) Resonance tube ($f = 400\text{ Hz}$): $l_1 = 20\text{ cm}, l_2 = 62.5\text{ cm}$. Speed of sound (m/s):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 340</strong> ($2\times 400 \times 0.425 = 340\text{ m/s}$).</div></li>
+        <li>(Integer) End correction (mm) in Q18:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 12.5</strong> ($(62.5 - 60)/2 = 1.25\text{ cm} = 12.5\text{ mm}$).</div></li>
+        <li>(Integer) Travelling microscope: $R_1 = 1.0\text{ cm}, R_2 = 2.5\text{ cm}, R_3 = 5.5\text{ cm}$. Find $n$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1.5</strong> ($4.5 / 3.0 = 1.5$).</div></li>
+        <li>(Integer) Spherometer has $l = 3\text{ cm}$, $h = 0.5\text{ cm}$? Wait: $l=6\text{ cm}, h=1\text{ cm}$: $R = \frac{36}{6} + 0.5 = 6.5\text{ cm}$. For $l=6\text{ cm}, h=2\text{ cm}$: $R = \frac{36}{12} + 1 = 4\text{ cm}$. Find $R$ (cm) for $l=6, h=2$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 4</strong>.</div></li>
+        <li>(Integer) Index error: actual distance is $25.0\text{ cm}$, bench reads $25.4\text{ cm}$. Observed reading is $40.4\text{ cm}$. True distance (cm):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 40</strong> ($40.4 - 0.4 = 40\text{ cm}$).</div></li>
+        <li>(Integer) Half-deflection: $R = 1000\,\Omega, S = 90\,\Omega$. Find $G$ ($\Omega$) approx? Let $R=990, S=90 \implies \frac{990\times 90}{900} = 99\,\Omega$. For $R=990, S=90$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 99</strong>.</div></li>
+        <li>(Integer) In $Y = \frac{4MgL}{\pi d^2 l}$, % errors in $L, d, l$ are $1\%, 2\%, 1\%$. Max % error in $Y$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong> ($1 + 2(2) + 1 = 6\%$).</div></li>
+        <li>(Integer) Meter bridge null point is at $50\text{ cm}$ with $\Delta l = 0.5\text{ cm}$. % error in $X$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($\frac{100 \times 0.5}{50 \times 50}\times 100 = 2\%$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>Searle: $Y = \frac{4MgL}{\pi d^2 l}$; Resonance: $v = 2f(l_2-l_1)$, $e = \frac{l_2-3l_1}{2}$.</li>
+          <li>Meter Bridge: Min error at $50\text{ cm}$; Half-deflection: $G = \frac{RS}{R-S}$.</li>
+          <li>Travelling Microscope: $n = \frac{R_3 - R_1}{R_3 - R_2}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./01-units-and-measurements.html">Chapter 01: Units &amp; Measurements</a> — Foundation of Vernier, Screw Gauge, and Error Propagation!</li>
+        <li><a href="../index.html">Back to All 30 Physics Chapters</a></li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./29-communication-systems.html"><span class="nav-label">← Previous</span><span class="nav-title">29. Communication Systems</span></a>
+        <a class="nav-card next" href="../index.html"><span class="nav-label">🎉 Complete! →</span><span class="nav-title">All 30 Chapters Index</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uEx1() {
+        const l = +document.getElementById('ex1-l').value; document.getElementById('ex1-lv').textContent = l + ' cm';
+        const err = 100 / (l * (100 - l));
+        document.getElementById('ex1-out').textContent = `Relative Error Factor = ${(err*25).toFixed(2)}× min`;
+        const c = document.getElementById('ex1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x=10; x<=90; x+=2) { const px=80+x*6.5, py=135-(100/(x*(100-x)))*2000; if(x===10)ctx.moveTo(px,py); else ctx.lineTo(px,py); }
+        ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(80+l*6.5, 135-err*2000, 6, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('ex1-l').addEventListener('input', uEx1); uEx1();
+
+      function uEx2() {
+        const n = +document.getElementById('ex2-n').value; document.getElementById('ex2-nv').textContent = n.toFixed(2);
+        const r2 = 4 - 3/n;
+        document.getElementById('ex2-out').textContent = `R1=1.0cm, R3=4.0cm → R2 = ${r2.toFixed(2)} cm`;
+        const c = document.getElementById('ex2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = 'rgba(59,130,246,0.3)'; ctx.fillRect(220, 45, 320, 75);
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(380, 120, 5, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(380, 120 - (3 - 3/n)*25, 5, 0, Math.PI*2); ctx.fill();
+      }
+      document.getElementById('ex2-n').addEventListener('input', uEx2); uEx2();
+
+      function uEx3() {
+        const s = +document.getElementById('ex3-s').value; document.getElementById('ex3-sv').textContent = s + ' Ω';
+        const g = (5000 * s) / (5000 - s);
+        document.getElementById('ex3-out').textContent = `R = 5000 Ω → G = ${g.toFixed(1)} Ω`;
+        const c = document.getElementById('ex3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(140, 50, g*2.5, 32);
+      }
+      document.getElementById('ex3-s').addEventListener('input', uEx3); uEx3();
+
+      function uEx4() {
+        const f = +document.getElementById('ex4-f').value; document.getElementById('ex4-fv').textContent = f + ' cm';
+        document.getElementById('ex4-out').textContent = `Intercept = 1/f = ${(1/f).toFixed(3)} cm⁻¹`;
+        const c = document.getElementById('ex4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2.5; ctx.beginPath();
+        const k = 1200 / f;
+        ctx.moveTo(240, 130 - k); ctx.lineTo(240 + k*2, 130); ctx.stroke();
+      }
+      document.getElementById('ex4-f').addEventListener('input', uEx4); uEx4();
+
+      function uEx5() {
+        const dd = +document.getElementById('ex5-dd').value; document.getElementById('ex5-ddv').textContent = dd.toFixed(1) + '%';
+        document.getElementById('ex5-out').textContent = `2(Δd/d) = ${(2*dd).toFixed(1)}% (Dominant!)`;
+        const c = document.getElementById('ex5-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(140, 50, 2*dd*60, 32);
+      }
+      document.getElementById('ex5-dd').addEventListener('input', uEx5); uEx5();
+    });
+  </script>
+</body>
+</html>

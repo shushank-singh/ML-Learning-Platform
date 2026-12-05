@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 16: Electrostatics | IIT-JEE Physics</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-chapter-id="16">
+  <div class="read-progress-track"><div id="read-progress-bar" class="read-progress-bar"></div></div>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="mobile-toc-btn" class="btn mobile-toc-btn" type="button">☰ TOC</button>
+      <a class="brand-link" href="../index.html"><span class="brand-badge">IIT-JEE</span><span>Physics</span></a>
+      <span class="topbar-title">Ch 16: Electrostatics</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="mark-complete-btn" class="btn" type="button">☐ Mark Complete</button>
+      <button class="btn" type="button" onclick="window.print()">🖨️ PDF</button>
+      <button id="theme-toggle" class="btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar-toc" class="sidebar">
+      <div class="sidebar-heading">Chapter 16 Contents</div>
+      <ul id="toc-list" class="toc-list"></ul>
+    </aside>
+
+    <main class="content">
+      <div class="chapter-hero">
+        <div class="chapter-meta-pills">
+          <span class="pill">Class 12 · Chapter 16</span>
+          <span class="pill pill-green">JEE Main: 2 Qs (8 Marks)</span>
+          <span class="pill pill-amber">JEE Adv: 2–3 Qs (8–12 Marks)</span>
+          <span class="pill pill-purple">Difficulty: High (Cornerstone of Electromagnetism)</span>
+        </div>
+        <h1>Electrostatics (Charges, Field, Gauss's Law, Potential &amp; Conductors)</h1>
+        <p style="color:var(--text-muted);margin:0;">Master Coulomb's Law, Electric Field of continuous bodies, Gauss's Law, Potential, Electric Dipoles, and Concentric Conducting Shells.</p>
+      </div>
+
+      <h2 id="overview">1. 🎯 Chapter Overview</h2>
+      <p>Electrostatics is the <strong>Rotational Motion of Class 12</strong>: huge weightage, crystal-clear logic, and directly connected to Capacitors, Current Electricity, and Magnetism.</p>
+
+      <h2 id="concept-map">2. 🧠 Concept Map</h2>
+      <div class="diagram-card">
+        <svg viewBox="0 0 820 230" width="820" height="230" role="img" aria-label="Electrostatics Concept Map">
+          <rect x="310" y="15" width="200" height="40" rx="10" fill="#2563eb" />
+          <text x="410" y="40" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">Electrostatics</text>
+          <rect x="20" y="80" width="185" height="130" rx="8" fill="#ecfdf5" stroke="#10b981" />
+          <text x="112" y="102" text-anchor="middle" fill="#065f46" font-weight="700" font-size="12.5">Coulomb &amp; Field</text>
+          <text x="112" y="126" text-anchor="middle" fill="#065f46" font-size="11">$F = \frac{k q_1 q_2}{r^2}$ ($\vec{F}=q\vec{E}$)</text>
+          <text x="112" y="148" text-anchor="middle" fill="#065f46" font-size="11">Ring: $E = \frac{kQx}{(R^2+x^2)^{3/2}}$</text>
+          <text x="112" y="170" text-anchor="middle" fill="#065f46" font-size="11">Line: $\frac{2k\lambda}{r}$; Sheet: $\frac{\sigma}{2\varepsilon_0}$</text>
+
+          <rect x="220" y="80" width="185" height="130" rx="8" fill="#f5f3ff" stroke="#8b5cf6" />
+          <text x="312" y="102" text-anchor="middle" fill="#4c1d95" font-weight="700" font-size="12.5">Gauss's Law</text>
+          <text x="312" y="126" text-anchor="middle" fill="#4c1d95" font-size="11">$\Phi = \oint \vec{E}\cdot d\vec{A} = \frac{q_{\text{in}}}{\varepsilon_0}$</text>
+          <text x="312" y="148" text-anchor="middle" fill="#4c1d95" font-size="11">Cube corner / face flux</text>
+          <text x="312" y="170" text-anchor="middle" fill="#4c1d95" font-size="11">Energy density: $\frac{1}{2}\varepsilon_0 E^2$</text>
+
+          <rect x="420" y="80" width="185" height="130" rx="8" fill="#fefce8" stroke="#f59e0b" />
+          <text x="512" y="102" text-anchor="middle" fill="#78350f" font-weight="700" font-size="12.5">Potential &amp; Dipole</text>
+          <text x="512" y="126" text-anchor="middle" fill="#78350f" font-size="11">$V = \frac{kq}{r}$; $\vec{E} = -\nabla V$</text>
+          <text x="512" y="148" text-anchor="middle" fill="#78350f" font-size="11">Dipole: $\vec{p}=q\vec{d}$, $\vec{\tau}=\vec{p}\times\vec{E}$</text>
+          <text x="512" y="170" text-anchor="middle" fill="#78350f" font-size="11">$U = -\vec{p}\cdot\vec{E}$ (Stable at $0^\circ$)</text>
+
+          <rect x="620" y="80" width="185" height="130" rx="8" fill="#eff6ff" stroke="#3b82f6" />
+          <text x="712" y="102" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-size="12.5">Conductors</text>
+          <text x="712" y="126" text-anchor="middle" fill="#1d4ed8" font-size="11">$E_{\text{inside}} = 0$; $V =$ const</text>
+          <text x="712" y="148" text-anchor="middle" fill="#1d4ed8" font-size="11">$E_{\text{surface}} = \frac{\sigma}{\varepsilon_0}\hat{n}$</text>
+          <text x="712" y="170" text-anchor="middle" fill="#1d4ed8" font-size="11">Earthing ($V=0$) &amp; Shielding</text>
+        </svg>
+        <div class="diagram-caption">Figure 16.1: Electrostatics 4-Pillar Map.</div>
+      </div>
+
+      <h2 id="theory">3. 📖 Topic-Wise Theory</h2>
+
+      <h3 id="subtopic-1">3.1 Coulomb's Law &amp; Electric Field of Continuous Bodies</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Standard Electric Fields (Must Memorize)</div>
+        <ul>
+          <li><strong>Coulomb's Law:</strong> $F = \frac{1}{4\pi\varepsilon_0 \varepsilon_r} \frac{q_1 q_2}{r^2}$ where $k = \frac{1}{4\pi\varepsilon_0} = 9\times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$.</li>
+          <li><strong>Uniformly Charged Arc (radius $R$, angle $\alpha$, linear density $\lambda$):</strong> $E = \frac{2k\lambda}{R}\sin(\alpha/2)$ along bisector.</li>
+          <li><strong>Infinite Line Charge:</strong> $E = \frac{2k\lambda}{r} = \frac{\lambda}{2\pi\varepsilon_0 r}$.</li>
+          <li><strong>Ring ($Q, R$) on axis at $x$:</strong> $E = \frac{kQx}{(R^2+x^2)^{3/2}}$ (Max at $x = \pm R/\sqrt{2}$).</li>
+          <li><strong>Infinite Non-Conducting Sheet ($\sigma$):</strong> $E = \frac{\sigma}{2\varepsilon_0}$ (uniform!). <strong>Conducting Plate:</strong> $E = \frac{\sigma}{\varepsilon_0}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 1: 2-Charge Field -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 1: Null Point Between Two Charges ($E_{\text{net}} = 0$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="es1-c" width="760" height="150"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$q_1$ ($\mu$C): <input id="es1-q1" type="range" min="1" max="9" value="1" /><span id="es1-q1v">1</span></label>
+          <label class="sim-control-group">$q_2$ ($\mu$C): <input id="es1-q2" type="range" min="1" max="9" value="4" /><span id="es1-q2v">4</span></label>
+          <span class="sim-readout" id="es1-out">Null point at x = 0.33 d from q1 (closer to smaller |q|!)</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-2">3.2 Electric Flux &amp; Gauss's Law</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Gauss's Law</div>
+        <p>$$\Phi = \oint \vec{E}\cdot d\vec{A} = \frac{q_{\text{enclosed}}}{\varepsilon_0}$$</p>
+        <ul>
+          <li><strong>Charge $q$ at center of cube:</strong> Flux through 1 face $= \frac{q}{6\varepsilon_0}$.</li>
+          <li><strong>Charge $q$ at corner of cube:</strong> Shared by 8 cubes! Total flux through cube $= \frac{q}{8\varepsilon_0}$; through each of the 3 opposite faces $= \frac{q}{24\varepsilon_0}$ (0 through 3 touching faces!).</li>
+          <li><strong>Disc of radius $R$ at distance $d$ from $q$:</strong> $\Phi = \frac{q}{2\varepsilon_0}(1 - \cos\theta)$ where $\cos\theta = \frac{d}{\sqrt{R^2+d^2}}$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 2: Gauss Flux -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 2: Gauss's Law — Flux Through Disc ($\Phi = \frac{q}{2\varepsilon_0}(1-\cos\theta)$)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="es2-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Half-angle $\theta$ (deg): <input id="es2-th" type="range" min="10" max="85" value="60" /><span id="es2-thv">60°</span></label>
+          <span class="sim-readout" id="es2-out">Flux = 0.25 q/ε0</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-3">3.3 Electric Potential ($V$), Relation $\vec{E} = -\nabla V$ &amp; Dipole</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Potential &amp; Dipole Formulas</div>
+        <ul>
+          <li>$V = \frac{kq}{r}$; $W_{\text{ext}} = q(V_f - V_i)$; $E_x = -\frac{\partial V}{\partial x}, E_y = -\frac{\partial V}{\partial y}, E_z = -\frac{\partial V}{\partial z}$.</li>
+          <li><strong>Dipole ($\vec{p} = q\vec{d}$ from $-q$ to $+q$):</strong>
+            Axial ($r \gg d$): $E = \frac{2kp}{r^3}$, $V = \frac{kp}{r^2}$.<br>
+            Equatorial: $E = \frac{kp}{r^3}$ (opposite to $\vec{p}$), $V = 0$.<br>
+            General $(r, \theta)$: $V = \frac{kp\cos\theta}{r^2}$, $E = \frac{kp}{r^3}\sqrt{1 + 3\cos^2\theta}$.</li>
+          <li><strong>Dipole in uniform $\vec{E}$:</strong> $\vec{\tau} = \vec{p}\times\vec{E}$, $U = -\vec{p}\cdot\vec{E}$, $W_{\text{rot}} = pE(\cos\theta_1 - \cos\theta_2)$.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 3: Dipole Field -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 3: Electric Dipole Torque &amp; Potential Energy</span></div>
+        <div class="sim-canvas-wrap"><canvas id="es3-c" width="760" height="160"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Angle $\theta$ with $\vec{E}$: <input id="es3-th" type="range" min="0" max="180" value="60" /><span id="es3-thv">60°</span></label>
+          <span class="sim-readout" id="es3-out">τ = +0.87 pE | U = -0.50 pE</span>
+        </div>
+      </div>
+
+      <h3 id="subtopic-4">3.4 Conductors, Earthing &amp; Electrostatic Pressure</h3>
+      <div class="box box-formula">
+        <div class="box-title">🧪 Properties of Conductors in Electrostatic Equilibrium</div>
+        <ul>
+          <li>$\vec{E}_{\text{inside}} = \vec{0}$ and $\rho_{\text{inside}} = 0$ (all excess charge sits on outer surface!).</li>
+          <li>Entire conductor is an <strong>equipotential</strong> ($V =$ const).</li>
+          <li>Electric field just outside surface: $E = \frac{\sigma}{\varepsilon_0}\hat{n}$.</li>
+          <li><strong>Electrostatic Pressure:</strong> $P_e = \frac{\sigma^2}{2\varepsilon_0} = \frac{1}{2}\varepsilon_0 E^2$ outward.</li>
+        </ul>
+      </div>
+
+      <!-- SIM 4: Concentric Shells -->
+      <div class="sim-card">
+        <div class="sim-header"><span class="sim-title">🎮 Simulation 4: Concentric Conducting Shells (Induced Charges)</span></div>
+        <div class="sim-canvas-wrap"><canvas id="es4-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">Inner $q_1$: <input id="es4-q1" type="range" min="-5" max="5" value="2" /><span id="es4-q1v">+2</span></label>
+          <label class="sim-control-group">Outer $q_2$: <input id="es4-q2" type="range" min="-5" max="5" value="3" /><span id="es4-q2v">+3</span></label>
+          <span class="sim-readout" id="es4-out">Outer shell inner = -2, outer = +5</span>
+        </div>
+      </div>
+
+      <!-- SIM 5: Pendulum in Electric Field -->
+      <div class="sim-card">
+        <div class="sim-header">
+          <span class="sim-title">🎮 Simulation 5: Charged Pendulum in Horizontal Electric Field</span>
+          <div><button class="btn" type="button" onclick="essim5.play()">▶ Swing</button><button class="btn" type="button" onclick="essim5.pause()">⏸ Pause</button></div>
+        </div>
+        <div class="sim-canvas-wrap"><canvas id="es5-c" width="760" height="170"></canvas></div>
+        <div class="sim-controls">
+          <label class="sim-control-group">$qE / mg$: <input id="es5-r" type="range" min="0" max="1.5" step="0.1" value="0.5" /><span id="es5-rv">0.5</span></label>
+          <span class="sim-readout" id="es5-out">Equilibrium angle θ = 26.6° | g_eff = 1.12 g</span>
+        </div>
+      </div>
+
+      <h2 id="solved-examples">4. ✍️ Solved Examples</h2>
+      <div class="box box-example"><div class="box-title">Example 1 (JEE Main) — Soap Bubble Charge</div><p>A soap bubble is given a negative charge. What happens to its radius?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Whether positive or negative, like charges on the surface repel each other, creating outward electrostatic pressure $\frac{\sigma^2}{2\varepsilon_0}$, so radius <strong>increases</strong>!</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 2 (JEE Main) — Ring Max Field</div><p>At what distance $x$ on the axis of a charged ring of radius $R$ is the electric field maximum?</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Set $\frac{d}{dx}\left[\frac{x}{(R^2+x^2)^{3/2}}\right] = 0 \implies R^2 - 2x^2 = 0 \implies x = \pm\frac{R}{\sqrt{2}}$.</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 3 (JEE Advanced) — Earthing Outer Shell</div><p>Two concentric conducting shells ($R_1 < R_2$) carry $q_1$ and $q_2$. The outer shell is earthed. Find final charge on outer shell.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>Earthing sets $V_{\text{outer}} = 0 \implies \frac{k q_1}{R_2} + \frac{k q_2'}{R_2} = 0 \implies q_2' = -q_1$ (and charge flown to earth $= q_2 + q_1$).</p></div></div>
+      <div class="box box-example"><div class="box-title">Example 4 (JEE Advanced) — Potential to Field</div><p>Given $V = 2x^2 - 3yz$ volts, find $\vec{E}$ at $(1, 2, 1)$.</p><button class="sol-toggle" type="button">Show Solution</button><div class="sol-body"><p>$E_x = -\partial V/\partial x = -4x = -4$; $E_y = -\partial V/\partial y = 3z = 3$; $E_z = -\partial V/\partial z = 3y = 6$. So $\vec{E} = (-4\hat{i} + 3\hat{j} + 6\hat{k})\text{ V/m}$.</p></div></div>
+
+      <h2 id="jee-special">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+      <div class="box box-warn">
+        <div class="box-title">⚠️ Top 3 Traps</div>
+        <ol>
+          <li><strong>Zero Field $\neq$ Zero Potential:</strong> Midway between $+q$ and $+q$, $E=0$ but $V \neq 0$. Midway between $+q$ and $-q$, $V=0$ but $E \neq 0$!</li>
+          <li><strong>Earthing sets $V = 0$, NOT $q = 0$:</strong> When an outer shell is earthed, it keeps $-q_{\text{inner}}$ so that $V_{\text{outer}} = 0$.</li>
+          <li><strong>Dipole $E \propto 1/r^3$:</strong> Unlike point charge ($1/r^2$), dipole field falls off as $1/r^3$!</li>
+        </ol>
+      </div>
+      <ul>
+        <li>1. $E_{\text{ring, max}}$ at $x = R/\sqrt{2}$.</li>
+        <li>2. $E_{\text{sheet}} = \sigma/(2\varepsilon_0)$; $E_{\text{conductor}} = \sigma/\varepsilon_0$.</li>
+        <li>3. Cube center flux/face $= q/(6\varepsilon_0)$; Corner total $= q/(8\varepsilon_0)$.</li>
+        <li>4. $\vec{E} = -\nabla V$; $\Delta V = -\int \vec{E}\cdot d\vec{r}$.</li>
+        <li>5. $E_{\text{axial}} = 2 E_{\text{equatorial}}$ (for same $r$).</li>
+        <li>6. Dipole $\tau = pE\sin\theta$, $U = -pE\cos\theta$, SHM period $T = 2\pi\sqrt{I/(pE)}$.</li>
+        <li>7. Electrostatic pressure $= \frac{\sigma^2}{2\varepsilon_0} = \frac{1}{2}\varepsilon_0 E^2$.</li>
+        <li>8. Self energy: Shell $= \frac{kq^2}{2R}$; Solid sphere $= \frac{3kq^2}{5R}$.</li>
+        <li>9. Charge sharing between spheres ($R_1, R_2$): $q_1'/q_2' = R_1/R_2$.</li>
+        <li>10. Cavity in conductor: $E_{\text{outside}}$ is unaffected by charge movement inside cavity (shielding!).</li>
+      </ul>
+
+      <h2 id="practice">6. 📝 Practice Questions (25 Questions)</h2>
+      <ol>
+        <li>Two charges $+1\,\mu\text{C}$ and $+4\,\mu\text{C}$ are $3\text{ m}$ apart. Null point from $+1\,\mu\text{C}$ is at: (a) 1 m (b) 2 m (c) 1.5 m (d) 0.5 m.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 1 m</strong>.</div></li>
+        <li>Charge $q$ is at center of cube of side $a$. Flux through one face is: (a) $q/6\varepsilon_0$ (b) $q/\varepsilon_0$ (c) $q/8\varepsilon_0$ (d) $q/24\varepsilon_0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>Electric field inside a hollow charged conducting sphere is: (a) Zero (b) $kq/r^2$ (c) $kq/R^2$ (d) $\sigma/\varepsilon_0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Zero</strong>.</div></li>
+        <li>Angle between $\vec{E}$ and equipotential surface is: (a) $90^\circ$ (b) $0^\circ$ (c) $45^\circ$ (d) $180^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $90^\circ$</strong>.</div></li>
+        <li>Work done in moving $2\text{ C}$ between two points at $10\text{ V}$ each is: (a) 0 (b) 20 J (c) 5 J (d) 10 J.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 0</strong>.</div></li>
+        <li>Electric dipole is in stable equilibrium in uniform $\vec{E}$ when angle $\theta$ is: (a) $0^\circ$ (b) $180^\circ$ (c) $90^\circ$ (d) $45^\circ$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $0^\circ$</strong>.</div></li>
+        <li>If $V = 5x + 10$, electric field $\vec{E}$ is: (a) $-5\hat{i}$ (b) $5\hat{i}$ (c) $-15\hat{i}$ (d) 0.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $-5\hat{i}\text{ V/m}$</strong>.</div></li>
+        <li>Two conducting spheres of radii $1\text{ cm}$ and $2\text{ cm}$ are connected by a wire. Ratio of surface charge densities $\sigma_1/\sigma_2$ is: (a) 2:1 (b) 1:2 (c) 4:1 (d) 1:1.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) 2:1</strong> ($q \propto R \implies \sigma = q/4\pi R^2 \propto 1/R$).</div></li>
+        <li>Force between two charges in air is $F$. In medium of dielectric constant $K=4$ (same distance), force is: (a) $F/4$ (b) $4F$ (c) $F$ (d) $F/16$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $F/4$</strong>.</div></li>
+        <li>Net electric flux leaving a closed surface containing a dipole is: (a) Zero (b) $2q/\varepsilon_0$ (c) $q/\varepsilon_0$ (d) $-q/\varepsilon_0$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) Zero</strong> ($q_{\text{in}} = +q - q = 0$).</div></li>
+        <li>$E$ at $2\text{ cm}$ from an infinite line charge is $9\times 10^4\text{ N/C}$. Linear charge density $\lambda$ ($\mu\text{C/m}$) is: (a) 0.1 (b) 1 (c) 10 (d) 0.01.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a) $0.1\,\mu\text{C/m}$</strong> ($2\times 9\times 10^9 \lambda / 0.02 = 9\times 10^4 \implies \lambda = 10^{-7}\text{ C/m}$).</div></li>
+        <li>Energy density in electric field $E$ in vacuum is: (a) $\frac{1}{2}\varepsilon_0 E^2$ (b) $\varepsilon_0 E^2$ (c) $\frac{1}{2} E^2/\varepsilon_0$ (d) $2\varepsilon_0 E^2$.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a)</strong>.</div></li>
+        <li>(Multi-Correct) In a uniform electric field, a dipole experiences: (a) Zero net force (b) Torque $\vec{p}\times\vec{E}$ (c) Potential energy $-\vec{p}\cdot\vec{E}$ (d) Translational acceleration.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Multi-Correct) Inside a charged spherical conducting shell ($R$): (a) $E = 0$ (b) $V = kQ/R$ (c) Charge resides on outer surface (d) $V$ is same as on surface.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Electric field lines: (a) Never intersect (b) Never form closed loops (electrostatic) (c) Start on $+q$, end on $-q$ (d) Are $\perp$ to conductor surfaces.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Gauss's law $\oint \vec{E}\cdot d\vec{A} = q_{\text{in}}/\varepsilon_0$: (a) $\vec{E}$ is due to ALL charges (inside + outside) (b) Flux depends ONLY on $q_{\text{in}}$ (c) Valid for any closed surface (d) Useful for symmetric distributions.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c), (d)</strong>.</div></li>
+        <li>(Multi-Correct) Three charges $+q, +q, -q$ at vertices of equilateral triangle of side $a$: (a) Total potential energy is $-kq^2/a$ (b) Net dipole moment is $\sqrt{3}qa$? Wait: $+q$ at two corners and $-q$ at third $\to \vec{p}$ from $-q$ to $+q$ twice at $60^\circ$: $|\vec{p}| = \sqrt{3}qa$ (c) Total charge $+q$ (d) $E=0$ at center.<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: (a), (b), (c)</strong>.</div></li>
+        <li>(Integer) $27$ identical drops each at $10\text{ V}$ coalesce into 1 big drop. Potential (V) of big drop:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 90</strong> ($V_{\text{big}} = N^{2/3} V_{\text{small}} = 9 \times 10 = 90\text{ V}$).</div></li>
+        <li>(Integer) A charge $Q$ is divided into $q$ and $Q-q$. For max force between them, $Q/q =$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 2</strong> ($q = Q/2$).</div></li>
+        <li>(Integer) Potential at surface of hollow sphere is $30\text{ V}$. Potential (V) at its center:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 30</strong>.</div></li>
+        <li>(Integer) Work done (J) to rotate a dipole ($p = 2\text{ C}\cdot\text{m}$) in $E = 5\text{ N/C}$ from $0^\circ$ to $180^\circ$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 20</strong> ($2pE = 20\text{ J}$).</div></li>
+        <li>(Integer) A particle of mass $1\text{ kg}$, charge $2\text{ C}$ is released from rest in $E = 5\text{ N/C}$. Speed (m/s) after $2\text{ s}$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 20</strong> ($a = 10 \implies v = 20\text{ m/s}$).</div></li>
+        <li>(Integer) Two infinite parallel sheets have $+\sigma$ and $-\sigma$. Field between them is $\frac{k\sigma}{\varepsilon_0}$. Find $k$:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 1</strong> ($\frac{\sigma}{2\varepsilon_0} + \frac{\sigma}{2\varepsilon_0} = \frac{\sigma}{\varepsilon_0}$).</div></li>
+        <li>(Integer) If $V = 3x + 4y$, magnitude of $\vec{E}$ (V/m):<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 5</strong> ($\sqrt{3^2+4^2} = 5$).</div></li>
+        <li>(Integer) Inner shell ($q_1 = +4\,\mu\text{C}$) inside outer shell ($q_2 = +2\,\mu\text{C}$). Charge ($\mu\text{C}$) on outermost surface:<br><button class="sol-toggle" type="button" data-open-label="Hide Answer" data-closed-label="Show Answer">Show Answer</button><div class="sol-body"><strong>Ans: 6</strong> ($4 + 2 = 6$).</div></li>
+      </ol>
+
+      <h2 id="revision" class="page-break">7. ⚡ One-Page Quick Revision Sheet</h2>
+      <div class="revision-sheet">
+        <ul>
+          <li>$F = \frac{kq_1q_2}{r^2}$; $\vec{E} = -\nabla V$; $\oint \vec{E}\cdot d\vec{A} = q_{\text{in}}/\varepsilon_0$.</li>
+          <li>Ring: $E = \frac{kQx}{(R^2+x^2)^{3/2}}$; Line: $\frac{2k\lambda}{r}$; Sheet: $\frac{\sigma}{2\varepsilon_0}$; Conductor: $\frac{\sigma}{\varepsilon_0}$.</li>
+          <li>Dipole: $E_{\text{ax}} = \frac{2kp}{r^3}$, $E_{\text{eq}} = \frac{kp}{r^3}$, $\vec{\tau} = \vec{p}\times\vec{E}$, $U = -\vec{p}\cdot\vec{E}$.</li>
+        </ul>
+      </div>
+
+      <h2 id="links">8. 🔗 Links to Other Chapters</h2>
+      <ul>
+        <li><a href="./17-capacitors-and-dielectrics.html">Chapter 17: Capacitors &amp; Dielectrics</a> — Direct application of $E = \sigma/\varepsilon_0$ between parallel plates!</li>
+      </ul>
+
+      <nav class="chapter-nav">
+        <a class="nav-card" href="./15-waves-and-sound.html"><span class="nav-label">← Previous</span><span class="nav-title">15. Waves &amp; Sound</span></a>
+        <a class="nav-card next" href="./17-capacitors-and-dielectrics.html"><span class="nav-label">Next Chapter →</span><span class="nav-title">17. Capacitors &amp; Dielectrics</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="../assets/script.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      function uEs1() {
+        const q1 = +document.getElementById('es1-q1').value, q2 = +document.getElementById('es1-q2').value;
+        document.getElementById('es1-q1v').textContent = q1; document.getElementById('es1-q2v').textContent = q2;
+        const x = 1 / (1 + Math.sqrt(q2/q1));
+        document.getElementById('es1-out').textContent = `Null point at x = ${x.toFixed(2)} d from q1`;
+        const c = document.getElementById('es1-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(120, 75); ctx.lineTo(640, 75); ctx.stroke();
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(120, 75, 10+q1, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(640, 75, 10+q2, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(120 + x*520, 75, 7, 0, Math.PI*2); ctx.fill();
+      }
+      ['es1-q1','es1-q2'].forEach(id=>document.getElementById(id).addEventListener('input', uEs1)); uEs1();
+
+      function uEs2() {
+        const th = +document.getElementById('es2-th').value; document.getElementById('es2-thv').textContent = th + '°';
+        const fl = 0.5 * (1 - Math.cos(th*Math.PI/180));
+        document.getElementById('es2-out').textContent = `Flux = ${fl.toFixed(3)} q/ε0`;
+        const c = document.getElementById('es2-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(200, 80, 7, 0, Math.PI*2); ctx.fill();
+        const dy = 140 * Math.tan(th*Math.PI/180) * 0.4;
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(200, 80); ctx.lineTo(420, 80 - dy); ctx.moveTo(200, 80); ctx.lineTo(420, 80 + dy); ctx.stroke();
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(420, 80 - dy); ctx.lineTo(420, 80 + dy); ctx.stroke();
+      }
+      document.getElementById('es2-th').addEventListener('input', uEs2); uEs2();
+
+      function uEs3() {
+        const th = +document.getElementById('es3-th').value; document.getElementById('es3-thv').textContent = th + '°';
+        const rad = th*Math.PI/180;
+        document.getElementById('es3-out').textContent = `τ = ${Math.sin(rad).toFixed(2)} pE | U = ${(-Math.cos(rad)).toFixed(2)} pE`;
+        const c = document.getElementById('es3-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        for (let y=35; y<=125; y+=30) { ctx.strokeStyle='rgba(96,165,250,0.3)'; ctx.beginPath(); ctx.moveTo(100,y); ctx.lineTo(660,y); ctx.stroke(); }
+        ctx.save(); ctx.translate(380, 80); ctx.rotate(-rad);
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-45,0); ctx.lineTo(45,0); ctx.stroke();
+        ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(-45,0,9,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(45,0,9,0,Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+      document.getElementById('es3-th').addEventListener('input', uEs3); uEs3();
+
+      function uEs4() {
+        const q1 = +document.getElementById('es4-q1').value, q2 = +document.getElementById('es4-q2').value;
+        document.getElementById('es4-q1v').textContent = (q1>=0?'+':'')+q1; document.getElementById('es4-q2v').textContent = (q2>=0?'+':'')+q2;
+        document.getElementById('es4-out').textContent = `Outer shell: inner = ${-q1}, outer = ${q1+q2}`;
+        const c = document.getElementById('es4-c'), ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(380, 85, 36, 0, Math.PI*2); ctx.stroke();
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(380, 85, 68, 0, Math.PI*2); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.fillText(`q1=${q1}`, 368, 89); ctx.fillText(`outer=${q1+q2}`, 458, 89);
+      }
+      ['es4-q1','es4-q2'].forEach(id=>document.getElementById(id).addEventListener('input', uEs4)); uEs4();
+
+      const r5 = document.getElementById('es5-r');
+      window.essim5 = createPhysicsSim('es5-c', (ctx, w, h, t) => {
+        const r = +r5.value; document.getElementById('es5-rv').textContent = r.toFixed(1);
+        const th0 = Math.atan(r), geff = Math.sqrt(1 + r*r);
+        document.getElementById('es5-out').textContent = `Equilibrium θ = ${(th0*180/Math.PI).toFixed(1)}° | g_eff = ${geff.toFixed(2)} g`;
+        ctx.clearRect(0, 0, w, h);
+        const th = th0 + 0.25*Math.cos(2.5*geff*t);
+        const bx = 380 + 110*Math.sin(th), by = 20 + 110*Math.cos(th);
+        ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(380, 20); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI*2); ctx.fill();
+      });
+      essim5.play();
+    });
+  </script>
+</body>
+</html>
