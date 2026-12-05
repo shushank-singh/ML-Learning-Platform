@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 8: Redox &amp; Electrochemistry | IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+</head>
+<body class="chem-body">
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 08</span>
+        <span>Electrochemistry</span>
+      </a>
+      <span class="chem-topbar-title">Redox, Galvanic Cells, Nernst, Conductance &amp; Electrolysis</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="08-redox-electrochemistry" type="button">☐ Mark Complete</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 8 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Oxidation Number &amp; Redox Balancing</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Galvanic Cells, EMF &amp; Electrochemical Series</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Nernst Equation, $\Delta G$ &amp; Concentration Cells</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Conductance, Molar Conductivity &amp; Kohlrausch</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Electrolysis &amp; Faraday's Laws</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Batteries, Fuel Cells &amp; Corrosion</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
+
+    <main class="chem-main">
+      <section class="chem-hero">
+        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 8 of 33</span>
+        <h1>Chapter 8: Redox Reactions &amp; Electrochemistry</h1>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Master oxidation-state traps ($\ce{CrO5, H2SO5, Fe3O4}$), Galvanic cells, Nernst equation, $\Lambda_m^\circ$ Kohlrausch's Law, Faraday's laws of electrolysis, and commercial batteries!
+        </p>
+      </section>
+
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Electrochemistry is the two-way street between chemical energy and electrical energy: <strong>Galvanic cells</strong> turn spontaneous chemical reactions into electricity ($\Delta G &lt; 0$), while <strong>Electrolytic cells</strong> use electricity to force non-spontaneous reactions ($\Delta G &gt; 0$).</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>2 questions (8 marks)</td><td>2–3 questions (8–12 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Moderate</td><td>Moderate to Tough (Nernst with $K_{sp}$/pH, Latimer diagrams, Conductometric titrations)</td></tr>
+              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">Nernst equation, $\Delta G^\circ = -nFE^\circ$, Kohlrausch's Law, Faraday's Laws, Products of electrolysis, Lead-storage battery.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Electrochemistry Concept Map">
+            <defs><marker id="chem-arr-8" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" /></marker></defs>
+            <rect width="860" height="340" rx="14" fill="#0f172a" />
+            <rect x="305" y="135" width="250" height="68" rx="14" fill="#0ea5e9" />
+            <text x="430" y="165" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">ELECTROCHEMISTRY</text>
+            <text x="430" y="187" text-anchor="middle" fill="#e0f2fe" font-size="12">Redox • Cells • Conductance</text>
+
+            <rect x="35" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="145" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Redox &amp; Balancing</text>
+            <text x="145" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">OIL RIG • n-factor • Disprop.</text>
+            <line x1="255" y1="75" x2="320" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-8)" />
+
+            <rect x="605" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="715" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Galvanic &amp; Nernst</text>
+            <text x="715" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">E = E° − (0.059/n) log Q</text>
+            <line x1="605" y1="75" x2="540" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-8)" />
+
+            <rect x="35" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="145" y="273" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Conductance &amp; Kohlrausch</text>
+            <text x="145" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">Λm = 1000κ/M • Λm° = λ+° + λ−°</text>
+            <line x1="335" y1="203" x2="225" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-8)" />
+
+            <rect x="320" y="247" width="220" height="68" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="430" y="275" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Electrolysis &amp; Faraday</text>
+            <text x="430" y="297" text-anchor="middle" fill="#cbd5e1" font-size="12">w = (E × I × t) / 96500</text>
+            <line x1="430" y1="203" x2="430" y2="243" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-8)" />
+
+            <rect x="605" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
+            <text x="715" y="273" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">Batteries &amp; Corrosion</text>
+            <text x="715" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">Lead-Acid • H₂–O₂ Fuel Cell</text>
+            <line x1="525" y1="203" x2="635" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-8)" />
+          </svg>
+          <div class="chem-diagram-caption">Figure 8.1: Redox &amp; Electrochemistry Map</div>
+        </div>
+      </section>
+
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Oxidation Number &amp; Redox Balancing</h3>
+          <p>Remember <strong>OIL RIG</strong>: <strong>O</strong>xidation <strong>I</strong>s <strong>L</strong>oss of electrons (Oxidation Number $\uparrow$); <strong>R</strong>eduction <strong>I</strong>s <strong>G</strong>ain of electrons (Oxidation Number $\downarrow$).</p>
+          <div class="chem-warn-box chem-box">
+            <div class="chem-box-title">⚠️ Classic Oxidation State Structure Exceptions</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>$\ce{CrO5}$ (Butterfly peroxide):</strong> Has two $\ce{-O-O-}$ peroxo linkages ($-1$) and one oxo ($-2$), so $\ce{Cr}$ is <strong>$+6$</strong> (NOT $+10$!).</li>
+              <li><strong>$\ce{H2SO5}$ (Caro's acid) &amp; $\ce{H2S2O8}$ (Marshall's acid):</strong> Each has one $\ce{-O-O-}$ linkage, so $\ce{S}$ is <strong>$+6$</strong>!</li>
+              <li><strong>$\ce{KI3}$:</strong> $\ce{K+}$ and $\ce{I3-}$ (average $-1/3$; individual I atoms are $0, 0, -1$).</li>
+              <li><strong>$\ce{CaOCl2}$ (Bleaching powder):</strong> Contains $\ce{Cl-}$ ($-1$) and $\ce{OCl-}$ ($+1$).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Galvanic Cells, Salt Bridge &amp; Electrochemical Series</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 LOAN Mnemonic for Galvanic Cells</div>
+            <p style="margin:0;"><strong>L</strong>eft = <strong>O</strong>xidation = <strong>A</strong>node = <strong>N</strong>egative terminal! (e.g., $\ce{Zn(s) | Zn^{2+}(aq) || Cu^{2+}(aq) | Cu(s)}$).<br/>
+            Electrons flow from Anode $\to$ Cathode in the external wire; Salt bridge ($\ce{KCl, KNO3, NH4NO3}$) maintains electrical neutrality.</p>
+          </div>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Standard Cell EMF</div>
+            <p style="margin:0;">$$E^\circ_{\text{cell}} = E^\circ_{\text{cathode (SRP)}} - E^\circ_{\text{anode (SRP)}}$$
+            Higher SRP $\implies$ stronger oxidizing agent (gets reduced easily, e.g. $\ce{F2}$ has highest SRP $= +2.87\text{ V}$). Lower SRP $\implies$ stronger reducing agent ($\ce{Li}$ has lowest SRP $= -3.05\text{ V}$).</p>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Nernst Equation, $\Delta G$ &amp; Concentration Cells</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Nernst &amp; Thermodynamic Equations (at $298\text{ K}$)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Nernst Equation:</strong> $E_{\text{cell}} = E^\circ_{\text{cell}} - \dfrac{0.0591}{n} \log_{10} Q$</li>
+              <li><strong>Gibbs Energy:</strong> $\Delta G = -n F E_{\text{cell}}$; $\Delta G^\circ = -n F E^\circ_{\text{cell}}$ ($1\text{ F} = 96500\text{ C mol}^{-1}$).</li>
+              <li><strong>At Equilibrium ($E_{\text{cell}} = 0$):</strong> $E^\circ_{\text{cell}} = \dfrac{0.0591}{n} \log_{10} K_{\text{eq}}$.</li>
+              <li><strong>Concentration Cell ($E^\circ_{\text{cell}} = 0$):</strong> $E_{\text{cell}} = \dfrac{0.0591}{n} \log_{10} \dfrac{C_{\text{cathode}}}{C_{\text{anode}}}$ (spontaneous when $C_{\text{cathode}} &gt; C_{\text{anode}}$).</li>
+            </ul>
+          </div>
+
+          <!-- Sim 1: Galvanic Cell & Nernst -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🔋 Interactive Sim 1: Daniell Cell ($\ce{Zn | Zn^{2+} || Cu^{2+} | Cu}$) Nernst Explorer</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem8-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem8-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem8-sim1-canvas" class="chem-sim-canvas" width="760" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">$[\ce{Zn^{2+}}]$ (M): <input id="chem8-sim1-zn" type="range" min="0.01" max="2.0" step="0.05" value="1.0" /> <span id="chem8-sim1-znv">1.00 M</span></label>
+              <label class="chem-sim-control">$[\ce{Cu^{2+}}]$ (M): <input id="chem8-sim1-cu" type="range" min="0.01" max="2.0" step="0.05" value="1.0" /> <span id="chem8-sim1-cuv">1.00 M</span></label>
+            </div>
+            <div id="chem8-sim1-readout" class="chem-sim-readout">E°_cell = 1.10 V | Q = 1.00 | E_cell = 1.100 V</div>
+            <div class="chem-sim-fallback">📱 Vary [Zn²⁺] and [Cu²⁺] to watch electrons flow and E_cell shift via Nernst equation.</div>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Conductance, Molar Conductivity ($\Lambda_m$) &amp; Kohlrausch's Law</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Conductance Formulas</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Conductivity ($\kappa$):</strong> $\kappa = \dfrac{1}{\rho} = G \cdot G^*$, where Cell Constant $G^* = \dfrac{l}{A}$ ($\text{cm}^{-1}$).</li>
+              <li><strong>Molar Conductivity ($\Lambda_m$):</strong> $\Lambda_m = \dfrac{1000 \times \kappa}{M}$ ($\text{S cm}^2\text{ mol}^{-1}$).</li>
+              <li><strong>Effect of Dilution ($C \downarrow$):</strong> $\kappa$ <strong>decreases</strong> (fewer ions per mL), while $\Lambda_m$ <strong>increases</strong> (higher mobility / higher $\alpha$).</li>
+              <li><strong>Debye–Hückel–Onsager (Strong Electrolytes):</strong> $\Lambda_m = \Lambda_m^\circ - A\sqrt{C}$.</li>
+              <li><strong>Kohlrausch's Law:</strong> $\Lambda_m^\circ(A_x B_y) = x \lambda^\circ(A^{y+}) + y \lambda^\circ(B^{x-})$. Degree of dissociation $\alpha = \dfrac{\Lambda_m}{\Lambda_m^\circ}$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Electrolysis &amp; Faraday's Laws</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Faraday's Laws of Electrolysis</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>First Law:</strong> $w = Z Q = \dfrac{E \cdot I \cdot t}{96500}$, where $E = \dfrac{M}{n_f}$.</li>
+              <li><strong>Second Law (Series cells):</strong> $\dfrac{w_1}{E_1} = \dfrac{w_2}{E_2}$ (equal equivalents deposited).</li>
+              <li><strong>Aqueous Electrolysis Competition:</strong>
+                <ul>
+                  <li>At Cathode: Higher SRP reduces first ($\ce{Ag+ &gt; Cu^{2+} &gt; H+ &gt; Na+}$).</li>
+                  <li>At Anode: Lower SRP (higher SOP) oxidizes first ($\ce{I- &gt; Br- &gt; Cl- &gt; H2O &gt; SO4^{2-}}$).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sim 2: Faraday Electrolysis -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">⚡ Interactive Sim 2: Faraday's First Law Electroplating Mass</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem8-sim2-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem8-sim2-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem8-sim2-canvas" class="chem-sim-canvas" width="760" height="190"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Current $I$ (A): <input id="chem8-sim2-i" type="range" min="1" max="20" step="1" value="5" /> <span id="chem8-sim2-iv">5 A</span></label>
+              <label class="chem-sim-control">Time $t$ (min): <input id="chem8-sim2-t" type="range" min="10" max="120" step="10" value="30" /> <span id="chem8-sim2-tv">30 min</span></label>
+            </div>
+            <div id="chem8-sim2-readout" class="chem-sim-readout">Cu²⁺ → Cu (E = 31.75) | Q = 9000 C (0.093 F) | Mass deposited = 2.96 g</div>
+            <div class="chem-sim-fallback">📱 Adjust current I and time t to compute Charge Q, Faradays, and Copper mass deposited.</div>
+          </div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Commercial Batteries, Fuel Cells &amp; Corrosion</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 NCERT Battery Summary</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Dry Cell (Leclanché):</strong> Anode: $\ce{Zn}$, Cathode: $\ce{MnO2 + C}$, Electrolyte: $\ce{NH4Cl + ZnCl2}$ ($1.5\text{ V}$).</li>
+              <li><strong>Lead Storage Battery (Discharging):</strong> Anode: $\ce{Pb + SO4^{2-} -> PbSO4 + 2e-}$; Cathode: $\ce{PbO2 + SO4^{2-} + 4H+ + 2e- -> PbSO4 + 2H2O}$. Electrolyte: $38\%\ \ce{H2SO4}$ (density drops during discharge).</li>
+              <li><strong>$\ce{H2-O2}$ Fuel Cell:</strong> $\ce{2H2 + O2 -> 2H2O}$ (~$70\%$ efficiency, pollution-free).</li>
+              <li><strong>Rusting of Iron:</strong> Electrochemical cell where $\ce{Fe -> Fe^{2+} + 2e-}$ (anode) and $\ce{O2 + 4H+ + 4e- -> 2H2O}$ (cathode).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Oxidation Number &amp; Redox</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Find oxidation state of $\ce{Mn}$ in $\ce{KMnO4}$ and $\ce{Cr}$ in $\ce{K2Cr2O7}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Mn} = +7$, $\ce{Cr} = +6$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>Find oxidation state of $\ce{S}$ in $\ce{H2SO5}$ (Caro's acid).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>One peroxide linkage ($\ce{-O-O-}$): $2(+1) + x + 3(-2) + 2(-1) = 0 \implies x = +6$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>Identify disproportionation: $\ce{P4 + 3OH- + 3H2O -> PH3 + 3H2PO2-}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{P}$ goes from $0 \to -3$ (reduction) and $0 \to +1$ (oxidation), so it is disproportionation.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>Find $n$-factor of $\ce{Br2}$ in $\ce{3Br2 + 6OH- -> 5Br- + BrO3- + 3H2O}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Br2 -> 2Br-}$ ($n_1=2$); $\ce{Br2 -> 2BrO3-}$ ($n_2=10$). $\dfrac{1}{n_f} = \dfrac{1}{2} + \dfrac{1}{10} = \dfrac{6}{10} \implies n_f = \dfrac{5}{3}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Galvanic Cells &amp; EMF</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>Given $E^\circ_{\ce{Zn^{2+}/Zn}} = -0.76\text{ V}$ and $E^\circ_{\ce{Cu^{2+}/Cu}} = +0.34\text{ V}$, find $E^\circ_{\text{cell}}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$E^\circ_{\text{cell}} = 0.34 - (-0.76) = 1.10\text{ V}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>Can a $\ce{CuSO4}$ solution be stored in a $\ce{Zn}$ vessel?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>No! $\ce{Zn}$ has lower SRP than $\ce{Cu}$, so $\ce{Zn}$ will reduce $\ce{Cu^{2+}}$ and dissolve.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>Given $E^\circ_{\ce{Fe^{3+}/Fe^{2+}}} = +0.77\text{ V}$ and $E^\circ_{\ce{Fe^{2+}/Fe}} = -0.44\text{ V}$, find $E^\circ_{\ce{Fe^{3+}/Fe}}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Use $\Delta G^\circ$: $3E^\circ_3 = 1(0.77) + 2(-0.44) = -0.11 \implies E^\circ_3 = -0.0367\text{ V}$ (Never add $E^\circ$ directly!).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>Arrange $\ce{A(-2.0V), B(+1.5V), C(-0.5V)}$ in increasing order of reducing power.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Lower SRP = stronger reducing agent: $\ce{B &lt; C &lt; A}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Nernst Equation</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>Find potential of $\ce{H+}(10^{-3}\text{ M}) | \ce{H2}(1\text{ atm}) | \ce{Pt}$ at $298\text{ K}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$E = 0 - 0.0591 \times \text{pH} = -0.0591 \times 3 = -0.1773\text{ V}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>Find $K_{\text{eq}}$ for Daniell cell ($E^\circ = 1.10\text{ V}$, $n=2$) at $298\text{ K}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\log K = \dfrac{2 \times 1.10}{0.0591} \approx 37.2 \implies K \approx 1.6 \times 10^{37}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>Find EMF of $\ce{Zn | Zn^{2+}(0.01 M) || Zn^{2+}(1.0 M) | Zn}$ at $298\text{ K}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$E = \dfrac{0.0591}{2} \log\dfrac{1.0}{0.01} = 0.0591\text{ V}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>Find $E$ of $\ce{Ag | AgCl(s) | Cl-(0.1 M)}$ if $E^\circ_{\ce{Ag+/Ag}} = 0.80\text{ V}$ and $K_{sp}(\ce{AgCl}) = 10^{-10}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$[\ce{Ag+}] = 10^{-10}/0.1 = 10^{-9}\text{ M} \implies E_{\text{red}} = 0.80 + 0.0591 \log(10^{-9}) = 0.80 - 0.532 = 0.268\text{ V}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Conductance &amp; Kohlrausch</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>Find $\Lambda_m$ of $0.05\text{ M KCl}$ if $\kappa = 0.0065\text{ S cm}^{-1}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Lambda_m = \dfrac{1000 \times 0.0065}{0.05} = 130\text{ S cm}^2\text{ mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>Given $\Lambda_m^\circ$ of $\ce{HCl, NaCl, CH3COONa}$ are $426, 126, 91\text{ S cm}^2\text{ mol}^{-1}$, find $\Lambda_m^\circ(\ce{CH3COOH})$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Lambda_m^\circ = 426 + 91 - 126 = 391\text{ S cm}^2\text{ mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>If $\Lambda_m$ of $0.01\text{ M }\ce{CH3COOH}$ is $19.55$ and $\Lambda_m^\circ = 391$, find $\alpha$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\alpha = \dfrac{19.55}{391} = 0.05$ ($5\%$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>A sparingly soluble salt $\ce{AgCl}$ has $\kappa_{\text{sat}} = 3.4 \times 10^{-6}\text{ S cm}^{-1}$ (after subtracting water) and $\Lambda_m^\circ = 138$. Find $K_{sp}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$s = \dfrac{1000 \kappa}{\Lambda_m^\circ} = \dfrac{3.4 \times 10^{-3}}{138} = 2.46 \times 10^{-5}\text{ M} \implies K_{sp} = s^2 \approx 6.1 \times 10^{-10}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Electrolysis &amp; Faraday</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>How many Faradays are needed to reduce $1\text{ mol}$ of $\ce{MnO4-}$ to $\ce{Mn^{2+}}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$+7 \to +2$ requires $5\text{ mol }e^- = 5\text{ F}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>Find mass of $\ce{Ag}$ ($M=108$) deposited by $9.65\text{ A}$ for $1000\text{ s}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$w = \dfrac{108 \times 9.65 \times 1000}{96500} = 10.8\text{ g}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>What are the products of electrolysis of aqueous $\ce{NaCl}$ using Pt electrodes?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Cathode: $\ce{H2(g)}$ ($\ce{H2O}$ reduces easier than $\ce{Na+}$). Anode: $\ce{Cl2(g)}$ (due to overpotential of $\ce{O2}$). Solution becomes $\ce{NaOH}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>$2\text{ F}$ of electricity is passed through $\ce{CuSO4}$ ($M_{\ce{Cu}}=63.5$) and $\ce{AlCl3}$ ($M_{\ce{Al}}=27$) in series. Find masses deposited.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Cu}$ ($n_f=2$): $2 \times \frac{63.5}{2} = 63.5\text{ g}$; $\ce{Al}$ ($n_f=3$): $2 \times \frac{27}{3} = 18\text{ g}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Batteries &amp; Corrosion</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>What acts as anode and cathode in a Lead Storage Battery?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Anode: Spongy $\ce{Pb}$; Cathode: $\ce{PbO2}$ grid.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>What happens to the density of $\ce{H2SO4}$ during discharging of a lead-acid battery?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>It <strong>decreases</strong> because $\ce{H2SO4}$ is consumed and $\ce{H2O}$ is formed.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>Why is $\ce{Zn}$ coated on iron (galvanization) for rust protection?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Zn}$ has lower SRP ($-0.76\text{ V}$) than $\ce{Fe}$ ($-0.44\text{ V}$), so $\ce{Zn}$ acts as sacrificial anode even if scratched!</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>Why is mercury cell voltage ($1.35\text{ V}$) constant throughout its life?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>The overall reaction $\ce{Zn(Hg) + HgO(s) -> ZnO(s) + Hg(l)}$ involves no ions whose concentration changes!</p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>$E^\circ$ is Intensive!</strong> Never add or multiply $E^\circ$ when combining half-cells! Always add $\Delta G^\circ = -nFE^\circ$: $n_3 E_3^\circ = n_1 E_1^\circ + n_2 E_2^\circ$.</li>
+            <li><strong>Dilution Trap:</strong> On dilution, $\kappa$ decreases, while $\Lambda_m$ increases!</li>
+            <li><strong>$\ce{CrO5}$ &amp; $\ce{H2SO5}$ Trap:</strong> Never blindly use $x - 10 = 0$; draw the peroxide bonds!</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$E^\circ_{\text{cell}} = E^\circ_C - E^\circ_A$.</li>
+            <li>$E = E^\circ - \frac{0.0591}{n}\log Q$.</li>
+            <li>$\Delta G^\circ = -nFE^\circ$.</li>
+            <li>$n_3 E_3^\circ = n_1 E_1^\circ + n_2 E_2^\circ$.</li>
+            <li>$\Lambda_m = 1000\kappa / M$.</li>
+            <li>$\Lambda_m^\circ = x\lambda_+^\circ + y\lambda_-^\circ$.</li>
+            <li>$\alpha = \Lambda_m / \Lambda_m^\circ$.</li>
+            <li>$w = EIt / 96500$.</li>
+            <li>$1\text{ F} = 96500\text{ C mol}^{-1}$.</li>
+            <li>$\ce{H2}$ at cathode, $\ce{Cl2}$ at anode in aq. $\ce{NaCl}$.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Oxidation state of $\ce{Cr}$ in $\ce{CrO5}$ is:<br/>(A) $+10$ &nbsp; (B) $+6$ &nbsp; (C) $+4$ &nbsp; (D) $+3$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>Strongest oxidizing agent is:<br/>(A) $\ce{F2}$ &nbsp; (B) $\ce{Cl2}$ &nbsp; (C) $\ce{Br2}$ &nbsp; (D) $\ce{I2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> Highest SRP ($+2.87\text{ V}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>At equilibrium, $E_{\text{cell}}$ is:<br/>(A) $E^\circ_{\text{cell}}$ &nbsp; (B) $0$ &nbsp; (C) $1$ &nbsp; (D) $-1$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Units of molar conductivity $\Lambda_m$ are:<br/>(A) $\text{S cm}^{-1}$ &nbsp; (B) $\text{S cm}^2\text{ mol}^{-1}$ &nbsp; (C) $\text{S mol}^{-1}$ &nbsp; (D) $\text{cm}^{-1}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>On diluting an electrolyte solution:<br/>(A) $\kappa\uparrow, \Lambda_m\uparrow$ &nbsp; (B) $\kappa\downarrow, \Lambda_m\uparrow$ &nbsp; (C) $\kappa\uparrow, \Lambda_m\downarrow$ &nbsp; (D) $\kappa\downarrow, \Lambda_m\downarrow$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>Charge required to deposit $1\text{ mol}$ of $\ce{Al}$ from $\ce{Al^{3+}}$ is:<br/>(A) $1\text{ F}$ &nbsp; (B) $2\text{ F}$ &nbsp; (C) $3\text{ F}$ &nbsp; (D) $6\text{ F}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>In a galvanic cell, oxidation takes place at:<br/>(A) Cathode &nbsp; (B) Anode &nbsp; (C) Salt bridge &nbsp; (D) Both</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>Which electrolyte is used in a lead storage battery?<br/>(A) $\ce{HCl}$ &nbsp; (B) $\ce{H2SO4}$ &nbsp; (C) $\ce{KOH}$ &nbsp; (D) $\ce{NaCl}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>Electrolysis of molten $\ce{NaCl}$ gives at cathode:<br/>(A) $\ce{H2}$ &nbsp; (B) $\ce{Na}$ &nbsp; (C) $\ce{Cl2}$ &nbsp; (D) $\ce{O2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>If $E^\circ_{\text{cell}} = 0.591\text{ V}$ for $n=1$ at $298\text{ K}$, $K_{\text{eq}}$ is:<br/>(A) $10^5$ &nbsp; (B) $10^{10}$ &nbsp; (C) $10^{-10}$ &nbsp; (D) $10$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which are true for a salt bridge?<br/>(A) Completes circuit &nbsp; (B) Maintains electrical neutrality &nbsp; (C) Minimizes liquid junction potential &nbsp; (D) Uses $\ce{KCl}$ or $\ce{KNO3}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Which can undergo disproportionation?<br/>(A) $\ce{Cl2}$ &nbsp; (B) $\ce{P4}$ &nbsp; (C) $\ce{H2O2}$ &nbsp; (D) $\ce{F2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong> ($\ce{F2}$ only reduces to $-1$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>For a spontaneous galvanic cell:<br/>(A) $E_{\text{cell}} &gt; 0$ &nbsp; (B) $\Delta G &lt; 0$ &nbsp; (C) $Q &lt; K$ &nbsp; (D) $\Delta S_{\text{univ}} &gt; 0$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>Applications of Kohlrausch's law include finding:<br/>(A) $\Lambda_m^\circ$ of weak electrolytes &nbsp; (B) $\alpha$ and $K_a$ &nbsp; (C) $K_{sp}$ of sparingly soluble salts &nbsp; (D) Cell EMF</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>During charging of a lead storage battery:<br/>(A) $\ce{PbSO4}$ converts to $\ce{Pb}$ and $\ce{PbO2}$ &nbsp; (B) $\ce{H2SO4}$ is regenerated &nbsp; (C) Density of acid increases &nbsp; (D) Electrical energy converts to chemical</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>Find oxidation state of $\ce{Fe}$ in $\ce{K4[Fe(CN)6]}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>2</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>How many Faradays are required to deposit $40\text{ g}$ of $\ce{Ca}$ ($M=40$) from molten $\ce{CaCl2}$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>2</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Numerical</span><p>If $E^\circ_{\text{cell}} = 1.0\text{ V}$ for $n=2$, find $\Delta G^\circ$ (in kJ/mol, $F = 96500$).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>-193 kJ/mol</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>If $\lambda^\circ(\ce{Ca^{2+}}) = 120$ and $\lambda^\circ(\ce{Cl-}) = 76\text{ S cm}^2\text{ mol}^{-1}$, find $\Lambda_m^\circ(\ce{CaCl2})$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>272</strong> ($120 + 2 \times 76$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>Find cell constant $G^*$ (in $\text{cm}^{-1}$) if $l = 2\text{ cm}$ and $A = 0.5\text{ cm}^2$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Numerical</span><p>Find $E$ (in V) of $\ce{Zn | Zn^{2+}(0.1 M)}$ at $298\text{ K}$ if $E^\circ_{\ce{Zn^{2+}/Zn}} = -0.76\text{ V}$ (for oxidation).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>+0.79 V</strong> ($0.76 - \frac{0.059}{2}\log(0.1) = 0.7895\text{ V}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>How many electrons are transferred in balanced $\ce{MnO4- + 5Fe^{2+} + 8H+ -> Mn^{2+} + 5Fe^{3+} + 4H2O}$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>5</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match (P: $G$, Q: $\kappa$, R: $\Lambda_m$, S: $G^*$) with units: (1) $\text{S}$, (2) $\text{S cm}^{-1}$, (3) $\text{S cm}^2\text{ mol}^{-1}$, (4) $\text{cm}^{-1}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match (P: Dry cell, Q: Lead-acid, R: Mercury cell, S: Fuel cell) with feature: (1) Constant $1.35\text{ V}$, (2) $\ce{H2O}$ product, (3) $\ce{H2SO4}$ electrolyte, (4) $\ce{NH4Cl}$ paste.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→4, Q→3, R→1, S→2.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> Standard electrode potential is an intensive property. <strong>R:</strong> $E^\circ$ does not change when the half-reaction is multiplied by 2.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> $\Lambda_m$ increases on dilution. <strong>R:</strong> Interionic attractions decrease (strong) and $\alpha$ increases (weak) on dilution.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>Nernst &amp; $\Delta G$</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$E = E^\circ - \frac{0.0591}{n}\log Q$</li><li>$\Delta G^\circ = -nFE^\circ$</li><li>$E^\circ = \frac{0.0591}{n}\log K$</li></ul></div>
+          <div class="chem-revision-card"><h4>Conductance</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\kappa = G(l/A)$</li><li>$\Lambda_m = 1000\kappa / M$</li><li>$\alpha = \Lambda_m / \Lambda_m^\circ$</li></ul></div>
+          <div class="chem-revision-card"><h4>Faraday</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$w = EIt / 96500$</li><li>$w_1/E_1 = w_2/E_2$</li></ul></div>
+          <div class="chem-revision-card"><h4>Batteries</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Lead-acid: $\ce{Pb | H2SO4 | PbO2}$</li><li>Fuel cell: $\ce{2H2 + O2 -> 2H2O}$</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./05-chemical-thermodynamics.html">Chapter 5: Thermodynamics</a> — $\Delta G^\circ = -nFE^\circ$.</li>
+          <li><a href="./17-d-f-block.html">Chapter 17: d- and f-Block</a> — $\ce{KMnO4}$ and $\ce{K2Cr2O7}$ redox reactions &amp; $E^\circ$ trends.</li>
+          <li><strong>Advanced Extension — Latimer &amp; Frost Diagrams:</strong> Predict disproportionation: a species disproportionates if $E^\circ_{\text{right}} &gt; E^\circ_{\text{left}}$!</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./07-ionic-equilibrium.html">← Previous: Chapter 7 — Ionic Equilibrium</a>
+        <a class="chem-btn chem-btn-primary" href="./09-chemical-kinetics.html">Next: Chapter 9 — Chemical Kinetics →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../chemistry-script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var znEl = document.getElementById('chem8-sim1-zn'), cuEl = document.getElementById('chem8-sim1-cu'), r1 = document.getElementById('chem8-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem8-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var zn = +znEl.value, cu = +cuEl.value, Q = zn / cu, E = 1.10 - 0.02955 * Math.log10(Q);
+        // Anode & Cathode beakers
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(60, 50, 150, 120);
+        ctx.strokeStyle = '#fb923c'; ctx.strokeRect(310, 50, 150, 120);
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(100, 35, 16, 100);
+        ctx.fillStyle = '#ea580c'; ctx.fillRect(405, 35, 16, 100);
+        // Salt bridge
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(175, 105); ctx.lineTo(175, 65); ctx.lineTo(345, 65); ctx.lineTo(345, 105); ctx.stroke();
+        // Wire + electron flow
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(108, 35); ctx.lineTo(108, 18); ctx.lineTo(413, 18); ctx.lineTo(413, 35); ctx.stroke();
+        var ex = 108 + ((t * 90) % 305);
+        ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(ex, 18, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.fillText('E_cell = ' + E.toFixed(3) + ' V', 500, 95);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '13px Inter, sans-serif';
+        ctx.fillText('e⁻ flow: Zn → Cu', 500, 125);
+      });
+      function u1() {
+        var zn = +znEl.value, cu = +cuEl.value, Q = zn / cu, E = 1.10 - 0.02955 * Math.log10(Q);
+        document.getElementById('chem8-sim1-znv').textContent = zn.toFixed(2) + ' M';
+        document.getElementById('chem8-sim1-cuv').textContent = cu.toFixed(2) + ' M';
+        r1.textContent = 'E°_cell = 1.10 V | Q = ' + Q.toFixed(2) + ' | E_cell = ' + E.toFixed(3) + ' V';
+        if (sim1) sim1.redraw();
+      }
+      znEl.addEventListener('input', u1); cuEl.addEventListener('input', u1);
+      document.getElementById('chem8-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem8-sim1-reset').addEventListener('click', function () { znEl.value = 1.0; cuEl.value = 1.0; u1(); sim1.reset(); });
+
+      // Sim 2: Faraday
+      var iEl = document.getElementById('chem8-sim2-i'), tEl = document.getElementById('chem8-sim2-t'), r2 = document.getElementById('chem8-sim2-readout');
+      var sim2 = window.chemApp.createSimLoop('chem8-sim2-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var I = +iEl.value, min = +tEl.value, Q = I * min * 60, mass = (31.75 * Q) / 96500;
+        var bar = Math.min(280, (mass / 47) * 280);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(60, 60, 280, 45);
+        ctx.fillStyle = '#fb923c'; ctx.fillRect(60, 60, bar, 45);
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText('Cu Deposited = ' + mass.toFixed(2) + ' g', 380, 88);
+        ctx.fillStyle = '#38bdf8'; ctx.font = '13px Inter, sans-serif';
+        ctx.fillText('Q = ' + Q + ' C (' + (Q / 96500).toFixed(3) + ' F)', 380, 118);
+      });
+      function u2() {
+        var I = +iEl.value, min = +tEl.value, Q = I * min * 60, mass = (31.75 * Q) / 96500;
+        document.getElementById('chem8-sim2-iv').textContent = I + ' A';
+        document.getElementById('chem8-sim2-tv').textContent = min + ' min';
+        r2.textContent = 'Cu²⁺ → Cu (E = 31.75) | Q = ' + Q + ' C (' + (Q / 96500).toFixed(3) + ' F) | Mass deposited = ' + mass.toFixed(2) + ' g';
+        if (sim2) sim2.redraw();
+      }
+      iEl.addEventListener('input', u2); tEl.addEventListener('input', u2);
+      document.getElementById('chem8-sim2-play').addEventListener('click', function () { this.textContent = sim2.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem8-sim2-reset').addEventListener('click', function () { iEl.value = 5; tEl.value = 30; u2(); sim2.reset(); });
+    })();
+  </script>
+</body>
+</html>

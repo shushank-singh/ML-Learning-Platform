@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 7: Ionic Equilibrium | IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+</head>
+<body class="chem-body">
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 07</span>
+        <span>Ionic Equilibrium</span>
+      </a>
+      <span class="chem-topbar-title">pH, Buffers, Hydrolysis, Indicators &amp; Solubility Product</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="07-ionic-equilibrium" type="button">☐ Mark Complete</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 7 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Acids, Bases &amp; Ionic Product of Water ($K_w$)</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Ostwald Dilution Law &amp; Weak Acids/Bases</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 pH of Mixtures, Dilute &amp; Polyprotic Acids</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Salt Hydrolysis</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Buffer Solutions, Indicators &amp; Titration Curves</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Solubility Product ($K_{sp}$) &amp; Common Ion</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
+
+    <main class="chem-main">
+      <section class="chem-hero">
+        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 7 of 33</span>
+        <h1>Chapter 7: Ionic Equilibrium</h1>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Conquer the most feared numerical chapter in Physical Chemistry! Master pH shortcuts, $10^{-8}\text{ M HCl}$ trap, Salt Hydrolysis, Henderson–Hasselbalch buffers, Titration curves, and $K_{sp}$ precipitation.
+        </p>
+      </section>
+
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Ionic Equilibrium is simply Chemical Equilibrium applied to ions in water! Every problem follows one golden 3-step method: (1) identify the species present after any reaction, (2) classify it as Strong Acid/Base, Weak Acid/Base, Buffer, or Hydrolysing Salt, and (3) apply the exact pH formula.</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1–2 questions (4–8 marks)</td><td>2 questions (8 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Moderate</td><td>Tough (Buffers, Titration pH, Selective precipitation)</td></tr>
+              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">pH of dilute acids, Salt hydrolysis formulas, Henderson equation, Buffer capacity, $K_{sp}$ &amp; Common ion effect.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ionic Equilibrium Concept Map">
+            <defs><marker id="chem-arr-7" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" /></marker></defs>
+            <rect width="860" height="340" rx="14" fill="#0f172a" />
+            <rect x="305" y="135" width="250" height="68" rx="14" fill="#0ea5e9" />
+            <text x="430" y="165" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">IONIC EQUILIBRIUM</text>
+            <text x="430" y="187" text-anchor="middle" fill="#e0f2fe" font-size="12">H⁺, OH⁻, pH &amp; Solubility</text>
+
+            <rect x="35" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="145" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Acids, Bases &amp; Kw</text>
+            <text x="145" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">pH + pOH = pKw = 14 (25°C)</text>
+            <line x1="255" y1="75" x2="320" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-7)" />
+
+            <rect x="605" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="715" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Ostwald Dilution</text>
+            <text x="715" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">Ka = Cα² / (1−α) • [H⁺]=√(KaC)</text>
+            <line x1="605" y1="75" x2="540" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-7)" />
+
+            <rect x="35" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="145" y="273" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Salt Hydrolysis</text>
+            <text x="145" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">Kh = Kw/Ka, Kw/Kb, Kw/(KaKb)</text>
+            <line x1="335" y1="203" x2="225" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-7)" />
+
+            <rect x="320" y="247" width="220" height="68" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="430" y="275" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Buffers &amp; Titrations</text>
+            <text x="430" y="297" text-anchor="middle" fill="#cbd5e1" font-size="12">pH = pKa + log([Salt]/[Acid])</text>
+            <line x1="430" y1="203" x2="430" y2="243" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-7)" />
+
+            <rect x="605" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
+            <text x="715" y="273" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">Solubility Product (Ksp)</text>
+            <text x="715" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">Qsp &gt; Ksp → Precipitation</text>
+            <line x1="525" y1="203" x2="635" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-7)" />
+          </svg>
+          <div class="chem-diagram-caption">Figure 7.1: Ionic Equilibrium Decision Map</div>
+        </div>
+      </section>
+
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Acid–Base Theories &amp; Ionic Product of Water ($K_w$)</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 3 Acid–Base Concepts</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Arrhenius:</strong> Acid gives $\ce{H+}$ in water; Base gives $\ce{OH-}$ in water.</li>
+              <li><strong>Brønsted–Lowry:</strong> Acid = proton ($\ce{H+}$) donor; Base = proton acceptor. Conjugate acid-base pair differs by one $\ce{H+}$ (e.g., $\ce{NH4+ / NH3}$). For any conjugate pair in water: $K_a \times K_b = K_w$.</li>
+              <li><strong>Lewis:</strong> Acid = electron pair acceptor ($\ce{BF3, AlCl3, H+, CO2}$); Base = electron pair donor ($\ce{NH3, H2O, Cl-}$).</li>
+            </ul>
+          </div>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Ionic Product of Water ($K_w$)</div>
+            <p style="margin:0;">$K_w = [\ce{H+}][\ce{OH-}] = 10^{-14}$ at $25^\circ\text{C}$ ($\text{pH} + \text{pOH} = 14$, neutral $\text{pH} = 7$).<br/>
+            Since auto-ionization ($\ce{H2O <=> H+ + OH-}$) is <strong>endothermic</strong>, increasing $T$ increases $K_w$! At $90^\circ\text{C}$, $K_w \approx 10^{-12} \implies$ neutral water has $\text{pH} = 6$ (still neutral because $[\ce{H+}]=[\ce{OH-}]$!).</p>
+          </div>
+        </div>
+
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Ostwald's Dilution Law (Weak Acids &amp; Weak Bases)</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Weak Acid ($\ce{HA}$) &amp; Weak Base ($\ce{BOH}$)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li>$K_a = \dfrac{C\alpha^2}{1 - \alpha}$. If $\alpha \le 0.05$ ($5\%$), then $\alpha \approx \sqrt{\dfrac{K_a}{C}}$ and $[\ce{H+}] = C\alpha = \sqrt{K_a C}$.</li>
+              <li>$\text{pH} = \dfrac{1}{2}(\text{p}K_a - \log C)$.</li>
+              <li>Similarly for weak base: $[\ce{OH-}] = \sqrt{K_b C}$, $\text{pOH} = \dfrac{1}{2}(\text{p}K_b - \log C)$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Special pH Cases: Very Dilute Solutions &amp; Polyprotic Acids</h3>
+          <div class="chem-warn-box chem-box">
+            <div class="chem-box-title">⚠️ The $10^{-8}\text{ M HCl}$ Trap</div>
+            <p style="margin:0;">What is the pH of $10^{-8}\text{ M HCl}$? It is NOT $8$! An acid cannot have basic pH in water. You must include water's $\ce{H+}$:
+            $$[\ce{H+}]_{\text{total}} = 10^{-8} + x, \quad [\ce{OH-}] = x \implies (10^{-8} + x)x = 10^{-14} \implies [\ce{H+}] \approx 1.05 \times 10^{-7}\text{ M} \implies \text{pH} \approx 6.98$$
+            </p>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Salt Hydrolysis (4 Cases)</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Salt Type</th><th>Example</th><th>$K_h$</th><th>pH Formula (at $25^\circ\text{C}$)</th><th>Nature</th></tr></thead>
+              <tbody>
+                <tr><td><strong>SA + SB</strong></td><td>$\ce{NaCl, KNO3}$</td><td>No hydrolysis</td><td>$\text{pH} = 7$</td><td>Neutral</td></tr>
+                <tr><td><strong>WA + SB</strong></td><td>$\ce{CH3COONa}$</td><td>$K_w / K_a$</td><td>$\text{pH} = 7 + \frac{1}{2}(\text{p}K_a + \log C)$</td><td>Basic ($&gt;7$)</td></tr>
+                <tr><td><strong>SA + WB</strong></td><td>$\ce{NH4Cl}$</td><td>$K_w / K_b$</td><td>$\text{pH} = 7 - \frac{1}{2}(\text{p}K_b + \log C)$</td><td>Acidic ($&lt;7$)</td></tr>
+                <tr><td><strong>WA + WB</strong></td><td>$\ce{CH3COONH4}$</td><td>$K_w / (K_a K_b)$</td><td>$\text{pH} = 7 + \frac{1}{2}(\text{p}K_a - \text{p}K_b)$</td><td>Indep. of $C$!</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Buffer Solutions, Indicators &amp; Titration Curves</h3>
+          <p>A <strong>Buffer Solution</strong> resists change in pH when small amounts of acid, base, or water are added—like shock absorbers in a car!</p>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Henderson–Hasselbalch Equations</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Acidic Buffer (WA + Salt with SB, e.g. $\ce{CH3COOH + CH3COONa}$):</strong>
+                $$\text{pH} = \text{p}K_a + \log_{10}\frac{[\text{Salt}]}{[\text{Acid}]}$$
+              </li>
+              <li><strong>Basic Buffer (WB + Salt with SA, e.g. $\ce{NH4OH + NH4Cl}$):</strong>
+                $$\text{pOH} = \text{p}K_b + \log_{10}\frac{[\text{Salt}]}{[\text{Base}]}$$
+              </li>
+              <li><strong>Maximum Buffer Capacity:</strong> When $[\text{Salt}] = [\text{Acid}]$, $\text{pH} = \text{p}K_a$. Effective range: $\text{p}K_a \pm 1$.</li>
+              <li><strong>Indicators:</strong> $\text{pH range} = \text{p}K_{\text{In}} \pm 1$. Methyl orange ($3.1\text{–}4.4$) for SA vs WB; Phenolphthalein ($8.3\text{–}10.0$) for WA vs SB.</li>
+            </ul>
+          </div>
+
+          <!-- Sim 1: Buffer Simulator -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🛡️ Interactive Sim 1: Buffer pH Explorer (Henderson–Hasselbalch)</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem7-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem7-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem7-sim1-canvas" class="chem-sim-canvas" width="760" height="190"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">$\text{p}K_a$: <input id="chem7-sim1-pka" type="range" min="3.0" max="7.0" step="0.2" value="4.8" /> <span id="chem7-sim1-pkav">4.8</span></label>
+              <label class="chem-sim-control">[Salt]/[Acid] Ratio: <input id="chem7-sim1-rat" type="range" min="0.1" max="10" step="0.1" value="1.0" /> <span id="chem7-sim1-ratv">1.0</span></label>
+            </div>
+            <div id="chem7-sim1-readout" class="chem-sim-readout">pH = 4.80 (Maximum Buffer Capacity! [Salt] = [Acid])</div>
+            <div class="chem-sim-fallback">📱 Vary [Salt]/[Acid] ratio from 0.1 to 10 to see the pH stay within pKa ± 1.</div>
+          </div>
+
+          <!-- Sim 2: Titration Curve -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">📈 Interactive Sim 2: Acid–Base Titration Curve (WA + SB)</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem7-sim2-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem7-sim2-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem7-sim2-canvas" class="chem-sim-canvas" width="760" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">$\ce{NaOH}$ ($0.1\text{ M}$) added to $20\text{ mL}$ of $0.1\text{ M }\ce{CH3COOH}$: <input id="chem7-sim2-v" type="range" min="0" max="40" step="1" value="10" /> <span id="chem7-sim2-vv">10 mL</span></label>
+            </div>
+            <div id="chem7-sim2-readout" class="chem-sim-readout">V = 10 mL (Half-Equivalence Point!) | Buffer Region | pH = pKa = 4.74</div>
+            <div class="chem-sim-fallback">📱 Slide NaOH volume from 0 to 40 mL to trace the buffer zone, half-equivalence point, and basic equivalence point (pH &gt; 7).</div>
+          </div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Solubility Product ($K_{sp}$) &amp; Common Ion Effect</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 $K_{sp}$ &amp; Solubility ($s$) Relations</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li>For $\ce{A_xB_y(s) <=> x A^{y+}(aq) + y B^{x-}(aq)}$: $K_{sp} = (xs)^x (ys)^y = x^x y^y s^{x+y}$.</li>
+              <li><strong>$1:1$ ($\ce{AgCl}$):</strong> $K_{sp} = s^2$; &nbsp; <strong>$1:2$ ($\ce{PbCl2}$):</strong> $K_{sp} = 4s^3$; &nbsp; <strong>$1:3$ ($\ce{Al(OH)3}$):</strong> $K_{sp} = 27s^4$.</li>
+              <li><strong>Precipitation Criterion:</strong> $Q_{sp} &lt; K_{sp}$ (unsaturated), $Q_{sp} = K_{sp}$ (saturated), $Q_{sp} &gt; K_{sp}$ (<strong>precipitate forms!</strong>).</li>
+              <li><strong>Common Ion Effect:</strong> Adding a common ion ($\ce{NaCl}$ to $\ce{AgCl}$) suppresses solubility $s$, though $K_{sp}$ stays constant!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Acids, Bases &amp; $K_w$</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Find the conjugate base of $\ce{H2SO4}$ and conjugate acid of $\ce{NH3}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Conjugate base of $\ce{H2SO4}$ is $\ce{HSO4-}$; conjugate acid of $\ce{NH3}$ is $\ce{NH4+}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>If $K_a(\ce{CH3COOH}) = 1.8 \times 10^{-5}$ at $25^\circ\text{C}$, find $K_b$ of $\ce{CH3COO-}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K_b = \dfrac{10^{-14}}{1.8 \times 10^{-5}} = 5.56 \times 10^{-10}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>At $60^\circ\text{C}$, $K_w = 10^{-13}$. Is a solution with $\text{pH} = 6.5$ acidic, basic, or neutral?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Neutral $\text{pH} = \frac{1}{2}\text{p}K_w = 6.5$, so it is <strong>Neutral</strong>!</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>Identify Lewis acids among $\ce{BF3, NH3, SiF4, H2O, CO2}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{BF3}$ (incomplete octet), $\ce{SiF4}$ (vacant $3d$), $\ce{CO2}$ (electrophilic C) are Lewis acids.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Ostwald's Dilution Law</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>Find pH of $0.1\text{ M }\ce{CH3COOH}$ ($K_a = 10^{-5}$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$[\ce{H+}] = \sqrt{10^{-5} \times 0.1} = 10^{-3}\text{ M} \implies \text{pH} = 3$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>Find degree of ionization $\alpha$ of $0.01\text{ M }\ce{NH4OH}$ ($K_b = 1.6 \times 10^{-5}$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\alpha = \sqrt{\dfrac{1.6 \times 10^{-5}}{10^{-2}}} = \sqrt{16 \times 10^{-4}} = 0.04$ ($4\%$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>How much must a $0.1\text{ M}$ weak acid be diluted to double its $\alpha$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\alpha \propto 1/\sqrt{C} \propto \sqrt{V}$, so volume must increase $4$ times.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>Find pH of $0.1\text{ M }\ce{CH3COOH}$ ($K_a = 10^{-5}$) in $0.1\text{ M HCl}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Due to strong acid $\ce{HCl}$, $[\ce{H+}] \approx 0.1\text{ M} \implies \text{pH} = 1$ (common ion suppresses $\ce{CH3COOH}$ ionization).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: pH Mixtures &amp; Dilute Acids</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>Find pH of $0.005\text{ M }\ce{Ba(OH)2}$ (strong base).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$[\ce{OH-}] = 2 \times 0.005 = 0.01 = 10^{-2}\text{ M} \implies \text{pOH} = 2 \implies \text{pH} = 12$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>Equal volumes of $\text{pH}=2$ and $\text{pH}=4$ $\ce{HCl}$ solutions are mixed. Find final pH.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$[\ce{H+}] = \dfrac{10^{-2} + 10^{-4}}{2} \approx 5.05 \times 10^{-3} \implies \text{pH} \approx 2.30$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>Find pH of $10^{-7}\text{ M HCl}$ at $25^\circ\text{C}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$(10^{-7} + x)x = 10^{-14} \implies [\ce{H+}] = 1.618 \times 10^{-7}\text{ M} \implies \text{pH} \approx 6.79$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>For $\ce{H2S}$ ($K_{a1} = 10^{-7}, K_{a2} = 10^{-14}$) at $0.1\text{ M}$, find $[\ce{S^{2-}}]$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>For a diprotic weak acid ($K_{a1} \gg K_{a2}$), $[\ce{S^{2-}}] \approx K_{a2} = 10^{-14}\text{ M}$!</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Salt Hydrolysis</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>Find pH of $0.1\text{ M }\ce{CH3COONa}$ ($\text{p}K_a = 4.74$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\text{pH} = 7 + \frac{1}{2}(4.74 + \log 0.1) = 7 + \frac{1}{2}(3.74) = 8.87$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>Find pH of $0.1\text{ M }\ce{NH4Cl}$ ($\text{p}K_b = 4.74$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\text{pH} = 7 - \frac{1}{2}(4.74 - 1) = 5.13$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>Find pH of $0.5\text{ M }\ce{CH3COONH4}$ ($\text{p}K_a = 4.74, \text{p}K_b = 4.74$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\text{pH} = 7 + \frac{1}{2}(4.74 - 4.74) = 7.00$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>Find degree of hydrolysis $h$ of $0.01\text{ M }\ce{KCN}$ ($K_a(\ce{HCN}) = 10^{-9}$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K_h = 10^{-14}/10^{-9} = 10^{-5} \implies h = \sqrt{10^{-5}/10^{-2}} = \sqrt{10^{-3}} \approx 0.0316$ ($3.16\%$).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Buffers &amp; Titrations</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Find pH of a buffer with $0.2\text{ M }\ce{CH3COOH}$ ($\text{p}K_a=4.74$) and $0.2\text{ M }\ce{CH3COONa}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\text{pH} = 4.74 + \log(0.2/0.2) = 4.74$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>$100\text{ mL}$ of $0.2\text{ M }\ce{CH3COOH}$ ($\text{p}K_a=4.74$) is mixed with $100\text{ mL}$ of $0.1\text{ M NaOH}$. Find pH.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$10\text{ mmol}$ $\ce{CH3COONa}$ forms and $10\text{ mmol}$ $\ce{CH3COOH}$ remains $\implies \text{pH} = \text{p}K_a = 4.74$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>Find pH of $0.1\text{ M }\ce{NH4OH}$ ($100\text{ mL}$) + $0.1\text{ M }\ce{NH4Cl}$ ($100\text{ mL}$), $\text{p}K_b = 4.74$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\text{pOH} = 4.74 + \log 1 = 4.74 \implies \text{pH} = 14 - 4.74 = 9.26$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>Which indicator is best for titrating $\ce{NH4OH}$ with $\ce{HCl}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>At equivalence point $\ce{NH4Cl}$ forms (acidic, $\text{pH} \approx 5.1$), so <strong>Methyl Orange</strong> ($3.1\text{–}4.4$) is ideal.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Solubility Product $K_{sp}$</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>If $K_{sp}(\ce{AgCl}) = 1.6 \times 10^{-10}$, find its molar solubility in pure water.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$s = \sqrt{1.6 \times 10^{-10}} = 1.26 \times 10^{-5}\text{ M}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>Find solubility of $\ce{AgCl}$ ($K_{sp} = 1.8 \times 10^{-10}$) in $0.1\text{ M NaCl}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$s(0.1) = 1.8 \times 10^{-10} \implies s = 1.8 \times 10^{-9}\text{ M}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>If solubility of $\ce{CaF2}$ is $2 \times 10^{-4}\text{ M}$, find its $K_{sp}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K_{sp} = 4s^3 = 4(2 \times 10^{-4})^3 = 3.2 \times 10^{-11}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>Will $\ce{CaSO4}$ ($K_{sp} = 2.4 \times 10^{-5}$) precipitate if equal volumes of $0.02\text{ M }\ce{CaCl2}$ and $0.004\text{ M }\ce{Na2SO4}$ are mixed?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>After mixing, concentrations halve: $[\ce{Ca^{2+}}] = 0.01\text{ M}$, $[\ce{SO4^{2-}}] = 0.002\text{ M}$. $Q_{sp} = 2 \times 10^{-5} &lt; K_{sp}$ ($2.4 \times 10^{-5}$) $\implies$ <strong>No precipitate!</strong></p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>Diluting a Buffer:</strong> Adding water to a buffer does NOT change its pH (ratio $[\text{Salt}]/[\text{Acid}]$ is unchanged), though it lowers buffer capacity!</li>
+            <li><strong>Halving Concentrations on Mixing:</strong> Whenever two equal volumes are mixed, remember to divide EVERY concentration by $2$ before calculating $Q_{sp}$ or pH!</li>
+            <li><strong>$K_w$ at Higher Temp:</strong> At $T &gt; 25^\circ\text{C}$, neutral pH is $&lt; 7$, NOT $7$.</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$K_a \times K_b = K_w = 10^{-14}$ ($25^\circ\text{C}$).</li>
+            <li>Weak acid: $[\ce{H+}] = \sqrt{K_a C}$.</li>
+            <li>$10^{-8}\text{ M HCl}$ has $\text{pH} \approx 6.98$.</li>
+            <li>WA+SB salt: $\text{pH} = 7 + \frac{1}{2}(\text{p}K_a + \log C)$.</li>
+            <li>SA+WB salt: $\text{pH} = 7 - \frac{1}{2}(\text{p}K_b + \log C)$.</li>
+            <li>WA+WB salt: $\text{pH} = 7 + \frac{1}{2}(\text{p}K_a - \text{p}K_b)$.</li>
+            <li>Acidic buffer: $\text{pH} = \text{p}K_a + \log([\text{Salt}]/[\text{Acid}])$.</li>
+            <li>Max buffer capacity at $[\text{Salt}] = [\text{Acid}]$.</li>
+            <li>$K_{sp} = x^x y^y s^{x+y}$.</li>
+            <li>Precipitate forms iff $Q_{sp} &gt; K_{sp}$.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Conjugate base of $\ce{HCO3-}$ is:<br/>(A) $\ce{H2CO3}$ &nbsp; (B) $\ce{CO3^{2-}}$ &nbsp; (C) $\ce{CO2}$ &nbsp; (D) $\ce{OH-}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>pH of $10^{-3}\text{ M NaOH}$ at $25^\circ\text{C}$ is:<br/>(A) $3$ &nbsp; (B) $11$ &nbsp; (C) $7$ &nbsp; (D) $10$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>Which aqueous solution is acidic?<br/>(A) $\ce{CH3COONa}$ &nbsp; (B) $\ce{NH4Cl}$ &nbsp; (C) $\ce{NaCl}$ &nbsp; (D) $\ce{K2CO3}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Which pair forms an acidic buffer?<br/>(A) $\ce{HCl + NaCl}$ &nbsp; (B) $\ce{CH3COOH + CH3COONa}$ &nbsp; (C) $\ce{NH4OH + NH4Cl}$ &nbsp; (D) $\ce{NaOH + NaCl}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>Solubility of $\ce{Ag2CrO4}$ ($K_{sp} = 4 \times 10^{-12}$) is:<br/>(A) $10^{-4}\text{ M}$ &nbsp; (B) $2 \times 10^{-4}\text{ M}$ &nbsp; (C) $10^{-6}\text{ M}$ &nbsp; (D) $4 \times 10^{-4}\text{ M}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> $4s^3 = 4 \times 10^{-12} \implies s = 10^{-4}\text{ M}$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>pH of $10^{-8}\text{ M NaOH}$ at $25^\circ\text{C}$ is:<br/>(A) $8$ &nbsp; (B) $6$ &nbsp; (C) $7.02$ &nbsp; (D) $6.98$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong> Slightly basic.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>In qualitative analysis, Group II sulphides precipitate in acidic medium ($\ce{HCl + H2S}$) because:<br/>(A) $[\ce{S^{2-}}]$ increases &nbsp; (B) $[\ce{S^{2-}}]$ is suppressed by $\ce{H+}$ &nbsp; (C) $K_{sp}$ increases &nbsp; (D) None</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> Common ion $\ce{H+}$ suppresses $\ce{H2S}$ ionization.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>At $90^\circ\text{C}$, pure water has $[\ce{H+}] = 10^{-6}\text{ M}$. Its $K_w$ is:<br/>(A) $10^{-14}$ &nbsp; (B) $10^{-12}$ &nbsp; (C) $10^{-6}$ &nbsp; (D) $10^{-7}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>A buffer has $0.1\text{ M}$ acid ($\text{p}K_a=5$) and $1.0\text{ M}$ salt. Its pH is:<br/>(A) $4$ &nbsp; (B) $5$ &nbsp; (C) $6$ &nbsp; (D) $7$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong> $5 + \log(10) = 6$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Which has maximum solubility in $0.1\text{ M }\ce{AgNO3}$?<br/>(A) $\ce{AgCl}$ ($10^{-10}$) &nbsp; (B) $\ce{AgBr}$ ($5\times 10^{-13}$) &nbsp; (C) $\ce{AgI}$ ($10^{-16}$) &nbsp; (D) All equal</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> Highest $K_{sp}$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which are Lewis bases?<br/>(A) $\ce{NH3}$ &nbsp; (B) $\ce{H2O}$ &nbsp; (C) $\ce{Cl-}$ &nbsp; (D) $\ce{BF3}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>On diluting a buffer solution 2 times:<br/>(A) pH remains almost constant &nbsp; (B) Buffer capacity decreases &nbsp; (C) $[\text{Salt}]/[\text{Acid}]$ is unchanged &nbsp; (D) $K_a$ changes</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Which salts undergo hydrolysis in water?<br/>(A) $\ce{NH4Cl}$ &nbsp; (B) $\ce{CH3COONa}$ &nbsp; (C) $\ce{FeCl3}$ &nbsp; (D) $\ce{KNO3}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>For $\ce{PbCl2(s) <=> Pb^{2+}(aq) + 2Cl-(aq)}$:<br/>(A) $K_{sp} = 4s^3$ &nbsp; (B) Adding $\ce{NaCl}$ decreases $s$ &nbsp; (C) Adding $\ce{NaCl}$ keeps $K_{sp}$ constant &nbsp; (D) Precipitation occurs if $Q_{sp} &gt; K_{sp}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>Which are amphoteric (can act as both Brønsted acid &amp; base)?<br/>(A) $\ce{H2O}$ &nbsp; (B) $\ce{HCO3-}$ &nbsp; (C) $\ce{HSO4-}$ &nbsp; (D) $\ce{NH4+}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>Find pH of $0.05\text{ M }\ce{H2SO4}$ (assuming complete dissociation).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1</strong> ($[\ce{H+}] = 0.1\text{ M}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>If $\text{p}K_a = 4$ for $\ce{HA}$, what is $\text{p}K_b$ of $\ce{A-}$ at $25^\circ\text{C}$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>10</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Numerical</span><p>Find pH of $0.1\text{ M}$ weak acid with $K_a = 10^{-7}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong> ($[\ce{H+}] = \sqrt{10^{-8}} = 10^{-4}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>A solution has $\text{pH}=2$. How many times must it be diluted to raise pH to $5$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1000</strong> ($10^3$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>For $\ce{Al(OH)3}$, $K_{sp} = x s^4$. Find $x$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>27</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Numerical</span><p>Find pH of mixture of $100\text{ mL}$ $0.1\text{ M HCl}$ and $100\text{ mL}$ $0.1\text{ M NaOH}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>7</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>If $\text{p}K_a(\ce{HA}) = 5$ and $\text{p}K_b(\ce{BOH}) = 5$, find pH of $\ce{BA}$ salt solution.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>7</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match salt (P: $\ce{NaCl}$, Q: $\ce{CH3COONa}$, R: $\ce{NH4Cl}$, S: $\ce{CH3COONH4}$) with pH at $25^\circ\text{C}$: (1) $7$, (2) $&gt;7$, (3) $&lt;7$, (4) Indep. of $C$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→1,4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match type (P: $\ce{AB}$, Q: $\ce{AB2}$, R: $\ce{AB3}$, S: $\ce{A2B3}$) with $K_{sp}$: (1) $s^2$, (2) $4s^3$, (3) $27s^4$, (4) $108s^5$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> Solubility of $\ce{AgCl}$ decreases in $\ce{NaCl}$ solution. <strong>R:</strong> Common $\ce{Cl-}$ ion shifts dissolution equilibrium backward.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> Pure water at $80^\circ\text{C}$ has $\text{pH} &lt; 7$ yet is neutral. <strong>R:</strong> At all temperatures, pure water has $[\ce{H+}] = [\ce{OH-}]$, and $K_w$ increases with $T$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>pH &amp; Weak Electrolytes</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\text{pH} + \text{pOH} = 14$ ($25^\circ\text{C}$)</li><li>$[\ce{H+}] = \sqrt{K_a C}$</li><li>$K_a K_b = K_w$</li></ul></div>
+          <div class="chem-revision-card"><h4>Salt Hydrolysis</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>WA+SB: $7 + \frac{1}{2}(\text{p}K_a + \log C)$</li><li>SA+WB: $7 - \frac{1}{2}(\text{p}K_b + \log C)$</li><li>WA+WB: $7 + \frac{1}{2}(\text{p}K_a - \text{p}K_b)$</li></ul></div>
+          <div class="chem-revision-card"><h4>Buffers</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\text{pH} = \text{p}K_a + \log([\text{S}]/[\text{A}])$</li><li>$\text{pOH} = \text{p}K_b + \log([\text{S}]/[\text{B}])$</li></ul></div>
+          <div class="chem-revision-card"><h4>Solubility</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$K_{sp} = x^x y^y s^{x+y}$</li><li>$Q_{sp} &gt; K_{sp} \implies$ Precipitate</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./06-chemical-equilibrium.html">Chapter 6: Chemical Equilibrium</a> — Foundation of $K_a, K_b, K_{sp}$.</li>
+          <li><a href="./20-qualitative-salt-analysis.html">Chapter 20: Qualitative Salt Analysis</a> — Uses $K_{sp}$ &amp; common ion effect to separate Group I–V cations!</li>
+          <li><strong>Advanced Extension — Polyprotic Acid Species Distribution:</strong> In $\ce{H3PO4}$, $\alpha_0, \alpha_1, \alpha_2, \alpha_3$ fractions depend purely on $[\ce{H+}]$ and $K_{a1}, K_{a2}, K_{a3}$.</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./06-chemical-equilibrium.html">← Previous: Chapter 6 — Chemical Equilibrium</a>
+        <a class="chem-btn chem-btn-primary" href="./08-redox-electrochemistry.html">Next: Chapter 8 — Redox &amp; Electrochemistry →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../chemistry-script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var pka1 = document.getElementById('chem7-sim1-pka'), rat1 = document.getElementById('chem7-sim1-rat'), r1 = document.getElementById('chem7-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem7-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var pka = +pka1.value, rat = +rat1.value, ph = pka + Math.log10(rat);
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(60, 75, 640, 32);
+        var pos = 60 + (ph / 14) * 640;
+        ctx.fillStyle = ph < 7 ? '#f87171' : (ph > 7 ? '#38bdf8' : '#34d399');
+        ctx.fillRect(pos - 6, 65, 12, 52);
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText('Buffer pH = ' + ph.toFixed(2) + '  (Effective Range: ' + (pka - 1).toFixed(1) + ' – ' + (pka + 1).toFixed(1) + ')', 60, 45);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '12px Inter, sans-serif';
+        ctx.fillText('0 (Acidic)', 60, 130); ctx.fillText('7 (Neutral)', 360, 130); ctx.fillText('14 (Basic)', 640, 130);
+      });
+      function u1() {
+        var pka = +pka1.value, rat = +rat1.value, ph = pka + Math.log10(rat);
+        document.getElementById('chem7-sim1-pkav').textContent = pka.toFixed(1);
+        document.getElementById('chem7-sim1-ratv').textContent = rat.toFixed(1);
+        r1.textContent = 'pH = ' + ph.toFixed(2) + (Math.abs(rat - 1) < 0.05 ? ' (Maximum Buffer Capacity! [Salt] = [Acid])' : '');
+        if (sim1) sim1.redraw();
+      }
+      pka1.addEventListener('input', u1); rat1.addEventListener('input', u1);
+      document.getElementById('chem7-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem7-sim1-reset').addEventListener('click', function () { pka1.value = 4.8; rat1.value = 1.0; u1(); sim1.reset(); });
+
+      // Sim 2: Titration Curve
+      var v2 = document.getElementById('chem7-sim2-v'), r2 = document.getElementById('chem7-sim2-readout');
+      function calcPH(v) {
+        if (v === 0) return 2.87;
+        if (v < 20) return 4.74 + Math.log10(v / (20 - v));
+        if (v === 20) return 8.72;
+        return 14 + Math.log10(((v - 20) * 0.1) / (20 + v));
+      }
+      var sim2 = window.chemApp.createSimLoop('chem7-sim2-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(60, 170); ctx.lineTo(660, 170); ctx.moveTo(60, 20); ctx.lineTo(60, 170); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (var x = 0; x <= 40; x += 0.5) {
+          var ph = calcPH(x), px = 60 + (x / 40) * 580, py = 170 - (ph / 14) * 140;
+          if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        var curV = +v2.value, curPH = calcPH(curV);
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(60 + (curV / 40) * 580, 170 - (curPH / 14) * 140, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.fillText('V_NaOH = ' + curV + ' mL | pH = ' + curPH.toFixed(2), 450, 40);
+      });
+      v2.addEventListener('input', function () {
+        var V = +v2.value, ph = calcPH(V);
+        document.getElementById('chem7-sim2-vv').textContent = V + ' mL';
+        var reg = V === 0 ? 'Initial Weak Acid' : V === 10 ? 'Half-Equivalence (pH = pKa = 4.74!)' : V < 20 ? 'Acidic Buffer Region' : V === 20 ? 'Equivalence Point (Basic Salt pH 8.72)' : 'Excess Strong Base';
+        r2.textContent = 'V = ' + V + ' mL | ' + reg + ' | pH = ' + ph.toFixed(2);
+        if (sim2) sim2.redraw();
+      });
+      document.getElementById('chem7-sim2-play').addEventListener('click', function () { this.textContent = sim2.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem7-sim2-reset').addEventListener('click', function () { v2.value = 10; v2.dispatchEvent(new Event('input')); sim2.reset(); });
+    })();
+  </script>
+</body>
+</html>
