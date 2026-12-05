@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 10: Solutions &amp; Colligative Properties — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 10</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Solutions &amp; Colligative Properties</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="10" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">⚗️ Physical Chemistry • Chapter 10</span>
+        <h1>Chapter 10: Solutions &amp; Colligative Properties</h1>
+        <p>Henry's Law, Raoult's Law, Ideal vs Non-Ideal Solutions &amp; Azeotropes, Relative Lowering of Vapour Pressure, $\Delta T_b$, $\Delta T_f$, Osmotic Pressure ($\pi = iCRT$), and van 't Hoff Factor ($i$).</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 4–6% (1–2 Qs)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Moderate</span>
+          <span class="chem-pill">Prerequisites: Mole Concept (Ch 01)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
+        <p>Colligative properties are "democratic" — they do NOT care whether a solute particle is a giant sugar molecule or a tiny $\ce{Na+}$ ion; they depend ONLY on the <strong>number</strong> of solute particles in solution! That is why adding salt to icy roads melts ice ($\Delta T_f$) and adding salt to pasta water raises the boiling point ($\Delta T_b$).</p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 860 210" width="860" height="210" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="844" height="194" rx="14" fill="#0f172a" />
+            <rect x="30" y="30" width="245" height="150" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="152" y="58" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">Vapour Pressure Laws</text>
+            <text x="152" y="88" text-anchor="middle" fill="#cbd5e1" font-size="12">• Henry: p = K_H X</text>
+            <text x="152" y="114" text-anchor="middle" fill="#cbd5e1" font-size="12">• Raoult: P = P°_A X_A + P°_B X_B</text>
+            <text x="152" y="140" text-anchor="middle" fill="#cbd5e1" font-size="12">• +ve Dev → Min BP Azeotrope</text>
+            <text x="152" y="162" text-anchor="middle" fill="#cbd5e1" font-size="12">• -ve Dev → Max BP Azeotrope</text>
+
+            <rect x="305" y="30" width="250" height="150" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="430" y="58" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">4 Colligative Properties</text>
+            <text x="430" y="88" text-anchor="middle" fill="#cbd5e1" font-size="12">1. RLVP: (P° - P)/P° = i X_B</text>
+            <text x="430" y="112" text-anchor="middle" fill="#cbd5e1" font-size="12">2. ΔT_b = i K_b m</text>
+            <text x="430" y="136" text-anchor="middle" fill="#cbd5e1" font-size="12">3. ΔT_f = i K_f m</text>
+            <text x="430" y="160" text-anchor="middle" fill="#cbd5e1" font-size="12">4. π = i C R T</text>
+
+            <rect x="585" y="30" width="245" height="150" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="707" y="58" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">van 't Hoff Factor (i)</text>
+            <text x="707" y="92" text-anchor="middle" fill="#cbd5e1" font-size="12">• Dissoc: i = 1 + (n - 1)α</text>
+            <text x="707" y="120" text-anchor="middle" fill="#cbd5e1" font-size="12">• Assoc: i = 1 + (1/n - 1)α</text>
+            <text x="707" y="148" text-anchor="middle" fill="#cbd5e1" font-size="12">• i = M_theo / M_obs</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Henry's Law, Raoult's Law &amp; Azeotropes</h3>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Key Equations</div>
+            <p><strong>Henry's Law:</strong> $p = K_H X_{\text{gas}}$. Higher $K_H \implies$ lower solubility! ($K_H$ increases with $T$).</p>
+            <p><strong>Raoult's Law (Volatile A + B):</strong> $P_{\text{total}} = P_A^\circ X_A + P_B^\circ X_B$. Vapour mole fraction $Y_A = \frac{P_A}{P_{\text{total}}}$.</p>
+            <p><strong>Ideal Solution ($\Delta H_{\text{mix}} = 0, \Delta V_{\text{mix}} = 0$):</strong> Benzene + Toluene, $n$-Hexane + $n$-Heptane.</p>
+            <p><strong>Positive Deviation ($\Delta H > 0, \Delta V > 0$):</strong> Ethanol + Water, Acetone + $\ce{CS2}$ (Minimum Boiling Azeotrope).</p>
+            <p><strong>Negative Deviation ($\Delta H < 0, \Delta V < 0$):</strong> $\ce{CHCl3}$ + Acetone, $\ce{HNO3}$ + Water (Maximum Boiling Azeotrope).</p>
+          </div>
+
+          <!-- Sim 10.1: Raoult's Law -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">📊 Interactive Sim 1: Raoult's Law Binary Solution ($P_{\text{total}}$ &amp; $Y_A$)</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim101-canvas" height="190"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Liquid Mole Fraction $X_A$: <span id="sim101-xa-val">0.40</span>
+                <input id="sim101-xa" type="range" min="0" max="1" step="0.05" value="0.4" />
+              </label>
+              <label class="chem-sim-control">$P_A^\circ$: <span id="sim101-pa-val">100</span> torr
+                <input id="sim101-pa" type="range" min="40" max="200" step="10" value="100" />
+              </label>
+              <label class="chem-sim-control">$P_B^\circ$: <span id="sim101-pb-val">50</span> torr
+                <input id="sim101-pb" type="range" min="20" max="150" step="10" value="50" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim101-readout">P_total = 70.0 torr | Vapour Mole Fraction Y_A = 0.571</div>
+          </div>
+
+          <h4>✍️ Solved Examples</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 10.1</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>At $300\text{ K}$, $P_A^\circ = 100\text{ torr}$ and $P_B^\circ = 200\text{ torr}$. For an equimolar liquid mixture ($X_A = 0.5$), find $Y_A$ in the vapour phase.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$P_{\text{total}} = 100(0.5) + 200(0.5) = 150\text{ torr}$. $Y_A = \frac{50}{150} = \mathbf{1/3}$.</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Colligative Properties &amp; van 't Hoff Factor ($i$)</h3>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Exact Formulas</div>
+            <p><strong>RLVP (exact):</strong> $\frac{P^\circ - P_s}{P_s} = \frac{i n_B}{n_A}$ (Notice $P_s$ in denominator!).</p>
+            <p><strong>Boiling &amp; Freezing:</strong> $\Delta T_b = i K_b m$, $\Delta T_f = i K_f m$. For water: $K_b = 0.52\text{ K kg mol}^{-1}$, $K_f = 1.86\text{ K kg mol}^{-1}$.</p>
+            <p><strong>Osmotic Pressure:</strong> $\pi = i C R T$ (best for polymers/proteins because $\pi$ is measurable even at tiny concentrations!).</p>
+          </div>
+          <h4>✍️ Solved Examples</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 10.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$0.1\text{ m}$ $\ce{K2SO4}$ is $80\%$ dissociated. Find $i$ and $\Delta T_f$ ($K_f = 1.86$).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$n = 3$. $i = 1 + (3 - 1)(0.8) = 2.6$. $\Delta T_f = 2.6 \times 1.86 \times 0.1 = \mathbf{0.484\text{ K}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 10.3</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Benzoic acid dimerizes in benzene ($2\ce{C6H5COOH} \rightleftharpoons (\ce{C6H5COOH})_2$). If $i = 0.6$, find the degree of association $\alpha$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$i = 1 + (1/2 - 1)\alpha \implies 0.6 = 1 - 0.5\alpha \implies \alpha = \mathbf{0.8}$ ($80\%$).</p></div></details></div>
+        </div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-jee-special">🔥 5. JEE Special</h2><div class="chem-box chem-box-warning"><div class="chem-box-title">⚠️ Top JEE Trap</div><p style="margin:0;">For $0.1\text{ M}$ solutions, highest boiling point / osmotic pressure belongs to the one with maximum $i \times C$: $\ce{Al2(SO4)3}$ ($i=5$) $> \ce{K4[Fe(CN)6]}$ ($i=5$) $> \ce{BaCl2}$ ($i=3$) $> \ce{NaCl}$ ($i=2$) $>$ Urea ($i=1$).</p></div></section>
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">$p = K_H X$ | $P = P_A^\circ X_A + P_B^\circ X_B$ | $\Delta T_b = i K_b m$ | $\Delta T_f = i K_f m$ | $\pi = iCRT$ | $i_{\text{diss}} = 1 + (n-1)\alpha$ | $i_{\text{assoc}} = 1 + (1/n - 1)\alpha$.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections</h2><ul><li><strong>Ionic Equilibrium (Ch 07):</strong> $\alpha$ of weak acids ($i = 1 + \alpha$) connects directly to $K_a = C\alpha^2/(1-\alpha)$.</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./09-chemical-kinetics.html"><span class="chem-nav-label">← Previous</span><strong>09. Chemical Kinetics</strong></a>
+        <a class="chem-nav-card" href="./11-solid-state.html" style="text-align:right;"><span class="chem-nav-label">Next →</span><strong>11. Solid State</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s101xa = document.getElementById("sim101-xa"), s101pa = document.getElementById("sim101-pa"), s101pb = document.getElementById("sim101-pb");
+      var sim101 = window.chemApp.createSim({
+        canvasId: "chem-sim101-canvas", height: 190, autoStart: false,
+        draw: function (ctx, w, h) {
+          var xa = parseFloat(s101xa.value), pa = parseFloat(s101pa.value), pb = parseFloat(s101pb.value);
+          var pt = pa * xa + pb * (1 - xa), ya = (pa * xa) / pt;
+          document.getElementById("sim101-xa-val").textContent = xa.toFixed(2);
+          document.getElementById("sim101-pa-val").textContent = pa;
+          document.getElementById("sim101-pb-val").textContent = pb;
+          document.getElementById("sim101-readout").textContent = "P_total = " + pt.toFixed(1) + " torr | Vapour Y_A = " + ya.toFixed(3);
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
+          ctx.moveTo(40, h - 30 - pb * 0.6); ctx.lineTo(w - 40, h - 30 - pa * 0.6); ctx.stroke();
+          var px = 40 + xa * (w - 80), py = h - 30 - pt * 0.6;
+          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fillStyle = "#10b981"; ctx.fill();
+        }
+      });
+      [s101xa, s101pa, s101pb].forEach(function (el) { el.addEventListener("input", function () { sim101.redraw(); }); });
+    });
+  </script>
+</body>
+</html>

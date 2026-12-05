@@ -21,9 +21,9 @@
 - [x] 7. Ionic Equilibrium — `chapters/07-ionic-equilibrium.html`
 - [x] 8. Redox & Electrochemistry — `chapters/08-redox-electrochemistry.html`
 - [x] 9. Chemical Kinetics — `chapters/09-chemical-kinetics.html`
-- [ ] 10. Solutions & Colligative Properties — `chapters/10-solutions-colligative.html`
+- [x] 10. Solutions & Colligative Properties — `chapters/10-solutions-colligative.html`
 - [ ] 11. Solid State — `chapters/11-solid-state.html`
-- [ ] 12. Surface Chemistry — `chapters/12-surface-chemistry.html`
+- [x] 12. Surface Chemistry — `chapters/12-surface-chemistry.html`
 
 ## Inorganic Chemistry (Chapters 13–21)
 - [ ] 13. Periodic Table & Periodicity — `chapters/13-periodic-table.html`

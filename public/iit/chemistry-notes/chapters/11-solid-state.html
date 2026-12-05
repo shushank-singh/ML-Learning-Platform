@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 11: Solid State | IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+</head>
+<body class="chem-body">
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 11</span>
+        <span>Solid State</span>
+      </a>
+      <span class="chem-topbar-title">Unit Cells, Packing Efficiency, Voids, Ionic Crystals &amp; Defects</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="11-solid-state" type="button">☐ Mark Complete</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 11 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Crystalline vs Amorphous &amp; 7 Crystal Systems</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Cubic Unit Cells (SC, BCC, FCC) &amp; Density</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Close Packing (HCP, CCP) &amp; Voids (TV, OV)</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Radius Ratio Rule &amp; Ionic Structures</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Crystal Defects (Schottky, Frenkel, F-Centres)</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Electrical &amp; Magnetic Properties</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
+
+    <main class="chem-main">
+      <section class="chem-hero">
+        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 11 of 33</span>
+        <h1>Chapter 11: Solid State</h1>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Visualize 3D crystals like never before! Master SC/BCC/FCC packing efficiency, crystal density $\rho = ZM/(N_A a^3)$, Tetrahedral &amp; Octahedral voids, $\ce{NaCl}/\ce{ZnS}/\ce{CaF2}$ lattices, and Schottky/Frenkel defects.
+        </p>
+      </section>
+
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Solid State is pure 3D geometry meets Mole Concept. Once you visualize where atoms sit in a cube (corners = $1/8$, faces = $1/2$, edges = $1/4$, body centre = $1$), every formula and defect becomes effortless!</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1 question (4 marks)</td><td>1–2 questions (4–8 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Easy to Moderate</td><td>Moderate (3D geometry, missing-atom planes, ionic lattices)</td></tr>
+              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">SC/BCC/FCC ($Z, r\text{ vs }a$, Packing %), Density formula, Tetrahedral &amp; Octahedral voids, $\ce{NaCl}/\ce{CsCl}/\ce{ZnS}$ structures, Schottky &amp; Frenkel defects.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Solid State Concept Map">
+            <defs><marker id="chem-arr-11" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" /></marker></defs>
+            <rect width="860" height="340" rx="14" fill="#0f172a" />
+            <rect x="305" y="135" width="250" height="68" rx="14" fill="#0ea5e9" />
+            <text x="430" y="165" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">SOLID STATE</text>
+            <text x="430" y="187" text-anchor="middle" fill="#e0f2fe" font-size="12">Unit Cells, Packing &amp; Defects</text>
+
+            <rect x="35" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="145" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Cubic Unit Cells</text>
+            <text x="145" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">SC (52%) • BCC (68%) • FCC (74%)</text>
+            <line x1="255" y1="75" x2="320" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-11)" />
+
+            <rect x="605" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="715" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Crystal Density</text>
+            <text x="715" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">ρ = (Z × M) / (N_A × a³)</text>
+            <line x1="605" y1="75" x2="540" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-11)" />
+
+            <rect x="35" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="145" y="273" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Voids (TV &amp; OV)</text>
+            <text x="145" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">N atoms → N OV + 2N TV</text>
+            <line x1="335" y1="203" x2="225" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-11)" />
+
+            <rect x="320" y="247" width="220" height="68" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="430" y="275" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Ionic Crystals</text>
+            <text x="430" y="297" text-anchor="middle" fill="#cbd5e1" font-size="12">NaCl • CsCl • ZnS • CaF₂</text>
+            <line x1="430" y1="203" x2="430" y2="243" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-11)" />
+
+            <rect x="605" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
+            <text x="715" y="273" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">Defects &amp; Magnetism</text>
+            <text x="715" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">Schottky • Frenkel • F-centres</text>
+            <line x1="525" y1="203" x2="635" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-11)" />
+          </svg>
+          <div class="chem-diagram-caption">Figure 11.1: Solid State Chemistry Map</div>
+        </div>
+      </section>
+
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Crystalline vs Amorphous Solids &amp; 7 Crystal Systems</h3>
+          <p><strong>Crystalline solids</strong> (salt, quartz, diamond) have long-range order, sharp melting points, and are <strong>anisotropic</strong> (properties like refractive index depend on direction). <strong>Amorphous solids</strong> (glass, rubber, plastic) are supercooled liquids, melt over a range, and are <strong>isotropic</strong>.</p>
+          <div class="chem-tip-box chem-box">
+            <div class="chem-box-title">💡 Mnemonic for 7 Crystal Systems: "C-T-O-M-H-R-T" (Cute Twins Oranges...)</div>
+            <p style="margin:0;"><strong>C</strong>ubic ($a=b=c, \alpha=\beta=\gamma=90^\circ$), <strong>T</strong>etragonal ($a=b\neq c$, all $90^\circ$), <strong>O</strong>rthorhombic ($a\neq b\neq c$, all $90^\circ$ — has all 4 Bravais types!), <strong>M</strong>onoclinic, <strong>H</strong>exagonal, <strong>R</strong>hombohedral, <strong>T</strong>riclinic ($a\neq b\neq c, \alpha\neq\beta\neq\gamma\neq 90^\circ$ — most unsymmetrical!). Total = 14 Bravais lattices.</p>
+          </div>
+        </div>
+
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Cubic Unit Cells (SC, BCC, FCC) &amp; Density</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Unit Cell</th><th>$Z$ (Effective Atoms)</th><th>Coord. No. (CN)</th><th>$r$ vs $a$</th><th>Packing Efficiency</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Simple Cubic (SC)</strong></td><td>$8 \times \frac{1}{8} = 1$</td><td>$6$</td><td>$a = 2r$</td><td>$52.4\%$</td></tr>
+                <tr><td><strong>Body-Centred (BCC)</strong></td><td>$1 + 1 = 2$</td><td>$8$</td><td>$\sqrt{3}a = 4r$</td><td>$68.0\%$</td></tr>
+                <tr><td><strong>Face-Centred (FCC / CCP)</strong></td><td>$1 + 6\times\frac{1}{2} = 4$</td><td>$12$</td><td>$\sqrt{2}a = 4r$</td><td>$74.0\%$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Crystal Density Formula</div>
+            <p style="margin:0;">$$\rho = \frac{Z \times M}{N_A \times a^3}$$
+            (Watch units! If $M$ is in $\text{g mol}^{-1}$ and $\rho$ is in $\text{g cm}^{-3}$, convert $a$ from pm or Å to $\text{cm}$: $1\text{ pm} = 10^{-10}\text{ cm}$, $1\text{ Å} = 10^{-8}\text{ cm}$).</p>
+          </div>
+
+          <!-- Sim 1: Cubic Unit Cell Explorer -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🧊 Interactive Sim 1: Cubic Unit Cell Explorer (SC / BCC / FCC)</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem11-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem11-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem11-sim1-canvas" class="chem-sim-canvas" width="760" height="210"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Lattice:
+                <select id="chem11-sim1-type" class="chem-btn">
+                  <option value="SC">Simple Cubic (SC)</option>
+                  <option value="BCC">Body-Centred Cubic (BCC)</option>
+                  <option value="FCC" selected>Face-Centred Cubic (FCC)</option>
+                </select>
+              </label>
+            </div>
+            <div id="chem11-sim1-readout" class="chem-sim-readout">FCC | Z = 4 | CN = 12 | √2 a = 4r | Packing Efficiency = 74.0%</div>
+            <div class="chem-sim-fallback">📱 Switch between SC, BCC, and FCC to inspect atom positions, Z, CN, and packing efficiency.</div>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Close Packing (HCP vs CCP) &amp; Voids (TV &amp; OV)</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Voids in Close Packing ($N$ spheres)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>HCP (ABAB...):</strong> $Z = 6$, CN $= 12$, Packing $= 74\%$. <strong>CCP/FCC (ABCABC...):</strong> $Z = 4$, CN $= 12$, Packing $= 74\%$.</li>
+              <li><strong>Octahedral Voids (OV):</strong> Total $= N$ ($1$ at body centre + $12 \times \frac{1}{4}$ at edge centres $= 4$ in FCC). Radius ratio: $\dfrac{r_{\text{void}}}{R} = 0.414$.</li>
+              <li><strong>Tetrahedral Voids (TV):</strong> Total $= 2N$ ($8$ in FCC, located at $\frac{1}{4}$ distance along each body diagonal from corners!). Radius ratio: $\dfrac{r_{\text{void}}}{R} = 0.225$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Radius Ratio Rule &amp; Important Ionic Crystals</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Crystal</th><th>Anion Lattice</th><th>Cation Location</th><th>CN ($+$ : $-$)</th><th>$Z$ (formula units)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>$\ce{NaCl}$ (Rock Salt)</strong></td><td>FCC ($\ce{Cl-}$)</td><td>All OV ($\ce{Na+}$)</td><td>$6 : 6$</td><td>$4$</td></tr>
+                <tr><td><strong>$\ce{CsCl}$</strong></td><td>SC ($\ce{Cl-}$)</td><td>Body centre ($\ce{Cs+}$)</td><td>$8 : 8$</td><td>$1$</td></tr>
+                <tr><td><strong>$\ce{ZnS}$ (Zinc Blende)</strong></td><td>FCC ($\ce{S^{2-}}$)</td><td>Half TV ($\ce{Zn^{2+}}$)</td><td>$4 : 4$</td><td>$4$</td></tr>
+                <tr><td><strong>$\ce{CaF2}$ (Fluorite)</strong></td><td>FCC ($\ce{Ca^{2+}}$)</td><td>All TV ($\ce{F-}$)</td><td>$8 : 4$</td><td>$4$</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Crystal Defects (Schottky, Frenkel &amp; F-Centres)</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Stoichiometric &amp; Non-Stoichiometric Defects</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Schottky Defect:</strong> Equal number of cations and anions missing from lattice. Seen when $r_+ \approx r_-$ and high CN ($\ce{NaCl, KCl, CsCl, AgBr}$). <strong>Density decreases!</strong></li>
+              <li><strong>Frenkel Defect:</strong> Smaller cation moves to an interstitial site. Seen when $r_+ \ll r_-$ and low CN ($\ce{ZnS, AgCl, AgBr, AgI}$). <strong>Density unchanged!</strong> ($\ce{AgBr}$ shows BOTH!).</li>
+              <li><strong>F-Centres (Metal Excess):</strong> Anion vacancy occupied by an unpaired electron (e.g. heating $\ce{NaCl}$ in $\ce{Na}$ vapour $\to$ yellow colour, paramagnetic!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Electrical &amp; Magnetic Properties</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Doping &amp; Magnetism</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>$n$-type Semiconductor:</strong> Group 14 ($\ce{Si, Ge}$) doped with Group 15 ($\ce{P, As}$). <strong>$p$-type:</strong> Group 14 doped with Group 13 ($\ce{B, Al, Ga}$).</li>
+              <li><strong>Ferromagnetic:</strong> $\ce{Fe, Co, Ni, CrO2}$ (permanent magnets). <strong>Antiferromagnetic:</strong> $\ce{MnO}$ ($\uparrow\downarrow\uparrow\downarrow$, net $\mu=0$). <strong>Ferrimagnetic:</strong> $\ce{Fe3O4}$ ($\uparrow\uparrow\downarrow$, net $\mu \neq 0$).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Crystal Systems</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Why is glass called a pseudo-solid or supercooled liquid?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>It has short-range order and flows very slowly under gravity over decades (old window panes are thicker at the bottom).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>Which crystal system has $a \neq b \neq c$ and $\alpha = \beta = \gamma = 90^\circ$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Orthorhombic (like rhombic sulphur).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>How many Bravais lattices exist in total, and which system has all 4 types (P, I, F, C)?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>14 Bravais lattices; Orthorhombic has all 4.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>In Bragg's equation $n\lambda = 2d\sin\theta$, find $d$ for $1$st order reflection at $\theta = 30^\circ$ with $\lambda = 1.5\text{ Å}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$1.5 = 2 d (0.5) \implies d = 1.5\text{ Å}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Cubic Unit Cells &amp; Density</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>An element ($M=60$) forms FCC with $a = 400\text{ pm}$. Find density.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\rho = \dfrac{4 \times 60}{6.022 \times 10^{23} \times (4 \times 10^{-8})^3} = \dfrac{240}{38.54} \approx 6.23\text{ g cm}^{-3}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>Gold ($r = 144\text{ pm}$) crystallizes in FCC. Find edge length $a$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$a = 2\sqrt{2}\, r = 2 \times 1.414 \times 144 = 407.2\text{ pm}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>In a cube, atoms $A$ are at corners and $B$ at face centres. Find formula.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$A = 8 \times \frac{1}{8} = 1$; $B = 6 \times \frac{1}{2} = 3 \implies \ce{AB3}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>In Example 7, if one body diagonal's atoms are removed, find the new formula.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>One body diagonal passes through 2 corners ($A$) and no face centres ($B$). So $A = 6 \times \frac{1}{8} = \frac{3}{4}$, $B = 3 \implies A_{3/4} B_3 = \ce{AB4}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Close Packing &amp; Voids</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>How many octahedral and tetrahedral voids are in $0.5\text{ mol}$ of a CCP crystal?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\text{OV} = 0.5 N_A$; $\text{TV} = 1.0 N_A$; Total $= 1.5 N_A$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>Oxide ions form CCP; $A^{2+}$ occupies $1/8$th of TV and $B^{3+}$ occupies $1/2$ of OV. Find formula.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Per $\ce{O^{2-}}$ ($N=1$): $A = 2 \times \frac{1}{8} = \frac{1}{4}$; $B = 1 \times \frac{1}{2} = \frac{1}{2} \implies A_{1/4} B_{1/2} \ce{O} = \ce{AB2O4}$ (Spinel!).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>What is the distance between two nearest tetrahedral voids in an FCC unit cell of edge $a$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>TVs sit at $(a/4, a/4, a/4)$ from each corner, so nearest distance $= a/2$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>Find the maximum radius of a sphere that fits in an octahedral void of FCC with host radius $R$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$r_{\text{OV}} = 0.414 R$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Ionic Crystals</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>What is the coordination number of $\ce{Na+}$ in $\ce{NaCl}$ and $\ce{Cs+}$ in $\ce{CsCl}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$6$ in $\ce{NaCl}$; $8$ in $\ce{CsCl}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>If $r_{\ce{Na+}} = 95\text{ pm}$ and $r_{\ce{Cl-}} = 181\text{ pm}$, find edge length $a$ of $\ce{NaCl}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$a = 2(r_+ + r_-) = 2(95 + 181) = 552\text{ pm}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>In $\ce{CsCl}$ ($a = 400\text{ pm}$), find shortest $\ce{Cs+ - Cl-}$ distance.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$r_+ + r_- = \dfrac{\sqrt{3}a}{2} = 200\sqrt{3} \approx 346.4\text{ pm}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>How does high pressure affect $\ce{NaCl}$ crystal structure?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>High pressure increases CN from $6:6$ ($\ce{NaCl}$) to $8:8$ ($\ce{CsCl}$ type).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Defects</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Which silver halide shows both Schottky and Frenkel defects?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{AgBr}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>If $\ce{NaCl}$ is doped with $10^{-3}\text{ mol}\%$ $\ce{SrCl2}$, find cation vacancy concentration.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Each $\ce{Sr^{2+}}$ replaces $2\ce{Na+}$ and creates $1$ cation vacancy: $10^{-5} \times 6.022 \times 10^{23} = 6.022 \times 10^{18}\text{ mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>Why does $\ce{ZnO}$ turn yellow on heating?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>It loses $\ce{O2}$ leaving excess $\ce{Zn^{2+}}$ ions and trapped electrons in interstitial sites (metal excess defect).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>In $\ce{Fe_{0.93}O}$, find the percentage of $\ce{Fe}$ present as $\ce{Fe^{3+}}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Let $\ce{Fe^{3+}} = x$, $\ce{Fe^{2+}} = 0.93 - x$. Charge: $3x + 2(0.93 - x) = 2 \implies x = 0.14$. $\% \ce{Fe^{3+}} = \dfrac{0.14}{0.93} \times 100 \approx 15.05\%$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Electrical &amp; Magnetic</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>Doping Silicon with Boron gives which type of semiconductor?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$p$-type (Group 13 creates electron-deficient holes).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>Which of $\ce{TiO2, MnO, Fe3O4, CrO2}$ is used in magnetic audio tapes?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{CrO2}$ (ferromagnetic).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>What happens to conductivity of a semiconductor when temperature increases?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Increases (more electrons jump across the band gap; opposite to metals!).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>Why does ferrimagnetic $\ce{Fe3O4}$ become paramagnetic at $850\text{ K}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Above Curie temperature ($850\text{ K}$), thermal agitation randomizes the aligned magnetic domains.</p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>$\ce{CsCl}$ is NOT BCC!</strong> In $\ce{CsCl}$, $\ce{Cl-}$ is at corners and $\ce{Cs+}$ is at body centre (different ions $\implies$ Simple Cubic lattice with 2-ion basis, $Z=1$, NOT BCC where $Z=2$!).</li>
+            <li><strong>Schottky vs Frenkel Density:</strong> Schottky <em>decreases</em> density; Frenkel leaves density <em>unchanged</em>!</li>
+            <li><strong>Unit Conversion in Density:</strong> $1\text{ pm} = 10^{-10}\text{ cm} \implies a^3$ has $10^{-30}\text{ cm}^3$!</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>SC: $Z=1, a=2r, 52.4\%$.</li>
+            <li>BCC: $Z=2, \sqrt{3}a=4r, 68\%$.</li>
+            <li>FCC: $Z=4, \sqrt{2}a=4r, 74\%$.</li>
+            <li>$\rho = ZM / (N_A a^3)$.</li>
+            <li>$N$ atoms $\implies N$ OV ($0.414R$) and $2N$ TV ($0.225R$).</li>
+            <li>$\ce{NaCl}$: $6:6$, $Z=4$, $a=2(r_++r_-)$.</li>
+            <li>$\ce{CsCl}$: $8:8$, $Z=1$, $\sqrt{3}a = 2(r_++r_-)$.</li>
+            <li>$\ce{AgBr}$ shows both Schottky &amp; Frenkel.</li>
+            <li>F-centres give colour &amp; paramagnetism.</li>
+            <li>Group 14 + 15 = $n$-type; Group 14 + 13 = $p$-type.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Packing efficiency of BCC lattice is:<br/>(A) $52.4\%$ &nbsp; (B) $68\%$ &nbsp; (C) $74\%$ &nbsp; (D) $60.4\%$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>Coordination number in FCC/CCP is:<br/>(A) $6$ &nbsp; (B) $8$ &nbsp; (C) $12$ &nbsp; (D) $4$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>Which defect decreases the density of a crystal?<br/>(A) Frenkel &nbsp; (B) Schottky &nbsp; (C) Interstitial &nbsp; (D) F-centre</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Most unsymmetrical crystal system is:<br/>(A) Cubic &nbsp; (B) Triclinic &nbsp; (C) Monoclinic &nbsp; (D) Hexagonal</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>In $\ce{CaF2}$ (fluorite), coordination numbers of $\ce{Ca^{2+}}$ and $\ce{F-}$ are:<br/>(A) $4, 8$ &nbsp; (B) $8, 4$ &nbsp; (C) $6, 6$ &nbsp; (D) $8, 8$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>Radius ratio $r_{\text{void}}/R$ for a tetrahedral void is:<br/>(A) $0.155$ &nbsp; (B) $0.225$ &nbsp; (C) $0.414$ &nbsp; (D) $0.732$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Doping $\ce{Ge}$ with $\ce{As}$ gives:<br/>(A) $p$-type &nbsp; (B) $n$-type &nbsp; (C) Insulator &nbsp; (D) Superconductor</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>Yellow colour of heated $\ce{NaCl}$ in $\ce{Na}$ vapour is due to:<br/>(A) Schottky defect &nbsp; (B) Frenkel defect &nbsp; (C) F-centres &nbsp; (D) Impurity</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>Which is antiferromagnetic?<br/>(A) $\ce{Fe}$ &nbsp; (B) $\ce{MnO}$ &nbsp; (C) $\ce{Fe3O4}$ &nbsp; (D) $\ce{CrO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Number of atoms in an HCP unit cell is:<br/>(A) $2$ &nbsp; (B) $4$ &nbsp; (C) $6$ &nbsp; (D) $12$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which statements are true for crystalline solids?<br/>(A) Sharp MP &nbsp; (B) Anisotropic &nbsp; (C) Long-range order &nbsp; (D) Clean cleavage</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Which have $74\%$ packing efficiency?<br/>(A) FCC &nbsp; (B) CCP &nbsp; (C) HCP &nbsp; (D) BCC</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Which show Frenkel defect?<br/>(A) $\ce{ZnS}$ &nbsp; (B) $\ce{AgCl}$ &nbsp; (C) $\ce{AgBr}$ &nbsp; (D) $\ce{AgI}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>In $\ce{NaCl}$ unit cell:<br/>(A) $Z = 4$ &nbsp; (B) $\ce{Na+}$ in all OV &nbsp; (C) CN is $6:6$ &nbsp; (D) $a = 2(r_+ + r_-)$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>Which are ferromagnetic?<br/>(A) $\ce{Fe}$ &nbsp; (B) $\ce{Co}$ &nbsp; (C) $\ce{Ni}$ &nbsp; (D) $\ce{CrO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>Number of tetrahedral voids in one FCC unit cell is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>8</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>Number of Bravais lattices in a cubic system is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>3</strong> (SC, BCC, FCC).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Numerical</span><p>If edge length of BCC is $200\text{ pm}$, find atomic radius $r$ (in pm, $\sqrt{3}=1.732$).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>86.6 pm</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>Atoms $A$ are at corners, $B$ at body centre, $C$ at face centres. Find $x+y+z$ in $A_x B_y C_z$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>5</strong> ($\ce{ABC3} \to 1+1+3=5$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>Total number of octahedral voids on the 12 edges of an FCC unit cell (excluding body centre) is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>3</strong> ($12 \times 1/4 = 3$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Numerical</span><p>Nearest neighbour distance in FCC of edge $400\text{ pm}$ is ($400/\sqrt{2}$):</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>282.8 pm</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>How many next-nearest neighbours does an atom in SC have?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>12</strong> (along face diagonals).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match (P: SC, Q: BCC, R: FCC, S: Diamond) with $Z$: (1) $1$, (2) $2$, (3) $4$, (4) $8$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match (P: Schottky, Q: Frenkel, R: $n$-type, S: $p$-type) with: (1) $\ce{Si + P}$, (2) $\ce{Si + B}$, (3) $\rho$ decreases, (4) $\rho$ unchanged.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→3, Q→4, R→1, S→2.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> Frenkel defect does not alter crystal density. <strong>R:</strong> No ion leaves the crystal; it only shifts to an interstitial site.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> Graphite is a good conductor of electricity. <strong>R:</strong> Each carbon in graphite is $sp^2$ hybridized with one delocalized $\pi$-electron.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>Unit Cells</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>SC: $Z=1, a=2r, 52.4\%$</li><li>BCC: $Z=2, \sqrt{3}a=4r, 68\%$</li><li>FCC: $Z=4, \sqrt{2}a=4r, 74\%$</li></ul></div>
+          <div class="chem-revision-card"><h4>Density &amp; Voids</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\rho = ZM / (N_A a^3)$</li><li>$N$ atoms $\to N$ OV, $2N$ TV</li><li>$r_{\text{TV}}=0.225R, r_{\text{OV}}=0.414R$</li></ul></div>
+          <div class="chem-revision-card"><h4>Ionic Crystals</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{NaCl}$: $6:6$ ($Z=4$)</li><li>$\ce{CsCl}$: $8:8$ ($Z=1$)</li><li>$\ce{ZnS}$: $4:4$; $\ce{CaF2}$: $8:4$</li></ul></div>
+          <div class="chem-revision-card"><h4>Defects</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Schottky: $\rho\downarrow$</li><li>Frenkel: $\rho$ unchanged</li><li>$\ce{AgBr}$: both!</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./03-chemical-bonding.html">Chapter 3: Chemical Bonding</a> — Lattice energy &amp; ionic radii.</li>
+          <li><a href="./08-redox-electrochemistry.html">Chapter 8: Electrochemistry</a> — Solid electrolytes &amp; ionic conductivity.</li>
+          <li><strong>Advanced Extension — Bragg's Law &amp; Miller Indices:</strong> $n\lambda = 2d_{hkl}\sin\theta$, where $d_{hkl} = a / \sqrt{h^2 + k^2 + l^2}$ for cubic crystals.</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./10-solutions-colligative.html">← Previous: Chapter 10 — Solutions</a>
+        <a class="chem-btn chem-btn-primary" href="./12-surface-chemistry.html">Next: Chapter 12 — Surface Chemistry →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../chemistry-script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var t1 = document.getElementById('chem11-sim1-type'), r1 = document.getElementById('chem11-sim1-readout');
+      var DATA = {
+        SC: { z: 1, cn: 6, rel: 'a = 2r', pe: '52.4%' },
+        BCC: { z: 2, cn: 8, rel: '√3 a = 4r', pe: '68.0%' },
+        FCC: { z: 4, cn: 12, rel: '√2 a = 4r', pe: '74.0%' }
+      };
+      var sim1 = window.chemApp.createSimLoop('chem11-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var tp = t1.value, d = DATA[tp];
+        // Draw projected cube
+        var x = 120, y = 45, s = 110, dx = 38, dy = -22;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, s, s);
+        ctx.strokeRect(x + dx, y + dy, s, s);
+        [[x,y],[x+s,y],[x,y+s],[x+s,y+s]].forEach(function (c) {
+          ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(c[0]+dx, c[1]+dy); ctx.stroke();
+        });
+        // Corners
+        ctx.fillStyle = '#38bdf8';
+        [[x,y],[x+s,y],[x,y+s],[x+s,y+s],[x+dx,y+dy],[x+s+dx,y+dy],[x+dx,y+s+dy],[x+s+dx,y+s+dy]].forEach(function (c) {
+          ctx.beginPath(); ctx.arc(c[0], c[1], 7, 0, Math.PI * 2); ctx.fill();
+        });
+        if (tp === 'BCC') {
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath(); ctx.arc(x + s/2 + dx/2, y + s/2 + dy/2, 11, 0, Math.PI * 2); ctx.fill();
+        } else if (tp === 'FCC') {
+          ctx.fillStyle = '#34d399';
+          [[x+s/2,y+s/2],[x+s/2+dx,y+s/2+dy],[x+dx/2,y+s/2+dy/2],[x+s+dx/2,y+s/2+dy/2],[x+s/2+dx/2,y+dy/2],[x+s/2+dx/2,y+s+dy/2]].forEach(function (c) {
+            ctx.beginPath(); ctx.arc(c[0], c[1], 8, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.fillText(tp + ' Unit Cell', 360, 65);
+        ctx.fillStyle = '#34d399'; ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.fillText('Effective Atoms (Z) = ' + d.z + '   |   CN = ' + d.cn, 360, 102);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText('Edge–Radius: ' + d.rel + '   |   Packing: ' + d.pe, 360, 136);
+      });
+      t1.addEventListener('change', function () {
+        var d = DATA[t1.value];
+        r1.textContent = t1.value + ' | Z = ' + d.z + ' | CN = ' + d.cn + ' | ' + d.rel + ' | Packing Efficiency = ' + d.pe;
+        if (sim1) sim1.redraw();
+      });
+      document.getElementById('chem11-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem11-sim1-reset').addEventListener('click', function () { t1.value = 'FCC'; t1.dispatchEvent(new Event('change')); sim1.reset(); });
+    })();
+  </script>
+</body>
+</html>
