@@ -26,9 +26,9 @@
 - [x] 12. Surface Chemistry — `chapters/12-surface-chemistry.html`
 
 ## Inorganic Chemistry (Chapters 13–21)
-- [ ] 13. Periodic Table & Periodicity — `chapters/13-periodic-table.html`
-- [ ] 14. Hydrogen & s-Block — `chapters/14-hydrogen-s-block.html`
-- [ ] 15. p-Block (Group 13, 14) — `chapters/15-p-block-13-14.html`
+- [x] 13. Periodic Table & Periodicity — `chapters/13-periodic-table.html`
+- [x] 14. Hydrogen & s-Block — `chapters/14-hydrogen-s-block.html`
+- [x] 15. p-Block (Group 13, 14) — `chapters/15-p-block-13-14.html`
 - [ ] 16. p-Block (Group 15–18) — `chapters/16-p-block-15-18.html`
 - [ ] 17. d- and f-Block — `chapters/17-d-f-block.html`
 - [ ] 18. Coordination Compounds — `chapters/18-coordination-compounds.html`
