@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 5: Chemical Thermodynamics | IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+</head>
+<body class="chem-body">
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 05</span>
+        <span>Thermodynamics</span>
+      </a>
+      <span class="chem-topbar-title">First Law, Enthalpy, Entropy, Gibbs Energy &amp; Thermochemistry</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="05-chemical-thermodynamics" type="button">☐ Mark Complete</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 5 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 System, State Functions &amp; Processes</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 First Law, Work &amp; Heat Capacity</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Enthalpy ($\Delta H$), $\Delta U$ &amp; Hess's Law</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Bond Enthalpy &amp; Born–Haber Cycle</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Second Law &amp; Entropy ($\Delta S$)</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Gibbs Energy ($\Delta G$) &amp; Spontaneity</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
+
+    <main class="chem-main">
+      <section class="chem-hero">
+        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 5 of 33</span>
+        <h1>Chapter 5: Chemical Thermodynamics &amp; Thermochemistry</h1>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Master IUPAC sign conventions, reversible vs irreversible work, $\Delta H = \Delta U + \Delta n_g RT$, Hess's Law, Bond Enthalpies, Entropy ($\Delta S$), and Gibbs Free Energy ($\Delta G = \Delta H - T\Delta S$).
+        </p>
+      </section>
+
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Chemical Thermodynamics tells us two vital things about any reaction: (1) how much heat it releases or absorbs ($\Delta H$), and (2) whether it can happen on its own ($\Delta G &lt; 0$). Be extra careful with the <strong>IUPAC sign convention for Work ($W$)</strong>—Chemistry defines $W$ as work done <em>on</em> the system ($\Delta U = q + w$), opposite to Physics ($\Delta U = q - w$)!</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>2 questions (8 marks)</td><td>2–3 questions (8–12 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Moderate</td><td>Moderate to Tough (Entropy of irreversible processes, Adiabatic work)</td></tr>
+              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">Isothermal &amp; Adiabatic work, $\Delta H$ vs $\Delta U$, Hess's Law, Bond enthalpy, $\Delta S_{\text{univ}}$, $\Delta G = \Delta H - T\Delta S = -RT\ln K$.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thermodynamics Concept Map">
+            <defs><marker id="chem-arr-5" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" /></marker></defs>
+            <rect width="860" height="350" rx="14" fill="#0f172a" />
+            <rect x="305" y="140" width="250" height="68" rx="14" fill="#0ea5e9" />
+            <text x="430" y="170" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">THERMODYNAMICS</text>
+            <text x="430" y="192" text-anchor="middle" fill="#e0f2fe" font-size="12">Energy, Heat, Disorder &amp; Spontaneity</text>
+
+            <rect x="35" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="145" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">First Law &amp; Work</text>
+            <text x="145" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">ΔU = q + w • w = −∫P_ext dV</text>
+            <line x1="255" y1="75" x2="320" y2="145" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-5)" />
+
+            <rect x="605" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="715" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Enthalpy &amp; Hess's Law</text>
+            <text x="715" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">ΔH = ΔU + Δn_g RT</text>
+            <line x1="605" y1="75" x2="540" y2="145" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-5)" />
+
+            <rect x="35" y="250" width="220" height="68" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="145" y="278" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Thermochemistry</text>
+            <text x="145" y="300" text-anchor="middle" fill="#cbd5e1" font-size="12">ΔH_f°, ΔH_comb, Bond Enthalpy</text>
+            <line x1="335" y1="208" x2="225" y2="250" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-5)" />
+
+            <rect x="320" y="252" width="220" height="68" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="430" y="280" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Second Law &amp; Entropy</text>
+            <text x="430" y="302" text-anchor="middle" fill="#cbd5e1" font-size="12">ΔS = q_rev/T • ΔS_univ &gt; 0</text>
+            <line x1="430" y1="208" x2="430" y2="248" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-5)" />
+
+            <rect x="605" y="250" width="220" height="68" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
+            <text x="715" y="278" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">Gibbs Energy (ΔG)</text>
+            <text x="715" y="300" text-anchor="middle" fill="#cbd5e1" font-size="12">ΔG = ΔH − TΔS = −RT ln K</text>
+            <line x1="525" y1="208" x2="635" y2="250" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-5)" />
+          </svg>
+          <div class="chem-diagram-caption">Figure 5.1: Chemical Thermodynamics &amp; Thermochemistry Map</div>
+        </div>
+      </section>
+
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+
+        <!-- 3.1 -->
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 System, Surroundings, State Functions &amp; Intensive/Extensive Properties</h3>
+          <p>A <strong>State Function</strong> (like elevation on a mountain) depends only on where you start and where you end—not the path you took! A <strong>Path Function</strong> (like distance walked, $q$, or $w$) depends on the exact route.</p>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Intensive vs Extensive Properties</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Extensive (depend on mass/size):</strong> Mass, Volume, Moles, $U, H, S, G$, Heat capacity ($C$).</li>
+              <li><strong>Intensive (independent of mass/size):</strong> $T, P$, Density, Concentration ($M, m$), Specific/Molar heat capacity ($C_m$), $\Delta G^\circ$, $E^\circ_{\text{cell}}$, Boiling point.</li>
+              <li><em>Rule:</em> Ratio of two extensive properties is always <strong>intensive</strong> (e.g., $\text{Mass}/\text{Volume} = \text{Density}$).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3.2 -->
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 First Law of Thermodynamics, Work ($w$) &amp; Heat Capacity</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 First Law &amp; Work Formulas (IUPAC Chemistry Convention)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>First Law:</strong> $\Delta U = q + w$ ($w &gt; 0$ if work done <em>on</em> system / compression; $w &lt; 0$ if expansion).</li>
+              <li><strong>Irreversible Work:</strong> $w = -P_{\text{ext}}(V_2 - V_1)$. (Free expansion in vacuum: $P_{\text{ext}} = 0 \implies w = 0$).</li>
+              <li><strong>Reversible Isothermal Work ($T$ const):</strong>
+                $$w_{\text{rev}} = -2.303\, nRT \log_{10}\frac{V_2}{V_1} = -2.303\, nRT \log_{10}\frac{P_1}{P_2}$$
+                Also, for ideal gas isothermal process: $\Delta U = 0, \Delta H = 0 \implies q = -w$.
+              </li>
+              <li><strong>Adiabatic Process ($q = 0$):</strong> $\Delta U = w = n C_{V,m}(T_2 - T_1) = \dfrac{P_2 V_2 - P_1 V_1}{\gamma - 1}$, where $\gamma = \dfrac{C_P}{C_V}$. For reversible adiabatic: $PV^\gamma = \text{const}$, $TV^{\gamma-1} = \text{const}$.</li>
+              <li><strong>Mayer's Relation:</strong> $C_{P,m} - C_{V,m} = R$.</li>
+            </ul>
+          </div>
+
+          <!-- Sim 1: Isothermal vs Adiabatic Expansion -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">📉 Interactive Sim 1: Reversible vs Irreversible Isothermal Work</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem5-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem5-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem5-sim1-canvas" class="chem-sim-canvas" width="760" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Final Volume $V_2$ (L) from $V_1 = 2\text{ L}$: <input id="chem5-sim1-v2" type="range" min="3" max="12" step="1" value="6" /> <span id="chem5-sim1-v2v">6 L</span></label>
+            </div>
+            <div id="chem5-sim1-readout" class="chem-sim-readout">V₁=2L → V₂=6L (300K, 1 mol) | |w_rev| = 2740 J &gt; |w_irrev| = 1663 J</div>
+            <div class="chem-sim-fallback">📱 Notice that reversible expansion always produces more work magnitude than single-step irreversible expansion.</div>
+          </div>
+        </div>
+
+        <!-- 3.3 -->
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Enthalpy ($\Delta H$), Relationship with $\Delta U$ &amp; Hess's Law</h3>
+          <p>Most lab reactions happen in open beakers at constant atmospheric pressure. Heat exchanged at constant pressure is called <strong>Enthalpy change ($\Delta H = q_P$)</strong>, while heat at constant volume is $\Delta U = q_V$.</p>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Enthalpy &amp; Thermochemistry Equations</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>$\Delta H$ vs $\Delta U$:</strong> $\Delta H = \Delta U + \Delta n_g RT$, where $\Delta n_g = (\text{moles of gaseous products}) - (\text{moles of gaseous reactants})$.</li>
+              <li><strong>Hess's Law:</strong> $\Delta H$ of a reaction is independent of the path/steps taken ($\Delta H = \Delta H_1 + \Delta H_2 + \dots$).</li>
+              <li><strong>From Standard Enthalpies of Formation ($\Delta_f H^\circ$):</strong>
+                $$\Delta_r H^\circ = \sum \Delta_f H^\circ(\text{products}) - \sum \Delta_f H^\circ(\text{reactants})$$
+                (Note: $\Delta_f H^\circ$ of elements in their reference state, like $\ce{O2(g), C(graphite), H2(g)}$, is $0$).
+              </li>
+              <li><strong>From Enthalpies of Combustion ($\Delta_c H^\circ$):</strong>
+                $$\Delta_r H^\circ = \sum \Delta_c H^\circ(\text{reactants}) - \sum \Delta_c H^\circ(\text{products})$$
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3.4 -->
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Bond Enthalpies &amp; Born–Haber Cycle</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Bond Enthalpy &amp; Resonance Energy</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Reaction Enthalpy from Bond Energies (gaseous state):</strong>
+                $$\Delta_r H^\circ = \sum \text{BE}(\text{reactants}) - \sum \text{BE}(\text{products})$$
+                (Breaking bonds absorbs $+$, forming bonds releases $-$).
+              </li>
+              <li><strong>Enthalpy of Neutralization:</strong> Strong Acid + Strong Base $\to -57.1\text{ kJ mol}^{-1}$ ($-13.7\text{ kcal}$). Weak acid/base releases <em>less</em> heat (some used for ionization), EXCEPT $\ce{HF + NaOH}$ ($\approx -68.6\text{ kJ}$, high hydration of $\ce{F-}$!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3.5 -->
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Second Law of Thermodynamics &amp; Entropy ($S$)</h3>
+          <p><strong>Entropy ($S$)</strong> measures randomness or disorder. Solid &lt; Liquid &lt;&lt; Gas! A messy room naturally gets messier unless you spend energy cleaning it.</p>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Entropy Formulas</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Definition:</strong> $dS = \dfrac{dq_{\text{rev}}}{T}$ ($\text{J K}^{-1}\text{ mol}^{-1}$).</li>
+              <li><strong>Second Law Criterion:</strong> $\Delta S_{\text{universe}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}} &gt; 0$ (spontaneous); $= 0$ (equilibrium).</li>
+              <li><strong>Ideal Gas Entropy Change ($n$ mol, $(T_1, V_1) \to (T_2, V_2)$):</strong>
+                $$\Delta S = n C_{V,m} \ln\frac{T_2}{T_1} + n R \ln\frac{V_2}{V_1} = n C_{P,m} \ln\frac{T_2}{T_1} - n R \ln\frac{P_2}{P_1}$$
+              </li>
+              <li><strong>Phase Transition:</strong> $\Delta S_{\text{fus}} = \dfrac{\Delta H_{\text{fus}}}{T_m}$; $\Delta S_{\text{vap}} = \dfrac{\Delta H_{\text{vap}}}{T_b}$ (Trouton's rule: $\Delta S_{\text{vap}} \approx 88\text{ J K}^{-1}\text{ mol}^{-1}$).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 3.6 -->
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Gibbs Free Energy ($G$) &amp; Spontaneity Criteria</h3>
+          <p>Instead of calculating $\Delta S_{\text{surr}}$ every time, J. Willard Gibbs combined enthalpy and entropy into one system-only function: <strong>$G = H - TS$</strong>.</p>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Gibbs Energy &amp; Equilibrium</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Gibbs–Helmholtz Equation (at constant $T, P$):</strong> $\Delta G = \Delta H - T\Delta S$.</li>
+              <li><strong>Spontaneity:</strong> $\Delta G &lt; 0$ (Spontaneous), $\Delta G = 0$ (Equilibrium), $\Delta G &gt; 0$ (Non-spontaneous).</li>
+              <li><strong>Equilibrium Constant Link:</strong> $\Delta G^\circ = -RT \ln K_{\text{eq}} = -2.303\, RT \log_{10} K_{\text{eq}}$.</li>
+              <li><strong>Reaction Quotient Link:</strong> $\Delta G = \Delta G^\circ + RT \ln Q$.</li>
+            </ul>
+          </div>
+
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>$\Delta H$</th><th>$\Delta S$</th><th>$\Delta G = \Delta H - T\Delta S$</th><th>Spontaneity</th></tr></thead>
+              <tbody>
+                <tr><td>$-$ (Exo)</td><td>$+$</td><td>Always $-$</td><td><strong>Spontaneous at ALL $T$</strong></td></tr>
+                <tr><td>$+$ (Endo)</td><td>$-$</td><td>Always $+$</td><td><strong>Non-spontaneous at ALL $T$</strong></td></tr>
+                <tr><td>$-$ (Exo)</td><td>$-$</td><td>$-$ at low $T$</td><td><strong>Spontaneous at LOW $T$</strong> ($T &lt; \Delta H/\Delta S$)</td></tr>
+                <tr><td>$+$ (Endo)</td><td>$+$</td><td>$-$ at high $T$</td><td><strong>Spontaneous at HIGH $T$</strong> ($T &gt; \Delta H/\Delta S$)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Sim 2: Gibbs Spontaneity Explorer -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🔥 Interactive Sim 2: Gibbs Free Energy ($\Delta G = \Delta H - T\Delta S$)</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem5-sim2-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem5-sim2-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem5-sim2-canvas" class="chem-sim-canvas" width="760" height="190"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">$\Delta H$ (kJ): <input id="chem5-sim2-dh" type="range" min="-100" max="100" step="10" value="60" /> <span id="chem5-sim2-dhv">+60 kJ</span></label>
+              <label class="chem-sim-control">$\Delta S$ (J/K): <input id="chem5-sim2-ds" type="range" min="-200" max="200" step="20" value="150" /> <span id="chem5-sim2-dsv">+150 J/K</span></label>
+              <label class="chem-sim-control">$T$ (K): <input id="chem5-sim2-t" type="range" min="100" max="800" step="25" value="500" /> <span id="chem5-sim2-tv">500 K</span></label>
+            </div>
+            <div id="chem5-sim2-readout" class="chem-sim-readout">ΔG = +60 − (500 × 0.15) = −15.0 kJ/mol → SPONTANEOUS!</div>
+            <div class="chem-sim-fallback">📱 Vary ΔH, ΔS, and T to see the crossover temperature T = ΔH/ΔS.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SOLVED EXAMPLES (24) -->
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: State Functions &amp; Properties</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Classify $T, P, V, \Delta G, E^\circ_{\text{cell}}$, and density as intensive or extensive.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Intensive: $T, P, E^\circ_{\text{cell}}$, density. Extensive: $V, \Delta G$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>For a cyclic process, what are $\Delta U$, $\Delta H$, and $\Delta S$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>All three are state functions, so for any cyclic process $\Delta U = 0, \Delta H = 0, \Delta S = 0$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>Is $q + w$ a state function? Explain.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Yes! Individually $q$ and $w$ are path functions, but their sum $q + w = \Delta U$ is a state function.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>If a reaction $\ce{A -> B}$ has $\Delta G^\circ = -40\text{ kJ mol}^{-1}$, what is $\Delta G^\circ$ for $\ce{2A -> 2B}$ and for $\ce{B -> A}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>For $\ce{2A -> 2B}$: $-80\text{ kJ}$. For $\ce{B -> A}$: $+40\text{ kJ}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: First Law &amp; Work</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>A system absorbs $500\text{ J}$ of heat and does $200\text{ J}$ of work. Find $\Delta U$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$q = +500\text{ J}$, $w = -200\text{ J}$ (work done by system) $\implies \Delta U = 500 - 200 = +300\text{ J}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>$2\text{ mol}$ of an ideal gas expands isothermally and reversibly from $10\text{ L}$ to $100\text{ L}$ at $300\text{ K}$. Find $w$ and $q$ ($R=8.314$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$w = -2.303 \times 2 \times 8.314 \times 300 \log_{10}(10) = -11488\text{ J} \approx -11.49\text{ kJ}$. Since $\Delta U=0$, $q = +11.49\text{ kJ}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>A gas expands from $2\text{ L}$ to $6\text{ L}$ against a constant external pressure of $2\text{ atm}$. Find $w$ in Joules ($1\text{ L atm} = 101.3\text{ J}$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$w = -2 \times (6 - 2) = -8\text{ L atm} = -8 \times 101.3 = -810.4\text{ J}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>$1\text{ mol}$ of a monoatomic ideal gas ($C_V = 1.5R$) expands adiabatically into vacuum from $2\text{ L}$ to $10\text{ L}$. Find $\Delta T$ and $\Delta U$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Free expansion: $P_{\text{ext}} = 0 \implies w = 0$. Adiabatic: $q = 0$. Thus $\Delta U = 0 \implies \Delta T = 0$!</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Enthalpy &amp; Hess's Law</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>For $\ce{N2(g) + 3H2(g) -> 2NH3(g)}$, find $\Delta H - \Delta U$ at $300\text{ K}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Delta n_g = 2 - (1+3) = -2$. $\Delta H - \Delta U = -2 \times 8.314 \times 300 = -4988.4\text{ J}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>Given $\Delta_c H^\circ$ of $\ce{C(s)}$, $\ce{H2(g)}$, and $\ce{CH4(g)}$ are $-393.5, -285.8, -890.3\text{ kJ mol}^{-1}$. Find $\Delta_f H^\circ(\ce{CH4})$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{C + 2H2 -> CH4}$: $\Delta_f H^\circ = (-393.5) + 2(-285.8) - (-890.3) = -74.8\text{ kJ mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>Heat of combustion of ethanol ($\ce{C2H5OH(l)}$) at constant volume at $300\text{ K}$ is $-1364\text{ kJ}$. Find $\Delta H$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(l)}$: $\Delta n_g = 2 - 3 = -1$.<br/>$\Delta H = -1364 + (-1)(8.314 \times 10^{-3})(300) = -1366.5\text{ kJ}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>Calculate heat released when $100\text{ mL}$ of $0.2\text{ M }\ce{H2SO4}$ is mixed with $100\text{ mL}$ of $0.5\text{ M }\ce{NaOH}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\text{eq}(\ce{H+}) = 0.1 \times 0.2 \times 2 = 0.04\text{ eq}$; $\text{eq}(\ce{OH-}) = 0.1 \times 0.5 = 0.05\text{ eq}$.<br/>LR is $\ce{H+}$ ($0.04\text{ eq}$). Heat $= 0.04 \times 57.1 = 2.284\text{ kJ}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Bond Enthalpy</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>Given $\text{BE}(\ce{H-H})=436$, $\text{BE}(\ce{Cl-Cl})=242$, $\text{BE}(\ce{H-Cl})=431\text{ kJ/mol}$. Find $\Delta H$ for $\ce{H2 + Cl2 -> 2HCl}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Delta H = (436 + 242) - 2(431) = 678 - 862 = -184\text{ kJ}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>Find the average $\ce{C-H}$ bond enthalpy in $\ce{CH4}$ if $\ce{C(s) -> C(g)}$ is $+716$, $\text{BE}(\ce{H-H})=436$, and $\Delta_f H^\circ(\ce{CH4})=-75\text{ kJ/mol}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$-75 = 716 + 2(436) - 4 \cdot \text{BE}(\ce{C-H}) \implies 4\,\text{BE} = 1663 \implies \text{BE} = 415.75\text{ kJ/mol}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>Why is $\Delta H_{\text{neut}}$ of $\ce{CH3COOH + NaOH}$ ($-55.2\text{ kJ}$) less negative than $-57.1\text{ kJ}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$1.9\text{ kJ/mol}$ is absorbed to ionize the weak acid $\ce{CH3COOH}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>Calculate resonance energy of benzene if theoretical $\Delta H_{\text{hyd}}(\ce{C6H6}) = 3 \times (-120) = -360\text{ kJ/mol}$ and observed is $-208\text{ kJ/mol}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Resonance energy $= |-360 - (-208)| = 152\text{ kJ/mol}$ (benzene is $152\text{ kJ/mol}$ more stable).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Entropy</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Predict sign of $\Delta S$ for: (a) $\ce{CaCO3(s) -> CaO(s) + CO2(g)}$, (b) $\ce{N2(g) + 3H2(g) -> 2NH3(g)}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>(a) $\Delta n_g = +1 \implies \Delta S &gt; 0$; (b) $\Delta n_g = -2 \implies \Delta S &lt; 0$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>Find $\Delta S_{\text{vap}}$ of water at $100^\circ\text{C}$ if $\Delta H_{\text{vap}} = 40.6\text{ kJ mol}^{-1}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Delta S_{\text{vap}} = \dfrac{40600}{373} = 108.8\text{ J K}^{-1}\text{ mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>$2\text{ mol}$ of an ideal gas expands isothermally from $1\text{ L}$ to $10\text{ L}$. Find $\Delta S_{\text{sys}}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Delta S = 2 \times 8.314 \times 2.303 \log_{10}(10) = 38.3\text{ J K}^{-1}$ (same for reversible OR irreversible!).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>In Example 19, if expansion is isothermal <em>free</em> expansion (irreversible into vacuum), find $\Delta S_{\text{surr}}$ and $\Delta S_{\text{univ}}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Since $q = 0$, $\Delta S_{\text{surr}} = 0$. Therefore $\Delta S_{\text{univ}} = 38.3 + 0 = +38.3\text{ J K}^{-1} &gt; 0$ (spontaneous!).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Gibbs Energy</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>For a reaction, $\Delta H = +30\text{ kJ}$ and $\Delta S = +100\text{ J/K}$. Above what temperature is it spontaneous?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$T &gt; \dfrac{\Delta H}{\Delta S} = \dfrac{30000}{100} = 300\text{ K}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>Find $K_{\text{eq}}$ at $300\text{ K}$ if $\Delta G^\circ = -5.74\text{ kJ mol}^{-1}$ ($2.303 R \times 300 = 5744\text{ J}$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$-5744 = -5744 \log_{10} K \implies \log_{10} K = 1 \implies K = 10$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>What is $\Delta G$ for melting of ice at $0^\circ\text{C}$ and $1\text{ atm}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Ice and water are in equilibrium at $0^\circ\text{C}, 1\text{ atm}$, so $\Delta G = 0$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>If $\Delta G^\circ = -20\text{ kJ}$ at $300\text{ K}$ and $Q = 100$, is the reaction spontaneous right now?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Delta G = -20000 + 5744 \log_{10}(100) = -20000 + 11488 = -8512\text{ J} &lt; 0 \implies$ Yes, spontaneous forward!</p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>Physics vs Chemistry Work Sign:</strong> Chemistry uses $\Delta U = q + w$ ($w = -P_{\text{ext}}\Delta V$). Never mix up the sign!</li>
+            <li><strong>$\Delta S_{\text{sys}}$ is a State Function:</strong> For an ideal gas going from $(T_1, V_1)$ to $(T_2, V_2)$, $\Delta S_{\text{sys}}$ is the EXACT SAME for reversible and irreversible paths! Only $\Delta S_{\text{surr}}$ differs.</li>
+            <li><strong>$\Delta H$ vs $\Delta U$ Liquids/Solids:</strong> In $\Delta n_g$, ignore solids and liquids completely!</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$\Delta U = q + w$.</li>
+            <li>$w_{\text{rev, iso}} = -2.303 nRT \log(V_2/V_1)$.</li>
+            <li>$w_{\text{adiabatic}} = n C_{V,m}(T_2 - T_1)$.</li>
+            <li>$C_P - C_V = R$; $\gamma_{\text{mono}} = 5/3$, $\gamma_{\text{di}} = 7/5$.</li>
+            <li>$\Delta H = \Delta U + \Delta n_g RT$.</li>
+            <li>$\Delta_r H = \sum \text{BE}(R) - \sum \text{BE}(P)$.</li>
+            <li>$\Delta S_{\text{sys}} = n C_V \ln(T_2/T_1) + n R \ln(V_2/V_1)$.</li>
+            <li>$\Delta G = \Delta H - T\Delta S$.</li>
+            <li>$\Delta G^\circ = -RT \ln K_{\text{eq}}$.</li>
+            <li>$\Delta G = 0$ at equilibrium.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Which is an intensive property?<br/>(A) Enthalpy &nbsp; (B) Entropy &nbsp; (C) Molarity &nbsp; (D) Volume</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>For isothermal free expansion of an ideal gas into vacuum:<br/>(A) $w=0, q=0, \Delta U=0$ &nbsp; (B) $w&lt;0, q&gt;0$ &nbsp; (C) $\Delta U &lt; 0$ &nbsp; (D) $\Delta S_{\text{sys}} = 0$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>For $\ce{PCl5(g) -> PCl3(g) + Cl2(g)}$:<br/>(A) $\Delta H = \Delta U$ &nbsp; (B) $\Delta H &gt; \Delta U$ &nbsp; (C) $\Delta H &lt; \Delta U$ &nbsp; (D) $\Delta H = 0$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> $\Delta n_g = +1 &gt; 0$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Which has $\Delta_f H^\circ = 0$ at $298\text{ K}, 1\text{ bar}$?<br/>(A) $\ce{C(diamond)}$ &nbsp; (B) $\ce{C(graphite)}$ &nbsp; (C) $\ce{O3(g)}$ &nbsp; (D) $\ce{CO2(g)}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>A reaction with $\Delta H &gt; 0$ and $\Delta S &lt; 0$ is:<br/>(A) Spontaneous at all $T$ &nbsp; (B) Non-spontaneous at all $T$ &nbsp; (C) Spontaneous at high $T$ &nbsp; (D) Spontaneous at low $T$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> $\Delta G = (+) - T(-) &gt; 0$ always.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>If $K_{\text{eq}} &gt; 1$, then $\Delta G^\circ$ is:<br/>(A) Positive &nbsp; (B) Negative &nbsp; (C) Zero &nbsp; (D) Cannot say</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> $\Delta G^\circ = -RT \ln K &lt; 0$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Maximum work is obtained during:<br/>(A) Irreversible expansion &nbsp; (B) Reversible isothermal expansion &nbsp; (C) Free expansion &nbsp; (D) Isochoric process</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>Heat of neutralization of $\ce{HCl}$ and $\ce{NaOH}$ is:<br/>(A) $-57.1\text{ kJ}$ &nbsp; (B) $+57.1\text{ kJ}$ &nbsp; (C) $-28.5\text{ kJ}$ &nbsp; (D) $-114.2\text{ kJ}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>For an adiabatic reversible compression of an ideal gas:<br/>(A) $T$ decreases &nbsp; (B) $T$ increases &nbsp; (C) $\Delta S &gt; 0$ &nbsp; (D) $\Delta U &lt; 0$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> $w &gt; 0 \implies \Delta U &gt; 0 \implies T\uparrow$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Entropy of a perfectly crystalline substance at $0\text{ K}$ is zero. This is:<br/>(A) First Law &nbsp; (B) Second Law &nbsp; (C) Third Law &nbsp; (D) Zeroth Law</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which are state functions?<br/>(A) $U$ &nbsp; (B) $H$ &nbsp; (C) $S$ &nbsp; (D) $G$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>In which reactions is $\Delta S &gt; 0$?<br/>(A) $\ce{H2O(l) -> H2O(g)}$ &nbsp; (B) $\ce{2O3(g) -> 3O2(g)}$ &nbsp; (C) $\ce{H2(g) -> 2H(g)}$ &nbsp; (D) $\ce{N2(g) + 3H2(g) -> 2NH3(g)}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Which are true for reversible adiabatic process?<br/>(A) $q = 0$ &nbsp; (B) $\Delta S_{\text{sys}} = 0$ &nbsp; (C) $PV^\gamma = \text{const}$ &nbsp; (D) $\Delta U = w$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>Which have $\Delta H = \Delta U$?<br/>(A) $\ce{H2(g) + I2(g) -> 2HI(g)}$ &nbsp; (B) $\ce{C(s) + O2(g) -> CO2(g)}$ &nbsp; (C) $\ce{N2(g) + O2(g) -> 2NO(g)}$ &nbsp; (D) $\ce{2SO2(g) + O2(g) -> 2SO3(g)}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong> ($\Delta n_g = 0$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>Which are extensive properties?<br/>(A) Heat capacity &nbsp; (B) Specific heat &nbsp; (C) Gibbs energy &nbsp; (D) Internal energy</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>If $w = -400\text{ J}$ and $q = +650\text{ J}$, find $\Delta U$ (in J).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>250</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>For $\ce{2CO(g) + O2(g) -> 2CO2(g)}$, what is $\Delta n_g$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>-1</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Numerical</span><p>If $\Delta H = -40\text{ kJ}$ and $\Delta S = -100\text{ J/K}$, find the equilibrium temperature (in K).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>400 K</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>For $1\text{ mol}$ of monoatomic gas heated at constant volume by $10\text{ K}$, $\Delta U = x R$. Find $x$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>15</strong> ($1 \times 1.5R \times 10$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Numerical</span><p>Find $\Delta G^\circ$ (in kJ/mol) at $300\text{ K}$ for a reaction with $K_{\text{eq}} = 10^2$ ($2.303 RT = 5.74\text{ kJ/mol}$).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>-11.48 kJ/mol</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Integer</span><p>How many $\text{kJ}$ of heat are released when $0.5\text{ mol}$ $\ce{HCl}$ reacts with $0.5\text{ mol}$ $\ce{NaOH}$? (Round to integer)</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>29</strong> ($0.5 \times 57.1 = 28.55 \approx 29$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Numerical</span><p>Find $\gamma = C_P/C_V$ for a diatomic rigid-rotor gas.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1.4</strong> ($7/5$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match process (P: Isothermal, Q: Adiabatic, R: Isochoric, S: Isobaric) with condition: (1) $q=0$, (2) $\Delta V=0$, (3) $\Delta T=0$, (4) $\Delta P=0$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→3, Q→1, R→2, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match ($\Delta H, \Delta S$) (P: $-,+$, Q: $+,-$, R: $-,-$, S: $+,+$) with spontaneity: (1) Always spont., (2) Never spont., (3) Low $T$, (4) High $T$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> For an isothermal process of an ideal gas, $\Delta H = 0$. <strong>R:</strong> Enthalpy of an ideal gas depends only on temperature.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> Many exothermic reactions are spontaneous. <strong>R:</strong> Negative $\Delta H$ helps make $\Delta G = \Delta H - T\Delta S$ negative.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>First Law &amp; Work</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\Delta U = q + w$</li><li>$w_{\text{irrev}} = -P_{\text{ext}}\Delta V$</li><li>$w_{\text{rev,iso}} = -2.303nRT\log(V_2/V_1)$</li></ul></div>
+          <div class="chem-revision-card"><h4>Enthalpy</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\Delta H = \Delta U + \Delta n_g RT$</li><li>$\Delta_r H = \sum\Delta_f H(P) - \sum\Delta_f H(R)$</li><li>$\Delta_r H = \sum\text{BE}(R) - \sum\text{BE}(P)$</li></ul></div>
+          <div class="chem-revision-card"><h4>Entropy</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\Delta S = nC_V\ln(T_2/T_1) + nR\ln(V_2/V_1)$</li><li>$\Delta S_{\text{univ}} &gt; 0$ (spontaneous)</li></ul></div>
+          <div class="chem-revision-card"><h4>Gibbs Energy</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\Delta G = \Delta H - T\Delta S$</li><li>$\Delta G^\circ = -RT \ln K_{\text{eq}}$</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./06-chemical-equilibrium.html">Chapter 6: Chemical Equilibrium</a> — Uses $\Delta G^\circ = -RT\ln K$ and $\Delta G = \Delta G^\circ + RT\ln Q$.</li>
+          <li><a href="./08-redox-electrochemistry.html">Chapter 8: Electrochemistry</a> — Connects $\Delta G^\circ = -nFE^\circ_{\text{cell}}$.</li>
+          <li><a href="./19-metallurgy.html">Chapter 19: Metallurgy</a> — Ellingham diagrams are pure $\Delta G^\circ$ vs $T$ plots!</li>
+          <li><strong>Advanced Extension — Kirchhoff's Equation:</strong> $\Delta H_2 - \Delta H_1 = \Delta C_P (T_2 - T_1)$ gives temperature variation of reaction enthalpy.</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./04-states-of-matter.html">← Previous: Chapter 4 — States of Matter</a>
+        <a class="chem-btn chem-btn-primary" href="./06-chemical-equilibrium.html">Next: Chapter 6 — Chemical Equilibrium →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../chemistry-script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var v2El = document.getElementById('chem5-sim1-v2'), r1 = document.getElementById('chem5-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem5-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var V2 = +v2El.value;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(50, 165); ctx.lineTo(420, 165); ctx.moveTo(50, 25); ctx.lineTo(50, 165); ctx.stroke();
+        // Irrev rectangle
+        var x1 = 50 + (2 / 12) * 350, x2 = 50 + (V2 / 12) * 350;
+        var p2 = 165 - (2 / V2) * 120;
+        ctx.fillStyle = 'rgba(251,191,36,0.28)';
+        ctx.fillRect(x1, p2, x2 - x1, 165 - p2);
+        // Rev curve
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath();
+        for (var v = 2; v <= V2; v += 0.2) {
+          var px = 50 + (v / 12) * 350, py = 165 - (2 / v) * 120;
+          if (v === 2) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        var wRev = 8.314 * 300 * Math.log(V2 / 2);
+        var wIrr = (8.314 * 300 / V2) * (V2 - 2);
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.fillText('|w_rev| = ' + wRev.toFixed(0) + ' J', 460, 80);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillText('|w_irrev| = ' + wIrr.toFixed(0) + ' J', 460, 115);
+      });
+      v2El.addEventListener('input', function () {
+        var V2 = +v2El.value;
+        document.getElementById('chem5-sim1-v2v').textContent = V2 + ' L';
+        var wRev = 8.314 * 300 * Math.log(V2 / 2), wIrr = (8.314 * 300 / V2) * (V2 - 2);
+        r1.textContent = 'V₁=2L → V₂=' + V2 + 'L (300K, 1 mol) | |w_rev| = ' + wRev.toFixed(0) + ' J > |w_irrev| = ' + wIrr.toFixed(0) + ' J';
+        if (sim1) sim1.redraw();
+      });
+      document.getElementById('chem5-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem5-sim1-reset').addEventListener('click', function () { v2El.value = 6; v2El.dispatchEvent(new Event('input')); sim1.reset(); });
+
+      // Sim 2: Gibbs
+      var dh2 = document.getElementById('chem5-sim2-dh'), ds2 = document.getElementById('chem5-sim2-ds'), t2 = document.getElementById('chem5-sim2-t'), r2 = document.getElementById('chem5-sim2-readout');
+      var sim2 = window.chemApp.createSimLoop('chem5-sim2-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var dH = +dh2.value, dS = +ds2.value, T = +t2.value;
+        var dG = dH - T * (dS / 1000);
+        ctx.fillStyle = dG < 0 ? '#34d399' : (dG > 0 ? '#f87171' : '#fbbf24');
+        ctx.font = 'bold 22px Inter, sans-serif';
+        ctx.fillText('ΔG = ' + dG.toFixed(1) + ' kJ/mol', 40, 65);
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText(dG < 0 ? '✅ SPONTANEOUS (Forward)' : (dG > 0 ? '⛔ NON-SPONTANEOUS' : '⚖️ AT EQUILIBRIUM'), 40, 105);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '13px Inter, sans-serif';
+        ctx.fillText('ΔH = ' + dH + ' kJ | −TΔS = ' + (-T * dS / 1000).toFixed(1) + ' kJ', 40, 145);
+      });
+      function u2() {
+        var dH = +dh2.value, dS = +ds2.value, T = +t2.value, dG = dH - T * (dS / 1000);
+        document.getElementById('chem5-sim2-dhv').textContent = (dH >= 0 ? '+' : '') + dH + ' kJ';
+        document.getElementById('chem5-sim2-dsv').textContent = (dS >= 0 ? '+' : '') + dS + ' J/K';
+        document.getElementById('chem5-sim2-tv').textContent = T + ' K';
+        r2.textContent = 'ΔG = ' + dH + ' − (' + T + ' × ' + (dS / 1000).toFixed(2) + ') = ' + dG.toFixed(1) + ' kJ/mol → ' + (dG < 0 ? 'SPONTANEOUS!' : 'NON-SPONTANEOUS');
+        if (sim2) sim2.redraw();
+      }
+      [dh2, ds2, t2].forEach(function (e) { e.addEventListener('input', u2); });
+      document.getElementById('chem5-sim2-play').addEventListener('click', function () { this.textContent = sim2.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem5-sim2-reset').addEventListener('click', function () { dh2.value = 60; ds2.value = 150; t2.value = 500; u2(); sim2.reset(); });
+    })();
+  </script>
+</body>
+</html>

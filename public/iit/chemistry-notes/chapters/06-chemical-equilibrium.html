@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 6: Chemical Equilibrium | IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+</head>
+<body class="chem-body">
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 06</span>
+        <span>Chemical Equilibrium</span>
+      </a>
+      <span class="chem-topbar-title">Kc, Kp, Reaction Quotient Q &amp; Le Chatelier's Principle</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="06-chemical-equilibrium" type="button">☐ Mark Complete</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 6 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Dynamic Equilibrium &amp; Law of Mass Action</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Kp, Kc &amp; Properties of K</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Reaction Quotient (Q) &amp; Gibbs Link</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Degree of Dissociation (α) &amp; Vapour Density</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Le Chatelier's Principle &amp; Inert Gas</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Simultaneous &amp; Heterogeneous Equilibria</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
+
+    <main class="chem-main">
+      <section class="chem-hero">
+        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 6 of 33</span>
+        <h1>Chapter 6: Chemical Equilibrium</h1>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Master dynamic equilibrium, $K_p = K_c(RT)^{\Delta n_g}$, van 't Hoff equation, reaction quotient $Q$, degree of dissociation $\alpha$, and Le Chatelier's principle (including inert gas at constant $V$ vs constant $P$).
+        </p>
+      </section>
+
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Many reactions never go to $100\%$ completion—they reach a balance where the forward rate equals the backward rate. Think of walking up a downward-moving escalator at the exact speed it moves down: you stay in place even though both motions continue!</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1 question (4 marks)</td><td>1–2 questions (4–8 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Easy to Moderate</td><td>Moderate (Simultaneous equilibria, $P$-$V$ shifts, van 't Hoff)</td></tr>
+              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">$K_p$ vs $K_c$, ICE table calculations, $\alpha$ from vapour density, Le Chatelier's principle, inert gas addition.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chemical Equilibrium Concept Map">
+            <defs><marker id="chem-arr-6" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" /></marker></defs>
+            <rect width="860" height="340" rx="14" fill="#0f172a" />
+            <rect x="305" y="135" width="250" height="68" rx="14" fill="#0ea5e9" />
+            <text x="430" y="165" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">EQUILIBRIUM (r_f = r_b)</text>
+            <text x="430" y="187" text-anchor="middle" fill="#e0f2fe" font-size="12">Dynamic Balance • ΔG = 0</text>
+
+            <rect x="35" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="145" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Kp, Kc &amp; Kx</text>
+            <text x="145" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">Kp = Kc(RT)^Δn_g</text>
+            <line x1="255" y1="75" x2="320" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-6)" />
+
+            <rect x="605" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="715" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Q vs K</text>
+            <text x="715" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">Q &lt; K (Fwd) • Q &gt; K (Bwd)</text>
+            <line x1="605" y1="75" x2="540" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-6)" />
+
+            <rect x="35" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="145" y="273" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Degree of Dissociation</text>
+            <text x="145" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">α = (D − d) / [(n − 1)d]</text>
+            <line x1="335" y1="203" x2="225" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-6)" />
+
+            <rect x="320" y="247" width="220" height="68" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="430" y="275" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Le Chatelier's Principle</text>
+            <text x="430" y="297" text-anchor="middle" fill="#cbd5e1" font-size="12">P, V, T, Conc, Inert Gas</text>
+            <line x1="430" y1="203" x2="430" y2="243" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-6)" />
+
+            <rect x="605" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
+            <text x="715" y="273" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">van 't Hoff Equation</text>
+            <text x="715" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">ln(K₂/K₁) = (ΔH°/R)(1/T₁ − 1/T₂)</text>
+            <line x1="525" y1="203" x2="635" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-6)" />
+          </svg>
+          <div class="chem-diagram-caption">Figure 6.1: Chemical Equilibrium Concept Map</div>
+        </div>
+      </section>
+
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Dynamic Equilibrium &amp; Law of Mass Action</h3>
+          <p>At equilibrium, macroscopic properties ($P$, concentration, colour) become constant because $r_{\text{forward}} = r_{\text{backward}}$. A catalyst speeds up BOTH forward and backward rates equally—so it reaches equilibrium faster, but does <strong>NOT</strong> change $K_{\text{eq}}$!</p>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Equilibrium Constant ($K_c$)</div>
+            <p style="margin:0;">For $a\ce{A} + b\ce{B} \rightleftharpoons c\ce{C} + d\ce{D}$:
+            $$K_c = \frac{[\ce{C}]^c [\ce{D}]^d}{[\ce{A}]^a [\ce{B}]^b} = \frac{k_f}{k_b}$$
+            <strong>Pure solids and pure liquids</strong> have unit active mass ($= 1$) and are omitted from $K_c$ and $K_p$!</p>
+          </div>
+        </div>
+
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 $K_p$ vs $K_c$ &amp; Manipulation of $K$</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 $K_p$, $K_c$, $K_\chi$ &amp; Algebra of $K$</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>$K_p$ and $K_c$:</strong> $K_p = K_c (RT)^{\Delta n_g}$ (use $R = 0.0821\text{ L atm mol}^{-1}\text{ K}^{-1}$ when $P$ is in atm).</li>
+              <li><strong>$K_p$ and $K_\chi$:</strong> $K_p = K_\chi (P_{\text{total}})^{\Delta n_g}$.</li>
+              <li><strong>Reversing a reaction:</strong> $K_{\text{rev}} = \dfrac{1}{K}$.</li>
+              <li><strong>Multiplying equation by $n$:</strong> $K_{\text{new}} = K^n$.</li>
+              <li><strong>Adding two reactions:</strong> $K_{\text{net}} = K_1 \times K_2$.</li>
+              <li><strong>Temperature Effect (van 't Hoff):</strong> $\log_{10}\dfrac{K_2}{K_1} = \dfrac{\Delta H^\circ}{2.303 R} \left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$. (ONLY temperature changes $K$!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Reaction Quotient ($Q$) &amp; Direction of Reaction</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Predicting Direction Using $Q$</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li>$Q &lt; K \implies \Delta G &lt; 0 \implies$ Reaction proceeds <strong>Forward</strong> ($\to$).</li>
+              <li>$Q = K \implies \Delta G = 0 \implies$ System is at <strong>Equilibrium</strong>.</li>
+              <li>$Q &gt; K \implies \Delta G &gt; 0 \implies$ Reaction proceeds <strong>Backward</strong> ($\leftarrow$).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Degree of Dissociation ($\alpha$) &amp; Vapour Density</h3>
+          <p>For $\ce{A_n(g) <=> n B(g)}$ (e.g., $\ce{PCl5 <=> PCl3 + Cl2}$ has $n=2$): starting with $1\text{ mol}$, at equilibrium total moles $= 1 + (n-1)\alpha$.</p>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 $\alpha$ from Vapour Density</div>
+            <p style="margin:0;">$$\alpha = \frac{D - d}{(n - 1)d} = \frac{M_{\text{theo}} - M_{\text{obs}}}{(n - 1)M_{\text{obs}}}$$
+            where $D = M_{\text{theo}}/2$ is initial vapour density and $d = M_{\text{obs}}/2$ is equilibrium vapour density.</p>
+          </div>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Le Chatelier's Principle &amp; Inert Gas Addition</h3>
+          <p>If you poke a system at equilibrium, it pushes back in the opposite direction to undo your poke!</p>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Disturbance</th><th>Shift Direction</th><th>Effect on $K$</th></tr></thead>
+              <tbody>
+                <tr><td>Add Reactant / Remove Product</td><td>Forward ($\to$)</td><td>No change</td></tr>
+                <tr><td>Increase Pressure (decrease $V$)</td><td>Toward <strong>fewer gas moles</strong></td><td>No change</td></tr>
+                <tr><td>Increase Temperature</td><td>Endothermic ($\Delta H &gt; 0$) direction</td><td><strong>Changes $K$!</strong></td></tr>
+                <tr><td>Add Inert Gas at <strong>Constant $V$</strong></td><td><strong>No shift!</strong> (partial pressures unchanged)</td><td>No change</td></tr>
+                <tr><td>Add Inert Gas at <strong>Constant $P$</strong></td><td>Volume increases $\implies$ toward <strong>more gas moles</strong></td><td>No change</td></tr>
+                <tr><td>Add Catalyst</td><td>No shift (reaches equilibrium faster)</td><td>No change</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Sim 1: Le Chatelier Haber Process -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">⚖️ Interactive Sim 1: Le Chatelier's Principle ($\ce{N2 + 3H2 <=> 2NH3}$, $\Delta H = -92\text{ kJ}$)</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem6-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem6-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem6-sim1-canvas" class="chem-sim-canvas" width="760" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Pressure $P$ (atm): <input id="chem6-sim1-p" type="range" min="10" max="300" step="10" value="100" /> <span id="chem6-sim1-pv">100 atm</span></label>
+              <label class="chem-sim-control">Temp $T$ (K): <input id="chem6-sim1-t" type="range" min="400" max="900" step="25" value="650" /> <span id="chem6-sim1-tv">650 K</span></label>
+            </div>
+            <div id="chem6-sim1-readout" class="chem-sim-readout">P = 100 atm, T = 650 K → NH₃ Yield ≈ 38% (High P &amp; Low T favour NH₃!)</div>
+            <div class="chem-sim-fallback">📱 Increase Pressure and decrease Temperature to maximize NH₃ yield.</div>
+          </div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Heterogeneous &amp; Simultaneous Equilibria</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Key Rules</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Heterogeneous:</strong> $\ce{CaCO3(s) <=> CaO(s) + CO2(g)} \implies K_p = P_{\ce{CO2}}$. Adding more $\ce{CaCO3(s)}$ does NOT shift equilibrium!</li>
+              <li><strong>Simultaneous:</strong> If two reactions share a common species (e.g., $\ce{A <=> B + C}$ and $\ce{D <=> E + C}$), the equilibrium concentration of $\ce{C}$ is the <strong>sum</strong> from both and must satisfy both $K_1$ and $K_2$ simultaneously!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Mass Action</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Write $K_p$ for $\ce{NH4HS(s) <=> NH3(g) + H2S(g)}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K_p = P_{\ce{NH3}} \cdot P_{\ce{H2S}}$ ($\ce{NH4HS(s)}$ omitted).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>If $k_f = 2 \times 10^{-3}$ and $k_b = 4 \times 10^{-5}$, find $K_{\text{eq}}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K_{\text{eq}} = k_f / k_b = 50$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>At equilibrium, $[\ce{A}]=0.2, [\ce{B}]=0.3, [\ce{C}]=0.6\text{ M}$ for $\ce{A + B <=> 2C}$. Find $K_c$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K_c = \dfrac{0.6^2}{0.2 \times 0.3} = \dfrac{0.36}{0.06} = 6$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>$1\text{ mol }\ce{HI}$ is heated in $1\text{ L}$ flask. At equilibrium, $20\%$ dissociates ($\ce{2HI <=> H2 + I2}$). Find $K_c$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$[\ce{HI}] = 0.8$, $[\ce{H2}] = [\ce{I2}] = 0.1 \implies K_c = \dfrac{0.1 \times 0.1}{0.8^2} = \dfrac{1}{64}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: $K_p, K_c$ &amp; Algebra</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>For $\ce{N2 + 3H2 <=> 2NH3}$ at $500\text{ K}$, if $K_c = 0.5$, find $K_p$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Delta n_g = -2 \implies K_p = 0.5 \times (0.0821 \times 500)^{-2} = \dfrac{0.5}{41.05^2} \approx 2.97 \times 10^{-4}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>If $K$ for $\ce{N2 + O2 <=> 2NO}$ is $4 \times 10^{-4}$, find $K$ for $\ce{NO <=> \frac{1}{2}N2 + \frac{1}{2}O2}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K' = \dfrac{1}{\sqrt{4 \times 10^{-4}}} = \dfrac{1}{0.02} = 50$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>Given $K_1$ for $\ce{A <=> B}$ and $K_2$ for $\ce{B <=> C}$, find $K$ for $\ce{2C <=> 2A}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{A <=> C}$ has $K_1 K_2 \implies \ce{2C <=> 2A}$ has $\dfrac{1}{(K_1 K_2)^2}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>For an endothermic reaction, $K$ doubles when $T$ rises from $300\text{ K}$ to $310\text{ K}$. Find $\Delta H^\circ$ ($\log 2 = 0.301$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$0.301 = \dfrac{\Delta H^\circ}{19.147} \left(\dfrac{10}{300 \times 310}\right) \implies \Delta H^\circ \approx 53.6\text{ kJ mol}^{-1}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Reaction Quotient $Q$</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>For $\ce{A <=> B}$ ($K_c = 2$), initially $[\ce{A}]=1, [\ce{B}]=4$. Which way does it go?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$Q = 4/1 = 4 &gt; K_c \implies$ Backward ($\ce{B -> A}$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>For $\ce{H2 + I2 <=> 2HI}$, $K_c = 49$. Initially $1\text{ mol}$ each of $\ce{H2, I2, HI}$ in $1\text{ L}$. Find $[\ce{HI}]$ at eq.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$Q = 1 &lt; 49 \implies$ Forward. $\dfrac{(1+2x)^2}{(1-x)^2} = 49 \implies \dfrac{1+2x}{1-x} = 7 \implies x = \frac{2}{3} \implies [\ce{HI}] = 2.33\text{ M}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>At what value of $Q$ is $\Delta G = 0$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>When $Q = K_{\text{eq}}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>If volume of $\ce{N2 + 3H2 <=> 2NH3}$ at equilibrium is halved at constant $T$, what happens to $Q$ vs $K_c$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>All concentrations double, so $Q_c = \dfrac{(2)^2}{(2)(2)^3} K_c = \dfrac{1}{4} K_c &lt; K_c \implies$ shifts Forward!</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: $\alpha$ &amp; Vapour Density</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>For $\ce{PCl5 <=> PCl3 + Cl2}$, $D = 104.25$ and $d = 69.5$. Find $\alpha$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\alpha = \dfrac{104.25 - 69.5}{(2-1)69.5} = 0.5$ ($50\%$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>For $\ce{N2O4(g) <=> 2NO2(g)}$ at $1\text{ atm}$, $\alpha = 0.2$. Find $K_p$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K_p = \dfrac{4\alpha^2 P}{1 - \alpha^2} = \dfrac{4(0.04)(1)}{0.96} = \dfrac{1}{6}\text{ atm}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>If $\ce{PCl5}$ is $50\%$ dissociated at $2\text{ atm}$, find $K_p$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$K_p = \dfrac{\alpha^2 P}{1 - \alpha^2} = \dfrac{0.25 \times 2}{0.75} = \dfrac{2}{3}\text{ atm}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>At what pressure will $\ce{N2O4}$ be $50\%$ dissociated if $K_p = 1\text{ atm}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$1 = \dfrac{4(0.25) P}{1 - 0.25} \implies P = 0.75\text{ atm}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Le Chatelier's Principle</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Effect of increasing $P$ on $\ce{H2(g) + I2(g) <=> 2HI(g)}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>No shift ($\Delta n_g = 0$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>Effect of adding $\ce{He}$ gas at constant pressure on $\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Shifts <strong>Forward</strong> ($\Delta n_g = +1 &gt; 0$; volume increases).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>Ice melts to water ($\ce{H2O(s) <=> H2O(l)}$) with $\Delta H &gt; 0$ and $V_{\text{liq}} &lt; V_{\text{ice}}$. Effect of high $P$ and high $T$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Both high $P$ (smaller volume) and high $T$ (endothermic) favour melting of ice!</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>In $\ce{2SO2 + O2 <=> 2SO3}$ ($\Delta H &lt; 0$), why is Haber/Contact process run at moderate $T$ ($450^\circ\text{C}$) instead of $25^\circ\text{C}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>At $25^\circ\text{C}$ $K$ is huge, but the reaction rate is too slow! $450^\circ\text{C}$ + catalyst gives optimal rate + yield.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Heterogeneous &amp; Simultaneous</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>For $\ce{NH4COONH2(s) <=> 2NH3(g) + CO2(g)}$, total pressure at eq is $3\text{ atm}$. Find $K_p$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$P_{\ce{NH3}} = 2\text{ atm}$, $P_{\ce{CO2}} = 1\text{ atm} \implies K_p = 2^2 \times 1 = 4\text{ atm}^3$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>In $\ce{CaCO3(s) <=> CaO(s) + CO2(g)}$, $K_p = 0.5\text{ atm}$. If container volume is doubled at constant $T$ (solid left), what is new $P_{\ce{CO2}}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$P_{\ce{CO2}} = K_p = 0.5\text{ atm}$ (unchanged as long as solid $\ce{CaCO3}$ remains).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>Find $P_{\ce{H2S}}$ at equilibrium when $\ce{NH4HS(s)}$ ($K_p=9$) is placed in a flask already containing $4\text{ atm}$ of $\ce{NH3}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$(4 + p)p = 9 \implies p^2 + 4p - 9 = 0 \implies p = \sqrt{13} - 2 \approx 1.61\text{ atm}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>Two solids $\ce{NH4HS}$ ($K_{p1}=9$) and $\ce{NH4Cl}$ ($K_{p2}=16$) decompose in the same flask. Find total pressure.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Let $P_{\ce{NH3}} = x + y$, $P_{\ce{H2S}} = x$, $P_{\ce{HCl}} = y$. $(x+y)x = 9$ and $(x+y)y = 16$. Adding: $(x+y)^2 = 25 \implies x+y = 5\text{ atm}$. Total $P = 2(x+y) = 10\text{ atm}$.</p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>Pure Solids/Liquids Trap:</strong> Never include $[\text{solid}]$ in $K_c$ or $Q_c$.</li>
+            <li><strong>Inert Gas Trap:</strong> Constant $V \implies$ NO shift; Constant $P \implies$ shifts toward MORE gas moles!</li>
+            <li><strong>$K$ only depends on $T$:</strong> Changing $P, V$, or concentration shifts equilibrium, but $K$ stays constant!</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$K_{\text{eq}} = k_f / k_b$.</li>
+            <li>$K_p = K_c (RT)^{\Delta n_g}$.</li>
+            <li>$K_p = K_\chi P^{\Delta n_g}$.</li>
+            <li>Reverse $\to 1/K$; Multiply by $n \to K^n$; Add $\to K_1 K_2$.</li>
+            <li>$Q &lt; K$ (Fwd), $Q = K$ (Eq), $Q &gt; K$ (Bwd).</li>
+            <li>$\alpha = (D - d)/[(n-1)d]$.</li>
+            <li>$\ce{N2O4 <=> 2NO2}$: $K_p = 4\alpha^2 P / (1 - \alpha^2)$.</li>
+            <li>$\ce{PCl5 <=> PCl3 + Cl2}$: $K_p = \alpha^2 P / (1 - \alpha^2)$.</li>
+            <li>$\log(K_2/K_1) = \frac{\Delta H^\circ}{2.303R}(\frac{1}{T_1} - \frac{1}{T_2})$.</li>
+            <li>Catalyst does NOT change $K_{\text{eq}}$.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>$K_p = K_c$ when $\Delta n_g$ is:<br/>(A) $1$ &nbsp; (B) $0$ &nbsp; (C) $-1$ &nbsp; (D) $2$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>Which factor changes $K_{\text{eq}}$?<br/>(A) Pressure &nbsp; (B) Catalyst &nbsp; (C) Temperature &nbsp; (D) Inert gas</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>For $\ce{N2 + 3H2 <=> 2NH3}$, units of $K_p$ are:<br/>(A) $\text{atm}^2$ &nbsp; (B) $\text{atm}^{-2}$ &nbsp; (C) $\text{atm}$ &nbsp; (D) Unitless</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>If $Q_c &gt; K_c$, the reaction proceeds:<br/>(A) Forward &nbsp; (B) Backward &nbsp; (C) At equilibrium &nbsp; (D) Stops</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>Adding $\ce{Ar}$ at constant volume to $\ce{N2O4 <=> 2NO2}$:<br/>(A) Shifts forward &nbsp; (B) Shifts backward &nbsp; (C) No effect &nbsp; (D) Increases $K_p$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>For an endothermic reaction, increasing $T$ makes $K$:<br/>(A) Increase &nbsp; (B) Decrease &nbsp; (C) Unchanged &nbsp; (D) Zero</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Active mass of a pure solid is taken as:<br/>(A) $0$ &nbsp; (B) $1$ &nbsp; (C) Density &nbsp; (D) Molarity</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>High pressure favours product in:<br/>(A) $\ce{PCl5 <=> PCl3 + Cl2}$ &nbsp; (B) $\ce{N2 + 3H2 <=> 2NH3}$ &nbsp; (C) $\ce{H2 + I2 <=> 2HI}$ &nbsp; (D) $\ce{N2O4 <=> 2NO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> ($\Delta n_g &lt; 0$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>If $K_c$ for $\ce{A + B <=> C}$ is $4$, then $K_c$ for $\ce{2C <=> 2A + 2B}$ is:<br/>(A) $1/4$ &nbsp; (B) $1/16$ &nbsp; (C) $16$ &nbsp; (D) $1/2$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> $1/4^2 = 1/16$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>At equilibrium, which is ALWAYS true?<br/>(A) $[\text{Reactants}] = [\text{Products}]$ &nbsp; (B) $r_f = r_b$ &nbsp; (C) $\Delta G^\circ = 0$ &nbsp; (D) $K = 1$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which statements are true for $\ce{CaCO3(s) <=> CaO(s) + CO2(g)}$ ($\Delta H &gt; 0$)?<br/>(A) $K_p = P_{\ce{CO2}}$ &nbsp; (B) Increasing $T$ increases $P_{\ce{CO2}}$ &nbsp; (C) Adding $\ce{CaO(s)}$ has no effect &nbsp; (D) Decreasing $V$ shifts backward</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>For $\ce{2SO2 + O2 <=> 2SO3}$ ($\Delta H &lt; 0$), $\ce{SO3}$ yield increases by:<br/>(A) Increasing $P$ &nbsp; (B) Decreasing $T$ &nbsp; (C) Adding $\ce{O2}$ &nbsp; (D) Adding catalyst</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>When a catalyst is added to an equilibrium:<br/>(A) $r_f$ increases &nbsp; (B) $r_b$ increases &nbsp; (C) $K_{\text{eq}}$ is unchanged &nbsp; (D) Activation energy decreases</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>Which equilibria are unaffected by changing volume at constant $T$?<br/>(A) $\ce{H2 + I2 <=> 2HI}$ &nbsp; (B) $\ce{N2 + O2 <=> 2NO}$ &nbsp; (C) $\ce{CO + H2O(g) <=> CO2 + H2}$ &nbsp; (D) $\ce{PCl5 <=> PCl3 + Cl2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong> ($\Delta n_g = 0$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>At chemical equilibrium:<br/>(A) $\Delta G = 0$ &nbsp; (B) $Q = K$ &nbsp; (C) $r_f = r_b$ &nbsp; (D) Concentrations are constant</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>For $\ce{A(g) + 2B(g) <=> 2C(g) + 3D(g)}$, find $\Delta n_g$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>2</strong> ($5 - 3 = 2$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>If $K$ for $\ce{A <=> B}$ is $3$ and $\ce{B <=> C}$ is $4$, find $K$ for $\ce{A <=> C}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>12</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Numerical</span><p>For $\ce{N2O4 <=> 2NO2}$, if $K_p = 4\text{ atm}$ at $1\text{ atm}$ total pressure, find $\alpha$ ($1/\sqrt{2}$).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>0.707</strong> ($4\alpha^2/(1-\alpha^2) = 4 \implies \alpha^2 = 0.5$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>At $300\text{ K}$, $K_c = 10$ for a reaction with $\Delta n_g = 0$. Find $K_p$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>10</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>$2\text{ mol}$ of $\ce{PCl5}$ in $2\text{ L}$ flask dissociate $50\%$. Find $K_c$ (multiply by $10$).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>5</strong> ($K_c = \frac{0.5 \times 0.5}{0.5} = 0.5 \implies 0.5 \times 10 = 5$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Numerical</span><p>For $\ce{2NOBr(g) <=> 2NO(g) + Br2(g)}$, if $P_{\ce{NO}} = 2, P_{\ce{Br2}} = 1, P_{\ce{NOBr}} = 2\text{ atm}$, find $K_p$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1 atm</strong> ($2^2 \times 1 / 2^2 = 1$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>If $D = 60$ and $d = 40$ for $\ce{A(g) <=> 2B(g)}$, find $\% \alpha$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>50</strong> ($\frac{60-40}{40} = 0.5$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match (P: $Q &lt; K$, Q: $Q = K$, R: $Q &gt; K$, S: $K \gg 1$) with: (1) Eq., (2) Fwd, (3) Bwd, (4) Products dominate.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→2, Q→1, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match (P: $\Delta H &lt; 0$, Q: $\Delta H &gt; 0$, R: $\Delta n_g &gt; 0$, S: $\Delta n_g &lt; 0$) with high-yield condition: (1) Low $T$, (2) High $T$, (3) Low $P$, (4) High $P$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> Addition of inert gas at constant volume does not shift equilibrium. <strong>R:</strong> Partial pressures of reacting gases remain unchanged.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> Equilibrium is dynamic in nature. <strong>R:</strong> Both forward and backward reactions continue at equal rates.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>$K_p$ &amp; $K_c$</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$K_p = K_c(RT)^{\Delta n_g}$</li><li>$K_p = K_\chi P^{\Delta n_g}$</li><li>Only $T$ changes $K$</li></ul></div>
+          <div class="chem-revision-card"><h4>$Q$ &amp; $\alpha$</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$Q&lt;K$ Fwd | $Q&gt;K$ Bwd</li><li>$\alpha = (D-d)/[(n-1)d]$</li></ul></div>
+          <div class="chem-revision-card"><h4>Le Chatelier</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$P\uparrow \to$ fewer gas moles</li><li>$T\uparrow \to$ endothermic side</li><li>Inert gas: const $V$ = no shift</li></ul></div>
+          <div class="chem-revision-card"><h4>van 't Hoff</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\log(K_2/K_1) = \frac{\Delta H^\circ}{2.303R}(\frac{1}{T_1}-\frac{1}{T_2})$</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./05-chemical-thermodynamics.html">Chapter 5: Thermodynamics</a> — $\Delta G^\circ = -RT\ln K$.</li>
+          <li><a href="./07-ionic-equilibrium.html">Chapter 7: Ionic Equilibrium</a> — Applies $K_a, K_b, K_w, K_{sp}$ and Ostwald's dilution law.</li>
+          <li><strong>Advanced Extension — Le Chatelier via $\Delta G$:</strong> Any shift can be derived rigorously from $\Delta G = RT \ln(Q/K)$.</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./05-chemical-thermodynamics.html">← Previous: Chapter 5 — Thermodynamics</a>
+        <a class="chem-btn chem-btn-primary" href="./07-ionic-equilibrium.html">Next: Chapter 7 — Ionic Equilibrium →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../chemistry-script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var pEl = document.getElementById('chem6-sim1-p'), tEl = document.getElementById('chem6-sim1-t'), r1 = document.getElementById('chem6-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem6-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var P = +pEl.value, T = +tEl.value;
+        var yld = Math.min(92, Math.max(4, (P / 300) * 55 + ((900 - T) / 500) * 40));
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(80, 50, 320, 45);
+        ctx.fillStyle = '#34d399'; ctx.fillRect(80, 50, (yld / 100) * 320, 45);
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillText('Equilibrium NH₃ Yield: ' + yld.toFixed(1) + '%', 430, 80);
+        ctx.fillStyle = '#38bdf8'; ctx.font = '13px Inter, sans-serif';
+        ctx.fillText('High Pressure (4 mol → 2 mol) + Low Temp (Exothermic) = Max Yield', 80, 145);
+      });
+      function u1() {
+        var P = +pEl.value, T = +tEl.value;
+        var yld = Math.min(92, Math.max(4, (P / 300) * 55 + ((900 - T) / 500) * 40));
+        document.getElementById('chem6-sim1-pv').textContent = P + ' atm';
+        document.getElementById('chem6-sim1-tv').textContent = T + ' K';
+        r1.textContent = 'P = ' + P + ' atm, T = ' + T + ' K → NH₃ Yield ≈ ' + yld.toFixed(1) + '%';
+        if (sim1) sim1.redraw();
+      }
+      pEl.addEventListener('input', u1); tEl.addEventListener('input', u1);
+      document.getElementById('chem6-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem6-sim1-reset').addEventListener('click', function () { pEl.value = 100; tEl.value = 650; u1(); sim1.reset(); });
+    })();
+  </script>
+</body>
+</html>

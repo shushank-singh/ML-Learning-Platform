@@ -3,903 +3,671 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 2: Atomic Structure | IIT-JEE Chemistry</title>
+  <title>Chapter 2: Atomic Structure — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="../chemistry-style.css" />
 </head>
-<body class="chem-body">
+<body>
   <header class="chem-topbar">
     <div class="chem-topbar-left">
-      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
       <a class="chem-brand-link" href="../index.html">
-        <span class="chem-brand-badge">CHEM • CH 02</span>
-        <span>Atomic Structure</span>
+        <span class="chem-brand-badge">CHEM • 02</span>
+        <span>IIT-JEE Notes</span>
       </a>
-      <span class="chem-topbar-title">Quantum Mechanical Model &amp; Spectroscopy</span>
+      <span class="chem-topbar-title">Atomic Structure</span>
     </div>
     <div class="chem-topbar-actions">
-      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="02-atomic-structure" type="button">☐ Mark Complete</button>
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="02" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
       <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
-      <a class="chem-btn" href="../index.html">🏠 Index</a>
     </div>
   </header>
 
   <div class="chem-layout">
-    <aside id="chem-sidebar" class="chem-sidebar">
-      <h2 class="chem-sidebar-heading">Chapter 2 Contents</h2>
-      <ul class="chem-toc-list">
-        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
-        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
-        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
-        <li><a class="chem-toc-link" href="#sub-1">3.1 Subatomic Particles &amp; Rutherford</a></li>
-        <li><a class="chem-toc-link" href="#sub-2">3.2 EM Waves, Planck &amp; Photoelectric</a></li>
-        <li><a class="chem-toc-link" href="#sub-3">3.3 Bohr's Model &amp; Hydrogen Spectrum</a></li>
-        <li><a class="chem-toc-link" href="#sub-4">3.4 de Broglie &amp; Heisenberg Uncertainty</a></li>
-        <li><a class="chem-toc-link" href="#sub-5">3.5 Quantum Numbers &amp; Orbitals</a></li>
-        <li><a class="chem-toc-link" href="#sub-6">3.6 Nodes, Radial Plots &amp; Filling Rules</a></li>
-        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
-        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
-        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
-        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
-        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
-      </ul>
+    <aside class="chem-sidebar chem-no-print">
+      <div class="chem-sidebar-heading">Chapter Contents</div>
+      <ul id="chem-toc-list" class="chem-toc-list"></ul>
     </aside>
 
     <main class="chem-main">
-      <section class="chem-hero">
-        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 2 of 33</span>
+      <div class="chem-hero">
+        <span class="chem-pill">⚗️ Physical Chemistry • Chapter 02</span>
         <h1>Chapter 2: Atomic Structure</h1>
-        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
-          Journey inside the atom—from Rutherford's gold foil and Bohr's quantized orbits to de Broglie waves, Schrödinger's orbitals, radial probability graphs, and electronic configurations!
-        </p>
-      </section>
+        <p>From Thomson and Rutherford to Bohr's quantized orbits, de Broglie matter waves, Heisenberg's uncertainty, Schrödinger's wave equation, radial probability curves, and electronic configurations.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 5–8% (1–2 Qs every paper)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Moderate → High</span>
+          <span class="chem-pill">Prerequisites: Basic Calculus &amp; Electrostatics</span>
+        </div>
+      </div>
 
-      <!-- SECTION 1: OVERVIEW -->
-      <section id="overview" class="chem-section">
-        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
-        <p>If Chapter 1 taught you how to count atoms, Chapter 2 opens the atom up to see what is inside! This chapter overlaps directly with Modern Physics in JEE, so mastering it gives you a <strong>double bonus</strong> in both Chemistry and Physics.</p>
+      <!-- SECTION 1 -->
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview &amp; Study Roadmap</h2>
+        <p>
+          Think of an atom like a multi-storey skyscraper where electrons are the residents. You cannot stand floating in mid-air between the 2nd and 3rd floors—you must stand <em>on</em> a floor. And as we zoom in closer, we discover that electrons do not even sit in neat circular tracks like planets; they behave like fuzzy standing-wave clouds described by probabilities!
+        </p>
+        <p>
+          In JEE Main and Advanced, Atomic Structure is one of the highest-return chapters because the formulas are crisp, the graphs (especially radial probability curves $4\pi r^2 R^2$ vs $r$ and photoelectric $K_{\max}$ vs $\nu$) are super predictable, and quantum numbers directly unlock Periodic Table (Ch 13) and Chemical Bonding (Ch 03).
+        </p>
         <div class="chem-table-wrap">
           <table class="chem-table">
-            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <thead><tr><th>Roadmap Step</th><th>Core Skill</th><th>JEE Main Focus</th><th>JEE Advanced Focus</th></tr></thead>
             <tbody>
-              <tr><td><strong>Weightage</strong></td><td>1–2 questions (4–8 marks)</td><td>1–2 deep conceptual/graph questions (4–8 marks)</td></tr>
-              <tr><td><strong>Difficulty</strong></td><td>Moderate</td><td>Moderate to Tough (Radial nodes &amp; $\psi^2(r)$ graphs)</td></tr>
-              <tr><td><strong>Prerequisites</strong></td><td colspan="2">Basic circular motion ($mv^2/r$), electrostatics ($kq_1q_2/r^2$), logarithms, and Chapter 1 (Mole Concept).</td></tr>
-              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">Photoelectric effect, Bohr radius/velocity/energy, Rydberg spectral lines, de Broglie $\lambda$, Quantum numbers, Radial &amp; Angular nodes, $\ce{Cr}/\ce{Cu}$ configurations.</td></tr>
+              <tr><td>1. Quantum &amp; Photoelectric</td><td>$E = h\nu$, work function $\phi_0$, stopping potential</td><td>Threshold $\lambda_0$, $K_{\max}$ numericals</td><td>Photon flux &amp; quantum efficiency</td></tr>
+              <tr><td>2. Bohr Model &amp; Spectra</td><td>$r_n, v_n, E_n$, Rydberg formula, line count</td><td>$\ce{H, He+, Li^2+}$ ratios &amp; Balmer lines</td><td>Recoil velocity, de Broglie in Bohr orbits</td></tr>
+              <tr><td>3. Wave Mechanics</td><td>$\lambda = h/mv$, $\Delta x \cdot \Delta p \ge h/4\pi$</td><td>Uncertainty in velocity/position</td><td>$\psi(r,\theta,\phi)$ &amp; radial/angular nodes</td></tr>
+              <tr><td>4. Orbitals &amp; Config</td><td>$(n, l, m, s)$, Aufbau, Hund, $\mu = \sqrt{n(n+2)}$</td><td>Valid/invalid quantum number sets</td><td>Graphs of $\psi, \psi^2, 4\pi r^2 R^2$, Cr/Cu/Pd</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- SECTION 2: CONCEPT MAP -->
-      <section id="concept-map" class="chem-section">
-        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
-        <div class="chem-diagram-card">
-          <svg viewBox="0 0 860 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atomic Structure Concept Map">
+      <!-- SECTION 2 -->
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map (Evolution of Atomic Models)</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 880 340" width="880" height="340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atomic Structure Concept Map">
             <defs>
-              <marker id="chem-arr-2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
-                <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
+              <marker id="chem-arr-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
               </marker>
             </defs>
-            <rect width="860" height="390" rx="14" fill="#0f172a" />
-            <rect x="315" y="155" width="230" height="72" rx="14" fill="#0ea5e9" />
-            <text x="430" y="187" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">ATOMIC STRUCTURE</text>
-            <text x="430" y="209" text-anchor="middle" fill="#e0f2fe" font-size="12">Classical → Bohr → Quantum</text>
+            <rect x="8" y="8" width="864" height="324" rx="14" fill="#0f172a" />
+            <rect x="30" y="40" width="175" height="70" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+            <text x="117" y="70" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Rutherford (1911)</text>
+            <text x="117" y="92" text-anchor="middle" fill="#cbd5e1" font-size="11">Dense +ve Nucleus</text>
 
-            <rect x="35" y="30" width="220" height="72" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <text x="145" y="60" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Discovery &amp; Rutherford</text>
-            <text x="145" y="83" text-anchor="middle" fill="#cbd5e1" font-size="12">e⁻, p⁺, n⁰ • Nucleus (10⁻¹⁵ m)</text>
-            <line x1="255" y1="84" x2="325" y2="160" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-2)" />
+            <line x1="205" y1="75" x2="255" y2="75" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#chem-arr-2)" />
 
-            <rect x="605" y="30" width="220" height="72" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
-            <text x="715" y="60" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Planck &amp; Photoelectric</text>
-            <text x="715" y="83" text-anchor="middle" fill="#cbd5e1" font-size="12">E = hν = Φ + KE_max</text>
-            <line x1="605" y1="84" x2="535" y2="160" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-2)" />
+            <rect x="260" y="40" width="195" height="70" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="357" y="70" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">Planck &amp; Einstein</text>
+            <text x="357" y="92" text-anchor="middle" fill="#cbd5e1" font-size="11">E = hν | Photoelectric</text>
 
-            <rect x="35" y="275" width="220" height="76" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
-            <text x="145" y="305" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Bohr's Model &amp; Spectra</text>
-            <text x="145" y="329" text-anchor="middle" fill="#cbd5e1" font-size="12">r_n, v_n, E_n • Lyman–Pfund</text>
-            <line x1="335" y1="227" x2="225" y2="275" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-2)" />
+            <line x1="455" y1="75" x2="505" y2="75" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#chem-arr-2)" />
 
-            <rect x="320" y="280" width="220" height="72" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
-            <text x="430" y="310" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Wave-Particle Duality</text>
-            <text x="430" y="333" text-anchor="middle" fill="#cbd5e1" font-size="12">λ = h/mv • Δx·Δp ≥ h/4π</text>
-            <line x1="430" y1="227" x2="430" y2="275" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-2)" />
+            <rect x="510" y="40" width="210" height="70" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="615" y="70" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">Bohr Model (1913)</text>
+            <text x="615" y="92" text-anchor="middle" fill="#cbd5e1" font-size="11">mvr = nh/2π | H-like only</text>
 
-            <rect x="605" y="275" width="220" height="76" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
-            <text x="715" y="305" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">Quantum Model &amp; Nodes</text>
-            <text x="715" y="329" text-anchor="middle" fill="#cbd5e1" font-size="12">(n, l, m, s) • Aufbau, Hund</text>
-            <line x1="525" y1="227" x2="635" y2="275" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-2)" />
+            <line x1="615" y1="110" x2="615" y2="175" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#chem-arr-2)" />
+
+            <rect x="490" y="180" width="250" height="80" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2" />
+            <text x="615" y="212" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">Quantum Mechanical Model</text>
+            <text x="615" y="234" text-anchor="middle" fill="#a7f3d0" font-size="12">Schrödinger Ĥψ = Eψ | Orbitals</text>
+
+            <rect x="120" y="180" width="270" height="80" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="255" y="212" text-anchor="middle" fill="#d8b4fe" font-size="14" font-weight="700">de Broglie &amp; Heisenberg</text>
+            <text x="255" y="234" text-anchor="middle" fill="#cbd5e1" font-size="12">λ = h/p  |  Δx·Δp ≥ h/4π</text>
+            <line x1="390" y1="220" x2="485" y2="220" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#chem-arr-2)" />
           </svg>
-          <div class="chem-diagram-caption">Figure 2.1: Evolution of Atomic Models from Classical Nucleus to Quantum Orbitals</div>
+          <div class="chem-svg-caption">Figure 2.1: Conceptual evolution from classical Rutherford nucleus to 3D quantum orbitals.</div>
         </div>
       </section>
 
-      <!-- SECTION 3: TOPIC-WISE THEORY -->
-      <section id="theory" class="chem-section">
-        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+      <!-- SECTION 3: THEORY -->
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
 
-        <!-- 3.1 -->
-        <div id="sub-1" class="chem-subtopic">
-          <h3>3.1 Subatomic Particles, Isotopes &amp; Rutherford's Model</h3>
-          <p>Think of Rutherford's gold foil experiment like firing bullets at a giant haystack. Almost every bullet passes straight through, a few deflect slightly, and 1 in 20,000 bounces straight back! That proved the atom is mostly empty space with a tiny, super-dense, positively charged core called the <strong>nucleus</strong>.</p>
+        <!-- SUBTOPIC 1 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Subatomic Particles, EM Waves &amp; Planck's Quantum Theory</h3>
+          <p>
+            Light and X-rays travel as oscillating electric and magnetic fields perpendicular to each other and to the direction of propagation. Imagine tossing a pebble into a pond — the ripples carry energy outward. Max Planck (1900) shocked physics by showing that light energy is not poured out like a continuous stream of water, but delivered in tiny discrete packets called <strong>quanta (photons)</strong> — like coins instead of liquid!
+          </p>
 
           <div class="chem-table-wrap">
             <table class="chem-table">
-              <thead><tr><th>Particle</th><th>Symbol</th><th>Charge (C)</th><th>Mass (kg)</th><th>Mass (u)</th><th>Specific Charge ($e/m$)</th></tr></thead>
+              <thead><tr><th>Particle</th><th>Charge (C)</th><th>Relative Charge</th><th>Mass (kg)</th><th>Mass (u)</th></tr></thead>
               <tbody>
-                <tr><td><strong>Electron</strong></td><td>$e^-$ ($_{-1}^0e$)</td><td>$-1.602 \times 10^{-19}$</td><td>$9.109 \times 10^{-31}$</td><td>$0.000548$</td><td>$1.7588 \times 10^{11}\text{ C kg}^{-1}$</td></tr>
-                <tr><td><strong>Proton</strong></td><td>$p^+$ ($_{1}^1\text{H}$)</td><td>$+1.602 \times 10^{-19}$</td><td>$1.6726 \times 10^{-27}$</td><td>$1.00727$</td><td>$9.58 \times 10^{7}\text{ C kg}^{-1}$</td></tr>
-                <tr><td><strong>Neutron</strong></td><td>$n^0$ ($_{0}^1n$)</td><td>$0$ (Neutral)</td><td>$1.6749 \times 10^{-27}$</td><td>$1.00866$</td><td>$0$</td></tr>
+                <tr><td>Electron ($e^-$)</td><td>$-1.602 \times 10^{-19}$</td><td>$-1$</td><td>$9.109 \times 10^{-31}$</td><td>$0.0005486$</td></tr>
+                <tr><td>Proton ($p^+$)</td><td>$+1.602 \times 10^{-19}$</td><td>$+1$</td><td>$1.6726 \times 10^{-27}$</td><td>$1.00727$</td></tr>
+                <tr><td>Neutron ($n^0$)</td><td>$0$</td><td>$0$</td><td>$1.6749 \times 10^{-27}$</td><td>$1.00867$</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="chem-def-box chem-box">
-            <div class="chem-box-title">📘 Atomic Terms &amp; Nuclear Radius</div>
-            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Atomic Number ($Z$):</strong> Number of protons in nucleus. <strong>Mass Number ($A$):</strong> $Z + N$ (protons + neutrons).</li>
-              <li><strong>Isotopes:</strong> Same $Z$, different $A$ ($^{12}\text{C}, ^{14}\text{C}$). <strong>Isobars:</strong> Same $A$, different $Z$ ($^{40}\text{Ar}, ^{40}\text{Ca}$). <strong>Isotones:</strong> Same $N = A - Z$ ($^{14}\text{C}, ^{16}\text{O}$). <strong>Isoelectronic:</strong> Same total $e^-$ ($\ce{N2}, \ce{CO}, \ce{CN-}$ all have $14e^-$).</li>
-              <li><strong>Nuclear Radius:</strong> $R = R_0 A^{1/3}$ where $R_0 \approx 1.3 \times 10^{-15}\text{ m} = 1.3\text{ fm}$.</li>
-              <li><strong>Distance of Closest Approach ($r_0$):</strong> When an $\alpha$-particle ($q_1 = +2e$, kinetic energy $K$) approaches a nucleus ($q_2 = +Ze$) head-on: $K = \dfrac{1}{4\pi\varepsilon_0} \dfrac{(2e)(Ze)}{r_0} \implies r_0 = \dfrac{2kZe^2}{K}$.</li>
-            </ul>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Wave &amp; Photon Energy Equations</div>
+            <p>$$c = \nu \lambda \qquad \bar{\nu} = \frac{1}{\lambda}\text{ (wavenumber)} \qquad E_{\text{photon}} = h\nu = \frac{hc}{\lambda}$$</p>
+            <p><strong>JEE Speed Shortcut:</strong> $hc = 1240\text{ eV}\cdot\text{nm} = 12400\text{ eV}\cdot\text{\AA}$. So if $\lambda$ is in $\text{nm}$, $E\text{ (eV)} \approx \frac{1240}{\lambda\text{ (nm)}}$!</p>
+            <p><strong>Total Energy of $N$ photons:</strong> $E_{\text{total}} = N \frac{hc}{\lambda}$. Power $P = \frac{E_{\text{total}}}{t} = \left(\frac{N}{t}\right)\frac{hc}{\lambda}$.</p>
           </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Calculate the wavenumber and energy (in eV) of a photon of wavelength $400\text{ nm}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Step 1:</strong> $\bar{\nu} = \frac{1}{400 \times 10^{-9}\text{ m}} = \mathbf{2.5 \times 10^6\text{ m}^{-1}}$.</p><p><strong>Step 2:</strong> $E = \frac{1240}{400} = \mathbf{3.1\text{ eV}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>A $100\text{ W}$ bulb emits monochromatic light of wavelength $400\text{ nm}$. Calculate the number of photons emitted per second.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Step 1:</strong> Energy of 1 photon $= \frac{6.626 \times 10^{-34} \times 3 \times 10^8}{400 \times 10^{-9}} = 4.9695 \times 10^{-19}\text{ J}$.</p><p><strong>Step 2:</strong> $\frac{N}{t} = \frac{P}{E} = \frac{100}{4.9695 \times 10^{-19}} = \mathbf{2.012 \times 10^{20}\text{ photons s}^{-1}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Calculate the distance of closest approach when an $\alpha$-particle of kinetic energy $5\text{ MeV}$ approaches a stationary gold nucleus ($Z = 79$).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Step 1:</strong> At closest approach $r_0$, all KE converts to electrostatic PE: $K = \frac{1}{4\pi\varepsilon_0} \frac{(2e)(Ze)}{r_0}$.</p><p><strong>Step 2:</strong> $r_0 = \frac{9 \times 10^9 \times 2 \times 79 \times (1.6 \times 10^{-19})^2}{5 \times 10^6 \times 1.6 \times 10^{-19}} = \mathbf{4.55 \times 10^{-14}\text{ m}}$ ($45.5\text{ fm}$).</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A dye absorbs light of wavelength $4530\text{ \AA}$ and re-emits fluorescence at $5080\text{ \AA}$. If $47\%$ of absorbed energy is re-emitted, find the ratio of photons emitted to photons absorbed.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Step 1:</strong> $E_{\text{emitted}} = 0.47 \times E_{\text{absorbed}} \implies N_e \frac{hc}{\lambda_e} = 0.47 N_a \frac{hc}{\lambda_a}$.</p><p><strong>Step 2:</strong> $\frac{N_e}{N_a} = 0.47 \times \frac{\lambda_e}{\lambda_a} = 0.47 \times \frac{5080}{4530} = \mathbf{0.527}$.</p></div></details></div>
         </div>
 
-        <!-- 3.2 -->
-        <div id="sub-2" class="chem-subtopic">
-          <h3>3.2 Electromagnetic Waves, Planck's Quantum Theory &amp; Photoelectric Effect</h3>
-          <p>Light behaves like a wave when travelling, but when it hits a metal surface to knock out electrons, it behaves like tiny packets of energy called <strong>photons</strong>—just like billiard balls knocking other balls off a table!</p>
+        <!-- SUBTOPIC 2 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Photoelectric Effect &amp; de Broglie Matter Waves</h3>
+          <p>
+            Imagine an electron sitting inside a metal like a prisoner in a pit of depth $\phi_0$ (the <strong>Work Function</strong>). A photon comes along with energy $h\nu$. If $h\nu < \phi_0$, the electron cannot climb out — no matter how bright the light! If $h\nu > \phi_0$, the electron escapes instantaneously and keeps the leftover energy as kinetic energy!
+          </p>
 
-          <div class="chem-formula-box chem-box">
-            <div class="chem-box-title">📐 Photon &amp; Photoelectric Equations</div>
-            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Wave Relation:</strong> $c = \nu \lambda$ ($c = 3 \times 10^8\text{ m s}^{-1}$); Wavenumber $\bar{\nu} = \dfrac{1}{\lambda}$.</li>
-              <li><strong>Planck's Energy of 1 Photon:</strong> $E = h\nu = \dfrac{hc}{\lambda}$ ($h = 6.626 \times 10^{-34}\text{ J s}$).</li>
-              <li><strong>JEE Shortcut ($E$ in eV, $\lambda$ in Å):</strong> $E(\text{eV}) = \dfrac{12400}{\lambda(\text{Å})} = \dfrac{1240}{\lambda(\text{nm})}$.</li>
-              <li><strong>Einstein's Photoelectric Equation:</strong>
-                $$h\nu = \Phi_0 + KE_{\max} = h\nu_0 + \frac{1}{2}m v_{\max}^2 = h\nu_0 + e V_s$$
-                where $\Phi_0 = h\nu_0 = \dfrac{hc}{\lambda_0}$ is the <strong>Work Function</strong>, $\nu_0$ is threshold frequency, and $V_s$ is stopping potential.
-              </li>
-            </ul>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Einstein's Photoelectric &amp; de Broglie Equations</div>
+            <p>$$h\nu = \phi_0 + K_{\max} = h\nu_0 + eV_s \qquad \implies \qquad K_{\max} = h\nu - h\nu_0 = hc\left(\frac{1}{\lambda} - \frac{1}{\lambda_0}\right)$$</p>
+            <p><strong>de Broglie Wavelength:</strong> $\lambda = \frac{h}{p} = \frac{h}{mv} = \frac{h}{\sqrt{2mK}} = \frac{h}{\sqrt{2mqV}}$.</p>
+            <p><strong>Electron Shortcut:</strong> Accelerated through $V$ volts, $\lambda_e \approx \frac{12.27}{\sqrt{V}}\text{ \AA} = \sqrt{\frac{150}{V}}\text{ \AA}$.</p>
           </div>
 
-          <!-- Sim 1: Photoelectric Effect -->
+          <!-- Interactive Sim 1: Photoelectric Effect -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">⚡ Interactive Sim 1: Photoelectric Effect Simulator</span>
-              <div style="display:flex;gap:0.4rem;">
-                <button id="chem2-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
-                <button id="chem2-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              <span class="chem-sim-title">⚡ Interactive Sim 1: Photoelectric Effect ($K_{\max} = h\nu - \phi_0$)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim21-toggle" type="button">⏸ Pause</button>
+                <button class="chem-btn chem-btn-sm" id="sim21-reset" type="button">↺ Reset</button>
               </div>
             </div>
-            <div class="chem-sim-canvas-wrap">
-              <canvas id="chem2-sim1-canvas" class="chem-sim-canvas" width="760" height="200"></canvas>
-            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim21-canvas" height="210"></canvas></div>
             <div class="chem-sim-controls">
-              <label class="chem-sim-control">Wavelength $\lambda$ (nm): <input id="chem2-sim1-lam" type="range" min="200" max="700" step="10" value="310" /> <span id="chem2-sim1-lamv">310 nm</span></label>
-              <label class="chem-sim-control">Work Function $\Phi_0$ (eV): <input id="chem2-sim1-phi" type="range" min="1.5" max="5.0" step="0.1" value="2.3" /> <span id="chem2-sim1-phiv">2.3 eV</span></label>
+              <label class="chem-sim-control">Photon Wavelength ($\lambda$): <span id="sim21-lam-val">300</span> nm
+                <input id="sim21-lam" type="range" min="150" max="700" step="10" value="300" />
+              </label>
+              <label class="chem-sim-control">Work Function ($\phi_0$): <span id="sim21-phi-val">2.3</span> eV (Na)
+                <input id="sim21-phi" type="range" min="1.5" max="5.5" step="0.1" value="2.3" />
+              </label>
             </div>
-            <div id="chem2-sim1-readout" class="chem-sim-readout">Photon E = 4.00 eV | Φ₀ = 2.30 eV | KE_max = 1.70 eV | Electrons Ejected!</div>
-            <div class="chem-sim-fallback">📱 Decrease wavelength or work function to cross the threshold and eject electrons.</div>
+            <div class="chem-sim-readout" id="sim21-readout">E_photon = 4.13 eV | K_max = 1.83 eV | Stopping Potential V_s = 1.83 V (Ejection ON)</div>
           </div>
 
-          <div class="chem-warn-box chem-box">
-            <div class="chem-box-title">⚠️ Intensity vs Frequency Trap</div>
-            <p style="margin:0;">Increasing light <strong>intensity</strong> (brightness) increases the <em>number of photons per second</em> (hence higher photocurrent), but it does <strong>NOT</strong> change $KE_{\max}$ or stopping potential $V_s$. Only increasing <strong>frequency $\nu$</strong> increases $KE_{\max}$!</p>
-          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>The threshold wavelength of sodium is $540\text{ nm}$. Find its work function in eV.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\phi_0 = \frac{1240}{540} = \mathbf{2.30\text{ eV}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>When light of $\lambda = 300\text{ nm}$ falls on a metal, stopping potential is $1.5\text{ V}$. Find $\phi_0$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$E = \frac{1240}{300} = 4.13\text{ eV}$. $K_{\max} = 1.5\text{ eV}$. $\phi_0 = 4.13 - 1.5 = \mathbf{2.63\text{ eV}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Find the de Broglie wavelength of an electron accelerated from rest through $100\text{ V}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\lambda = \frac{12.27}{\sqrt{100}} = \mathbf{1.227\text{ \AA}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A proton and an $\alpha$-particle are accelerated through the same potential difference $V$. Find the ratio $\lambda_p / \lambda_\alpha$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\lambda = \frac{h}{\sqrt{2mqV}} \implies \frac{\lambda_p}{\lambda_\alpha} = \sqrt{\frac{m_\alpha q_\alpha}{m_p q_p}} = \sqrt{\frac{4 \times 2}{1 \times 1}} = \mathbf{2\sqrt{2} : 1}$.</p></div></details></div>
         </div>
 
-        <!-- 3.3 -->
-        <div id="sub-3" class="chem-subtopic">
-          <h3>3.3 Bohr's Model &amp; Hydrogen Spectrum</h3>
-          <p>Bohr solved the mystery of why electrons don't spiral into the nucleus: electrons can only orbit in specific "allowed" circular tracks where their angular momentum is quantized, like climbing rungs on a ladder—you can stand on rung 1 or rung 2, never in between!</p>
+        <!-- SUBTOPIC 3 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Bohr's Model &amp; Hydrogen Emission Spectrum</h3>
+          <p>
+            Niels Bohr solved the mystery of why hydrogen emits sharp, coloured lines instead of a continuous rainbow. He proposed that an electron in a single-electron species ($\ce{H, He+, Li^2+}$) can only occupy orbits where its angular momentum is an integer multiple of $\frac{h}{2\pi}$.
+          </p>
 
-          <p><strong>Step-by-Step Derivation of Bohr's Radius, Velocity &amp; Energy (Single-Electron Species: $\ce{H, He+, Li^{2+}}$):</strong><br/>
-          1. <em>Electrostatic attraction provides centripetal force:</em> $\dfrac{mv^2}{r} = \dfrac{kZe^2}{r^2} \implies mv^2 r = kZe^2$ ... (i)<br/>
-          2. <em>Quantization of angular momentum:</em> $mvr = \dfrac{nh}{2\pi} \implies v = \dfrac{nh}{2\pi m r}$ ... (ii)<br/>
-          3. Substitute (ii) into (i): $m \left(\dfrac{n^2 h^2}{4\pi^2 m^2 r^2}\right) r = kZe^2 \implies r_n = \dfrac{n^2 h^2}{4\pi^2 m k Z e^2} = 0.529 \dfrac{n^2}{Z}\text{ Å}$.<br/>
-          4. Substitute $r_n$ back into (ii): $v_n = \dfrac{2\pi k Z e^2}{nh} = 2.18 \times 10^6 \dfrac{Z}{n}\text{ m s}^{-1}$.<br/>
-          5. Total Energy $E_n = KE + PE = \dfrac{1}{2}mv^2 - \dfrac{kZe^2}{r} = -\dfrac{kZe^2}{2r_n} = -13.6 \dfrac{Z^2}{n^2}\text{ eV atom}^{-1}$.</p>
-
-          <div class="chem-formula-box chem-box">
-            <div class="chem-box-title">📐 Bohr &amp; Rydberg Master Formulas</div>
-            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Radius:</strong> $r_n = 0.529 \dfrac{n^2}{Z}\text{ Å}$ &nbsp;|&nbsp; <strong>Velocity:</strong> $v_n = 2.18 \times 10^6 \dfrac{Z}{n}\text{ m s}^{-1}$</li>
-              <li><strong>Energy:</strong> $E_n = -13.6 \dfrac{Z^2}{n^2}\text{ eV} = -2.18 \times 10^{-18} \dfrac{Z^2}{n^2}\text{ J} = -1312 \dfrac{Z^2}{n^2}\text{ kJ mol}^{-1}$</li>
-              <li><strong>Virial Relation:</strong> $KE = -E_{\text{total}}$, $PE = 2 E_{\text{total}} = -2 KE$.</li>
-              <li><strong>Rydberg Formula ($n_2 \to n_1$):</strong> $\bar{\nu} = \dfrac{1}{\lambda} = R_H Z^2 \left(\dfrac{1}{n_1^2} - \dfrac{1}{n_2^2}\right)$, where $R_H = 109677\text{ cm}^{-1} \approx 1.097 \times 10^7\text{ m}^{-1}$.</li>
-              <li><strong>Max Spectral Lines from $n_2 \to n_1$:</strong> $\dfrac{(n_2 - n_1)(n_2 - n_1 + 1)}{2}$ (for a sample of many atoms).</li>
-            </ul>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Full Step-by-Step Derivation of Bohr Radius &amp; Energy</div>
+            <p><strong>Postulate 1 (Force balance):</strong> $\frac{mv^2}{r} = \frac{kZe^2}{r^2} \implies mv^2 r = kZe^2$ ... (1)</p>
+            <p><strong>Postulate 2 (Quantization):</strong> $mvr = \frac{nh}{2\pi} \implies v = \frac{nh}{2\pi mr}$ ... (2)</p>
+            <p>Substitute (2) into (1): $m \left(\frac{n^2 h^2}{4\pi^2 m^2 r^2}\right) r = kZe^2 \implies r_n = \frac{n^2 h^2}{4\pi^2 m k Z e^2} = \mathbf{0.529 \frac{n^2}{Z}\text{ \AA}}$.</p>
+            <p>Substitute $r_n$ back into (2): $v_n = \mathbf{2.18 \times 10^6 \frac{Z}{n}\text{ m s}^{-1}}$.</p>
+            <p><strong>Energy:</strong> $K = \frac{kZe^2}{2r}$, $U = -\frac{kZe^2}{r}$, so $E_n = K + U = -\frac{kZe^2}{2r_n} = \mathbf{-13.6 \frac{Z^2}{n^2}\text{ eV/atom}}$.</p>
+            <p><strong>Note:</strong> $U = 2E$, $K = -E$, so $|E| = K = |U|/2$.</p>
+            <p><strong>Rydberg Formula:</strong> $\frac{1}{\lambda} = R_H Z^2 \left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right)$, where $R_H = 1.097 \times 10^7\text{ m}^{-1}$ ($1/R_H \approx 911.6\text{ \AA}$).</p>
+            <p><strong>Max Spectral Lines from $n$ to $1$:</strong> $\frac{n(n-1)}{2}$ (for a sample of many atoms); from $n_2$ to $n_1$: $\frac{(n_2-n_1)(n_2-n_1+1)}{2}$.</p>
           </div>
 
           <div class="chem-table-wrap">
             <table class="chem-table">
-              <thead><tr><th>Series</th><th>$n_1$</th><th>$n_2$</th><th>Spectral Region</th></tr></thead>
+              <thead><tr><th>Series</th><th>$n_1$ (Lower)</th><th>$n_2$ (Upper)</th><th>Spectral Region</th></tr></thead>
               <tbody>
-                <tr><td><strong>Lyman</strong></td><td>$1$</td><td>$2, 3, 4, \dots$</td><td>Ultraviolet (UV)</td></tr>
-                <tr><td><strong>Balmer</strong></td><td>$2$</td><td>$3, 4, 5, \dots$</td><td>Visible</td></tr>
-                <tr><td><strong>Paschen</strong></td><td>$3$</td><td>$4, 5, 6, \dots$</td><td>Near Infrared (IR)</td></tr>
-                <tr><td><strong>Brackett</strong></td><td>$4$</td><td>$5, 6, 7, \dots$</td><td>Mid Infrared (IR)</td></tr>
-                <tr><td><strong>Pfund</strong></td><td>$5$</td><td>$6, 7, 8, \dots$</td><td>Far Infrared (IR)</td></tr>
+                <tr><td>Lyman</td><td>$1$</td><td>$2, 3, 4 \dots$</td><td>Ultraviolet (UV)</td></tr>
+                <tr><td>Balmer</td><td>$2$</td><td>$3, 4, 5 \dots$</td><td>Visible</td></tr>
+                <tr><td>Paschen</td><td>$3$</td><td>$4, 5, 6 \dots$</td><td>Near Infrared (IR)</td></tr>
+                <tr><td>Brackett</td><td>$4$</td><td>$5, 6, 7 \dots$</td><td>Infrared (IR)</td></tr>
+                <tr><td>Pfund</td><td>$5$</td><td>$6, 7, 8 \dots$</td><td>Far Infrared (IR)</td></tr>
               </tbody>
             </table>
           </div>
 
-          <!-- Sim 2: Bohr Transitions -->
+          <!-- Interactive Sim 2: Bohr Transitions -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">🌀 Interactive Sim 2: Bohr Orbit &amp; Spectral Transition Explorer</span>
-              <div style="display:flex;gap:0.4rem;">
-                <button id="chem2-sim2-play" class="chem-btn" type="button">⏸ Pause</button>
-                <button id="chem2-sim2-reset" class="chem-btn" type="button">↺ Reset</button>
+              <span class="chem-sim-title">🌀 Interactive Sim 2: Bohr Orbit &amp; Spectral Transition ($\ce{H, He+, Li^2+}$)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim22-reset" type="button">↺ Reset (Balmer α)</button>
               </div>
             </div>
-            <div class="chem-sim-canvas-wrap">
-              <canvas id="chem2-sim2-canvas" class="chem-sim-canvas" width="760" height="220"></canvas>
-            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim22-canvas" height="220"></canvas></div>
             <div class="chem-sim-controls">
-              <label class="chem-sim-control">$Z$: <input id="chem2-sim2-z" type="range" min="1" max="3" step="1" value="1" /> <span id="chem2-sim2-zv">1 (H)</span></label>
-              <label class="chem-sim-control">$n_{\text{initial}}$: <input id="chem2-sim2-n2" type="range" min="2" max="6" step="1" value="3" /> <span id="chem2-sim2-n2v">3</span></label>
-              <label class="chem-sim-control">$n_{\text{final}}$: <input id="chem2-sim2-n1" type="range" min="1" max="5" step="1" value="2" /> <span id="chem2-sim2-n1v">2</span></label>
+              <label class="chem-sim-control">Atomic Number ($Z$): <span id="sim22-z-val">1</span>
+                <input id="sim22-z" type="range" min="1" max="3" step="1" value="1" />
+              </label>
+              <label class="chem-sim-control">Upper Level ($n_2$): <span id="sim22-n2-val">3</span>
+                <input id="sim22-n2" type="range" min="2" max="6" step="1" value="3" />
+              </label>
+              <label class="chem-sim-control">Lower Level ($n_1$): <span id="sim22-n1-val">2</span>
+                <input id="sim22-n1" type="range" min="1" max="5" step="1" value="2" />
+              </label>
             </div>
-            <div id="chem2-sim2-readout" class="chem-sim-readout">Transition 3 → 2 (Balmer α) | ΔE = 1.89 eV | λ = 656.3 nm (Visible Red)</div>
-            <div class="chem-sim-fallback">📱 Select atomic number Z and quantum levels to compute ΔE, wavelength, and spectral series.</div>
+            <div class="chem-sim-readout" id="sim22-readout">ΔE = 1.89 eV | λ = 656.3 nm (Balmer, Visible)</div>
           </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Find the radius and energy of the 2nd orbit of $\ce{He+}$ ($Z = 2$).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$r_2 = 0.529 \times \frac{2^2}{2} = \mathbf{1.058\text{ \AA}}$; $E_2 = -13.6 \times \frac{2^2}{2^2} = \mathbf{-13.6\text{ eV}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Calculate the shortest and longest wavelengths in the Lyman series of hydrogen.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Longest ($\infty$? No, $2 \to 1$):</strong> $\frac{1}{\lambda_{\max}} = R_H (1 - 1/4) = \frac{3}{4} R_H \implies \lambda_{\max} = \frac{4}{3} \times 911.6 = \mathbf{1215.5\text{ \AA}}$.</p><p><strong>Shortest ($\infty \to 1$):</strong> $\frac{1}{\lambda_{\min}} = R_H (1 - 0) \implies \lambda_{\min} = \mathbf{911.6\text{ \AA}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Electrons in a sample of $\ce{H}$ atoms are excited to $n = 5$. How many distinct emission lines are possible, and how many lie in the visible region?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Total lines $= \frac{5(5-1)}{2} = \mathbf{10}$. Visible (Balmer, $n_1 = 2$) lines: $5 \to 2$, $4 \to 2$, $3 \to 2 \implies \mathbf{3\text{ lines}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which transition in $\ce{He+}$ has the exact same wavelength as the first line of the Lyman series ($2 \to 1$) in $\ce{H}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{1}{\lambda} = R_H (1)^2 \left(\frac{1}{1^2} - \frac{1}{2^2}\right) = R_H (2)^2 \left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right) \implies \frac{1}{n_1^2} - \frac{1}{n_2^2} = \frac{1}{4}\left(1 - \frac{1}{4}\right) = \frac{1}{2^2} - \frac{1}{4^2}$. Thus $\mathbf{n = 4 \to n = 2}$ in $\ce{He+}$!</p></div></details></div>
         </div>
 
-        <!-- 3.4 -->
-        <div id="sub-4" class="chem-subtopic">
-          <h3>3.4 de Broglie Wavelength &amp; Heisenberg Uncertainty Principle</h3>
-          <p>Bohr treated the electron purely as a tiny ball. In 1924, Louis de Broglie asked: if light waves can act like particles, why can't matter particles like electrons act like waves?</p>
+        <!-- SUBTOPIC 4 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-4">3.4 Heisenberg's Uncertainty Principle &amp; Standing Waves in Bohr Orbits</h3>
+          <p>
+            Imagine trying to measure the exact position of a tiny mosquito in a dark room by hitting it with a basketball. The moment the basketball tells you where the mosquito was, it violently knocks the mosquito away so you no longer know its velocity! Werner Heisenberg (1927) proved this is a fundamental law of nature, not just a bad microscope.
+          </p>
 
-          <div class="chem-formula-box chem-box">
-            <div class="chem-box-title">📐 de Broglie &amp; Heisenberg Equations</div>
-            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>de Broglie Wavelength:</strong> $\lambda = \dfrac{h}{p} = \dfrac{h}{mv} = \dfrac{h}{\sqrt{2m \cdot KE}} = \dfrac{h}{\sqrt{2mqV}}$.</li>
-              <li><strong>Electron accelerated through $V$ volts:</strong> $\lambda(\text{Å}) \approx \dfrac{12.27}{\sqrt{V}} = \sqrt{\dfrac{150}{V}}\text{ Å}$.</li>
-              <li><strong>Standing Wave in Bohr Orbit:</strong> Circumference $= n \lambda \implies 2\pi r_n = n\lambda$. (This explains Bohr's $mvr = nh/2\pi$!)</li>
-              <li><strong>Heisenberg's Uncertainty Principle:</strong> $\Delta x \cdot \Delta p \ge \dfrac{h}{4\pi} \implies \Delta x \cdot \Delta v \ge \dfrac{h}{4\pi m}$.</li>
-            </ul>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Heisenberg &amp; de Broglie-Bohr Formulas</div>
+            <p>$$\Delta x \cdot \Delta p \ge \frac{h}{4\pi} \quad \implies \quad \Delta x \cdot \Delta v \ge \frac{h}{4\pi m} \qquad \text{and} \qquad \Delta E \cdot \Delta t \ge \frac{h}{4\pi}$$</p>
+            <p><strong>Why Bohr Quantized Angular Momentum:</strong> For an electron wave in a circular orbit of radius $r$ to not destroy itself by destructive interference, the circumference must fit an integer number $n$ of wavelengths:
+            $$2\pi r = n\lambda = n\frac{h}{mv} \implies mvr = \frac{nh}{2\pi}$$
+            Number of waves in $n$-th Bohr orbit $= n$!</p>
           </div>
 
-          <!-- Sim 3: Standing Wave in Bohr Orbit -->
+          <!-- Interactive Sim 3: Standing Wave -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">🌊 Interactive Sim 3: de Broglie Standing Wave in Bohr Orbit ($2\pi r = n\lambda$)</span>
-              <div style="display:flex;gap:0.4rem;">
-                <button id="chem2-sim3-play" class="chem-btn" type="button">⏸ Pause</button>
-                <button id="chem2-sim3-reset" class="chem-btn" type="button">↺ Reset</button>
+              <span class="chem-sim-title">〰️ Interactive Sim 3: de Broglie Standing Wave in Bohr Orbit ($2\pi r = n\lambda$)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim23-toggle" type="button">⏸ Pause</button>
               </div>
             </div>
-            <div class="chem-sim-canvas-wrap">
-              <canvas id="chem2-sim3-canvas" class="chem-sim-canvas" width="760" height="220"></canvas>
-            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim23-canvas" height="220"></canvas></div>
             <div class="chem-sim-controls">
-              <label class="chem-sim-control">Quantum Number $n$: <input id="chem2-sim3-n" type="range" min="1" max="6" step="1" value="4" /> <span id="chem2-sim3-nv">4</span></label>
+              <label class="chem-sim-control">Quantum Number ($n$): <span id="sim23-n-val">4</span>
+                <input id="sim23-n" type="range" min="1" max="7" step="0.5" value="4" />
+              </label>
             </div>
-            <div id="chem2-sim3-readout" class="chem-sim-readout">n = 4 → 4 complete de Broglie wavelengths fit around the orbit (Constructive interference!)</div>
-            <div class="chem-sim-fallback">📱 Change n to see how an integer number of electron wavelengths fits on each allowed orbit.</div>
+            <div class="chem-sim-readout" id="sim23-readout">n = 4.0 → Integer! Constructive Standing Wave (Allowed Orbit)</div>
           </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.4</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.13</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Calculate the minimum uncertainty in velocity of an electron ($m = 9.1 \times 10^{-31}\text{ kg}$) if its position is measured within $0.1\text{ \AA}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\Delta v = \frac{h}{4\pi m \Delta x} = \frac{6.626 \times 10^{-34}}{4 \times 3.14 \times 9.1 \times 10^{-31} \times 10^{-11}} = \mathbf{5.8 \times 10^6\text{ m s}^{-1}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.14</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many de Broglie waves are formed by an electron in the 3rd Bohr orbit of $\ce{He+}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Number of waves $= n = \mathbf{3}$ (independent of $Z$!).</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.15</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>If $\Delta x = \Delta p$ for a particle of mass $m$, find the minimum uncertainty in its velocity $\Delta v$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\Delta p \cdot \Delta p = \frac{h}{4\pi} \implies m \Delta v = \sqrt{\frac{h}{4\pi}} \implies \Delta v = \mathbf{\frac{1}{2m}\sqrt{\frac{h}{\pi}}}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.16</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Find the ratio of de Broglie wavelength of an electron in the 2nd orbit of $\ce{He+}$ to that in the 1st orbit of $\ce{H}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\lambda_n = \frac{2\pi r_n}{n} \propto \frac{n}{Z}$. So $\frac{\lambda(\ce{He+}, n=2)}{\lambda(\ce{H}, n=1)} = \frac{2/2}{1/1} = \mathbf{1:1}$.</p></div></details></div>
         </div>
 
-        <!-- 3.5 -->
-        <div id="sub-5" class="chem-subtopic">
-          <h3>3.5 Quantum Numbers &amp; Shapes of Orbitals</h3>
-          <p>Think of the 4 quantum numbers like a student's complete hostel address: <strong>$n$ = Building Floor</strong>, <strong>$l$ = Wing/Shape</strong>, <strong>$m_l$ = Room Number</strong>, and <strong>$m_s$ = Bed (Left/Right)</strong>.</p>
+        <!-- SUBTOPIC 5 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-5">3.5 Quantum Numbers ($n, l, m, s$) &amp; Schrödinger Wave Model</h3>
+          <p>
+            To deliver a letter to an electron inside an atom, you need a 4-line address: Country ($n$, shell), City ($l$, subshell), Street ($m_l$, orbital), and House side ($m_s$, spin). No two electrons in the same atom can ever share the exact same 4-line address!
+          </p>
 
           <div class="chem-table-wrap">
             <table class="chem-table">
               <thead><tr><th>Quantum Number</th><th>Symbol</th><th>Allowed Values</th><th>Physical Meaning</th></tr></thead>
               <tbody>
-                <tr><td><strong>Principal</strong></td><td>$n$</td><td>$1, 2, 3, 4, \dots$</td><td>Shell size &amp; energy (in H-like atoms)</td></tr>
-                <tr><td><strong>Azimuthal</strong></td><td>$l$</td><td>$0$ to $(n-1)$ ($s=0, p=1, d=2, f=3$)</td><td>Subshell shape; Orbital angular momentum $= \sqrt{l(l+1)}\frac{h}{2\pi}$</td></tr>
-                <tr><td><strong>Magnetic</strong></td><td>$m_l$</td><td>$-l, \dots, 0, \dots, +l$ ($2l+1$ values)</td><td>Spatial orientation of orbital</td></tr>
-                <tr><td><strong>Spin</strong></td><td>$m_s$</td><td>$+1/2$ or $-1/2$</td><td>Electron intrinsic spin; Spin ang. mom. $= \sqrt{s(s+1)}\frac{h}{2\pi}$</td></tr>
+                <tr><td>Principal</td><td>$n$</td><td>$1, 2, 3, \dots$</td><td>Shell size &amp; energy ($n^2$ orbitals, $2n^2$ max $e^-$)</td></tr>
+                <tr><td>Azimuthal</td><td>$l$</td><td>$0$ to $n-1$ ($s,p,d,f$)</td><td>Subshell shape; Orbital angular momentum $= \sqrt{l(l+1)}\frac{h}{2\pi}$</td></tr>
+                <tr><td>Magnetic</td><td>$m_l$</td><td>$-l$ to $+l$ ($2l+1$ values)</td><td>3D orientation of orbital ($2l+1$ orbitals in subshell)</td></tr>
+                <tr><td>Spin</td><td>$m_s$</td><td>$+1/2$ or $-1/2$</td><td>Intrinsic spin; Spin angular momentum $= \sqrt{s(s+1)}\frac{h}{2\pi}$</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="chem-diagram-card">
-            <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shapes of s, p, d orbitals">
-              <rect width="760" height="210" rx="12" fill="#0f172a" />
-              <!-- s orbital -->
-              <circle cx="115" cy="95" r="46" fill="rgba(56,189,248,0.35)" stroke="#38bdf8" stroke-width="2.5" />
-              <text x="115" y="175" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">s-orbital (l=0): Spherical</text>
-              <!-- p orbital -->
-              <ellipse cx="320" cy="95" rx="45" ry="20" fill="rgba(52,211,153,0.35)" stroke="#34d399" stroke-width="2.2" />
-              <ellipse cx="410" cy="95" rx="45" ry="20" fill="rgba(248,113,113,0.35)" stroke="#f87171" stroke-width="2.2" />
-              <text x="365" y="175" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">p-orbital (l=1): Dumbbell</text>
-              <!-- d orbital -->
-              <ellipse cx="590" cy="70" rx="22" ry="38" transform="rotate(-45 590 70)" fill="rgba(167,139,250,0.35)" stroke="#a78bfa" stroke-width="2" />
-              <ellipse cx="640" cy="120" rx="22" ry="38" transform="rotate(-45 640 120)" fill="rgba(167,139,250,0.35)" stroke="#a78bfa" stroke-width="2" />
-              <ellipse cx="640" cy="70" rx="22" ry="38" transform="rotate(45 640 70)" fill="rgba(251,191,36,0.35)" stroke="#fbbf24" stroke-width="2" />
-              <ellipse cx="590" cy="120" rx="22" ry="38" transform="rotate(45 590 120)" fill="rgba(251,191,36,0.35)" stroke="#fbbf24" stroke-width="2" />
-              <text x="615" y="175" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="700">d-orbital (l=2): Double Dumbbell</text>
-            </svg>
-            <div class="chem-diagram-caption">Figure 2.2: Boundary Surface Diagrams of s, p, and d Orbitals (Note: $d_{z^2}$ has a donut/collar!)</div>
-          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.5</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.17</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which of the following sets of quantum numbers $(n, l, m, s)$ is impossible? (a) $(3, 2, -2, +1/2)$ (b) $(4, 0, 0, -1/2)$ (c) $(3, 3, -1, +1/2)$ (d) $(2, 1, 0, +1/2)$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>(c)</strong> is impossible because $l$ must be $\le n - 1$ (for $n=3$, max $l$ is $2$).</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.18</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Find the orbital angular momentum of a $3d$ electron and a $4s$ electron.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>For $3d$ ($l=2$): $\sqrt{2(3)}\frac{h}{2\pi} = \mathbf{\sqrt{6}\hbar}$. For $4s$ ($l=0$): $\mathbf{0}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.19</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many electrons in an atom can have $n = 4$ and $m_s = +1/2$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Total orbitals in $n=4$ is $n^2 = 16$. Each orbital holds 1 electron with $m_s = +1/2$. Answer $= \mathbf{16}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.20</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>How many electrons in $\ce{Cr}$ ($Z = 24$) have $l = 1$ and $m_l = 0$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Cr}$: $1s^2\, 2s^2\, 2p^6\, 3s^2\, 3p^6\, 3d^5\, 4s^1$. Subshells with $l=1$ are $2p^6$ and $3p^6$. Each has one $p_z$ ($m_l=0$) orbital with $2$ electrons. Total $= 2 + 2 = \mathbf{4}$.</p></div></details></div>
         </div>
 
-        <!-- 3.6 -->
-        <div id="sub-6" class="chem-subtopic">
-          <h3>3.6 Nodes, Radial Probability Plots &amp; Electronic Configuration Rules</h3>
-          <p>A <strong>node</strong> is a region where the probability of finding an electron is strictly <strong>zero</strong> ($\psi^2 = 0$). Think of a vibrating guitar string: the fixed points that never move are nodes!</p>
+        <!-- SUBTOPIC 6 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-6">3.6 Orbital Shapes, Nodes &amp; Radial Probability Curves</h3>
+          <p>
+            A wave function $\psi(r, \theta, \phi) = R(r) \cdot Y(\theta, \phi)$ has a radial part $R(r)$ and an angular part $Y(\theta, \phi)$. A <strong>Node</strong> is a surface where $\psi = 0$ (zero probability of finding the electron).
+          </p>
 
-          <div class="chem-formula-box chem-box">
-            <div class="chem-box-title">📐 Node Formulas &amp; Filling Rules</div>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Node Counting Formulas</div>
             <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
               <li><strong>Radial (Spherical) Nodes:</strong> $n - l - 1$</li>
               <li><strong>Angular (Planar/Conical) Nodes:</strong> $l$</li>
               <li><strong>Total Nodes:</strong> $(n - l - 1) + l = n - 1$</li>
-              <li><strong>Radial Probability Distribution:</strong> $P(r) = 4\pi r^2 R_{n,l}^2(r)$ (always $0$ at $r=0$, has $n - l$ peaks!).</li>
-              <li><strong>Aufbau Principle ($(n+l)$ Rule):</strong> Lower $(n+l)$ fills first. If $(n+l)$ is equal, lower $n$ fills first.</li>
-              <li><strong>Pauli Exclusion Principle:</strong> No two electrons in an atom can have all 4 quantum numbers identical (max $2e^-$ per orbital with opposite spins).</li>
-              <li><strong>Hund's Rule of Maximum Multiplicity:</strong> Degenerate orbitals ($p, d, f$) are singly occupied with parallel spins before pairing begins.</li>
-              <li><strong>Magnetic Moment:</strong> $\mu = \sqrt{n(n+2)}\text{ BM}$, where $n$ = number of unpaired electrons.</li>
+              <li><strong>Special case $3d_{z^2}$:</strong> Has $2$ conical nodal surfaces (no nodal planes!), whereas $3d_{xy}, 3d_{yz}, 3d_{xz}, 3d_{x^2-y^2}$ each have $2$ nodal planes.</li>
             </ul>
           </div>
 
-          <!-- Sim 4: Radial Probability Plot -->
+          <!-- Interactive Sim 4: Radial Probability Curve -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">📈 Interactive Sim 4: Radial Probability Plot $4\pi r^2 R^2(r)$ &amp; Nodes</span>
-              <div style="display:flex;gap:0.4rem;">
-                <button id="chem2-sim4-play" class="chem-btn" type="button">⏸ Pause</button>
-                <button id="chem2-sim4-reset" class="chem-btn" type="button">↺ Reset</button>
-              </div>
+              <span class="chem-sim-title">📈 Interactive Sim 4: Radial Probability Distribution $4\pi r^2 R^2$ vs $r$</span>
             </div>
-            <div class="chem-sim-canvas-wrap">
-              <canvas id="chem2-sim4-canvas" class="chem-sim-canvas" width="760" height="200"></canvas>
-            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim24-canvas" height="220"></canvas></div>
             <div class="chem-sim-controls">
-              <label class="chem-sim-control">Orbital:
-                <select id="chem2-sim4-orb" class="chem-btn">
-                  <option value="1s">1s (n=1, l=0)</option>
-                  <option value="2s" selected>2s (n=2, l=0)</option>
-                  <option value="3s">3s (n=3, l=0)</option>
-                  <option value="2p">2p (n=2, l=1)</option>
-                  <option value="3p">3p (n=3, l=1)</option>
+              <label class="chem-sim-control">Select Orbital:
+                <select id="sim24-orb" style="padding:0.35rem;border-radius:6px;background:var(--chem-surface);color:var(--chem-text);border:1px solid var(--chem-border);">
+                  <option value="1s">1s (0 radial nodes)</option>
+                  <option value="2s" selected>2s (1 radial node)</option>
+                  <option value="2p">2p (0 radial nodes, 1 angular)</option>
+                  <option value="3s">3s (2 radial nodes)</option>
+                  <option value="3p">3p (1 radial node, 1 angular)</option>
+                  <option value="3d">3d (0 radial nodes, 2 angular)</option>
                 </select>
               </label>
             </div>
-            <div id="chem2-sim4-readout" class="chem-sim-readout">2s Orbital | Radial Nodes = 1 | Angular Nodes = 0 | Peaks = 2</div>
-            <div class="chem-sim-fallback">📱 Switch orbitals to compare radial node counts and peak positions.</div>
+            <div class="chem-sim-readout" id="sim24-readout">Orbital: 2s | Radial Nodes (n-l-1) = 1 | Angular Nodes (l) = 0 | Total Nodes = 1</div>
           </div>
 
-          <!-- Sim 5: Electron Configuration & Magnetic Moment -->
+          <h4>✍️ Solved Examples — Subtopic 3.6</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.21</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Find the number of radial and angular nodes in a $4f$ orbital.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$n = 4, l = 3$. Radial nodes $= 4 - 3 - 1 = \mathbf{0}$. Angular nodes $= 3$. Total $= \mathbf{3}$.</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.22</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Where does the radial node of a $2s$ orbital of $\ce{H}$ atom occur? Given $\psi_{2s} \propto \left(2 - \frac{r}{a_0}\right)e^{-r/2a_0}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Set $\psi_{2s} = 0 \implies 2 - \frac{r}{a_0} = 0 \implies r = \mathbf{2a_0}$ ($1.058\text{ \AA}$).</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.23</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>At what distance $r$ is the probability of finding a $1s$ electron of $\ce{H}$ atom maximum?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Maximize $P(r) = 4\pi r^2 R_{1s}^2 \propto r^2 e^{-2r/a_0}$. Differentiating and setting to $0$: $2r - \frac{2r^2}{a_0} = 0 \implies r = \mathbf{a_0 = 0.529\text{ \AA}}$ (Bohr radius!).</p></div></details></div>
+
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.24</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which orbital has the radial wave function $R(r) \propto \left(6 - \frac{6r}{a_0} + \frac{r^2}{a_0^2}\right) e^{-r/3a_0}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Exponential $e^{-r/na_0} \implies n = 3$. Quadratic polynomial gives $2$ radial nodes: $n - l - 1 = 2 \implies 3 - l - 1 = 2 \implies l = 0$. Orbital is $\mathbf{3s}$.</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 7 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-7">3.7 Electronic Configuration, Aufbau, Pauli, Hund's Rule &amp; Magnetism</h3>
+          <p>
+            Filling electrons into orbitals is like filling seats in a cinema hall: people take the cheapest/lowest energy seats first (<strong>Aufbau Principle</strong>, $(n+l)$ rule), at most 2 people per seat with opposite spins (<strong>Pauli Exclusion</strong>), and strangers sit in separate empty seats before pairing up (<strong>Hund's Rule</strong>).
+          </p>
+
+          <div class="chem-box chem-box-warning">
+            <div class="chem-box-title">⚠️ Famous JEE Exceptions (Half-filled &amp; Full-filled Stability)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li>$\ce{Cr}$ ($Z=24$): $[\ce{Ar}]\,3d^5\,4s^1$ (not $3d^4\,4s^2$)</li>
+              <li>$\ce{Cu}$ ($Z=29$): $[\ce{Ar}]\,3d^{10}\,4s^1$ (not $3d^9\,4s^2$)</li>
+              <li>$\ce{Pd}$ ($Z=46$): $[\ce{Kr}]\,4d^{10}\,5s^0$ (famous!)</li>
+              <li><strong>Spin-only Magnetic Moment:</strong> $\mu = \sqrt{n(n+2)}\text{ BM}$, where $n =$ number of unpaired electrons.</li>
+            </ul>
+          </div>
+
+          <!-- Interactive Sim 5: Magnetic Moment -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">🧲 Interactive Sim 5: Aufbau Filling &amp; Magnetic Moment ($Z=1$ to $30$)</span>
-              <div style="display:flex;gap:0.4rem;">
-                <button id="chem2-sim5-play" class="chem-btn" type="button">⏸ Pause</button>
-                <button id="chem2-sim5-reset" class="chem-btn" type="button">↺ Reset (Cr)</button>
-              </div>
+              <span class="chem-sim-title">🧲 Interactive Sim 5: Spin-Only Magnetic Moment ($\mu = \sqrt{n(n+2)}\text{ BM}$)</span>
             </div>
-            <div class="chem-sim-canvas-wrap">
-              <canvas id="chem2-sim5-canvas" class="chem-sim-canvas" width="760" height="190"></canvas>
-            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim25-canvas" height="170"></canvas></div>
             <div class="chem-sim-controls">
-              <label class="chem-sim-control">Atomic Number $Z$: <input id="chem2-sim5-z" type="range" min="1" max="30" step="1" value="24" /> <span id="chem2-sim5-zv">24 (Cr)</span></label>
+              <label class="chem-sim-control">Unpaired Electrons ($n$): <span id="sim25-n-val">5</span> ($\text{e.g., }\ce{Mn^2+}$ / $\ce{Fe^3+}$)
+                <input id="sim25-n" type="range" min="0" max="7" step="1" value="5" />
+              </label>
             </div>
-            <div id="chem2-sim5-readout" class="chem-sim-readout">Z = 24 (Cr): [Ar] 3d⁵ 4s¹ (Exception!) | Unpaired e⁻ = 6 | μ = 6.93 BM</div>
-            <div class="chem-sim-fallback">📱 Slide Z from 1 to 30 to inspect 3d/4s filling, Cr &amp; Cu exceptions, and unpaired electrons.</div>
+            <div class="chem-sim-readout" id="sim25-readout">n = 5 | Paramagnetic | μ = √35 = 5.92 BM</div>
           </div>
 
-          <div class="chem-warn-box chem-box">
-            <div class="chem-box-title">⚠️ Half-Filled &amp; Fully-Filled Exceptions</div>
-            <p style="margin:0;">Due to <strong>symmetrical distribution</strong> and <strong>high exchange energy</strong>:<br/>
-            $\ce{Cr} (Z=24)$: $[\ce{Ar}]\,3d^5 4s^1$ (NOT $3d^4 4s^2$). &nbsp;|&nbsp; $\ce{Cu} (Z=29)$: $[\ce{Ar}]\,3d^{10} 4s^1$ (NOT $3d^9 4s^2$).<br/>
-            And when forming cations (e.g. $\ce{Fe^{2+}}$), electrons are ALWAYS removed from the <strong>outermost shell ($4s$) first</strong>, not $3d$!</p>
-          </div>
-        </div>
-      </section>
+          <h4>✍️ Solved Examples — Subtopic 3.7</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.25</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Write the electronic configuration and magnetic moment of $\ce{Fe^3+}$ ($Z = 26$).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Fe}$: $[\ce{Ar}]\,3d^6\,4s^2$. Remove $4s^2$ first, then one $3d$: $\ce{Fe^3+} = [\ce{Ar}]\,3d^5$. $n = 5 \implies \mu = \sqrt{35} = \mathbf{5.92\text{ BM}}$.</p></div></details></div>
 
-      <!-- SECTION 4: SOLVED EXAMPLES (24 = 4 PER SUBTOPIC) -->
-      <section id="solved-examples" class="chem-section">
-        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.26</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $4s, 3d, 4p, 5s$ in increasing order of energy in a multi-electron atom.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$(n+l)$ values: $4s(4+0=4) < 3d(3+2=5) < 4p(4+1=5) < 5s(5+0=5)$. Tie-breaker: lower $n$ has lower energy! Order: $\mathbf{4s < 3d < 4p < 5s}$.</p></div></details></div>
 
-        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Subatomic Particles &amp; Rutherford</h3>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 1 (Easy)</div>
-          <p>Find the number of protons, neutrons, and electrons in $^{31}_{15}\text{P}^{3-}$.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$p^+ = Z = 15$; $n^0 = A - Z = 31 - 15 = 16$; $e^- = 15 + 3 = 18$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 2 (JEE Main)</div>
-          <p>Compare the $e/m$ (specific charge) of electron, proton, $\alpha$-particle, and neutron in increasing order.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$n^0$: $0/1 = 0$; $\alpha$: $2/4 = 0.5$; $p^+$: $1/1 = 1$; $e^-$: $1/(1/1837) = 1837$.<br/>Order: $n^0 &lt; \alpha &lt; p^+ &lt; e^-$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 3 (JEE Main)</div>
-          <p>Find the ratio of nuclear radii of $^{27}\text{Al}$ and $^{125}\text{Te}$.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$\dfrac{R_1}{R_2} = \left(\dfrac{27}{125}\right)^{1/3} = \dfrac{3}{5} = 0.6$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 4 (JEE Advanced)</div>
-          <p>An $\alpha$-particle of kinetic energy $7.7\text{ MeV}$ approaches a gold nucleus ($Z=79$). Find the distance of closest approach.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$r_0 = \dfrac{2 k Z e^2}{K} = \dfrac{2 \times 9 \times 10^9 \times 79 \times (1.6 \times 10^{-19})^2}{7.7 \times 10^6 \times 1.6 \times 10^{-19}} \approx 2.95 \times 10^{-14}\text{ m}$.</p></div>
-        </div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.27</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>A dipositive ion $\ce{M^2+}$ has magnetic moment $3.87\text{ BM}$. Find the number of unpaired electrons in $\ce{M^2+}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\sqrt{n(n+2)} = 3.87 \implies n(n+2) \approx 15 \implies n = \mathbf{3}$.</p></div></details></div>
 
-        <h3 style="color:var(--chem-purple);">Subtopic 3.2: EM Waves, Planck &amp; Photoelectric Effect</h3>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 5 (Easy)</div>
-          <p>Calculate the energy (in eV) of a photon of wavelength $4000\text{ Å}$.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$E = \dfrac{12400}{4000} = 3.1\text{ eV}$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 6 (JEE Main)</div>
-          <p>A $100\text{ W}$ bulb emits monochromatic light of wavelength $400\text{ nm}$. Calculate the number of photons emitted per second.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$E_{\text{photon}} = \dfrac{6.626 \times 10^{-34} \times 3 \times 10^8}{400 \times 10^{-9}} = 4.969 \times 10^{-19}\text{ J}$.<br/>Photons/s $= \dfrac{100\text{ J s}^{-1}}{4.969 \times 10^{-19}\text{ J}} \approx 2.01 \times 10^{20}\text{ s}^{-1}$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 7 (JEE Main)</div>
-          <p>Threshold wavelength of a metal is $620\text{ nm}$. Find the stopping potential when light of wavelength $310\text{ nm}$ falls on it.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$\Phi_0 = \dfrac{1240}{620} = 2.0\text{ eV}$; $E_{\text{photon}} = \dfrac{1240}{310} = 4.0\text{ eV}$.<br/>$eV_s = 4.0 - 2.0 = 2.0\text{ eV} \implies V_s = 2.0\text{ V}$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 8 (JEE Advanced)</div>
-          <p>A dye absorbs a photon of $\lambda_1 = 4000\text{ Å}$ and re-emits two photons. If one emitted photon has $\lambda_2 = 5000\text{ Å}$, find the wavelength of the second photon.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>By energy conservation: $\dfrac{1}{\lambda_1} = \dfrac{1}{\lambda_2} + \dfrac{1}{\lambda_3} \implies \dfrac{1}{4000} = \dfrac{1}{5000} + \dfrac{1}{\lambda_3} \implies \dfrac{1}{\lambda_3} = \dfrac{1}{20000} \implies \lambda_3 = 20000\text{ Å}$.</p></div>
-        </div>
-
-        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Bohr's Model &amp; Hydrogen Spectrum</h3>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 9 (Easy)</div>
-          <p>Calculate the radius and energy of the 2nd orbit of $\ce{He+}$ ($Z=2$).</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$r_2 = 0.529 \times \dfrac{2^2}{2} = 1.058\text{ Å}$; $E_2 = -13.6 \times \dfrac{2^2}{2^2} = -13.6\text{ eV}$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 10 (JEE Main)</div>
-          <p>Find the ionization energy of $\ce{Li^{2+}}$ from its ground state.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$IE = 13.6 \times Z^2 = 13.6 \times 3^2 = 122.4\text{ eV}$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 11 (JEE Main)</div>
-          <p>An electron in $\ce{H}$ atom jumps from $n=5$ to $n=2$. How many maximum spectral lines can be emitted in a large sample?</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$\text{Lines} = \dfrac{(5-2)(5-2+1)}{2} = \dfrac{3 \times 4}{2} = 6\text{ lines}$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 12 (JEE Advanced)</div>
-          <p>Which transition in $\ce{He+}$ has the same wavelength as the first Balmer line ($3 \to 2$) of $\ce{H}$?</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$\bar{\nu} = R_H (1)^2 \left(\dfrac{1}{2^2} - \dfrac{1}{3^2}\right) = R_H (2)^2 \left(\dfrac{1}{n_1^2} - \dfrac{1}{n_2^2}\right) \implies \dfrac{1}{n_1^2} - \dfrac{1}{n_2^2} = \dfrac{1}{4^2} - \dfrac{1}{6^2} \implies n_2 = 6 \to n_1 = 4$.</p></div>
-        </div>
-
-        <h3 style="color:var(--chem-purple);">Subtopic 3.4: de Broglie &amp; Heisenberg</h3>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 13 (Easy)</div>
-          <p>Find the de Broglie wavelength of an electron accelerated through $100\text{ V}$.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$\lambda \approx \dfrac{12.27}{\sqrt{100}} = 1.227\text{ Å}$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 14 (JEE Main)</div>
-          <p>If an electron is in the 3rd Bohr orbit of $\ce{H}$ ($r_3 = 9 r_1$), find its de Broglie wavelength in terms of $r_1$.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$2\pi r_3 = 3\lambda \implies \lambda = \dfrac{2\pi (9r_1)}{3} = 6\pi r_1$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 15 (JEE Main)</div>
-          <p>Calculate the minimum uncertainty in velocity of a $100\text{ g}$ ball whose position is known within $10^{-10}\text{ m}$.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$\Delta v = \dfrac{h}{4\pi m \Delta x} = \dfrac{6.626 \times 10^{-34}}{4 \times 3.14 \times 0.1 \times 10^{-10}} \approx 5.27 \times 10^{-24}\text{ m s}^{-1}$ (negligible for macroscopic bodies!).</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 16 (JEE Advanced)</div>
-          <p>A proton and an $\alpha$-particle are accelerated through the same potential difference $V$. Find the ratio $\lambda_p / \lambda_\alpha$.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$\lambda = \dfrac{h}{\sqrt{2mqV}} \implies \dfrac{\lambda_p}{\lambda_\alpha} = \sqrt{\dfrac{m_\alpha q_\alpha}{m_p q_p}} = \sqrt{\dfrac{4 \times 2}{1 \times 1}} = 2\sqrt{2} : 1$.</p></div>
-        </div>
-
-        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Quantum Numbers &amp; Orbitals</h3>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 17 (Easy)</div>
-          <p>How many orbitals are possible in the $n=4$ shell?</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>Total orbitals in shell $n$ is $n^2 = 4^2 = 16$ ($1s + 3p + 5d + 7f = 16$).</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 18 (JEE Main)</div>
-          <p>Calculate the orbital angular momentum of a $3d$ electron.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>For $d$, $l=2$. $L = \sqrt{l(l+1)}\dfrac{h}{2\pi} = \sqrt{2(3)}\hbar = \sqrt{6}\hbar$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 19 (JEE Main)</div>
-          <p>Which of these quantum number sets is NOT valid: $(3, 2, -2, +1/2)$ or $(3, 3, 0, -1/2)$?</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$(3, 3, 0, -1/2)$ is invalid because $l$ must be $\le n - 1$, so for $n=3$, $l$ cannot be $3$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 20 (JEE Advanced)</div>
-          <p>How many electrons in $\ce{Fe} (Z=26)$ have $n + l = 4$?</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$n+l=4$ corresponds to $4s$ ($4+0$) and $3p$ ($3+1$).<br/>$\ce{Fe}$: $1s^2 2s^2 2p^6 3s^2 \mathbf{3p^6} 3d^6 \mathbf{4s^2}$.<br/>Total $= 6 + 2 = 8$ electrons.</p></div>
-        </div>
-
-        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Nodes, Radial Plots &amp; Filling Rules</h3>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 21 (Easy)</div>
-          <p>Find the radial and angular nodes of a $4d$ orbital.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$n=4, l=2$. Radial nodes $= 4 - 2 - 1 = 1$; Angular nodes $= l = 2$; Total $= 3$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 22 (JEE Main)</div>
-          <p>Calculate the spin-only magnetic moment of $\ce{Mn^{2+}}$ ($Z=25$).</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$\ce{Mn}: [\ce{Ar}] 3d^5 4s^2 \implies \ce{Mn^{2+}}: [\ce{Ar}] 3d^5$ ($5$ unpaired $e^-$).<br/>$\mu = \sqrt{5(5+2)} = \sqrt{35} \approx 5.92\text{ BM}$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 23 (JEE Main)</div>
-          <p>Arrange $4p, 4s, 3d, 5s$ in increasing order of energy in a multi-electron atom.</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>$(n+l)$: $4s(4) &lt; 3d(5) &lt; 4p(5) &lt; 5s(5)$. For equal $(n+l)=5$, lower $n$ is lower energy: $4s &lt; 3d &lt; 4p &lt; 5s$.</p></div>
-        </div>
-        <div class="chem-example-box chem-box">
-          <div class="chem-box-title">Example 24 (JEE Advanced)</div>
-          <p>For the $2s$ orbital of Hydrogen, $R_{2s}(r) \propto \left(2 - \dfrac{r}{a_0}\right)e^{-r/2a_0}$. At what distance $r$ does the radial node occur?</p>
-          <button class="chem-collapsible-btn" type="button">Show Solution</button>
-          <div class="chem-collapsible-body"><p>At a radial node, $R_{2s}(r) = 0 \implies 2 - \dfrac{r}{a_0} = 0 \implies r = 2a_0$ ($2 \times 0.529 = 1.058\text{ Å}$).</p></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 2.28</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Find the total spin and exchange energy pairs in a $d^5$ configuration with parallel spins.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Total spin $S = 5 \times \frac{1}{2} = \mathbf{2.5}$. Number of exchange pairs $= \binom{5}{2} = \frac{5 \times 4}{2} = \mathbf{10\text{ pairs}}$.</p></div></details></div>
         </div>
       </section>
 
       <!-- SECTION 5: JEE SPECIAL -->
-      <section id="jee-special" class="chem-section">
-        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
-        <div class="chem-warn-box chem-box">
-          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+      <section class="chem-section">
+        <h2 id="sec-jee-special">🔥 5. JEE Special: Examiner Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-box chem-box-warning">
+          <div class="chem-box-title">⚠️ Top 5 JEE Traps in Atomic Structure</div>
           <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
-            <li><strong>Single Atom vs Sample Spectral Lines:</strong> A <em>single</em> excited atom jumping $4 \to 1$ emits at most $3$ photons ($4\to 3\to 2\to 1$), whereas a <em>sample</em> of many atoms emits $\frac{4\times 3}{2} = 6$ lines!</li>
-            <li><strong>$d_{z^2}$ Angular Nodes:</strong> Every $d$ orbital has $2$ angular nodes ($l=2$). For $d_{xy}, d_{yz}, d_{xz}, d_{x^2-y^2}$ these are 2 nodal <em>planes</em>, whereas for $d_{z^2}$ these are 2 nodal <em>cones</em>!</li>
-            <li><strong>Hydrogen vs Multi-electron Energy:</strong> In $\ce{H}$ atom, $2s = 2p$ (depends only on $n$). In multi-electron atoms, $2s &lt; 2p$ (depends on $n+l$).</li>
+            <li><strong>Single atom vs Sample of atoms:</strong> A sample of $\ce{H}$ atoms at $n=4$ gives $\frac{4(3)}{2} = 6$ lines. A <em>single</em> $\ce{H}$ atom jumping from $n=4$ to $n=1$ gives at most $n - 1 = 3$ lines!</li>
+            <li><strong>Orbital vs Spin angular momentum:</strong> Orbital depends on $l$ ($\sqrt{l(l+1)}\hbar$); Bohr angular momentum is $nh/2\pi$. Do not confuse them!</li>
+            <li><strong>$4s$ vs $3d$ ionization:</strong> Electrons fill $4s$ before $3d$ in neutral atoms, but during ionization, $4s$ electrons are ALWAYS removed first!</li>
+            <li><strong>$\psi^2(r)$ vs $4\pi r^2 R^2(r)$:</strong> For $1s$, $\psi^2$ is maximum at the nucleus ($r=0$), whereas $4\pi r^2 R^2$ is $0$ at $r=0$ and maximum at $r = a_0$!</li>
+            <li><strong>Bohr model fails for $\ce{He}$ (2 electrons)!</strong> It works ONLY for $\ce{H, He+, Li^2+, Be^3+}$.</li>
           </ol>
         </div>
-        <div class="chem-formula-box chem-box">
-          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+        <div class="chem-box chem-box-tip">
+          <div class="chem-box-title">🏆 10 Must-Remember Results</div>
           <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
-            <li>$E(\text{eV}) = 12400 / \lambda(\text{Å})$.</li>
-            <li>$r_n = 0.529\, n^2/Z\text{ Å}$; $v_n = 2.18 \times 10^6\, Z/n\text{ m/s}$.</li>
-            <li>$E_n = -13.6\, Z^2/n^2\text{ eV}$.</li>
-            <li>$KE = -E$, $PE = 2E$.</li>
-            <li>$\lambda_{\text{electron}} \approx 12.27 / \sqrt{V}\text{ Å}$.</li>
-            <li>$2\pi r_n = n\lambda$.</li>
-            <li>$\Delta x \cdot \Delta p \ge h/4\pi$.</li>
-            <li>Orbital ang. mom. $= \sqrt{l(l+1)}\hbar$.</li>
-            <li>Radial nodes $= n - l - 1$; Angular nodes $= l$; Total $= n - 1$.</li>
+            <li>$E_{\text{photon}}(\text{eV}) \approx \frac{1240}{\lambda(\text{nm})}$.</li>
+            <li>$r_n = 0.529 \frac{n^2}{Z}\text{ \AA}$; $v_n = 2.18 \times 10^6 \frac{Z}{n}\text{ m s}^{-1}$; $E_n = -13.6 \frac{Z^2}{n^2}\text{ eV}$.</li>
+            <li>$K = -E_n$, $U = 2E_n$.</li>
+            <li>$\lambda_e \approx \frac{12.27}{\sqrt{V}}\text{ \AA}$.</li>
+            <li>$\Delta x \cdot \Delta p \ge \frac{h}{4\pi}$.</li>
+            <li>Radial nodes $= n - l - 1$; Angular nodes $= l$; Total nodes $= n - 1$.</li>
+            <li>Orbital angular momentum $= \sqrt{l(l+1)}\frac{h}{2\pi}$.</li>
+            <li>Max lines from $n_2$ to $n_1$: $\frac{(n_2-n_1)(n_2-n_1+1)}{2}$.</li>
             <li>$\mu = \sqrt{n(n+2)}\text{ BM}$.</li>
+            <li>In $\ce{H}$-atom, energy depends ONLY on $n$ ($2s = 2p$); in multi-electron atoms, it depends on $(n+l)$.</li>
           </ol>
         </div>
       </section>
 
-      <!-- SECTION 6: PRACTICE QUESTIONS (26) -->
-      <section id="practice" class="chem-section">
-        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Which ion is NOT isoelectronic with $\ce{N2}$?<br/>(A) $\ce{CO}$ &nbsp; (B) $\ce{CN-}$ &nbsp; (C) $\ce{NO+}$ &nbsp; (D) $\ce{O2+}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(D)</strong> $\ce{O2+}$ has $15e^-$, while $\ce{N2, CO, CN-, NO+}$ all have $14e^-$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>The ratio of energy of $n=2$ orbit of $\ce{He+}$ to $n=1$ orbit of $\ce{H}$ is:<br/>(A) $1:1$ &nbsp; (B) $1:2$ &nbsp; (C) $2:1$ &nbsp; (D) $4:1$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> $E \propto Z^2/n^2 \implies 2^2/2^2 = 1 = 1^2/1^2$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>Which transition in $\ce{H}$ atom emits a photon of minimum wavelength?<br/>(A) $n=2 \to 1$ &nbsp; (B) $n=\infty \to 1$ &nbsp; (C) $n=3 \to 2$ &nbsp; (D) $n=\infty \to 2$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> Max $\Delta E$ gives min $\lambda$: $\infty \to 1$ ($13.6\text{ eV}$).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Number of radial nodes in $3p$ orbital is:<br/>(A) $0$ &nbsp; (B) $1$ &nbsp; (C) $2$ &nbsp; (D) $3$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> $n - l - 1 = 3 - 1 - 1 = 1$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>The orbital angular momentum of a $2s$ electron is:<br/>(A) $0$ &nbsp; (B) $\sqrt{2}\hbar$ &nbsp; (C) $\hbar$ &nbsp; (D) $2\hbar$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> $l=0$ for $s$-orbital $\implies L = 0$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>Which of the following has the shortest de Broglie wavelength at the same velocity?<br/>(A) Electron &nbsp; (B) Proton &nbsp; (C) $\alpha$-particle &nbsp; (D) Neutron</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong> $\lambda = h/mv$; $\alpha$-particle has largest mass $m$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Which subshell does NOT exist?<br/>(A) $2d$ &nbsp; (B) $4f$ &nbsp; (C) $5g$ &nbsp; (D) $3p$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> For $n=2$, $l$ can only be $0(s)$ or $1(p)$, not $2(d)$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>Total number of electrons with $m_l = 0$ in $\ce{Na} (Z=11)$ is:<br/>(A) $5$ &nbsp; (B) $6$ &nbsp; (C) $7$ &nbsp; (D) $4$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong> $1s^2(2) + 2s^2(2) + 2p_z^2(2) + 3s^1(1) = 7$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>If $\Delta x = \Delta p$, then $\Delta v$ is:<br/>(A) $\frac{1}{2m}\sqrt{\frac{h}{\pi}}$ &nbsp; (B) $\sqrt{\frac{h}{\pi}}$ &nbsp; (C) $\frac{h}{4\pi m}$ &nbsp; (D) $\frac{1}{m}\sqrt{\frac{h}{\pi}}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> $(\Delta p)^2 = h/4\pi \implies m\Delta v = \frac{1}{2}\sqrt{h/\pi}$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Magnetic moment of $\ce{Ni^{2+}}$ ($Z=28$) is:<br/>(A) $1.73\text{ BM}$ &nbsp; (B) $2.83\text{ BM}$ &nbsp; (C) $3.87\text{ BM}$ &nbsp; (D) $4.90\text{ BM}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> $3d^8$ has 2 unpaired $e^- \implies \sqrt{2(4)} = \sqrt{8} = 2.83\text{ BM}$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which statements are true for Bohr's model of $\ce{H}$ atom?<br/>(A) $r_n \propto n^2$ &nbsp; (B) $v_n \propto 1/n$ &nbsp; (C) $E_n \propto -1/n^2$ &nbsp; (D) Time period $T_n \propto n^3$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong> ($T = 2\pi r / v \propto n^2 / n^{-1} = n^3$).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Which orbitals have 2 total nodes?<br/>(A) $3s$ &nbsp; (B) $3p$ &nbsp; (C) $3d$ &nbsp; (D) $2p$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong> Total nodes $= n - 1 = 3 - 1 = 2$ for all $n=3$ orbitals.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>In photoelectric effect, stopping potential $V_s$ depends on:<br/>(A) Frequency of light &nbsp; (B) Work function of metal &nbsp; (C) Intensity of light &nbsp; (D) Area of plate</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B)</strong> $eV_s = h\nu - \Phi_0$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>Which species have 5 unpaired electrons?<br/>(A) $\ce{Mn^{2+}}$ &nbsp; (B) $\ce{Fe^{3+}}$ &nbsp; (C) $\ce{Cr+}$ &nbsp; (D) $\ce{Fe^{2+}}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong> All three are $3d^5$! $\ce{Fe^{2+}}$ is $3d^6$ (4 unpaired).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>Which of the following have $m_l = 0$?<br/>(A) $p_z$ &nbsp; (B) $d_{z^2}$ &nbsp; (C) $s$ &nbsp; (D) $d_{x^2-y^2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong> By convention, $m_l = 0$ for $s, p_z, d_{z^2}$.</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>Maximum number of electrons in $\ce{Cu} (Z=29)$ having $n+l = 4$ and $m_s = +1/2$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong> ($3p^6 \to 3$ with $+1/2$, $4s^1 \to 1$ with $+1/2$).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>How many spectral lines are observed in the visible region when $\ce{H}$ atoms in $n=5$ return to ground state?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>3</strong> ($5\to 2, 4\to 2, 3\to 2$ are Balmer/visible).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Integer</span><p>Ratio of potential energy to kinetic energy of an electron in any Bohr orbit is $-x$. Find $x$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>2</strong> ($PE/KE = -2 \implies x = 2$).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Numerical</span><p>Find the kinetic energy (in eV) of an electron in the 1st Bohr orbit of $\ce{He+}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>54.4 eV</strong> ($E_1 = -13.6 \times 4 = -54.4\text{ eV} \implies KE = +54.4\text{ eV}$).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>Number of radial nodes in $4f$ orbital is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>0</strong> ($4 - 3 - 1 = 0$).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Integer</span><p>Number of waves made by an electron in the 4th Bohr orbit of $\ce{H}$ atom is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong> ($n$ waves in $n$-th orbit).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Numerical</span><p>Find the ratio of velocity of electron in 1st orbit of $\ce{H}$ to 2nd orbit of $\ce{He+}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1</strong> ($v \propto Z/n$; $1/1 = 2/2$).</p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match orbital (P: $2s$, Q: $3p$, R: $3d$, S: $4f$) with (radial nodes, angular nodes): (1) $(1,0)$, (2) $(1,1)$, (3) $(0,2)$, (4) $(0,3)$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match series (P: Lyman, Q: Balmer, R: Paschen, S: Pfund) with $n_1$: (1) $1$, (2) $2$, (3) $3$, (4) $5$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> Energy of $2s$ is less than $2p$ in $\ce{Li}$ atom. <strong>R:</strong> $2s$ penetrates closer to the nucleus and experiences greater effective nuclear charge.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
-
-        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> $\ce{Cr}$ has configuration $[\ce{Ar}]3d^5 4s^1$. <strong>R:</strong> Half-filled $d$-subshell has extra stability due to symmetry and exchange energy.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      <!-- SECTION 6: PRACTICE ARENA (26 QUESTIONS) -->
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (26 JEE-Level Questions)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1 (Single)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>The ratio of specific charge ($e/m$) of a proton to that of an $\alpha$-particle is: (a) $1:2$ (b) $2:1$ (c) $1:4$ (d) $4:1$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (b) $2:1$</strong>. Hint: $(1/1) / (2/4) = 2$.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q2 (Single)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which of the following is isoelectronic with $\ce{N2}$? (a) $\ce{O2}$ (b) $\ce{CO}$ (c) $\ce{NO}$ (d) $\ce{Cl2}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (b) $\ce{CO}$</strong>. Hint: Both have $14$ electrons.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q3 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The energy of an electron in the first Bohr orbit of $\ce{H}$ atom is $-13.6\text{ eV}$. Its kinetic energy in the 2nd orbit of $\ce{He+}$ is: (a) $13.6\text{ eV}$ (b) $-13.6\text{ eV}$ (c) $3.4\text{ eV}$ (d) $54.4\text{ eV}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $13.6\text{ eV}$</strong>. Hint: $K = -E_n = +13.6 (2^2/2^2) = 13.6\text{ eV}$.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q4 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The number of radial nodes in $3p$ and $4s$ orbitals respectively are: (a) $1, 3$ (b) $2, 3$ (c) $1, 2$ (d) $0, 3$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $1, 3$</strong>. Hint: $3-1-1=1$; $4-0-1=3$.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q5 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which of the following ions has the maximum magnetic moment? (a) $\ce{Mn^2+}$ (b) $\ce{Fe^2+}$ (c) $\ce{Ti^2+}$ (d) $\ce{Cr^2+}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $\ce{Mn^2+}$</strong> ($3d^5 \implies 5$ unpaired $e^-$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q6 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>In a hydrogen atom, the transition giving the shortest wavelength in the Balmer series is: (a) $3 \to 2$ (b) $4 \to 2$ (c) $\infty \to 2$ (d) $2 \to 1$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $\infty \to 2$</strong> (maximum $\Delta E$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q7 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The ratio of the radii of the 3rd Bohr orbit of $\ce{Li^2+}$ to the 2nd Bohr orbit of $\ce{He+}$ is: (a) $3:2$ (b) $9:8$ (c) $2:3$ (d) $8:9$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $3:2$</strong>. Hint: $r \propto n^2/Z \implies (9/3) : (4/2) = 3:2$.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q8 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The quantum numbers of the last electron of $\ce{Na}$ ($Z=11$) are: (a) $(3,0,0,+1/2)$ (b) $(3,1,0,+1/2)$ (c) $(2,1,1,-1/2)$ (d) $(3,0,1,+1/2)$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $(3,0,0,+1/2)$</strong> ($3s^1$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q9 (Single)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>For a $3d_{z^2}$ orbital, the number of nodal planes is: (a) $0$ (b) $1$ (c) $2$ (d) $3$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $0$</strong>. Hint: It has $2$ conical nodal surfaces, not planes!</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q10 (Single)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>The kinetic energy of an electron in the 2nd Bohr orbit of $\ce{H}$ atom is ($a_0 =$ Bohr radius): (a) $\frac{h^2}{4\pi^2 m a_0^2}$ (b) $\frac{h^2}{16\pi^2 m a_0^2}$ (c) $\frac{h^2}{32\pi^2 m a_0^2}$ (d) $\frac{h^2}{64\pi^2 m a_0^2}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $\frac{h^2}{32\pi^2 m a_0^2}$</strong>. Hint: $mvr = nh/2\pi$, $r_2 = 4a_0 \implies K = \frac{1}{2}mv^2 = \frac{n^2 h^2}{8\pi^2 m r_2^2} = \frac{4 h^2}{8\pi^2 m (16a_0^2)} = \frac{h^2}{32\pi^2 m a_0^2}$.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q11 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which statements are correct for the Bohr model? (a) $v_n \propto Z/n$ (b) $E_n \propto Z^2/n^2$ (c) Time period $T_n \propto n^3/Z^2$ (d) Frequency $f_n \propto Z^2/n^3$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a), (b), (c), (d)</strong>. All four scaling laws are exact!</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q12 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which of the following orbitals have zero electron density at the nucleus? (a) $1s$ (b) $2p$ (c) $3d$ (d) $2s$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (b) and (c)</strong>. Only $s$-orbitals have non-zero $\psi$ at the nucleus!</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q13 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>In the photoelectric effect, increasing the intensity of incident light (above threshold frequency): (a) increases photocurrent (b) increases $K_{\max}$ (c) increases number of emitted electrons per second (d) decreases stopping potential.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) and (c)</strong>. $K_{\max}$ and $V_s$ depend only on frequency, not intensity.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q14 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many orbitals are present in the $M$-shell ($n = 3$)?</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 9</strong> ($n^2 = 3^2 = 9$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q15 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many unpaired electrons are present in $\ce{Ni^2+}$ ($Z = 28$)?</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 2</strong> ($3d^8 \implies 2$ unpaired).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q16 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Total number of nodes in a $4p$ orbital is:</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 3</strong> ($n - 1 = 4 - 1 = 3$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q17 (Numerical)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Ionization energy of $\ce{H}$ is $13.6\text{ eV}$. Find the ionization energy of $\ce{Li^2+}$ in eV.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 122.4 eV</strong> ($13.6 \times 3^2 = 122.4$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q18 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Calculate the wavelength (in nm) of the photon emitted when an electron in $\ce{H}$ jumps from $n = 3$ to $n = 2$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 656.3 nm</strong>. Hint: $\Delta E = 13.6(1/4 - 1/9) = 1.889\text{ eV} \implies \lambda = 1240/1.889 \approx 656.4\text{ nm}$.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q19 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>If an electron in $\ce{H}$ atom has velocity $2.18 \times 10^6\text{ m s}^{-1}$, find its de Broglie wavelength in $\text{\AA}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 3.33 Å</strong>. Hint: $n=1$ orbit $\implies 2\pi r_1 = 2\pi (0.529) = 3.324\text{ \AA}$.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q20 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A $1\text{ mg}$ ball moves at $10\text{ m s}^{-1}$. Find its de Broglie wavelength in metres.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: $6.626 \times 10^{-29}\text{ m}$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q21 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>A:</strong> $3d$ orbital is filled after $4s$. <strong>R:</strong> $(n+l)$ for $3d$ is greater than $(n+l)$ for $4s$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: Both A and R are true, and R explains A.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q22 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>A:</strong> In $\ce{H}$ atom, $3s$, $3p$, and $3d$ orbitals are degenerate. <strong>R:</strong> Energy in $\ce{H}$ depends only on $n$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: Both A and R are true, and R explains A.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q23 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p><strong>A:</strong> Splitting of spectral lines in a magnetic field is called the Stark effect. <strong>R:</strong> Magnetic field removes degeneracy of $m_l$ orbitals.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: A is false, R is true.</strong> (Magnetic field = Zeeman effect; Electric field = Stark effect).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q24 (Matrix Matching)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Match Orbital with Radial Nodes: (A) $2s$ — (B) $3p$ — (C) $3s$ — (D) $4f$ with (p) $0$, (q) $1$, (r) $2$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: A→q(1), B→q(1), C→r(2), D→p(0).</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q25 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>How many spectral lines are obtained when electrons in a $\ce{H}$ sample transition from $n = 6$ to $n = 2$?</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 10</strong> ($\frac{(6-2)(6-2+1)}{2} = \frac{4 \times 5}{2} = 10$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q26 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Find the number of waves made by a Bohr electron in one complete revolution in the 4th orbit of $\ce{Li^2+}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 4</strong> ($2\pi r = n\lambda \implies n = 4$).</div></details></div>
       </section>
 
-      <!-- SECTION 7: QUICK REVISION SHEET -->
-      <section id="revision-sheet" class="chem-section">
-        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
-        <div class="chem-revision-grid">
-          <div class="chem-revision-card">
-            <h4>Bohr Model</h4>
-            <ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;">
-              <li>$r_n = 0.529\, n^2/Z\text{ Å}$</li>
-              <li>$v_n = 2.18 \times 10^6\, Z/n\text{ m/s}$</li>
-              <li>$E_n = -13.6\, Z^2/n^2\text{ eV}$</li>
-              <li>$KE = -E$, $PE = 2E$</li>
-            </ul>
-          </div>
-          <div class="chem-revision-card">
-            <h4>Photons &amp; Waves</h4>
-            <ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;">
-              <li>$E(\text{eV}) = 12400/\lambda(\text{Å})$</li>
-              <li>$h\nu = \Phi_0 + eV_s$</li>
-              <li>$\lambda = h/mv = h/\sqrt{2mKE}$</li>
-              <li>$\Delta x \cdot \Delta p \ge h/4\pi$</li>
-            </ul>
-          </div>
-          <div class="chem-revision-card">
-            <h4>Quantum Numbers &amp; Nodes</h4>
-            <ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;">
-              <li>Radial nodes $= n - l - 1$</li>
-              <li>Angular nodes $= l$; Total $= n - 1$</li>
-              <li>$L = \sqrt{l(l+1)}\hbar$</li>
-              <li>$\mu = \sqrt{n(n+2)}\text{ BM}$</li>
-            </ul>
-          </div>
-          <div class="chem-revision-card">
-            <h4>Key Exceptions</h4>
-            <ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;">
-              <li>$\ce{Cr}(24): [\ce{Ar}]3d^5 4s^1$</li>
-              <li>$\ce{Cu}(29): [\ce{Ar}]3d^{10} 4s^1$</li>
-              <li>Cations lose $4s$ before $3d$!</li>
-            </ul>
+      <!-- SECTION 7: QUICK REVISION -->
+      <section class="chem-section">
+        <h2 id="sec-revision">⚡ 7. One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-sheet">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;font-size:0.88rem;">
+            <div><strong>Bohr Model ($\ce{H}$-like):</strong><br/>$r_n = 0.529 \frac{n^2}{Z}\text{ \AA}$<br/>$v_n = 2.18 \times 10^6 \frac{Z}{n}\text{ m s}^{-1}$<br/>$E_n = -13.6 \frac{Z^2}{n^2}\text{ eV}$</div>
+            <div><strong>Photons &amp; Waves:</strong><br/>$E = \frac{1240}{\lambda(\text{nm})}\text{ eV}$<br/>$K_{\max} = h\nu - \phi_0$<br/>$\lambda = \frac{h}{mv} \approx \frac{12.27}{\sqrt{V}}\text{ \AA}$ ($e^-$)</div>
+            <div><strong>Quantum &amp; Nodes:</strong><br/>Radial $= n-l-1$, Angular $= l$<br/>Total nodes $= n-1$<br/>$\mu = \sqrt{n(n+2)}\text{ BM}$</div>
           </div>
         </div>
       </section>
 
       <!-- SECTION 8: LINKS -->
-      <section id="links" class="chem-section">
-        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+      <section class="chem-section">
+        <h2 id="sec-links">🔗 8. Connections to Other Chapters &amp; Advanced Extensions</h2>
         <ul>
-          <li><a href="./03-chemical-bonding.html">Chapter 3: Chemical Bonding</a> — Uses orbital shapes ($s, p, d$) and hybridization to explain molecular geometry.</li>
-          <li><a href="./13-periodic-table.html">Chapter 13: Periodic Table &amp; Periodicity</a> — Aufbau configurations explain periodic trends, IE exceptions, and $Z_{\text{eff}}$.</li>
-          <li><a href="./17-d-f-block.html">Chapter 17: d- and f-Block Elements</a> — Uses $\mu = \sqrt{n(n+2)}\text{ BM}$ and $3d/4s$ electron configurations extensively.</li>
-          <li><strong>Advanced Extension — Reduced Mass ($\mu$) Correction:</strong> When nuclear motion is not neglected, replace $m_e$ by $\mu = \frac{m_e M}{m_e + M}$ in $E_n$ and $R_H$ (explains slight shift in $\ce{D}$ vs $\ce{H}$ spectra!).</li>
+          <li><strong>Chemical Bonding (Ch 03):</strong> Uses $s, p, d$ orbital shapes and orientations to form $\sigma$ and $\pi$ bonds and hybridisation.</li>
+          <li><strong>Periodic Table (Ch 13):</strong> Aufbau order and $(n+l)$ rule directly explain $s, p, d, f$ blocks and ionization energy anomalies.</li>
+          <li><strong>Coordination Compounds (Ch 18):</strong> $d$-orbital splitting ($t_{2g}$ vs $e_g$) and magnetic moment $\mu = \sqrt{n(n+2)}$ come straight from here.</li>
+          <li><strong>Advanced Extension — Reduced Mass Correction:</strong> For exact Bohr calculations (e.g., positronium or deuterium), replace $m_e$ with reduced mass $\mu = \frac{m_e M_{\text{nuc}}}{m_e + M_{\text{nuc}}}$.</li>
         </ul>
       </section>
 
-      <nav class="chem-nav-footer">
-        <a class="chem-btn" href="./01-some-basic-concepts.html">← Previous: Chapter 1 — Mole Concept</a>
-        <a class="chem-btn chem-btn-primary" href="./03-chemical-bonding.html">Next: Chapter 3 — Chemical Bonding →</a>
+      <!-- SECTION 9: NAV -->
+      <nav class="chem-chapter-nav" aria-label="Chapter Navigation">
+        <a class="chem-nav-card" href="./01-some-basic-concepts.html">
+          <span class="chem-nav-label">← Previous Chapter</span>
+          <strong>01. Some Basic Concepts</strong>
+        </a>
+        <a class="chem-nav-card" href="./03-chemical-bonding.html" style="text-align:right;">
+          <span class="chem-nav-label">Next Chapter →</span>
+          <strong>03. Chemical Bonding</strong>
+        </a>
       </nav>
     </main>
   </div>
 
   <script src="../chemistry-script.js"></script>
   <script>
-    (function () {
-      'use strict';
-      // Sim 1: Photoelectric
-      var lam1 = document.getElementById('chem2-sim1-lam');
-      var phi1 = document.getElementById('chem2-sim1-phi');
-      var read1 = document.getElementById('chem2-sim1-readout');
-      var sim1 = window.chemApp.createSimLoop('chem2-sim1-canvas', function (ctx, w, h, t) {
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
-        var lam = +lam1.value, phi = +phi1.value;
-        var E = 1240 / lam, ke = Math.max(0, E - phi);
-        // Metal plate
-        ctx.fillStyle = '#475569'; ctx.fillRect(140, 40, 28, 130);
-        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(620, 40, 16, 130);
-        // Incoming photon wave
-        var px = (t * 140) % 130;
-        ctx.strokeStyle = lam < 400 ? '#a78bfa' : (lam < 500 ? '#38bdf8' : '#f87171');
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        for (var x = 10; x < 138; x += 4) {
-          var y = 105 + Math.sin((x - px) * 0.15) * 14;
-          if (x === 10) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        // Ejected electrons
-        if (ke > 0) {
-          var speed = 70 + ke * 60;
-          ctx.fillStyle = '#34d399';
+    document.addEventListener("DOMContentLoaded", function () {
+      // Sim 2.1: Photoelectric
+      var s21l = document.getElementById("sim21-lam"), s21p = document.getElementById("sim21-phi");
+      var sim21 = window.chemApp.createSim({
+        canvasId: "chem-sim21-canvas", height: 210,
+        draw: function (ctx, w, h, t) {
+          var lam = parseFloat(s21l.value), phi = parseFloat(s21p.value);
+          var E = 1240 / lam, kmax = Math.max(0, E - phi), eject = E >= phi;
+          document.getElementById("sim21-lam-val").textContent = lam;
+          document.getElementById("sim21-phi-val").textContent = phi.toFixed(1);
+          document.getElementById("sim21-readout").textContent = "E_photon = " + E.toFixed(2) + " eV | K_max = " + kmax.toFixed(2) + " eV | V_s = " + kmax.toFixed(2) + " V (" + (eject ? "Ejection ON" : "Below Threshold") + ")";
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#64748b"; ctx.fillRect(20, 40, 28, 130);
+          ctx.fillStyle = "#94a3b8"; ctx.fillRect(w - 48, 40, 20, 130);
+          // Photons
           for (var i = 0; i < 4; i++) {
-            var ex = 175 + ((t * speed + i * 110) % 440);
-            var ey = 65 + i * 26;
-            ctx.beginPath(); ctx.arc(ex, ey, 6, 0, Math.PI * 2); ctx.fill();
+            var px = ((t * 140 + i * 70) % 160);
+            ctx.strokeStyle = lam < 400 ? "#a855f7" : (lam < 500 ? "#38bdf8" : "#f59e0b");
+            ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(180 - px, 40 + i * 25); ctx.lineTo(155 - px, 55 + i * 25); ctx.stroke();
           }
+          // Electrons
+          if (eject) {
+            var spd = 60 + kmax * 45;
+            for (var j = 0; j < 5; j++) {
+              var ex = 55 + ((t * spd + j * 90) % (w - 115));
+              ctx.beginPath(); ctx.arc(ex, 65 + j * 22, 5, 0, Math.PI * 2);
+              ctx.fillStyle = "#34d399"; ctx.fill();
+            }
+          }
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px sans-serif";
+          ctx.fillText(eject ? "e⁻ Ejected!" : "No Photoelectric Effect (hν < φ₀)", 70, 28);
         }
-        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 14px Inter, sans-serif';
-        ctx.fillText(ke > 0 ? 'KE_max = ' + ke.toFixed(2) + ' eV (Electrons flow!)' : 'No Emission (E_photon < Φ₀)', 250, 30);
       });
-      function u1() {
-        var lam = +lam1.value, phi = +phi1.value, E = 1240 / lam, ke = Math.max(0, E - phi);
-        document.getElementById('chem2-sim1-lamv').textContent = lam + ' nm';
-        document.getElementById('chem2-sim1-phiv').textContent = phi.toFixed(1) + ' eV';
-        read1.textContent = 'Photon E = ' + E.toFixed(2) + ' eV | Φ₀ = ' + phi.toFixed(2) + ' eV | KE_max = ' + ke.toFixed(2) + ' eV | ' + (ke > 0 ? 'Electrons Ejected!' : 'Below Threshold');
-        if (sim1) sim1.redraw();
-      }
-      lam1.addEventListener('input', u1); phi1.addEventListener('input', u1);
-      document.getElementById('chem2-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
-      document.getElementById('chem2-sim1-reset').addEventListener('click', function () { lam1.value = 310; phi1.value = 2.3; u1(); sim1.reset(); });
+      [s21l, s21p].forEach(function (el) { el.addEventListener("input", function () { sim21.redraw(); }); });
+      document.getElementById("sim21-toggle").addEventListener("click", function () { sim21.toggle(this); });
+      document.getElementById("sim21-reset").addEventListener("click", function () { s21l.value = 300; s21p.value = 2.3; sim21.reset(); });
 
-      // Sim 2: Bohr Transitions
-      var z2 = document.getElementById('chem2-sim2-z');
-      var n2El = document.getElementById('chem2-sim2-n2');
-      var n1El = document.getElementById('chem2-sim2-n1');
-      var read2 = document.getElementById('chem2-sim2-readout');
-      var sim2 = window.chemApp.createSimLoop('chem2-sim2-canvas', function (ctx, w, h, t) {
-        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
-        var Z = +z2.value, n2 = +n2El.value, n1 = Math.min(n2 - 1, +n1El.value);
-        var cx = 140, cy = 110;
-        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
-        for (var n = 1; n <= 6; n++) {
-          ctx.strokeStyle = (n === n2 || n === n1) ? '#38bdf8' : '#334155';
-          ctx.lineWidth = (n === n2 || n === n1) ? 2 : 1;
-          ctx.beginPath(); ctx.arc(cx, cy, n * 15, 0, Math.PI * 2); ctx.stroke();
+      // Sim 2.2: Bohr Transitions
+      var s22z = document.getElementById("sim22-z"), s22n2 = document.getElementById("sim22-n2"), s22n1 = document.getElementById("sim22-n1");
+      var sim22 = window.chemApp.createSim({
+        canvasId: "chem-sim22-canvas", height: 220, autoStart: false,
+        draw: function (ctx, w, h) {
+          var Z = parseInt(s22z.value, 10), n2 = parseInt(s22n2.value, 10), n1 = parseInt(s22n1.value, 10);
+          if (n1 >= n2) { n1 = n2 - 1; s22n1.value = n1; }
+          var dE = 13.6 * Z * Z * (1 / (n1 * n1) - 1 / (n2 * n2));
+          var lam = 1240 / dE;
+          var series = n1 === 1 ? "Lyman (UV)" : (n1 === 2 ? "Balmer (Visible)" : "IR Series");
+          document.getElementById("sim22-z-val").textContent = Z;
+          document.getElementById("sim22-n2-val").textContent = n2;
+          document.getElementById("sim22-n1-val").textContent = n1;
+          document.getElementById("sim22-readout").textContent = "ΔE = " + dE.toFixed(2) + " eV | λ = " + lam.toFixed(1) + " nm (" + series + ")";
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var cx = 130, cy = h / 2;
+          ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fillStyle = "#ef4444"; ctx.fill();
+          for (var k = 1; k <= 6; k++) {
+            ctx.beginPath(); ctx.arc(cx, cy, k * 16, 0, Math.PI * 2);
+            ctx.strokeStyle = k === n1 ? "#10b981" : (k === n2 ? "#38bdf8" : "rgba(148,163,184,0.3)");
+            ctx.lineWidth = (k === n1 || k === n2) ? 2.5 : 1; ctx.stroke();
+          }
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 13px sans-serif";
+          ctx.fillText("Transition: n=" + n2 + " → n=" + n1 + " (Z=" + Z + ")", 260, 85);
+          ctx.fillStyle = "#34d399";
+          ctx.fillText("λ = " + lam.toFixed(1) + " nm", 260, 115);
         }
-        var ang = t * 2.5;
-        var r = n1 * 15;
-        ctx.fillStyle = '#34d399';
-        ctx.beginPath(); ctx.arc(cx + r * Math.cos(ang), cy + r * Math.sin(ang), 5, 0, Math.PI * 2); ctx.fill();
-
-        var dE = 13.6 * Z * Z * (1 / (n1 * n1) - 1 / (n2 * n2));
-        var lam = 1240 / dE;
-        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 15px Inter, sans-serif';
-        ctx.fillText('Transition: n=' + n2 + ' → n=' + n1 + ' (Z=' + Z + ')', 300, 65);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillText('ΔE = ' + dE.toFixed(2) + ' eV', 300, 100);
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillText('λ = ' + lam.toFixed(1) + ' nm', 300, 135);
       });
-      function u2() {
-        var Z = +z2.value, n2 = +n2El.value, n1 = Math.min(n2 - 1, +n1El.value);
-        n1El.value = n1;
-        var names = { '1': '1 (H)', '2': '2 (He⁺)', '3': '3 (Li²⁺)' };
-        document.getElementById('chem2-sim2-zv').textContent = names[Z];
-        document.getElementById('chem2-sim2-n2v').textContent = n2;
-        document.getElementById('chem2-sim2-n1v').textContent = n1;
-        var dE = 13.6 * Z * Z * (1 / (n1 * n1) - 1 / (n2 * n2));
-        var lam = 1240 / dE;
-        var ser = n1 === 1 ? 'Lyman (UV)' : n1 === 2 ? 'Balmer' : n1 === 3 ? 'Paschen (IR)' : 'Brackett/Pfund (IR)';
-        read2.textContent = 'Transition ' + n2 + ' → ' + n1 + ' (' + ser + ') | ΔE = ' + dE.toFixed(2) + ' eV | λ = ' + lam.toFixed(1) + ' nm';
-        if (sim2) sim2.redraw();
-      }
-      [z2, n2El, n1El].forEach(function (e) { e.addEventListener('input', u2); });
-      document.getElementById('chem2-sim2-play').addEventListener('click', function () { this.textContent = sim2.toggle() ? '⏸ Pause' : '▶ Play'; });
-      document.getElementById('chem2-sim2-reset').addEventListener('click', function () { z2.value = 1; n2El.value = 3; n1El.value = 2; u2(); sim2.reset(); });
+      [s22z, s22n2, s22n1].forEach(function (el) { el.addEventListener("input", function () { sim22.redraw(); }); });
+      document.getElementById("sim22-reset").addEventListener("click", function () { s22z.value = 1; s22n2.value = 3; s22n1.value = 2; sim22.redraw(); });
 
-      // Sim 3: Standing Wave
-      var n3El = document.getElementById('chem2-sim3-n');
-      var read3 = document.getElementById('chem2-sim3-readout');
-      var sim3 = window.chemApp.createSimLoop('chem2-sim3-canvas', function (ctx, w, h, t) {
-        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
-        var n = +n3El.value, cx = 380, cy = 110, R = 75;
-        ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        for (var a = 0; a <= Math.PI * 2 + 0.05; a += 0.03) {
-          var rad = R + 12 * Math.sin(n * a) * Math.cos(t * 4);
-          var x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
-          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      // Sim 2.3: Standing Wave
+      var s23n = document.getElementById("sim23-n");
+      var sim23 = window.chemApp.createSim({
+        canvasId: "chem-sim23-canvas", height: 220,
+        draw: function (ctx, w, h, t) {
+          var n = parseFloat(s23n.value), ok = Math.abs(n - Math.round(n)) < 0.01;
+          document.getElementById("sim23-n-val").textContent = n.toFixed(1);
+          document.getElementById("sim23-readout").textContent = "n = " + n.toFixed(1) + (ok ? " → Integer! Constructive Standing Wave (Allowed Orbit)" : " → Non-integer! Destructive Interference (Forbidden)");
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var cx = w / 2, cy = h / 2, R = 75;
+          ctx.beginPath();
+          for (var a = 0; a <= Math.PI * 2 + 0.05; a += 0.03) {
+            var r = R + 12 * Math.sin(n * a) * Math.cos(t * 4);
+            var x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+            if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = ok ? "#34d399" : "#ef4444"; ctx.lineWidth = 2.5; ctx.stroke();
         }
-        ctx.stroke();
       });
-      n3El.addEventListener('input', function () {
-        var n = +n3El.value;
-        document.getElementById('chem2-sim3-nv').textContent = n;
-        read3.textContent = 'n = ' + n + ' → ' + n + ' complete de Broglie wavelengths fit around the orbit (Constructive interference!)';
-        if (sim3) sim3.redraw();
-      });
-      document.getElementById('chem2-sim3-play').addEventListener('click', function () { this.textContent = sim3.toggle() ? '⏸ Pause' : '▶ Play'; });
-      document.getElementById('chem2-sim3-reset').addEventListener('click', function () { n3El.value = 4; n3El.dispatchEvent(new Event('input')); sim3.reset(); });
+      s23n.addEventListener("input", function () { sim23.redraw(); });
+      document.getElementById("sim23-toggle").addEventListener("click", function () { sim23.toggle(this); });
 
-      // Sim 4: Radial Probability Plot
-      var orb4 = document.getElementById('chem2-sim4-orb');
-      var read4 = document.getElementById('chem2-sim4-readout');
-      var sim4 = window.chemApp.createSimLoop('chem2-sim4-canvas', function (ctx, w, h, t) {
-        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
-        var v = orb4.value;
-        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(50, 165); ctx.lineTo(710, 165); ctx.moveTo(50, 25); ctx.lineTo(50, 165); ctx.stroke();
-        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.8;
-        ctx.beginPath();
-        for (var x = 0; x <= 640; x += 4) {
-          var r = x / 40;
-          var psi = 0;
-          if (v === '1s') psi = 2 * Math.exp(-r);
-          else if (v === '2s') psi = (2 - r) * Math.exp(-r / 2);
-          else if (v === '3s') psi = (27 - 18 * r + 2 * r * r) * Math.exp(-r / 3) / 14;
-          else if (v === '2p') psi = r * Math.exp(-r / 2);
-          else psi = r * (6 - r) * Math.exp(-r / 3) / 4;
-          var prob = r * r * psi * psi;
-          var py = 165 - Math.min(130, prob * (v === '1s' ? 220 : (v === '2p' ? 95 : 42)));
-          if (x === 0) ctx.moveTo(50 + x, py); else ctx.lineTo(50 + x, py);
+      // Sim 2.4: Radial Probability
+      var s24 = document.getElementById("sim24-orb");
+      var sim24 = window.chemApp.createSim({
+        canvasId: "chem-sim24-canvas", height: 220, autoStart: false,
+        draw: function (ctx, w, h) {
+          var orb = s24.value;
+          var meta = { "1s":[1,0], "2s":[2,0], "2p":[2,1], "3s":[3,0], "3p":[3,1], "3d":[3,2] }[orb];
+          var rn = meta[0] - meta[1] - 1, an = meta[1];
+          document.getElementById("sim24-readout").textContent = "Orbital: " + orb + " | Radial Nodes = " + rn + " | Angular Nodes = " + an + " | Total = " + (rn + an);
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(40, h - 30); ctx.lineTo(w - 20, h - 30); ctx.moveTo(40, 20); ctx.lineTo(40, h - 30); ctx.stroke();
+          ctx.beginPath();
+          for (var px = 0; px <= w - 70; px += 2) {
+            var r = (px / (w - 70)) * 18;
+            var val = 0;
+            if (orb === "1s") val = r * r * Math.exp(-2 * r);
+            else if (orb === "2s") val = r * r * Math.pow(2 - r, 2) * Math.exp(-r) * 0.25;
+            else if (orb === "2p") val = r * r * r * r * Math.exp(-r) * 0.08;
+            else if (orb === "3s") val = r * r * Math.pow(6 - 6 * (r/1.5) + Math.pow(r/1.5, 2), 2) * Math.exp(-2 * r / 3) * 0.02;
+            else if (orb === "3p") val = Math.pow(r, 4) * Math.pow(4 - r/1.2, 2) * Math.exp(-2 * r / 3) * 0.008;
+            else val = Math.pow(r, 6) * Math.exp(-2 * r / 3) * 0.0015;
+            var y = (h - 30) - Math.min(165, val * 260);
+            if (px === 0) ctx.moveTo(40 + px, y); else ctx.lineTo(40 + px, y);
+          }
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.stroke();
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "12px sans-serif";
+          ctx.fillText("r →", w - 45, h - 12); ctx.fillText("4πr²R²", 48, 30);
         }
-        ctx.stroke();
-        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 13px Inter, sans-serif';
-        ctx.fillText('4πr²R²(r)', 60, 38); ctx.fillText('r / a₀ →', 660, 185);
       });
-      orb4.addEventListener('change', function () {
-        var meta = {
-          '1s': '1s Orbital | Radial Nodes = 0 | Angular Nodes = 0 | Peaks = 1',
-          '2s': '2s Orbital | Radial Nodes = 1 | Angular Nodes = 0 | Peaks = 2',
-          '3s': '3s Orbital | Radial Nodes = 2 | Angular Nodes = 0 | Peaks = 3',
-          '2p': '2p Orbital | Radial Nodes = 0 | Angular Nodes = 1 | Peaks = 1',
-          '3p': '3p Orbital | Radial Nodes = 1 | Angular Nodes = 1 | Peaks = 2'
-        };
-        read4.textContent = meta[orb4.value];
-        if (sim4) sim4.redraw();
-      });
-      document.getElementById('chem2-sim4-play').addEventListener('click', function () { this.textContent = sim4.toggle() ? '⏸ Pause' : '▶ Play'; });
-      document.getElementById('chem2-sim4-reset').addEventListener('click', function () { orb4.value = '2s'; orb4.dispatchEvent(new Event('change')); sim4.reset(); });
+      s24.addEventListener("change", function () { sim24.redraw(); });
 
-      // Sim 5: Aufbau Z=1..30
-      var ELEMS = ['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn'];
-      var z5El = document.getElementById('chem2-sim5-z');
-      var read5 = document.getElementById('chem2-sim5-readout');
-      function getConfig(Z) {
-        var d = 0, s = 0, unp = 0, exc = '';
-        if (Z <= 18) { unp = [0,1,0,1,0,1,2,3,2,1,0,1,0,1,2,3,2,1,0][Z]; return { txt: 'Main Group Element', unp: unp }; }
-        if (Z === 19) return { txt: '[Ar] 4s¹', unp: 1 };
-        if (Z === 20) return { txt: '[Ar] 4s²', unp: 0 };
-        if (Z === 24) return { txt: '[Ar] 3d⁵ 4s¹ (Exception!)', unp: 6 };
-        if (Z === 29) return { txt: '[Ar] 3d¹⁰ 4s¹ (Exception!)', unp: 1 };
-        d = Z - 20; s = 2; unp = d <= 5 ? d : 10 - d;
-        return { txt: '[Ar] 3d' + d + ' 4s²', unp: unp };
-      }
-      var sim5 = window.chemApp.createSimLoop('chem2-sim5-canvas', function (ctx, w, h, t) {
-        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
-        var Z = +z5El.value, cfg = getConfig(Z);
-        var mu = Math.sqrt(cfg.unp * (cfg.unp + 2));
-        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 22px Inter, sans-serif';
-        ctx.fillText(ELEMS[Z] + ' (Z = ' + Z + ')', 40, 55);
-        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px Inter, sans-serif';
-        ctx.fillText('Configuration: ' + cfg.txt, 40, 95);
-        ctx.fillStyle = '#34d399';
-        ctx.fillText('Unpaired Electrons = ' + cfg.unp + '   |   Spin-only Magnetic Moment μ = ' + mu.toFixed(2) + ' BM', 40, 135);
+      // Sim 2.5: Magnetic Moment
+      var s25n = document.getElementById("sim25-n");
+      var sim25 = window.chemApp.createSim({
+        canvasId: "chem-sim25-canvas", height: 170, autoStart: false,
+        draw: function (ctx, w, h) {
+          var n = parseInt(s25n.value, 10), mu = Math.sqrt(n * (n + 2));
+          document.getElementById("sim25-n-val").textContent = n;
+          document.getElementById("sim25-readout").textContent = "n = " + n + " | " + (n === 0 ? "Diamagnetic" : "Paramagnetic") + " | μ = √" + (n * (n + 2)) + " = " + mu.toFixed(2) + " BM";
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          for (var i = 0; i < 7; i++) {
+            var bx = 40 + i * 54;
+            ctx.strokeStyle = "#64748b"; ctx.strokeRect(bx, 55, 42, 42);
+            if (i < n) {
+              ctx.fillStyle = "#34d399"; ctx.font = "bold 22px sans-serif"; ctx.fillText("↑", bx + 15, 84);
+            }
+          }
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif";
+          ctx.fillText("μ = " + mu.toFixed(2) + " BM", 40, 130);
+        }
       });
-      z5El.addEventListener('input', function () {
-        var Z = +z5El.value, cfg = getConfig(Z), mu = Math.sqrt(cfg.unp * (cfg.unp + 2));
-        document.getElementById('chem2-sim5-zv').textContent = Z + ' (' + ELEMS[Z] + ')';
-        read5.textContent = 'Z = ' + Z + ' (' + ELEMS[Z] + '): ' + cfg.txt + ' | Unpaired e⁻ = ' + cfg.unp + ' | μ = ' + mu.toFixed(2) + ' BM';
-        if (sim5) sim5.redraw();
-      });
-      document.getElementById('chem2-sim5-play').addEventListener('click', function () { this.textContent = sim5.toggle() ? '⏸ Pause' : '▶ Play'; });
-      document.getElementById('chem2-sim5-reset').addEventListener('click', function () { z5El.value = 24; z5El.dispatchEvent(new Event('input')); sim5.reset(); });
-    })();
+      s25n.addEventListener("input", function () { sim25.redraw(); });
+    });
   </script>
 </body>
 </html>

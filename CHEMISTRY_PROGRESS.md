@@ -15,9 +15,9 @@
 - [x] 1. Some Basic Concepts (Mole Concept) — `chapters/01-some-basic-concepts.html`
 - [x] 2. Atomic Structure — `chapters/02-atomic-structure.html`
 - [ ] 3. Chemical Bonding & Molecular Structure — `chapters/03-chemical-bonding.html`
-- [ ] 4. States of Matter — `chapters/04-states-of-matter.html`
-- [ ] 5. Chemical Thermodynamics — `chapters/05-chemical-thermodynamics.html`
-- [ ] 6. Chemical Equilibrium — `chapters/06-chemical-equilibrium.html`
+- [x] 4. States of Matter — `chapters/04-states-of-matter.html`
+- [x] 5. Chemical Thermodynamics — `chapters/05-chemical-thermodynamics.html`
+- [x] 6. Chemical Equilibrium — `chapters/06-chemical-equilibrium.html`
 - [ ] 7. Ionic Equilibrium — `chapters/07-ionic-equilibrium.html`
 - [ ] 8. Redox & Electrochemistry — `chapters/08-redox-electrochemistry.html`
 - [ ] 9. Chemical Kinetics — `chapters/09-chemical-kinetics.html`
