@@ -16,7 +16,8 @@ export interface TutorResponseResult {
 }
 
 const DEFAULT_CHATBOT_URL = 'https://documind-ops.onrender.com/api/ask';
-const CUSTOM_CHATBOT_TIMEOUT_MS = 45000;
+const CUSTOM_CHATBOT_TIMEOUT_MS = 50000;
+const TRANSIENT_STATUS_CODES = new Set([500, 502, 503, 504]);
 
 const TRACK_LABELS: Record<TutorTrack, string> = {
   ml: 'Machine Learning & AI',
@@ -111,31 +112,57 @@ export async function generateCustomChatbotResponse(
   }, CUSTOM_CHATBOT_TIMEOUT_MS);
 
   try {
-    const response = await fetch(endpointUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({ question }),
-      signal: abortController.signal,
-    });
+    const plainQuestion = params.message.trim();
+    let response: Response | null = null;
+    let rawText = '';
 
-    const rawText = await response.text();
-    let data: any = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const payloadQuestion = attempt === 0 ? question : plainQuestion;
+      response = await fetch(endpointUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({ question: payloadQuestion }),
+        cache: 'no-store',
+        signal: abortController.signal,
+      });
+
+      rawText = await response.text();
+      if (response.ok || !TRANSIENT_STATUS_CODES.has(response.status) || attempt === 2) {
+        break;
+      }
+
+      // Brief pause before retrying transient 500/502/503/504
+      await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+    }
+
+    if (!response) {
+      return {
+        success: false,
+        error: 'The AI Tutor service did not respond. Please try again.',
+        statusCode: 502,
+        modelUsed: 'documind-ops',
+      };
+    }
+
+    let data: Record<string, unknown> | null = null;
     try {
-      data = rawText ? JSON.parse(rawText) : null;
+      data = rawText ? (JSON.parse(rawText) as Record<string, unknown>) : null;
     } catch {
       data = null;
     }
 
     if (!response.ok) {
       const upstreamError =
-        data?.error || data?.message || `Upstream chatbot returned HTTP ${response.status}`;
+        (typeof data?.error === 'string' && data.error) ||
+        (typeof data?.message === 'string' && data.message) ||
+        `Upstream chatbot returned HTTP ${response.status}`;
       console.error('[AI Tutor] Custom chatbot error:', response.status, upstreamError);
       return {
         success: false,
-        error: 'The AI Tutor service is temporarily unavailable. Please try again in a moment.',
+        error: `AI Tutor service error (${response.status}). Please try again in a moment.`,
         statusCode: response.status >= 500 ? 502 : response.status,
         modelUsed: 'documind-ops',
       };

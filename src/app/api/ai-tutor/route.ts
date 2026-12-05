@@ -9,28 +9,28 @@ import {
 import { checkUserRateLimit } from '@/lib/tutor/rateLimiter';
 import { generateCustomChatbotResponse } from '@/lib/tutor/customChatbotClient';
 import { LessonContext, ConversationTurn } from '@/lib/tutor/promptBuilder';
-import {
-  checkModuleAccessServer,
-  checkTrackAccessServer,
-  checkLessonAccessServer,
-} from '@/lib/entitlements/server';
 
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
   try {
-    // 1. Verify authenticated user via Supabase Server Client
-    const supabase = getSupabaseServerClient();
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
+    // 1. Resolve optional authenticated user via Supabase Server Client
+    // Guests are allowed to chat with the custom AI Tutor; authenticated users also get DB history persistence.
+    let supabase: ReturnType<typeof getSupabaseServerClient> | null = null;
+    let currentUser: { id: string } | null = null;
 
-    if (authError || !user) {
-      return NextResponse.json(
-        { success: false, error: TUTOR_MESSAGES.UNAUTHENTICATED },
-        { status: 401 }
-      );
+    try {
+      supabase = getSupabaseServerClient();
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
+      if (!authError && user) {
+        currentUser = user;
+      }
+    } catch {
+      currentUser = null;
     }
 
     // 2. Validate Request Body
@@ -110,8 +110,12 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 3. Application-Level Per-User Rate Limiting
-    const rateLimit = checkUserRateLimit(user.id);
+    // 3. Application-Level Rate Limiting (per authenticated user or client IP)
+    const rateLimitKey =
+      currentUser?.id ||
+      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+      'guest';
+    const rateLimit = checkUserRateLimit(rateLimitKey);
     if (!rateLimit.allowed) {
       return NextResponse.json(
         {
@@ -131,67 +135,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Check Track, Module & Lesson Entitlement
-    // General CS and all Doctor/MBBS medical tracks are openly accessible on Free Tier.
-    const OPEN_FREE_TRACKS: TutorTrack[] = [
-      'general',
-      'medical',
-      'mbbs-preclinical',
-      'mbbs-paraclinical',
-      'mbbs-clinical',
-      'iit',
-      'iit-physics',
-      'iit-chemistry',
-      'iit-maths',
-    ];
-    const isOpenTrack = OPEN_FREE_TRACKS.includes(track as TutorTrack);
-
-    if (track && !isOpenTrack) {
-      const trackAccess = await checkTrackAccessServer(track);
-      if (!trackAccess.allowed) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: `AI Tutor assistance for track "${track}" requires an upgraded plan. Free tier includes Module 0 across Machine Learning, NumPy, Pandas, Python, and Java.`,
-            locked: true,
-            requiredPlan: 'premium',
-          },
-          { status: 403 }
-        );
-      }
-    }
-
-    if (!isOpenTrack && moduleId && typeof moduleId === 'string') {
-      const moduleAccess = await checkModuleAccessServer(moduleId);
-      if (!moduleAccess.allowed) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: `AI Tutor assistance for module "${moduleId}" requires an upgraded plan. Free tier includes Module 0 across Machine Learning, NumPy, Pandas, Python, and Java.`,
-            locked: true,
-            requiredPlan: 'premium',
-          },
-          { status: 403 }
-        );
-      }
-    }
-
-    if (!isOpenTrack && lessonId && typeof lessonId === 'string') {
-      const lessonAccess = await checkLessonAccessServer(moduleId || '', lessonId);
-      if (!lessonAccess.allowed) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: `AI Tutor assistance for lesson "${lessonId}" requires an upgraded plan. Free tier includes Module 0 across Machine Learning, NumPy, Pandas, Python, and Java.`,
-            locked: true,
-            requiredPlan: 'premium',
-          },
-          { status: 403 }
-        );
-      }
-    }
-
-    // 5. Assemble Context
+    // 4. Assemble Context (all tracks use the custom DocuMind Ops chatbot directly)
     const lessonContext: LessonContext = {
       track: track as TutorTrack,
       moduleId: typeof moduleId === 'string' ? moduleId.slice(0, 100) : undefined,
@@ -215,72 +159,76 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 6. Persist Conversation & Messages in Supabase (if database configured)
+    // 6. Persist Conversation & Messages in Supabase (when user is signed in and DB is configured)
     let activeConversationId = clientConversationId;
 
-    try {
-      if (activeConversationId) {
-        // Verify user owns conversation
-        const { data: existingConv } = await supabase
-          .from('tutor_conversations')
-          .select('id')
-          .eq('id', activeConversationId)
-          .eq('user_id', user.id)
-          .single();
+    if (currentUser && supabase) {
+      try {
+        if (activeConversationId) {
+          // Verify user owns conversation
+          const { data: existingConv } = await supabase
+            .from('tutor_conversations')
+            .select('id')
+            .eq('id', activeConversationId)
+            .eq('user_id', currentUser.id)
+            .single();
 
-        if (!existingConv) {
-          activeConversationId = undefined; // Create a fresh one below
+          if (!existingConv) {
+            activeConversationId = undefined; // Create a fresh one below
+          }
         }
-      }
 
-      if (!activeConversationId) {
-        // Generate short conversational title
-        const titleSnippet = message.trim().slice(0, 45);
-        const title = titleSnippet.length === 45 ? `${titleSnippet}...` : titleSnippet;
+        if (!activeConversationId) {
+          // Generate short conversational title
+          const titleSnippet = message.trim().slice(0, 45);
+          const title = titleSnippet.length === 45 ? `${titleSnippet}...` : titleSnippet;
 
-        const { data: newConv } = await supabase
-          .from('tutor_conversations')
-          .insert({
-            user_id: user.id,
-            title: title || 'Tutor Session',
-            track,
-            module_id: lessonContext.moduleId || null,
-            lesson_id: lessonContext.lessonId || null,
-          })
-          .select('id')
-          .single();
+          const { data: newConv } = await supabase
+            .from('tutor_conversations')
+            .insert({
+              user_id: currentUser.id,
+              title: title || 'Tutor Session',
+              track,
+              module_id: lessonContext.moduleId || null,
+              lesson_id: lessonContext.lessonId || null,
+            })
+            .select('id')
+            .single();
 
-        if (newConv) {
-          activeConversationId = newConv.id;
+          if (newConv) {
+            activeConversationId = newConv.id;
+          }
         }
+
+        if (activeConversationId) {
+          // Insert user turn
+          await supabase.from('tutor_messages').insert({
+            conversation_id: activeConversationId,
+            user_id: currentUser.id,
+            role: 'user',
+            content: message.trim(),
+          });
+
+          // Insert model turn
+          await supabase.from('tutor_messages').insert({
+            conversation_id: activeConversationId,
+            user_id: currentUser.id,
+            role: 'model',
+            content: result.reply,
+          });
+
+          // Update conversation timestamp
+          await supabase
+            .from('tutor_conversations')
+            .update({ updated_at: new Date().toISOString() })
+            .eq('id', activeConversationId);
+        }
+      } catch (dbErr) {
+        // Non-fatal: if Supabase tables haven't been migrated yet, do not block tutor response
+        console.warn('[AI Tutor] Notice: Could not save conversation history:', (dbErr as any)?.message);
       }
-
-      if (activeConversationId) {
-        // Insert user turn
-        await supabase.from('tutor_messages').insert({
-          conversation_id: activeConversationId,
-          user_id: user.id,
-          role: 'user',
-          content: message.trim(),
-        });
-
-        // Insert model turn
-        await supabase.from('tutor_messages').insert({
-          conversation_id: activeConversationId,
-          user_id: user.id,
-          role: 'model',
-          content: result.reply,
-        });
-
-        // Update conversation timestamp
-        await supabase
-          .from('tutor_conversations')
-          .update({ updated_at: new Date().toISOString() })
-          .eq('id', activeConversationId);
-      }
-    } catch (dbErr) {
-      // Non-fatal: if Supabase tables haven't been migrated yet, do not block tutor response
-      console.warn('[AI Tutor] Notice: Could not save conversation history:', (dbErr as any)?.message);
+    } else {
+      activeConversationId = undefined;
     }
 
     return NextResponse.json({
