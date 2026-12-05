@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIT-JEE Chemistry Master Notes — Complete 33-Chapter Series</title>
+  <link rel="stylesheet" href="./chemistry-style.css" />
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="./index.html">
+        <span class="chem-brand-badge">IIT-JEE CHEMISTRY</span>
+        <span>Master Notes</span>
+      </a>
+      <span class="chem-topbar-title">Complete Physical, Inorganic &amp; Organic Series (33 Chapters)</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="/iit/notes">← Back to IIT Hub</a>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <main class="chem-index-container">
+    <section class="chem-hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem;">
+        <div style="max-width:720px;">
+          <span class="chem-pill chem-pill-green">🎯 JEE Main &amp; Advanced 2026–2027</span>
+          <h1>IIT-JEE Chemistry Complete Chapterwise Notes</h1>
+          <p>
+            33 comprehensive chapters written in crystal-clear senior faculty style: Concept Maps, Full Derivations &amp; Mechanisms, Labelled SVG Diagrams, Interactive Canvas Simulations, 4+ Solved Examples per Subtopic, PYQ Traps, 25+ Practice Questions, and One-Page Quick Revision Sheets.
+          </p>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);padding:1rem 1.35rem;border-radius:14px;min-width:240px;">
+          <div style="font-size:0.75rem;text-transform:uppercase;color:#94a3b8;font-weight:700;">Your Progress</div>
+          <div id="chem-overall-progress-text" style="font-size:1.35rem;font-weight:800;margin:0.25rem 0;">0 / 33 Chapters (0%)</div>
+          <div style="height:8px;background:rgba(255,255,255,0.15);border-radius:999px;overflow:hidden;">
+            <div id="chem-overall-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width 0.3s;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chem-search-bar">
+      <input id="chem-search-input" class="chem-input" type="search" placeholder="🔍 Search chapters (e.g., Mole Concept, Bonding, Thermodynamics, GOC, Aldehydes)..." />
+      <button class="chem-btn chem-btn-primary" type="button" data-chem-filter="all">All (33)</button>
+      <button class="chem-btn" type="button" data-chem-filter="physical">Physical (12)</button>
+      <button class="chem-btn" type="button" data-chem-filter="inorganic">Inorganic (9)</button>
+      <button class="chem-btn" type="button" data-chem-filter="organic">Organic (12)</button>
+    </div>
+
+    <!-- PHYSICAL CHEMISTRY -->
+    <section class="chem-section">
+      <h2>⚗️ Physical Chemistry (Chapters 1–12)</h2>
+      <div class="chem-grid-3">
+        <a class="chem-card" href="./chapters/01-some-basic-concepts.html" data-chem-card-id="01" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 01 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Some Basic Concepts (Mole Concept)</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Stoichiometry, limiting reagent, concentration terms, equivalents, POAC.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/02-atomic-structure.html" data-chem-card-id="02" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 02 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Atomic Structure</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Bohr model, de Broglie, Heisenberg, quantum numbers, radial &amp; angular nodes.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/03-chemical-bonding.html" data-chem-card-id="03" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 03 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Chemical Bonding &amp; Molecular Structure</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">VSEPR, hybridisation, MOT, Fajan's rules, dipole moment, H-bonding.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/04-states-of-matter.html" data-chem-card-id="04" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 04 • Physical</span><span class="chem-card-status">Pending</span></div><h3>States of Matter</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Gas laws, KTG, Maxwell distribution, van der Waals equation, compressibility Z.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/05-chemical-thermodynamics.html" data-chem-card-id="05" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 05 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Chemical Thermodynamics</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">First law, enthalpy, Hess's law, entropy, Gibbs energy, spontaneity.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/06-chemical-equilibrium.html" data-chem-card-id="06" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 06 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Chemical Equilibrium</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Kp, Kc, reaction quotient Q, degree of dissociation, Le Chatelier's principle.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/07-ionic-equilibrium.html" data-chem-card-id="07" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 07 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Ionic Equilibrium</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">pH, Ostwald dilution, buffers, salt hydrolysis, indicators, Ksp &amp; titration curves.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/08-redox-electrochemistry.html" data-chem-card-id="08" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 08 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Redox &amp; Electrochemistry</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Balancing redox, Nernst equation, conductance, Kohlrausch law, electrolysis.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/09-chemical-kinetics.html" data-chem-card-id="09" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 09 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Chemical Kinetics</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Rate laws, 0/1st/2nd order, half-life, Arrhenius equation, parallel &amp; sequential reactions.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/10-solutions-colligative.html" data-chem-card-id="10" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 10 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Solutions &amp; Colligative Properties</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Raoult's law, azeotropes, RLVP, ΔTb, ΔTf, osmotic pressure, van 't Hoff factor.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/11-solid-state.html" data-chem-card-id="11" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 11 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Solid State</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Bravais lattices, packing efficiency, voids, ionic crystals, Bragg's law, defects.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/12-surface-chemistry.html" data-chem-card-id="12" data-chem-cat="physical">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 12 • Physical</span><span class="chem-card-status">Pending</span></div><h3>Surface Chemistry</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Adsorption isotherms, catalysis, colloids, Hardy-Schulze rule, emulsions.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- INORGANIC CHEMISTRY -->
+    <section class="chem-section">
+      <h2>🧪 Inorganic Chemistry (Chapters 13–21)</h2>
+      <div class="chem-grid-3">
+        <a class="chem-card" href="./chapters/13-periodic-table.html" data-chem-card-id="13" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 13 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>Periodic Table &amp; Periodicity</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Slater's rules, atomic/ionic radii, IE, EA, electronegativity, diagonal trends.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/14-hydrogen-s-block.html" data-chem-card-id="14" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 14 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>Hydrogen &amp; s-Block</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Hydrides, H2O2, hardness of water, alkali &amp; alkaline earth metals, Solvay process.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/15-p-block-13-14.html" data-chem-card-id="15" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 15 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>p-Block (Group 13, 14)</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Inert pair effect, borax, diborane, allotropes of carbon, silicates &amp; silicones.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/16-p-block-15-18.html" data-chem-card-id="16" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 16 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>p-Block (Group 15–18)</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Oxoacids of N, P, S, Cl; Haber/Ostwald/Contact processes; interhalogens; Xe fluorides.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/17-d-f-block.html" data-chem-card-id="17" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 17 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>d- and f-Block Elements</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Variable oxidation states, KMnO4, K2Cr2O7, lanthanoid contraction, actinoids.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/18-coordination-compounds.html" data-chem-card-id="18" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 18 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>Coordination Compounds</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Werner theory, IUPAC naming, isomerism, VBT, CFT, CFSE, metal carbonyls.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/19-metallurgy.html" data-chem-card-id="19" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 19 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>Metallurgy</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Ores, concentration, Ellingham diagram, blast furnace, Hall-Heroult, refining.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/20-qualitative-salt-analysis.html" data-chem-card-id="20" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 20 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>Qualitative Salt Analysis</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Anion tests, cation groups 0–VI, Ksp precipitation, flame &amp; borax bead tests.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/21-environmental-chemistry.html" data-chem-card-id="21" data-chem-cat="inorganic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 21 • Inorganic</span><span class="chem-card-status">Pending</span></div><h3>Environmental Chemistry</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Smog, ozone depletion, acid rain, BOD/COD, water &amp; soil pollution.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ORGANIC CHEMISTRY -->
+    <section class="chem-section">
+      <h2>🧬 Organic Chemistry (Chapters 22–33)</h2>
+      <div class="chem-grid-3">
+        <a class="chem-card" href="./chapters/22-goc.html" data-chem-card-id="22" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 22 • Organic</span><span class="chem-card-status">Pending</span></div><h3>GOC (Nomenclature, Isomerism, Electronic Effects)</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">IUPAC, inductive, resonance, hyperconjugation, aromaticity, acidity &amp; basicity.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/23-stereochemistry.html" data-chem-card-id="23" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 23 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Stereochemistry</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Geometrical E/Z, optical R/S, chirality, meso, conformations of ethane &amp; cyclohexane.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/24-hydrocarbons.html" data-chem-card-id="24" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 24 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Hydrocarbons</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Alkanes (FRS), alkenes (Markovnikov, ozonolysis), alkynes (acidity, hydration).</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/25-aromatic-hydrocarbons.html" data-chem-card-id="25" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 25 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Aromatic Hydrocarbons &amp; EAS</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Benzene, EAS mechanism, Friedel-Crafts, directing effects, side-chain oxidation.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/26-haloalkanes-haloarenes.html" data-chem-card-id="26" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 26 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Haloalkanes &amp; Haloarenes</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">SN1 vs SN2, E1 vs E2 vs E1cb, NGP, SNAr, benzyne mechanism.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/27-alcohols-phenols-ethers.html" data-chem-card-id="27" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 27 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Alcohols, Phenols, Ethers</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Lucas test, pinacol rearrangement, Reimer-Tiemann, Kolbe, Williamson synthesis.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/28-aldehydes-ketones-acids.html" data-chem-card-id="28" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 28 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Aldehydes, Ketones, Carboxylic Acids</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Aldol, Cannizzaro, Perkin, Wittig, Grignard, HVZ, esterification.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/29-amines-diazonium.html" data-chem-card-id="29" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 29 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Amines &amp; Diazonium Salts</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Gabriel phthalimide, Hofmann bromamide, Hinsberg test, Sandmeyer, azo coupling.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/30-biomolecules-polymers.html" data-chem-card-id="30" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 30 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Biomolecules &amp; Polymers</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Carbohydrates, mutarotation, amino acids, DNA/RNA, addition &amp; condensation polymers.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/31-chemistry-everyday-life.html" data-chem-card-id="31" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-easy">Ch 31 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Chemistry in Everyday Life</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Drugs, analgesics, antibiotics, antiseptics, artificial sweeteners, soaps &amp; detergents.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/32-named-reactions.html" data-chem-card-id="32" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-adv">Ch 32 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Named Reactions &amp; Conversions</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">40+ high-yield JEE named reactions, multi-step roadmaps, reagent cheat sheet.</p></div>
+        </a>
+        <a class="chem-card" href="./chapters/33-organic-practical.html" data-chem-card-id="33" data-chem-cat="organic">
+          <div><div class="chem-q-header"><span class="chem-q-badge chem-q-main">Ch 33 • Organic</span><span class="chem-card-status">Pending</span></div><h3>Organic Practical &amp; Purification</h3><p style="font-size:0.86rem;color:var(--chem-text-muted);">Distillation, chromatography, Lassaigne's test, Dumas/Kjeldahl, functional group tests.</p></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="./chemistry-script.js"></script>
+</body>
+</html>

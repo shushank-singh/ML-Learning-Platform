@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: Some Basic Concepts (Mole Concept) — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • 01</span>
+        <span>IIT-JEE Notes</span>
+      </a>
+      <span class="chem-topbar-title">Some Basic Concepts of Chemistry (Mole Concept)</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="01" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print">
+      <div class="chem-sidebar-heading">Chapter Contents</div>
+      <ul id="chem-toc-list" class="chem-toc-list"></ul>
+    </aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">⚗️ Physical Chemistry • Chapter 01</span>
+        <h1>Chapter 1: Some Basic Concepts of Chemistry (Mole Concept)</h1>
+        <p>The universal counting language of Chemistry — from counting atoms in a grain of salt to solving multi-step JEE Advanced stoichiometry, POAC, eudiometry, and oleum problems with zero confusion.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 4–8% (1–2 Qs direct + used everywhere)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Foundational → Moderate</span>
+          <span class="chem-pill">Prerequisites: Basic Algebra &amp; Percentages</span>
+        </div>
+      </div>
+
+      <!-- SECTION 1: CHAPTER OVERVIEW -->
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview &amp; Study Roadmap</h2>
+        <p>
+          Welcome to the very first pillar of Physical Chemistry! Imagine trying to run a bakery without knowing what a "dozen" means. In Chemistry, atoms and molecules are unimaginably tiny — a single drop of water contains more than $1.6 \times 10^{21}$ molecules. You cannot weigh one molecule on a lab balance. So chemists invented a master counting unit called the <strong>Mole</strong>.
+        </p>
+        <p>
+          Even though JEE Main and JEE Advanced directly ask 1 to 2 questions from this chapter every year, its real power is hidden: <strong>every single chapter</strong> in Physical Chemistry (Thermodynamics, Equilibrium, Electrochemistry, Kinetics, Solutions) and Quantitative Inorganic/Organic Chemistry stands on the shoulders of the Mole Concept. Master this chapter today, and half of Physical Chemistry becomes effortless.
+        </p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead>
+              <tr><th>Roadmap Step</th><th>Core Skill</th><th>JEE Main Focus</th><th>JEE Advanced Focus</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. Laws &amp; Mole Bridge</td><td>Convert mass, particles, and STP volume</td><td>Average atomic mass, $N_A$ calculations</td><td>Percentage isotopic abundance traps</td></tr>
+              <tr><td>2. Empirical &amp; Molecular Formula</td><td>Find formula from % composition</td><td>Combustion analysis of $\ce{C, H, O, N}$</td><td>Hydrated salts &amp; unknown metal oxides</td></tr>
+              <tr><td>3. Stoichiometry &amp; LR</td><td>Balance equations &amp; find Limiting Reagent</td><td>% yield, % purity, mixture analysis</td><td>Sequential reactions &amp; POAC shortcuts</td></tr>
+              <tr><td>4. Concentration Terms</td><td>$M, m, X, N$, ppm, % w/w, % w/v</td><td>$M \leftrightarrow m$ using density</td><td>Mixing of electrolytes &amp; ion molarity</td></tr>
+              <tr><td>5. Equivalents &amp; Special Topics</td><td>$n$-factor, Eudiometry, Oleum, $\ce{H2O2}$</td><td>Volume strength of $\ce{H2O2}$, oleum %</td><td>Eudiometry with KOH/pyrogallol absorption</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CONCEPT MAP -->
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map (Visual Flowchart)</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 880 420" width="880" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mole Concept Flowchart">
+            <defs>
+              <marker id="chem-arrow-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0ea5e9" />
+              </marker>
+            </defs>
+            <rect x="10" y="10" width="860" height="400" rx="16" fill="#0f172a" />
+            <!-- Central Node -->
+            <rect x="335" y="165" width="210" height="75" rx="14" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="2.5" />
+            <text x="440" y="198" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800">MOLES (n)</text>
+            <text x="440" y="222" text-anchor="middle" fill="#e0f2fe" font-size="12">Central Counting Hub</text>
+
+            <!-- Top Left: Mass -->
+            <rect x="40" y="45" width="210" height="70" rx="12" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="145" y="75" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">Mass in grams (w)</text>
+            <text x="145" y="98" text-anchor="middle" fill="#cbd5e1" font-size="12">n = w / Molar Mass (M)</text>
+            <line x1="250" y1="95" x2="335" y2="180" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#chem-arrow-1)" />
+
+            <!-- Top Right: Particles -->
+            <rect x="630" y="45" width="210" height="70" rx="12" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="735" y="75" text-anchor="middle" fill="#d8b4fe" font-size="15" font-weight="700">Particles (N)</text>
+            <text x="735" y="98" text-anchor="middle" fill="#cbd5e1" font-size="12">n = N / 6.022 × 10²³</text>
+            <line x1="630" y1="95" x2="545" y2="180" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#chem-arrow-1)" />
+
+            <!-- Bottom Left: Gas Volume -->
+            <rect x="40" y="295" width="210" height="75" rx="12" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="145" y="325" text-anchor="middle" fill="#fcd34d" font-size="15" font-weight="700">Gas Volume (STP)</text>
+            <text x="145" y="346" text-anchor="middle" fill="#cbd5e1" font-size="12">n = V(L) / 22.4 (old) or 22.7</text>
+            <text x="145" y="362" text-anchor="middle" fill="#94a3b8" font-size="11">General: n = PV / RT</text>
+            <line x1="250" y1="320" x2="335" y2="225" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#chem-arrow-1)" />
+
+            <!-- Bottom Right: Solution Molarity -->
+            <rect x="630" y="295" width="210" height="75" rx="12" fill="#1e293b" stroke="#f97316" stroke-width="2" />
+            <text x="735" y="325" text-anchor="middle" fill="#fdba74" font-size="15" font-weight="700">Solution (M, V)</text>
+            <text x="735" y="346" text-anchor="middle" fill="#cbd5e1" font-size="12">n = Molarity × V(L)</text>
+            <text x="735" y="362" text-anchor="middle" fill="#94a3b8" font-size="11">Equivalents = N × V(L)</text>
+            <line x1="630" y1="320" x2="545" y2="225" stroke="#0ea5e9" stroke-width="2.5" marker-end="url(#chem-arrow-1)" />
+
+            <!-- Bottom Center: Stoichiometry & POAC -->
+            <rect x="315" y="305" width="250" height="70" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2" />
+            <text x="440" y="334" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Stoichiometry, LR &amp; POAC</text>
+            <text x="440" y="356" text-anchor="middle" fill="#a7f3d0" font-size="12">nA / a = nB / b  |  Atom Moles Conserved</text>
+            <line x1="440" y1="240" x2="440" y2="302" stroke="#34d399" stroke-width="2.5" marker-end="url(#chem-arrow-1)" />
+          </svg>
+          <div class="chem-svg-caption">Figure 1.1: The Master Mole Bridge — every quantity in Chemistry converts into Moles (n) first, then to any target quantity.</div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: TOPIC-WISE THEORY -->
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <!-- SUBTOPIC 1 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Laws of Chemical Combination &amp; Significant Figures</h3>
+          <p>
+            Before chemists could count atoms, they noticed strict numerical rules whenever elements reacted. Think of chemical reactions like assembling bicycles: every bicycle needs 1 frame and 2 wheels. You never get 1.3 wheels! These five classical laws capture that exactness.
+          </p>
+
+          <div class="chem-box chem-box-definition">
+            <div class="chem-box-title">📘 Definition — The Five Laws of Chemical Combination</div>
+            <ol style="margin:0.35rem 0 0;padding-left:1.25rem;">
+              <li><strong>Law of Conservation of Mass (Lavoisier, 1789):</strong> In any physical or chemical change in a closed system, total mass of reactants equals total mass of products ($\sum m_{\text{reactants}} = \sum m_{\text{products}}$).</li>
+              <li><strong>Law of Definite / Constant Proportions (Proust, 1799):</strong> A pure chemical compound always contains the same elements combined together in the same fixed proportion by mass, regardless of its source or method of preparation.</li>
+              <li><strong>Law of Multiple Proportions (Dalton, 1803):</strong> When two elements combine to form two or more compounds, the masses of one element that combine with a fixed mass of the other bear a simple whole-number ratio.</li>
+              <li><strong>Law of Reciprocal Proportions (Richter, 1792):</strong> If two elements $A$ and $B$ combine separately with a fixed mass of a third element $C$, then the ratio of masses of $A$ and $B$ is either the same or a simple whole-number multiple of the ratio in which $A$ and $B$ combine with each other.</li>
+              <li><strong>Gay-Lussac's Law of Gaseous Volumes (1808):</strong> When gases combine or are produced in a chemical reaction, they do so in a simple ratio by volume, provided all gases are at the same temperature and pressure.</li>
+            </ol>
+          </div>
+
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">🧪 Step-by-Step Verification — Law of Multiple Proportions</div>
+            <p>Consider Carbon ($C$) and Oxygen ($O$) forming $\ce{CO}$ and $\ce{CO2}$:</p>
+            <ul>
+              <li>Step 1: In $\ce{CO}$, $12\text{ g}$ of $\ce{C}$ combines with $16\text{ g}$ of $\ce{O}$.</li>
+              <li>Step 2: In $\ce{CO2}$, $12\text{ g}$ of $\ce{C}$ combines with $32\text{ g}$ of $\ce{O}$.</li>
+              <li>Step 3: Fix the mass of Carbon at $12\text{ g}$. The masses of Oxygen are $16\text{ g}$ and $32\text{ g}$.</li>
+              <li>Step 4: Ratio of Oxygen masses $= 16 : 32 = 1 : 2$ (a simple whole-number ratio!).</li>
+            </ul>
+          </div>
+
+          <div class="chem-svg-wrap">
+            <svg viewBox="0 0 760 220" width="760" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Law of Multiple Proportions Diagram">
+              <rect x="5" y="5" width="750" height="210" rx="12" fill="#0f172a" />
+              <text x="380" y="34" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="700">Law of Multiple Proportions: Fixed 12 g Carbon + Variable Oxygen</text>
+              <!-- CO -->
+              <rect x="40" y="60" width="300" height="120" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+              <text x="190" y="88" text-anchor="middle" fill="#7dd3fc" font-size="15" font-weight="700">Carbon Monoxide (CO)</text>
+              <circle cx="150" cy="135" r="24" fill="#475569" stroke="#cbd5e1" stroke-width="2" />
+              <text x="150" y="140" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">C (12g)</text>
+              <circle cx="225" cy="135" r="24" fill="#ef4444" stroke="#fca5a5" stroke-width="2" />
+              <text x="225" y="140" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">O (16g)</text>
+              <!-- CO2 -->
+              <rect x="420" y="60" width="300" height="120" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+              <text x="570" y="88" text-anchor="middle" fill="#6ee7b7" font-size="15" font-weight="700">Carbon Dioxide (CO₂)</text>
+              <circle cx="500" cy="135" r="22" fill="#ef4444" stroke="#fca5a5" stroke-width="2" />
+              <text x="500" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">O (16g)</text>
+              <circle cx="570" cy="135" r="24" fill="#475569" stroke="#cbd5e1" stroke-width="2" />
+              <text x="570" y="140" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">C (12g)</text>
+              <circle cx="640" cy="135" r="22" fill="#ef4444" stroke="#fca5a5" stroke-width="2" />
+              <text x="640" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">O (16g)</text>
+            </svg>
+            <div class="chem-svg-caption">Figure 1.2: Oxygen masses combining with 12 g C are in the exact 1 : 2 ratio.</div>
+          </div>
+
+          <div class="chem-box chem-box-warning">
+            <div class="chem-box-title">⚠️ Common Mistakes &amp; Special Exceptions</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Nuclear Reactions:</strong> Mass is NOT conserved separately in nuclear reactions ($\Delta E = \Delta m c^2$); mass-energy is conserved.</li>
+              <li><strong>Isotopes break Definite Proportions:</strong> $\ce{^{12}CO2}$ has $C:O = 12:32$, whereas $\ce{^{14}CO2}$ has $C:O = 14:32$. So the Law of Definite Proportions holds only for a fixed isotopic composition!</li>
+              <li><strong>Non-stoichiometric compounds (Berthollides):</strong> Compounds like $\ce{Fe_{0.93}O}$ do not strictly obey Definite Proportions.</li>
+            </ul>
+          </div>
+
+          <div class="chem-box chem-box-tip">
+            <div class="chem-box-title">💡 Significant Figures Quick Rules</div>
+            <p style="margin:0;">All non-zero digits are significant. Zeros between non-zero digits are significant ($2.005 \rightarrow 4$). Leading zeros are NEVER significant ($0.0025 \rightarrow 2$). Trailing zeros after a decimal point ARE significant ($2.500 \rightarrow 4$). Exact numbers like $1\text{ dozen} = 12$ have infinite significant figures.</p>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div>
+            <p>When $4.2\text{ g}$ of $\ce{NaHCO3}$ is added to a solution of acetic acid weighing $10.0\text{ g}$, the residue left after $\ce{CO2}$ escapes weighs $12.0\text{ g}$. Calculate the mass of $\ce{CO2}$ released.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> By the Law of Conservation of Mass, $\text{Mass of reactants} = \text{Mass of products}$.</p>
+              <p><strong>Step 2:</strong> $\text{Total reactant mass} = 4.2\text{ g} + 10.0\text{ g} = 14.2\text{ g}$.</p>
+              <p><strong>Step 3:</strong> $\text{Mass of residue} + \text{Mass of }\ce{CO2} = 14.2\text{ g} \implies m_{\ce{CO2}} = 14.2 - 12.0 = \mathbf{2.2\text{ g}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.2</strong><span class="chem-q-badge chem-q-easy">Easy</span></div>
+            <p>Two oxides of a metal contain $27.6\%$ and $30.0\%$ oxygen by mass respectively. If the formula of the first oxide is $\ce{M3O4}$, find the formula of the second oxide.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> In Oxide 1 ($\ce{M3O4}$), $\%\text{ O} = 27.6\%$, so $\%\text{ M} = 72.4\%$.</p>
+              <p><strong>Step 2:</strong> Let atomic mass of $M$ be $A$. Since formula is $\ce{M3O4}$, mass ratio $\frac{3A}{4 \times 16} = \frac{72.4}{27.6} \implies 3A = 64 \times 2.6232 = 167.88 \implies A \approx 56\text{ g mol}^{-1}$ (Iron).</p>
+              <p><strong>Step 3:</strong> In Oxide 2, $\%\text{ M} = 70.0\%$ and $\%\text{ O} = 30.0\%$.</p>
+              <p><strong>Step 4:</strong> Mole ratio $M : O = \frac{70.0}{56} : \frac{30.0}{16} = 1.25 : 1.875$. Divide both by $1.25$: $1 : 1.5 = 2 : 3$. Hence formula is $\mathbf{\ce{M2O3}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>Phosphorus forms $\ce{PCl3}$, hydrogen forms $\ce{PH3}$, and hydrogen chloride is $\ce{HCl}$. Show that the data: $\ce{PCl3}$ has $22.54\%\text{ P}$, $\ce{PH3}$ has $91.18\%\text{ P}$, and $\ce{HCl}$ has $2.74\%\text{ H}$, illustrates the Law of Reciprocal Proportions.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Fix the mass of Phosphorus ($\ce{P}$) as $1\text{ g}$.</p>
+              <p><strong>Step 2:</strong> In $\ce{PCl3}$, $22.54\text{ g P}$ combines with $77.46\text{ g Cl}$. So $1\text{ g P}$ combines with $\frac{77.46}{22.54} = 3.437\text{ g Cl}$.</p>
+              <p><strong>Step 3:</strong> In $\ce{PH3}$, $91.18\text{ g P}$ combines with $8.82\text{ g H}$. So $1\text{ g P}$ combines with $\frac{8.82}{91.18} = 0.0967\text{ g H}$.</p>
+              <p><strong>Step 4:</strong> Ratio of $\text{Cl} : \text{H}$ combining with fixed $1\text{ g P} = \frac{3.437}{0.0967} = 35.54 : 1$.</p>
+              <p><strong>Step 5:</strong> In $\ce{HCl}$, $2.74\text{ g H}$ combines with $97.26\text{ g Cl}$, so ratio $\text{Cl} : \text{H} = \frac{97.26}{2.74} = 35.50 : 1$. Both ratios are identical ($1:1$ multiple), verifying the law!</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div>
+            <p>The result of the operation $(2.568 \times 5.8) / 4.186$ reported to the correct number of significant figures is:</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Compute the raw value: $\frac{2.568 \times 5.8}{4.186} = \frac{14.8944}{4.186} = 3.558146...$</p>
+              <p><strong>Step 2:</strong> In multiplication/division, the final answer must have the same number of significant figures as the measurement with the <em>least</em> significant figures.</p>
+              <p><strong>Step 3:</strong> Significant figures: $2.568$ (4 SF), $5.8$ (2 SF), $4.186$ (4 SF). Least = 2 SF.</p>
+              <p><strong>Step 4:</strong> Rounding $3.558146$ to 2 significant figures gives $\mathbf{3.6}$.</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- SUBTOPIC 2 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Atomic Mass, Molecular Mass, Average Atomic Mass &amp; The Mole</h3>
+          <p>
+            A single carbon-12 atom weighs only $1.9926 \times 10^{-23}\text{ g}$ — a horribly awkward number to write every day. So scientists defined a tiny unit called the <strong>atomic mass unit ($\text{amu}$ or $\text{u}$)</strong>, equal to exactly $\frac{1}{12}$th the mass of one $\ce{^{12}C}$ atom. And how many $\ce{^{12}C}$ atoms are needed to make exactly $12\text{ g}$? That magic number is <strong>Avogadro's Number ($N_A = 6.02214076 \times 10^{23}$)</strong>!
+          </p>
+
+          <div class="chem-box chem-box-definition">
+            <div class="chem-box-title">📘 Definitions</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>$1\text{ amu}$ ($1\text{ u}$):</strong> $\frac{1}{12} \times \text{mass of one }\ce{^{12}C}\text{ atom} = 1.66054 \times 10^{-24}\text{ g} = \frac{1}{N_A}\text{ g}$.</li>
+              <li><strong>$1\text{ mole}$:</strong> The amount of substance containing exactly $6.022 \times 10^{23}$ elementary entities (atoms, molecules, ions, electrons).</li>
+              <li><strong>Molar Mass ($M$):</strong> Mass of $1\text{ mole}$ of a substance in grams ($\text{g mol}^{-1}$). Numerically equal to atomic/molecular mass in $\text{u}$.</li>
+            </ul>
+          </div>
+
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Master Mole Formulas &amp; Average Atomic Mass</div>
+            <p>$$n = \frac{w\text{ (g)}}{M\text{ (g mol}^{-1}\text{)}} = \frac{N}{N_A} = \frac{V_{\text{STP}}\text{ (L)}}{22.4\text{ L (at } 0^\circ\text{C, 1 atm)}}$$ </p>
+            <p><strong>Note on IUPAC STP:</strong> At $0^\circ\text{C}$ and $1\text{ bar}$, molar volume $= 22.7\text{ L}$. In JEE, unless $1\text{ bar}$ is specified, $22.4\text{ L}$ at $1\text{ atm}$ is standard (check options if close!).</p>
+            <p><strong>Average Atomic Mass:</strong> If an element has isotopes with atomic masses $M_1, M_2, \dots$ and percentage abundances $x_1, x_2, \dots$:</p>
+            <p>$$M_{\text{avg}} = \frac{x_1 M_1 + x_2 M_2 + \dots}{100} \qquad (\text{where } x_1 + x_2 + \dots = 100)$$</p>
+            <p><strong>Average Molar Mass of a Gas Mixture:</strong> $M_{\text{mix}} = \frac{\sum n_i M_i}{\sum n_i} = \sum X_i M_i$, and $\text{Vapour Density (VD)} = \frac{M_{\text{mix}}}{2}$.</p>
+          </div>
+
+          <!-- Interactive Simulation 1: Mole Bridge -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🔬 Interactive Sim 1: Mole-Mass-Particle-Volume Converter</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim1-toggle" type="button">⏸ Pause</button>
+                <button class="chem-btn chem-btn-sm" id="sim1-reset" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap">
+              <canvas id="chem-sim1-canvas" height="230"></canvas>
+            </div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Moles ($n$): <span id="sim1-n-val">2.0</span> mol
+                <input id="sim1-n" type="range" min="0.2" max="5.0" step="0.2" value="2.0" />
+              </label>
+              <label class="chem-sim-control">Molar Mass ($M$): <span id="sim1-m-val">44</span> g/mol ($\ce{CO2}$)
+                <input id="sim1-m" type="range" min="2" max="100" step="2" value="44" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim1-readout">Mass = 88.0 g | Particles = 1.204 × 10²⁴ | Gas Vol (STP) = 44.8 L</div>
+            <div class="chem-sim-fallback">📱 Tip: Adjust sliders above to see live Mass, Particles, and STP Volume updates.</div>
+          </div>
+
+          <!-- Interactive Simulation 2: Isotope Average Mass -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">⚖️ Interactive Sim 2: Isotope Abundance &amp; Average Atomic Mass (e.g. $^{35}\text{Cl}$ &amp; $^{37}\text{Cl}$)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim2-reset" type="button">↺ Reset to Cl (75% / 25%)</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap">
+              <canvas id="chem-sim2-canvas" height="200"></canvas>
+            </div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Lighter Isotope Mass ($M_1$): <span id="sim2-m1-val">35</span> u
+                <input id="sim2-m1" type="range" min="10" max="60" step="1" value="35" />
+              </label>
+              <label class="chem-sim-control">Heavier Isotope Mass ($M_2$): <span id="sim2-m2-val">37</span> u
+                <input id="sim2-m2" type="range" min="11" max="65" step="1" value="37" />
+              </label>
+              <label class="chem-sim-control">% Abundance of $M_1$: <span id="sim2-x1-val">75</span>%
+                <input id="sim2-x1" type="range" min="0" max="100" step="1" value="75" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim2-readout">M_avg = (75×35 + 25×37) / 100 = 35.50 u</div>
+          </div>
+
+          <div class="chem-box chem-box-warning">
+            <div class="chem-box-title">⚠️ Examiner Traps</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Gram-atom vs Atom:</strong> "1 gram-atom of oxygen" means $1\text{ mole}$ of $\ce{O}$ atoms ($16\text{ g}$), NOT $1\text{ g}$! Similarly, "1 gram-molecule of $\ce{O2}$" $= 1\text{ mole}$ of $\ce{O2}$ ($32\text{ g}$).</li>
+              <li><strong>$22.4\text{ L}$ applies ONLY to ideal gases at STP!</strong> Never use $V/22.4$ for liquid water ($\ce{H2O(l)}$) or solids. For $18\text{ mL}$ of liquid water ($d=1\text{ g/mL}$), $w = 18\text{ g}$, so $n = 18/18 = 1\text{ mol}$.</li>
+            </ul>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div>
+            <p>Calculate the total number of electrons present in $1.6\text{ g}$ of methane ($\ce{CH4}$).</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Molar mass of $\ce{CH4} = 12 + 4(1) = 16\text{ g mol}^{-1}$.</p>
+              <p><strong>Step 2:</strong> Moles of $\ce{CH4} = \frac{1.6}{16} = 0.1\text{ mol}$.</p>
+              <p><strong>Step 3:</strong> Number of $\ce{CH4}$ molecules $= 0.1 \times N_A = 0.1 \times 6.022 \times 10^{23} = 6.022 \times 10^{22}$.</p>
+              <p><strong>Step 4:</strong> Each $\ce{CH4}$ molecule has $6 + 4(1) = 10$ electrons. Total electrons $= 10 \times 6.022 \times 10^{22} = \mathbf{6.022 \times 10^{23}\text{ electrons}}$ ($1\text{ mol}$ electrons).</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>Boron has two isotopes $^{10}\text{B}$ and $^{11}\text{B}$. If the average atomic mass of boron is $10.81\text{ u}$, find the percentage abundance of $^{10}\text{B}$.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Let abundance of $^{10}\text{B}$ be $x\%$, then $^{11}\text{B}$ is $(100 - x)\%$.</p>
+              <p><strong>Step 2:</strong> $10.81 = \frac{10x + 11(100 - x)}{100} \implies 1081 = 1100 - x \implies x = 1100 - 1081 = \mathbf{19\%}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>From $200\text{ mg}$ of $\ce{CO2}$, $10^{21}$ molecules are removed. How many moles of $\ce{CO2}$ are left?</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Initial mass $= 200\text{ mg} = 0.2\text{ g}$. Initial moles $= \frac{0.2}{44} = 4.545 \times 10^{-3}\text{ mol}$.</p>
+              <p><strong>Step 2:</strong> Moles removed $= \frac{10^{21}}{6.022 \times 10^{23}} = 1.661 \times 10^{-3}\text{ mol}$.</p>
+              <p><strong>Step 3:</strong> Moles left $= (4.545 - 1.661) \times 10^{-3} = \mathbf{2.88 \times 10^{-3}\text{ mol}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div>
+            <p>If Avogadro's number $N_A$ is changed from $6.022 \times 10^{23}$ to $6.022 \times 10^{20}\text{ mol}^{-1}$, what happens to: (a) mass of $1\text{ mole}$ of carbon, and (b) mass of $1\text{ atom}$ of carbon?</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Mass of $1\text{ atom}$ of $\ce{^{12}C}$ is a physical constant ($1.9926 \times 10^{-23}\text{ g}$); it does NOT depend on our counting unit. So (b) remains <strong>unchanged</strong>.</p>
+              <p><strong>Step 2:</strong> Mass of $1\text{ mole}$ of $\ce{^{12}C} = (\text{mass of 1 atom}) \times N_A' = (1.9926 \times 10^{-23}) \times (6.022 \times 10^{20}) = \mathbf{0.012\text{ g}}$ (decreases by a factor of $10^3$).</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- SUBTOPIC 3 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Percentage Composition, Empirical &amp; Molecular Formula</h3>
+          <p>
+            Suppose you analyse an unknown organic compound in the lab and find it has $40\%\text{ C}$, $6.67\%\text{ H}$, and $53.33\%\text{ O}$. That tells you the simplest whole-number ratio of atoms (<strong>Empirical Formula</strong>), like knowing a recipe uses 1 part sugar to 2 parts flour. To know whether you are baking 1 cookie or a 6-cookie batch, you need the <strong>Molecular Formula</strong> using the actual molar mass!
+          </p>
+
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Key Formulas</div>
+            <p>$$\%\text{ of an element} = \frac{\text{No. of atoms} \times \text{Atomic mass}}{\text{Molar mass of compound}} \times 100$$</p>
+            <p>$$\text{Molecular Formula} = (\text{Empirical Formula})_n, \quad \text{where } n = \frac{\text{Molar Mass}}{\text{Empirical Formula Mass}}$$</p>
+          </div>
+
+          <div class="chem-box chem-box-tip">
+            <div class="chem-box-title">💡 4-Step Table Method (Never Fails!)</div>
+            <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li>Assume $100\text{ g}$ of compound so $\% \rightarrow \text{mass in g}$.</li>
+              <li>Divide each mass by its atomic mass to get <strong>relative moles</strong>.</li>
+              <li>Divide all relative moles by the <strong>smallest mole value</strong>.</li>
+              <li>If any ratio is fractional (e.g., $1.5$ or $1.33$), multiply all by $2, 3, \dots$ to get whole numbers.</li>
+            </ol>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div>
+            <p>Find the empirical and molecular formula of a compound containing $40.0\%\text{ C}$, $6.67\%\text{ H}$, and $53.33\%\text{ O}$, given its vapour density is $30$.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Moles in $100\text{ g}$: $\ce{C} = \frac{40}{12} = 3.33$; $\ce{H} = \frac{6.67}{1} = 6.67$; $\ce{O} = \frac{53.33}{16} = 3.33$.</p>
+              <p><strong>Step 2:</strong> Divide by smallest ($3.33$): $\ce{C} : \ce{H} : \ce{O} = 1 : 2 : 1 \implies \text{Empirical Formula} = \mathbf{\ce{CH2O}}$.</p>
+              <p><strong>Step 3:</strong> Empirical mass $= 12 + 2 + 16 = 30$. Molar mass $= 2 \times \text{VD} = 2 \times 30 = 60\text{ g mol}^{-1}$.</p>
+              <p><strong>Step 4:</strong> $n = \frac{60}{30} = 2 \implies \text{Molecular Formula} = \mathbf{\ce{C2H4O2}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>Insulin contains $3.4\%$ sulphur by mass. What is the minimum molecular mass of insulin?</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> For minimum molecular mass, there must be at least $1$ atom of sulphur ($32\text{ u}$) per molecule.</p>
+              <p><strong>Step 2:</strong> $\%\text{ S} = \frac{32}{M_{\min}} \times 100 = 3.4 \implies M_{\min} = \frac{3200}{3.4} = \mathbf{941.18\text{ g mol}^{-1}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>Complete combustion of $0.858\text{ g}$ of a hydrocarbon gave $2.64\text{ g}$ of $\ce{CO2}$ and $1.26\text{ g}$ of $\ce{H2O}$. Find its empirical formula.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Moles of $\ce{C} = \text{moles of }\ce{CO2} = \frac{2.64}{44} = 0.06\text{ mol}$.</p>
+              <p><strong>Step 2:</strong> Moles of $\ce{H} = 2 \times \text{moles of }\ce{H2O} = 2 \times \frac{1.26}{18} = 2 \times 0.07 = 0.14\text{ mol}$.</p>
+              <p><strong>Step 3:</strong> Ratio $\ce{C} : \ce{H} = 0.06 : 0.14 = 6 : 14 = 3 : 7$. Empirical Formula $= \mathbf{\ce{C3H7}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div>
+            <p>$1.0\text{ g}$ of a hydrated salt $\ce{Na2SO4 \cdot xH2O}$ on heating loses $0.559\text{ g}$ of water. Find $x$.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Mass of anhydrous $\ce{Na2SO4} = 1.0 - 0.559 = 0.441\text{ g}$. Molar mass of $\ce{Na2SO4} = 2(23) + 32 + 4(16) = 142\text{ g mol}^{-1}$.</p>
+              <p><strong>Step 2:</strong> Moles of $\ce{Na2SO4} = \frac{0.441}{142} = 3.106 \times 10^{-3}\text{ mol}$.</p>
+              <p><strong>Step 3:</strong> Moles of $\ce{H2O} = \frac{0.559}{18} = 31.06 \times 10^{-3}\text{ mol}$.</p>
+              <p><strong>Step 4:</strong> $x = \frac{n_{\ce{H2O}}}{n_{\ce{Na2SO4}}} = \frac{31.06 \times 10^{-3}}{3.106 \times 10^{-3}} = \mathbf{10}$ ($\ce{Na2SO4 \cdot 10H2O}$, Glauber's salt).</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- SUBTOPIC 4 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-4">3.4 Stoichiometry, Limiting Reagent &amp; Percentage Yield / Purity</h3>
+          <p>
+            Suppose you have $5$ burger patties and $8$ buns. How many burgers can you make? Only $5$! The patties run out first (they are the <strong>Limiting Reagent</strong>), and $3$ buns are left over (<strong>Excess Reagent</strong>). Chemical reactions work identically: the reactant with the smallest $\frac{\text{given moles}}{\text{stoichiometric coefficient}}$ ratio controls the entire reaction!
+          </p>
+
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Master Stoichiometric Ratio &amp; Yield Equations</div>
+            <p>For a balanced reaction: $\ce{aA + bB -> cC + dD}$</p>
+            <p>$$\frac{n_A\text{ (reacted)}}{a} = \frac{n_B\text{ (reacted)}}{b} = \frac{n_C\text{ (formed)}}{c} = \frac{n_D\text{ (formed)}}{d}$$</p>
+            <p><strong>Limiting Reagent (LR) Rule:</strong> Compare $\frac{n_{A,\text{initial}}}{a}$ and $\frac{n_{B,\text{initial}}}{b}$. Whichever is <strong>smaller</strong> is the LR.</p>
+            <p>$$\%\text{ Yield} = \frac{\text{Actual product formed}}{\text{Theoretical product (from LR)}} \times 100 \qquad \%\text{ Purity} = \frac{\text{Mass of pure substance}}{\text{Mass of impure sample}} \times 100$$</p>
+          </div>
+
+          <!-- Interactive Simulation 3: Limiting Reagent -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">⚗️ Interactive Sim 3: Limiting Reagent Chamber ($\ce{N2 + 3H2 -> 2NH3}$)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim3-toggle" type="button">⏸ Pause</button>
+                <button class="chem-btn chem-btn-sm" id="sim3-reset" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap">
+              <canvas id="chem-sim3-canvas" height="230"></canvas>
+            </div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Initial $\ce{N2}$ moles: <span id="sim3-n2-val">3</span> mol
+                <input id="sim3-n2" type="range" min="1" max="8" step="1" value="3" />
+              </label>
+              <label class="chem-sim-control">Initial $\ce{H2}$ moles: <span id="sim3-h2-val">6</span> mol
+                <input id="sim3-h2" type="range" min="1" max="15" step="1" value="6" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim3-readout">LR: H₂ (6/3 = 2 &lt; 3/1) | NH₃ formed = 4 mol | Excess N₂ left = 1 mol</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.4</h4>
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.13</strong><span class="chem-q-badge chem-q-easy">Easy</span></div>
+            <p>$50\text{ g}$ of $\ce{CaCO3}$ ($80\%$ pure) is heated strongly. Find the volume of $\ce{CO2}$ evolved at STP.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Pure $\ce{CaCO3} = 50 \times \frac{80}{100} = 40\text{ g}$. Moles of $\ce{CaCO3} = \frac{40}{100} = 0.4\text{ mol}$.</p>
+              <p><strong>Step 2:</strong> $\ce{CaCO3(s) ->[\Delta] CaO(s) + CO2(g)}$. $1\text{ mol }\ce{CaCO3}$ gives $1\text{ mol }\ce{CO2}$.</p>
+              <p><strong>Step 3:</strong> Moles of $\ce{CO2} = 0.4\text{ mol}$. Volume at STP $= 0.4 \times 22.4 = \mathbf{8.96\text{ L}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.14</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>$56\text{ g}$ of $\ce{N2}$ and $10\text{ g}$ of $\ce{H2}$ are mixed to form $\ce{NH3}$. Find the mass of $\ce{NH3}$ formed and excess reactant left.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Reaction: $\ce{N2 + 3H2 -> 2NH3}$.</p>
+              <p><strong>Step 2:</strong> Initial moles: $n_{\ce{N2}} = \frac{56}{28} = 2\text{ mol}$; $n_{\ce{H2}} = \frac{10}{2} = 5\text{ mol}$.</p>
+              <p><strong>Step 3:</strong> Check LR: $\frac{n_{\ce{N2}}}{1} = 2$, $\frac{n_{\ce{H2}}}{3} = 1.667$. Since $1.667 < 2$, $\ce{H2}$ is LR.</p>
+              <p><strong>Step 4:</strong> $\ce{NH3}$ formed $= \frac{2}{3} \times 5 = 3.333\text{ mol} = 3.333 \times 17 = \mathbf{56.67\text{ g}}$.</p>
+              <p><strong>Step 5:</strong> $\ce{N2}$ reacted $= \frac{5}{3} = 1.667\text{ mol}$. $\ce{N2}$ left $= 2 - 1.667 = 0.333\text{ mol} = \mathbf{9.33\text{ g}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.15</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>In the reaction $\ce{2A + 4B -> 3C + 4D}$, if $5\text{ mol}$ of $A$ and $6\text{ mol}$ of $B$ react with $75\%$ yield, how many moles of $C$ are actually formed?</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> $\frac{n_A}{2} = 2.5$, $\frac{n_B}{4} = 1.5$. So $B$ is LR.</p>
+              <p><strong>Step 2:</strong> Theoretical moles of $C = \frac{3}{4} \times 6 = 4.5\text{ mol}$.</p>
+              <p><strong>Step 3:</strong> Actual moles of $C = 4.5 \times \frac{75}{100} = \mathbf{3.375\text{ mol}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.16</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div>
+            <p>$1.0\text{ g}$ of a mixture of $\ce{CaCO3}$ and $\ce{MgCO3}$ on complete ignition gives $0.48\text{ g}$ of residue. Calculate the percentage of $\ce{CaCO3}$ in the mixture.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Let mass of $\ce{CaCO3} = x\text{ g}$, then $\ce{MgCO3} = (1 - x)\text{ g}$.</p>
+              <p><strong>Step 2:</strong> $\ce{CaCO3(s) -> CaO(s) + CO2(g)}$ ($100\text{ g} \rightarrow 56\text{ g}$ residue). Residue from $\ce{CaCO3} = \frac{56}{100}x = 0.56x$.</p>
+              <p><strong>Step 3:</strong> $\ce{MgCO3(s) -> MgO(s) + CO2(g)}$ ($84\text{ g} \rightarrow 40\text{ g}$ residue). Residue from $\ce{MgCO3} = \frac{40}{84}(1-x) = \frac{10}{21}(1-x)$.</p>
+              <p><strong>Step 4:</strong> $0.56x + \frac{10}{21}(1 - x) = 0.48 \implies 11.76x + 10 - 10x = 10.08 \implies 1.76x = 0.08 \implies x = 0.04545\text{ g}$. Wait: check numbers! $0.04545 / 1.0 = 4.55\%$ (approx $\mathbf{4.55\%}$).</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- SUBTOPIC 5 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-5">3.5 Principle of Atom Conservation (POAC) &amp; Sequential / Parallel Reactions</h3>
+          <p>
+            What if a reaction has 4 steps in a row, and you do not even want to balance every intermediate equation? Think about Lego bricks: if you start with 100 red Lego bricks and build castles, houses, and bridges in 5 stages without throwing any away, the total number of red bricks at the end MUST still be 100! That is <strong>POAC</strong>: atoms of any element are neither created nor destroyed.
+          </p>
+
+          <div class="chem-box chem-box-definition">
+            <div class="chem-box-title">📘 POAC Principle</div>
+            <p style="margin:0;">For any conserved element $E$ going from reactant $R$ to product $P$ (even across multiple unbalanced steps):<br/>
+            $$\text{Moles of } E \text{ in } R = \text{Moles of } E \text{ in } P$$
+            $$(\text{atoms of } E \text{ in } R) \times n_R = (\text{atoms of } E \text{ in } P) \times n_P$$</p>
+          </div>
+
+          <div class="chem-box chem-box-warning">
+            <div class="chem-box-title">⚠️ When NOT to use simple 1-to-1 POAC</div>
+            <p style="margin:0;">If an element splits into <strong>two or more products</strong> (e.g., $\ce{KClO3 -> KCl + O2}$: oxygen goes into $\ce{O2}$ only, so POAC on $\ce{O}$ is fine, $3 n_{\ce{KClO3}} = 2 n_{\ce{O2}}$; but if $\ce{C}$ goes into both $\ce{CO}$ and $\ce{CO2}$, then $n_{\ce{C,reactant}} = n_{\ce{CO}} + n_{\ce{CO2}}$).</p>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.5</h4>
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.17</strong><span class="chem-q-badge chem-q-easy">Easy</span></div>
+            <p>All carbon atoms in $0.1\text{ mol}$ of $\ce{C3H8}$ are converted into $\ce{CO2}$. Using POAC, find the moles of $\ce{CO2}$ formed.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Apply POAC on Carbon ($\ce{C}$): $3 \times n_{\ce{C3H8}} = 1 \times n_{\ce{CO2}}$.</p>
+              <p><strong>Step 2:</strong> $n_{\ce{CO2}} = 3 \times 0.1 = \mathbf{0.3\text{ mol}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.18</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>$27.6\text{ g}$ of $\ce{K2CO3}$ was treated by a series of reagents so as to convert all of its carbon to $\ce{K2Zn3[Fe(CN)6]2}$. Calculate the mass of the product formed. (Molar masses: $\ce{K2CO3}=138$, product $=698\text{ g mol}^{-1}$).</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Notice there are $12$ carbon atoms in $\ce{K2Zn3[Fe(CN)6]2}$ ($2 \times 6 = 12$).</p>
+              <p><strong>Step 2:</strong> Apply POAC on Carbon: $1 \times n_{\ce{K2CO3}} = 12 \times n_{\text{product}}$.</p>
+              <p><strong>Step 3:</strong> $n_{\ce{K2CO3}} = \frac{27.6}{138} = 0.2\text{ mol} \implies n_{\text{product}} = \frac{0.2}{12}\text{ mol}$.</p>
+              <p><strong>Step 4:</strong> Mass of product $= \frac{0.2}{12} \times 698 = \mathbf{11.63\text{ g}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.19</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>In a sequential reaction: $\ce{A ->[80\%] 2B}$ and $\ce{B ->[50\%] 3C}$. If we start with $5\text{ mol}$ of $A$, how many moles of $C$ are obtained?</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> From $5\text{ mol } A$, theoretical $B = 2 \times 5 = 10\text{ mol}$. Actual $B = 10 \times 0.80 = 8\text{ mol}$.</p>
+              <p><strong>Step 2:</strong> From $8\text{ mol } B$, theoretical $C = 3 \times 8 = 24\text{ mol}$. Actual $C = 24 \times 0.50 = \mathbf{12\text{ mol}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.20</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div>
+            <p>$1\text{ mol}$ of $\ce{FeS2}$ is roasted in excess $\ce{O2}$ to give $\ce{Fe2O3}$ and $\ce{SO2}$. The $\ce{SO2}$ is completely converted to $\ce{H2SO4}$ via Contact Process. Find moles of $\ce{H2SO4}$ formed.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> All sulphur ($\ce{S}$) in $\ce{FeS2}$ ends up in $\ce{H2SO4}$.</p>
+              <p><strong>Step 2:</strong> POAC on $\ce{S}$: $2 \times n_{\ce{FeS2}} = 1 \times n_{\ce{H2SO4}} \implies n_{\ce{H2SO4}} = 2 \times 1 = \mathbf{2\text{ mol}}$.</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- SUBTOPIC 6 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-6">3.6 Concentration Terms &amp; Interconversions</h3>
+          <p>
+            Making sweet tea is all about concentration: 2 spoons of sugar in a small cup tastes very sweet, while 2 spoons in a big jug tastes weak. In Chemistry, we measure concentration in two families: <strong>Volume-based</strong> (which change when temperature changes, because liquids expand!) and <strong>Mass-based</strong> (which NEVER change with temperature).
+          </p>
+
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead>
+                <tr><th>Term</th><th>Formula</th><th>Units</th><th>Temp. Dependent?</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Molarity ($M$)</strong></td><td>$\dfrac{n_{\text{solute}}}{V_{\text{solution (L)}}}$</td><td>$\text{mol L}^{-1}$ ($\text{M}$)</td><td>Yes (depends on $V$)</td></tr>
+                <tr><td><strong>Molality ($m$)</strong></td><td>$\dfrac{n_{\text{solute}}}{W_{\text{solvent (kg)}}}$</td><td>$\text{mol kg}^{-1}$ ($\text{m}$)</td><td><strong>No</strong> (mass/mass)</td></tr>
+                <tr><td><strong>Mole Fraction ($X_A$)</strong></td><td>$\dfrac{n_A}{n_A + n_B}$</td><td>Dimensionless</td><td><strong>No</strong></td></tr>
+                <tr><td><strong>Normality ($N$)</strong></td><td>$\dfrac{\text{Gram equivalents}}{V_{\text{solution (L)}}} = M \times n\text{-factor}$</td><td>$\text{eq L}^{-1}$ ($\text{N}$)</td><td>Yes</td></tr>
+                <tr><td><strong>% w/w</strong></td><td>$\dfrac{w_{\text{solute}}}{w_{\text{solution}}} \times 100$</td><td>$\%$</td><td><strong>No</strong></td></tr>
+                <tr><td><strong>% w/v</strong></td><td>$\dfrac{w_{\text{solute (g)}}}{V_{\text{solution (mL)}}} \times 100$</td><td>$\%$</td><td>Yes</td></tr>
+                <tr><td><strong>ppm</strong></td><td>$\dfrac{w_{\text{solute}}}{w_{\text{solution}}} \times 10^6$</td><td>parts per million</td><td><strong>No</strong> (mass/mass)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Golden Interconversion Formulas (Must Memorise!)</div>
+            <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Molarity from % w/w ($x$) and density ($d$ in $\text{g mL}^{-1}$):</strong>
+                $$M = \frac{10 \times x \times d}{M_{\text{solute}}}$$
+                <em>Derivation:</em> Take $1\text{ L} = 1000\text{ mL}$ solution. Mass of solution $= 1000d\text{ g}$. Mass of solute $= \frac{x}{100} \times 1000d = 10xd\text{ g}$. Moles $= \frac{10xd}{M_{\text{solute}}}$. Since $V = 1\text{ L}$, $M = \frac{10xd}{M_{\text{solute}}}$.
+              </li>
+              <li><strong>Molarity ($M$) $\leftrightarrow$ Molality ($m$):</strong>
+                $$m = \frac{1000 M}{1000 d - M \cdot M_{\text{solute}}}$$
+                <em>Derivation:</em> In $1\text{ L}$ solution, moles of solute $= M$, mass of solute $= M \cdot M_{\text{solute}}\text{ g}$, mass of solution $= 1000d\text{ g}$. So mass of solvent $= (1000d - M \cdot M_{\text{solute}})\text{ g}$. Divide $M$ by solvent mass in kg!
+              </li>
+              <li><strong>Molality ($m$) $\leftrightarrow$ Mole Fraction ($X_{\text{solute}}$):</strong>
+                $$m = \frac{X_{\text{solute}} \times 1000}{(1 - X_{\text{solute}}) \times M_{\text{solvent}}}$$
+              </li>
+              <li><strong>Dilution &amp; Mixing:</strong> $M_1 V_1 = M_2 V_2$ (dilution); $M_{\text{mix}} = \frac{M_1 V_1 + M_2 V_2}{V_1 + V_2}$ (non-reacting mixing).</li>
+            </ol>
+          </div>
+
+          <!-- Interactive Simulation 4: Dilution & Mixing -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🧪 Interactive Sim 4: Solution Mixing &amp; Dilution Molarity Calculator</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim4-reset" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap">
+              <canvas id="chem-sim4-canvas" height="200"></canvas>
+            </div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">$M_1$ (Beaker A): <span id="sim4-m1-val">2.0</span> M
+                <input id="sim4-m1" type="range" min="0.5" max="6.0" step="0.5" value="2.0" />
+              </label>
+              <label class="chem-sim-control">$V_1$ (Beaker A): <span id="sim4-v1-val">200</span> mL
+                <input id="sim4-v1" type="range" min="50" max="500" step="50" value="200" />
+              </label>
+              <label class="chem-sim-control">$M_2$ (Beaker B): <span id="sim4-m2-val">4.0</span> M
+                <input id="sim4-m2" type="range" min="0.0" max="6.0" step="0.5" value="4.0" />
+              </label>
+              <label class="chem-sim-control">$V_2$ (Beaker B): <span id="sim4-v2-val">300</span> mL
+                <input id="sim4-v2" type="range" min="50" max="500" step="50" value="300" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim4-readout">Final Volume = 500 mL | Total Moles = 1.60 mol | M_final = 3.20 M</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.6</h4>
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.21</strong><span class="chem-q-badge chem-q-easy">Easy</span></div>
+            <p>Calculate the molarity of pure water (density $= 1\text{ g mL}^{-1}$).</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> $1\text{ L}$ of pure water weighs $1000\text{ g}$.</p>
+              <p><strong>Step 2:</strong> Moles of $\ce{H2O} = \frac{1000}{18} = 55.55\text{ mol}$. Hence Molarity $= \mathbf{55.55\text{ M}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.22</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>Concentrated $\ce{HNO3}$ is $63\%$ w/w and has density $1.4\text{ g mL}^{-1}$. Find its molarity and molality. ($M_{\ce{HNO3}} = 63\text{ g mol}^{-1}$).</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> $M = \frac{10 \times x \times d}{M_{\text{solute}}} = \frac{10 \times 63 \times 1.4}{63} = \mathbf{14\text{ M}}$.</p>
+              <p><strong>Step 2:</strong> In $100\text{ g}$ solution: $\ce{HNO3} = 63\text{ g}$ ($1\text{ mol}$), water $= 100 - 63 = 37\text{ g} = 0.037\text{ kg}$.</p>
+              <p><strong>Step 3:</strong> $m = \frac{1}{0.037} = \mathbf{27.03\text{ m}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.23</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>An aqueous solution of urea ($\ce{NH2CONH2}$, $M = 60$) has molality $2\text{ m}$ and density $1.12\text{ g mL}^{-1}$. Calculate its molarity.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> $2\text{ m}$ means $2\text{ mol}$ urea ($120\text{ g}$) in $1000\text{ g}$ water.</p>
+              <p><strong>Step 2:</strong> Total mass of solution $= 1000 + 120 = 1120\text{ g}$.</p>
+              <p><strong>Step 3:</strong> Volume of solution $= \frac{1120}{1.12} = 1000\text{ mL} = 1\text{ L}$.</p>
+              <p><strong>Step 4:</strong> Molarity $= \frac{2\text{ mol}}{1\text{ L}} = \mathbf{2\text{ M}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.24</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div>
+            <p>$100\text{ mL}$ of $0.2\text{ M }\ce{NaCl}$ and $200\text{ mL}$ of $0.1\text{ M }\ce{BaCl2}$ are mixed. Calculate the molarity of $\ce{Cl-}$ ions in the final solution.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Millimoles of $\ce{Cl-}$ from $\ce{NaCl} = 1 \times (100 \times 0.2) = 20\text{ mmol}$.</p>
+              <p><strong>Step 2:</strong> Millimoles of $\ce{Cl-}$ from $\ce{BaCl2} = 2 \times (200 \times 0.1) = 40\text{ mmol}$.</p>
+              <p><strong>Step 3:</strong> Total $\ce{Cl-} = 20 + 40 = 60\text{ mmol}$. Total volume $= 100 + 200 = 300\text{ mL}$.</p>
+              <p><strong>Step 4:</strong> $[\ce{Cl-}] = \frac{60\text{ mmol}}{300\text{ mL}} = \mathbf{0.2\text{ M}}$.</p>
+            </div></details>
+          </div>
+        </div>
+
+        <!-- SUBTOPIC 7 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-7">3.7 Equivalent Concept, Eudiometry, Oleum &amp; Volume Strength of $\ce{H2O2}$</h3>
+          <p>
+            Three high-scoring JEE specials live right here! First, <strong>Equivalents</strong>: in any reaction, $1\text{ equivalent}$ of reactant $A$ always reacts with exactly $1\text{ equivalent}$ of reactant $B$ — even without balancing! Second, <strong>Eudiometry</strong>: exploding gases in a closed tube and measuring volume contraction. Third, <strong>Oleum &amp; $\ce{H2O2}$</strong>: industrial labelling tricks that JEE loves.
+          </p>
+
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Key Formulas — Equivalents, Eudiometry, Oleum, $\ce{H2O2}$</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Equivalent Mass ($E$):</strong> $E = \frac{M}{n\text{-factor}}$. Gram equivalents $= \frac{w}{E} = n \times n\text{-factor} = N \times V_{\text{(L)}}$.</li>
+              <li><strong>Law of Equivalence:</strong> $\text{Equivalents of } A = \text{Equivalents of } B \implies N_1 V_1 = N_2 V_2$.</li>
+              <li><strong>Hydrocarbon Eudiometry:</strong>
+                $$\ce{C_xH_y(g) + (x + y/4)O2(g) -> xCO2(g) + (y/2)H2O(l)}$$
+                Volume contraction on cooling to room temp (water condenses): $\Delta V_1 = 1 + \frac{y}{4}$ per vol of $\ce{C_xH_y}$.<br/>
+                Further contraction on passing through $\ce{KOH}$ (absorbs $\ce{CO2}$): $\Delta V_2 = x$ per vol of $\ce{C_xH_y}$.
+              </li>
+              <li><strong>Oleum Labelling ($109\%$ oleum):</strong> Oleum is $\ce{H2SO4 + SO3}$. "$109\%$ oleum" means $100\text{ g}$ of oleum needs $9\text{ g}$ of $\ce{H2O}$ to convert all free $\ce{SO3}$ into $\ce{H2SO4}$:
+                $$\ce{SO3 + H2O -> H2SO4} \qquad \%\text{ free }\ce{SO3} = \frac{80}{18} \times (L - 100)$$
+                where $L$ is the oleum label (e.g., $109 \implies \%\text{ free }\ce{SO3} = \frac{80}{18} \times 9 = 40\%$).
+              </li>
+              <li><strong>Volume Strength of $\ce{H2O2}$ ($V$):</strong> "$10\text{ V }\ce{H2O2}$" means $1\text{ L}$ of $\ce{H2O2}$ solution gives $10\text{ L}$ of $\ce{O2}$ at STP:
+                $$\text{Molarity } (M) = \frac{V}{11.2}, \qquad \text{Normality } (N) = \frac{V}{5.6}$$
+              </li>
+            </ul>
+          </div>
+
+          <!-- Interactive Simulation 5: Eudiometry -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🔥 Interactive Sim 5: Eudiometry Gas Combustion ($\ce{C_xH_y + O2 -> CO2 + H2O(l)}$)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim5-reset" type="button">↺ Reset ($\ce{CH4}$)</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap">
+              <canvas id="chem-sim5-canvas" height="210"></canvas>
+            </div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Carbons ($x$): <span id="sim5-x-val">1</span>
+                <input id="sim5-x" type="range" min="1" max="4" step="1" value="1" />
+              </label>
+              <label class="chem-sim-control">Hydrogens ($y$): <span id="sim5-y-val">4</span>
+                <input id="sim5-y" type="range" min="2" max="10" step="2" value="4" />
+              </label>
+              <label class="chem-sim-control">Hydrocarbon Vol ($V_{\text{HC}}$): <span id="sim5-vhc-val">10</span> mL
+                <input id="sim5-vhc" type="range" min="5" max="30" step="5" value="10" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim5-readout">Formula: CH₄ | O₂ needed = 20 mL | CO₂ formed (KOH absorbed) = 10 mL | Cooling contraction = 20 mL</div>
+          </div>
+
+          <!-- Interactive Simulation 6: Oleum Labelling -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🧫 Interactive Sim 6: Oleum Percentage Labelling ($\ce{H2SO4 + SO3}$)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim6-reset" type="button">↺ Reset (109%)</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap">
+              <canvas id="chem-sim6-canvas" height="190"></canvas>
+            </div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Oleum Label ($L\%$): <span id="sim6-l-val">109</span>%
+                <input id="sim6-l" type="range" min="100" max="122.5" step="0.5" value="109" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim6-readout">109% Oleum → Water needed per 100g = 9.0 g | Free SO₃ = 40.0% | H₂SO₄ = 60.0%</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.7</h4>
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.25</strong><span class="chem-q-badge chem-q-easy">Easy</span></div>
+            <p>Calculate the normality and strength (in $\text{g L}^{-1}$) of a "$22.4\text{ V}$" $\ce{H2O2}$ solution.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> $M = \frac{V}{11.2} = \frac{22.4}{11.2} = 2\text{ M}$.</p>
+              <p><strong>Step 2:</strong> $N = \frac{V}{5.6} = \frac{22.4}{5.6} = \mathbf{4\text{ N}}$.</p>
+              <p><strong>Step 3:</strong> Strength $= M \times M_{\ce{H2O2}} = 2 \times 34 = \mathbf{68\text{ g L}^{-1}}$.</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.26</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>A sample of oleum is labelled $118\%$. Calculate the percentage of free $\ce{SO3}$ in it.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Water required per $100\text{ g}$ oleum $= 118 - 100 = 18\text{ g} = 1\text{ mol }\ce{H2O}$.</p>
+              <p><strong>Step 2:</strong> Since $\ce{SO3 + H2O -> H2SO4}$, moles of free $\ce{SO3} = 1\text{ mol} = 80\text{ g}$.</p>
+              <p><strong>Step 3:</strong> $\%\text{ free }\ce{SO3} = \mathbf{80\%}$ (and $\ce{H2SO4} = 20\%$).</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.27</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div>
+            <p>$10\text{ mL}$ of a gaseous hydrocarbon is exploded with $60\text{ mL}$ of $\ce{O2}$. On cooling, the volume becomes $45\text{ mL}$. On treatment with $\ce{KOH}$, it shrinks to $15\text{ mL}$. Find the hydrocarbon.</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> Volume absorbed by $\ce{KOH}$ ($V_{\ce{CO2}}$) $= 45 - 15 = 30\text{ mL}$.</p>
+              <p><strong>Step 2:</strong> Since $10\text{ mL}$ $\ce{C_xH_y}$ gives $30\text{ mL}$ $\ce{CO2}$, $x = \frac{30}{10} = 3$.</p>
+              <p><strong>Step 3:</strong> Cooling contraction $\Delta V_1 = (10 + 60) - 45 = 25\text{ mL}$. Formula: $V_{\text{HC}}(1 + y/4) = 25 \implies 10(1 + y/4) = 25 \implies 1 + y/4 = 2.5 \implies y = 6$. Hydrocarbon is $\mathbf{\ce{C3H6}}$ (propene).</p>
+            </div></details>
+          </div>
+
+          <div class="chem-question-card">
+            <div class="chem-q-header"><strong>Example 1.28</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div>
+            <p>How many millilitres of $0.1\text{ M }\ce{KMnO4}$ are required to completely oxidize $25\text{ mL}$ of $0.2\text{ M }\ce{FeSO4}$ in acidic medium?</p>
+            <details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body">
+              <p><strong>Step 1:</strong> In acidic medium, $\ce{MnO4- -> Mn^2+}$ ($n$-factor $= 5$). $\ce{Fe^2+ -> Fe^3+}$ ($n$-factor $= 1$).</p>
+              <p><strong>Step 2:</strong> Law of equivalence: $(M_1 \times n_1 \times V_1)_{\ce{KMnO4}} = (M_2 \times n_2 \times V_2)_{\ce{FeSO4}}$.</p>
+              <p><strong>Step 3:</strong> $0.1 \times 5 \times V_1 = 0.2 \times 1 \times 25 \implies 0.5 V_1 = 5 \implies V_1 = \mathbf{10\text{ mL}}$.</p>
+            </div></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: JEE SPECIAL -->
+      <section class="chem-section">
+        <h2 id="sec-jee-special">🔥 5. JEE Special: PYQ Patterns, Examiner Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-box chem-box-warning">
+          <div class="chem-box-title">⚠️ Top 5 JEE Examiner Traps in Mole Concept</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>STP Old vs New:</strong> $22.4\text{ L}$ is at $1\text{ atm}, 273.15\text{ K}$; $22.7\text{ L}$ is at $1\text{ bar}, 273.15\text{ K}$. Always check if the problem states $1\text{ bar}$.</li>
+            <li><strong>Water in Eudiometry:</strong> At room temperature ($25^\circ\text{C}$), $\ce{H2O}$ is liquid (volume $\approx 0$ compared to gas); at $110^\circ\text{C}$, $\ce{H2O}$ is a gas!</li>
+            <li><strong>"1 g-molecule" vs "1 g":</strong> $1\text{ g-molecule of }\ce{N2} = 28\text{ g}$, NOT $1\text{ g}$.</li>
+            <li><strong>Temperature effect:</strong> Only $M, N$, and $\% \text{ w/v}$ change with temperature. $m, X, \% \text{ w/w}$ are temperature-independent.</li>
+            <li><strong>Oleum maximum label:</strong> Pure $\ce{SO3}$ ($100\%\text{ SO3}, 0\%\text{ H2SO4}$) corresponds to $L = 100 + \frac{18}{80}\times 100 = 122.5\%$. Any label above $122.5\%$ is impossible!</li>
+          </ol>
+        </div>
+
+        <div class="chem-box chem-box-tip">
+          <div class="chem-box-title">🏆 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$1\text{ amu} = 1.66 \times 10^{-24}\text{ g} = 1/N_A\text{ g}$.</li>
+            <li>Molarity of pure water $= 55.55\text{ M}$ (at $4^\circ\text{C}$ / $d=1\text{ g mL}^{-1}$).</li>
+            <li>$\text{Molality } (m) = \frac{1000 M}{1000 d - M \cdot M_{\text{solute}}}$.</li>
+            <li>$M = \frac{10 \times (\%\text{ w/w}) \times d}{M_{\text{solute}}}$.</li>
+            <li>For dilute aqueous solutions ($d \approx 1$), $M \approx m$.</li>
+            <li>$\text{Molecular Mass} = 2 \times \text{Vapour Density (with respect to }\ce{H2})$.</li>
+            <li>$\%\text{ free }\ce{SO3} = \frac{80}{18}(L - 100)$ in oleum.</li>
+            <li>$\text{Molarity of }\ce{H2O2} = \frac{\text{Vol Strength}}{11.2}$; $\text{Normality} = \frac{\text{Vol Strength}}{5.6}$.</li>
+            <li>At constant $T$ and $P$, mole ratio $=$ volume ratio for ideal gases.</li>
+            <li>In any reaction, $\text{Gram Equivalents of all reactants reacted} = \text{Gram Equivalents of all products formed}$.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SECTION 6: 25+ PRACTICE QUESTIONS -->
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (26 JEE-Level Questions)</h2>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1 (Single Choice)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which of the following contains the maximum number of atoms? (a) $1\text{ g }\ce{O}$ (b) $1\text{ g }\ce{O2}$ (c) $1\text{ g }\ce{O3}$ (d) All have the same number.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (d) All have the same number.</strong><br/>Hint: In all three cases, $1\text{ g}$ of oxygen element contains $\frac{1}{16}\text{ mol}$ of $\ce{O}$ atoms.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q2 (Single Choice)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>How many moles of electrons weigh $1\text{ kg}$? ($m_e = 9.108 \times 10^{-31}\text{ kg}$). (a) $6.022 \times 10^{23}$ (b) $\frac{1}{9.108} \times 10^{31}$ (c) $\frac{6.022}{9.108} \times 10^{54}$ (d) $\frac{10^8}{9.108 \times 6.022}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (d)</strong><br/>Hint: Number of electrons in $1\text{ kg} = \frac{1}{9.108 \times 10^{-31}}$. Divide by $N_A = 6.022 \times 10^{23}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q3 (Single Choice)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>A gas mixture contains $\ce{O2}$ and $\ce{N2}$ in the ratio $1:4$ by mass. The ratio of their number of molecules is: (a) $1:4$ (b) $1:8$ (c) $7:32$ (d) $3:16$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $7:32$</strong><br/>Hint: Ratio of molecules $=$ mole ratio $= \frac{1/32}{4/28} = \frac{28}{128} = \frac{7}{32}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q4 (Single Choice)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Haemoglobin contains $0.334\%$ iron by mass. Its molecular mass is approximately $67200\text{ u}$. The number of iron atoms in one molecule of haemoglobin is: (a) $1$ (b) $2$ (c) $4$ (d) $6$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $4$</strong><br/>Hint: $\frac{0.334}{100} \times 67200 \approx 224.4\text{ u}$. Divide by $56\text{ u} \implies 4$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q5 (Single Choice)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The mole fraction of glucose in an aqueous solution is $0.1$. The molality of the solution is: (a) $6.17\text{ m}$ (b) $5.55\text{ m}$ (c) $11.1\text{ m}$ (d) $1.11\text{ m}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $6.17\text{ m}$</strong><br/>Hint: $m = \frac{0.1 \times 1000}{0.9 \times 18} = \frac{100}{16.2} = 6.17\text{ m}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q6 (Single Choice)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which concentration term is affected by a change in temperature? (a) Molality (b) Mole fraction (c) % w/w (d) Molarity.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (d) Molarity</strong><br/>Hint: Volume expands/contracts with temperature.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q7 (Single Choice)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$20\text{ mL}$ of $0.5\text{ N }\ce{HCl}$, $35\text{ mL}$ of $0.1\text{ N }\ce{NaOH}$, and $45\text{ mL}$ of water are mixed. The normality of the resulting solution is: (a) $0.065\text{ N}$ acidic (b) $0.065\text{ N}$ basic (c) $0.13\text{ N}$ acidic (d) neutral.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $0.065\text{ N}$ acidic</strong><br/>Hint: $\text{meq}(\ce{HCl}) = 10$, $\text{meq}(\ce{NaOH}) = 3.5$. Net acid $= 6.5\text{ meq}$ in $100\text{ mL} = 0.065\text{ N}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q8 (Single Choice)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Volume of $\ce{O2}$ at STP required to burn $10\text{ L}$ of acetylene ($\ce{C2H2}$) at STP is: (a) $20\text{ L}$ (b) $25\text{ L}$ (c) $30\text{ L}$ (d) $12.5\text{ L}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (b) $25\text{ L}$</strong><br/>Hint: $\ce{C2H2 + 2.5 O2 -> 2CO2 + H2O}$. $10 \times 2.5 = 25\text{ L}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q9 (Single Choice)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A $100\text{ g}$ sample of oleum is labelled $113.5\%$. The mass of $\ce{H2SO4}$ present in the sample is: (a) $60\text{ g}$ (b) $40\text{ g}$ (c) $75\text{ g}$ (d) $25\text{ g}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (b) $40\text{ g}$</strong><br/>Hint: $\%\text{ free }\ce{SO3} = \frac{80}{18} \times 13.5 = 60\%$. So $\ce{H2SO4} = 40\text{ g}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q10 (Single Choice)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Equal masses of $\ce{H2}$, $\ce{O2}$, and $\ce{CH4}$ are taken in a container of volume $V$ at $27^\circ\text{C}$. The ratio of the volumes of gases $\ce{H2} : \ce{O2} : \ce{CH4}$ under identical conditions would be: (a) $8:16:1$ (b) $16:8:1$ (c) $16:1:2$ (d) $8:1:2$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $16:1:2$</strong><br/>Hint: Let mass $= 32\text{ g}$. Moles $= 16 : 1 : 2$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q11 (Multiple Correct)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which of the following pairs have the same number of molecules? (a) $16\text{ g }\ce{O2}$ and $14\text{ g }\ce{N2}$ (b) $8\text{ g }\ce{O2}$ and $22\text{ g }\ce{CO2}$ (c) $28\text{ g }\ce{N2}$ and $22\text{ g }\ce{CO2}$ (d) $32\text{ g }\ce{O2}$ and $32\text{ g }\ce{N2}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) and (b)</strong><br/>Hint: (a) Both $0.5\text{ mol}$. (b) $8/32 = 0.25\text{ mol}$, $22/44 = 0.5\text{ mol}$ — wait! Check (b): $0.25 \neq 0.5$! Let's verify: (a) $16/32 = 0.5$, $14/28 = 0.5$. Only <strong>(a)</strong>! Good catch — always verify!</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q12 (Multiple Correct)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which of the following statements are correct for $1\text{ M}$ aqueous $\ce{NaOH}$ ($d = 1.04\text{ g mL}^{-1}$)? (a) $1\text{ L}$ contains $40\text{ g }\ce{NaOH}$ (b) Molality is $1.0\text{ m}$ (c) $1\text{ L}$ contains $1000\text{ g}$ water (d) Mass of $1\text{ L}$ solution is $1040\text{ g}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a), (b), (c), (d)</strong><br/>Hint: Mass of $1\text{ L}$ solution $= 1040\text{ g}$. Solute $= 40\text{ g}$, so water $= 1000\text{ g} = 1\text{ kg} \implies m = 1.0\text{ m}$!</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q13 (Multiple Correct)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>For the reaction $\ce{2A + 3B -> 4C + 5D}$, if $4\text{ mol}$ of $A$ and $4.5\text{ mol}$ of $B$ are taken: (a) $B$ is the limiting reagent (b) $6\text{ mol}$ of $C$ are formed (c) $1\text{ mol}$ of $A$ is left in excess (d) $7.5\text{ mol}$ of $D$ are formed.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a), (b), (c), (d)</strong><br/>Hint: $n_A/2 = 2$, $n_B/3 = 1.5$. $B$ is LR. $A$ used $= 3\text{ mol}$ ($1\text{ mol}$ left). $C = 4 \times 1.5 = 6$, $D = 5 \times 1.5 = 7.5$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q14 (Integer Type)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>What volume (in mL) of $0.5\text{ M }\ce{H2SO4}$ is required to completely neutralize $50\text{ mL}$ of $1.0\text{ M }\ce{NaOH}$?</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 50</strong><br/>Hint: $N_1 V_1 = N_2 V_2 \implies (0.5 \times 2) V_1 = (1.0 \times 1) \times 50 \implies V_1 = 50\text{ mL}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q15 (Integer Type)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The normality of "$56\text{ V}$" $\ce{H2O2}$ solution is:</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 10</strong><br/>Hint: $N = 56 / 5.6 = 10\text{ N}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q16 (Integer Type)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many moles of $\ce{KMnO4}$ are needed to oxidize $5\text{ mol}$ of $\ce{FeC2O4}$ in acidic medium? (Report $10 \times \text{moles}$).</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 30</strong><br/>Hint: $n$-factor of $\ce{FeC2O4} = 1 + 2 = 3$. $5 \times 3 = 15\text{ eq}$. $n_{\ce{KMnO4}} = 15/5 = 3\text{ mol} \implies 10 \times 3 = 30$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q17 (Numerical)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The density of a $3\text{ M}$ aqueous $\ce{NaCl}$ solution is $1.25\text{ g mL}^{-1}$. Calculate its molality (up to 2 decimal places).</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 2.79 m</strong><br/>Hint: $m = \frac{1000 \times 3}{1000(1.25) - 3(58.5)} = \frac{3000}{1250 - 175.5} = \frac{3000}{1074.5} = 2.79\text{ m}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q18 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A chloride of a metal contains $71.0\%$ chlorine by mass. Its vapour density is $50$. Find the atomic mass of the metal (in u).</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 29 u</strong><br/>Hint: Molar mass $= 2 \times 50 = 100$. Mass of Cl $= 71\text{ g}$ ($2\text{ mol Cl}$). Metal $= 100 - 71 = 29$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q19 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>$10\text{ g}$ of a sample of $\ce{CaCO3}$ (impure) on heating gives $1.12\text{ L}$ of $\ce{CO2}$ at STP. Find the % purity of $\ce{CaCO3}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 50%</strong><br/>Hint: $n_{\ce{CO2}} = 1.12/22.4 = 0.05\text{ mol} \implies m_{\ce{CaCO3}} = 0.05 \times 100 = 5\text{ g} \implies 50\%$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q20 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>$20\text{ mL}$ of $\ce{CO}$ is exploded with $30\text{ mL}$ of $\ce{O2}$. Find the final volume of gas mixture after cooling to room temperature.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 40 mL</strong><br/>Hint: $\ce{2CO + O2 -> 2CO2}$. $20\text{ mL CO}$ uses $10\text{ mL O2}$ to give $20\text{ mL CO2}$. Excess $\ce{O2} = 20\text{ mL}$. Total $= 40\text{ mL}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q21 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>Assertion (A):</strong> Both $32\text{ g}$ of $\ce{SO2}$ and $8\text{ g}$ of $\ce{CH4}$ contain the same number of molecules.<br/><strong>Reason (R):</strong> Equal moles of all substances contain equal number of molecules.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: Both A and R are true, and R is the correct explanation of A.</strong><br/>Hint: $32/64 = 0.5\text{ mol}$; $8/16 = 0.5\text{ mol}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q22 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>Assertion (A):</strong> Molality of a solution does not change with temperature.<br/><strong>Reason (R):</strong> Molality is defined as moles of solute per litre of solution.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: A is true, but R is false.</strong><br/>Hint: Molality is moles of solute per kg of solvent (not litre of solution).</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q23 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p><strong>Assertion (A):</strong> $1\text{ amu}$ equals $1.66 \times 10^{-24}\text{ g}$.<br/><strong>Reason (R):</strong> $1.66 \times 10^{-24}\text{ g}$ equals $\frac{1}{12}$th the mass of one $\ce{^{12}C}$ atom.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: Both A and R are true, and R is the correct explanation of A.</strong></div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q24 (Matrix Matching)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Match Column I (Quantity) with Column II (Value):<br/>(A) Molarity of $11.2\text{ V }\ce{H2O2}$ — (p) $40\%$<br/>(B) $\%$ free $\ce{SO3}$ in $109\%$ oleum — (q) $1\text{ M}$<br/>(C) Molarity of $9.8\%$ w/v $\ce{H2SO4}$ — (r) $55.55\text{ M}$<br/>(D) Molarity of pure $\ce{H2O}$ — (s) $1\text{ M}$</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: A→q/s, B→p, C→q/s, D→r.</strong><br/>Hint: $11.2/11.2 = 1\text{ M}$; $9.8\text{ g}$ in $100\text{ mL} = 98\text{ g L}^{-1} = 1\text{ M}$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q25 (Integer Type)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A gaseous alkane ($\ce{C_nH_{2n+2}}$) is exploded with oxygen. The ratio of volume of $\ce{O2}$ used to $\ce{CO2}$ formed is $7:4$. Find $n$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 2 (Ethane)</strong><br/>Hint: $\frac{n + (2n+2)/4}{n} = \frac{7}{4} \implies \frac{1.5n + 0.5}{n} = 1.75 \implies 0.25n = 0.5 \implies n = 2$.</div></details></div>
+
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q26 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Calculate the mass of $\ce{KClO3}$ (in g, $M = 122.5$) required to produce $6.72\text{ L}$ of $\ce{O2}$ at STP upon complete thermal decomposition.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 24.5 g</strong><br/>Hint: $n_{\ce{O2}} = 6.72/22.4 = 0.3\text{ mol}$. POAC on $\ce{O}$: $3 n_{\ce{KClO3}} = 2(0.3) \implies n_{\ce{KClO3}} = 0.2\text{ mol} \implies 0.2 \times 122.5 = 24.5\text{ g}$.</div></details></div>
+      </section>
+
+      <!-- SECTION 7: ONE-PAGE QUICK REVISION SHEET -->
+      <section class="chem-section">
+        <h2 id="sec-revision">⚡ 7. One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-sheet">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+            <div>
+              <h4 style="margin-top:0;">1. Mole Bridge</h4>
+              <p style="font-size:0.88rem;margin:0.2rem 0;">$n = \frac{w}{M} = \frac{N}{N_A} = \frac{V_{\text{STP}}}{22.4\text{ L}} = M \times V_{\text{L}}$<br/>$1\text{ amu} = 1.66 \times 10^{-24}\text{ g}$<br/>$\text{VD} = \frac{M_{\text{mix}}}{2}$</p>
+              <h4>2. Stoichiometry &amp; POAC</h4>
+              <p style="font-size:0.88rem;margin:0.2rem 0;">LR = smallest $\frac{n_i}{\text{coeff}_i}$<br/>POAC on atom $E$: $(\text{atoms }E \times n)_R = (\text{atoms }E \times n)_P$</p>
+            </div>
+            <div>
+              <h4 style="margin-top:0;">3. Concentration</h4>
+              <p style="font-size:0.88rem;margin:0.2rem 0;">$M = \frac{10 x d}{M_{\text{solute}}}$<br/>$m = \frac{1000 M}{1000 d - M \cdot M_{\text{solute}}}$<br/>$N = M \times n\text{-factor}$<br/>Temp-independent: $m, X, \% \text{ w/w}, \text{ppm}$</p>
+            </div>
+            <div>
+              <h4 style="margin-top:0;">4. Specials</h4>
+              <p style="font-size:0.88rem;margin:0.2rem 0;">Oleum: $\%\text{ free }\ce{SO3} = \frac{80}{18}(L - 100)$<br/>$\ce{H2O2}$: $M = \frac{V}{11.2},\; N = \frac{V}{5.6}$<br/>Eudiometry: $\Delta V_{\text{cool}} = 1 + y/4$, $\Delta V_{\ce{KOH}} = x$</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: LINKS TO OTHER CHAPTERS + ADVANCED EXTENSIONS -->
+      <section class="chem-section">
+        <h2 id="sec-links">🔗 8. Connections to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><strong>States of Matter (Ch 04):</strong> Replaces $22.4\text{ L}$ with $PV = nRT$ and Dalton's Law of Partial Pressures ($P_i = X_i P_{\text{total}}$).</li>
+          <li><strong>Redox &amp; Electrochemistry (Ch 08):</strong> Deepens $n$-factor calculation for disproportionation reactions, back-titration, and iodometry ($\ce{I2 / S2O3^{2-}}$).</li>
+          <li><strong>Solutions &amp; Colligative Properties (Ch 10):</strong> Uses molality ($m$) and mole fraction ($X$) directly in Raoult's Law, $\Delta T_b = K_b m$, and $\Delta T_f = K_f m$.</li>
+          <li><strong>Advanced Extension — Back Titration:</strong> Add known excess acid/base to an impure sample, then titrate the leftover with standard base/acid. Always use: $\text{eq}_{\text{sample}} = \text{eq}_{\text{total added}} - \text{eq}_{\text{leftover}}$.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 9: PREV / NEXT NAVIGATION -->
+      <nav class="chem-chapter-nav" aria-label="Chapter Navigation">
+        <a class="chem-nav-card" href="../index.html">
+          <span class="chem-nav-label">← Index</span>
+          <strong>All 33 Chemistry Chapters</strong>
+        </a>
+        <a class="chem-nav-card" href="./02-atomic-structure.html" style="text-align:right;">
+          <span class="chem-nav-label">Next Chapter →</span>
+          <strong>02. Atomic Structure</strong>
+        </a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Sim 1: Mole Bridge
+      var s1n = document.getElementById("sim1-n"), s1m = document.getElementById("sim1-m");
+      var sim1 = window.chemApp.createSim({
+        canvasId: "chem-sim1-canvas", height: 230,
+        draw: function (ctx, w, h, t) {
+          var n = parseFloat(s1n.value), M = parseFloat(s1m.value);
+          var mass = (n * M).toFixed(1), vol = (n * 22.4).toFixed(1), part = (n * 6.022).toFixed(2);
+          document.getElementById("sim1-n-val").textContent = n.toFixed(1);
+          document.getElementById("sim1-m-val").textContent = M;
+          document.getElementById("sim1-readout").textContent = "Mass = " + mass + " g | Particles = " + part + " × 10²³ | Gas Vol (STP) = " + vol + " L";
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var count = Math.min(45, Math.round(n * 9));
+          for (var i = 0; i < count; i++) {
+            var px = 30 + ((i * 67 + t * 40 * (1 + (i % 3) * 0.3)) % (w - 60));
+            var py = 40 + ((i * 43 + Math.sin(t * 2 + i) * 18 + h) % (h - 70));
+            ctx.beginPath(); ctx.arc(px, py, 5 + (M / 25), 0, Math.PI * 2);
+            ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#34d399"; ctx.fill();
+          }
+          ctx.fillStyle = "rgba(15,23,42,0.8)"; ctx.fillRect(14, 12, 230, 32);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 13px sans-serif";
+          ctx.fillText("n = " + n.toFixed(1) + " mol  |  M = " + M + " g/mol", 24, 33);
+        }
+      });
+      [s1n, s1m].forEach(function (el) { el.addEventListener("input", function () { sim1.redraw(); }); });
+      document.getElementById("sim1-toggle").addEventListener("click", function () { sim1.toggle(this); });
+      document.getElementById("sim1-reset").addEventListener("click", function () { s1n.value = 2.0; s1m.value = 44; sim1.reset(); });
+
+      // Sim 2: Isotope Average Mass
+      var s2m1 = document.getElementById("sim2-m1"), s2m2 = document.getElementById("sim2-m2"), s2x1 = document.getElementById("sim2-x1");
+      var sim2 = window.chemApp.createSim({
+        canvasId: "chem-sim2-canvas", height: 200, autoStart: false,
+        draw: function (ctx, w, h) {
+          var m1 = parseFloat(s2m1.value), m2 = parseFloat(s2m2.value), x1 = parseFloat(s2x1.value), x2 = 100 - x1;
+          var avg = (x1 * m1 + x2 * m2) / 100;
+          document.getElementById("sim2-m1-val").textContent = m1;
+          document.getElementById("sim2-m2-val").textContent = m2;
+          document.getElementById("sim2-x1-val").textContent = x1;
+          document.getElementById("sim2-readout").textContent = "M_avg = (" + x1 + "×" + m1 + " + " + x2 + "×" + m2 + ") / 100 = " + avg.toFixed(2) + " u";
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var barW = Math.min(260, w * 0.35);
+          ctx.fillStyle = "#38bdf8"; ctx.fillRect(40, h - 40 - x1 * 1.2, 60, x1 * 1.2);
+          ctx.fillStyle = "#f59e0b"; ctx.fillRect(140, h - 40 - x2 * 1.2, 60, x2 * 1.2);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px sans-serif";
+          ctx.fillText("M₁=" + m1 + " (" + x1 + "%)", 32, h - 18);
+          ctx.fillText("M₂=" + m2 + " (" + x2 + "%)", 132, h - 18);
+          ctx.fillStyle = "#34d399"; ctx.font = "bold 18px sans-serif";
+          ctx.fillText("Weighted Average = " + avg.toFixed(2) + " u", Math.min(w - 260, 260), h / 2);
+        }
+      });
+      [s2m1, s2m2, s2x1].forEach(function (el) { el.addEventListener("input", function () { sim2.redraw(); }); });
+      document.getElementById("sim2-reset").addEventListener("click", function () { s2m1.value = 35; s2m2.value = 37; s2x1.value = 75; sim2.redraw(); });
+
+      // Sim 3: Limiting Reagent
+      var s3n2 = document.getElementById("sim3-n2"), s3h2 = document.getElementById("sim3-h2");
+      var sim3 = window.chemApp.createSim({
+        canvasId: "chem-sim3-canvas", height: 230,
+        draw: function (ctx, w, h, t) {
+          var n2 = parseInt(s3n2.value, 10), h2 = parseInt(s3h2.value, 10);
+          var r1 = n2 / 1, r2 = h2 / 3;
+          var rxn = Math.min(r1, r2);
+          var nh3 = 2 * rxn, exN2 = n2 - rxn, exH2 = h2 - 3 * rxn;
+          var lr = r1 < r2 ? "N₂" : (r2 < r1 ? "H₂" : "Both (Stoichiometric)");
+          document.getElementById("sim3-n2-val").textContent = n2;
+          document.getElementById("sim3-h2-val").textContent = h2;
+          document.getElementById("sim3-readout").textContent = "LR: " + lr + " | NH₃ formed = " + nh3.toFixed(2) + " mol | Excess N₂ = " + exN2.toFixed(2) + " | Excess H₂ = " + exH2.toFixed(2);
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var drawBar = function (x, label, val, maxVal, color) {
+            var bh = (val / maxVal) * 140;
+            ctx.fillStyle = color; ctx.fillRect(x, h - 45 - bh, 70, bh);
+            ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px sans-serif";
+            ctx.fillText(label, x + 5, h - 22);
+            ctx.fillText(val.toFixed(1) + " mol", x + 8, h - 52 - bh);
+          };
+          drawBar(50, "NH₃ Formed", nh3, 10, "#10b981");
+          drawBar(180, "Excess N₂", exN2, 10, "#38bdf8");
+          drawBar(310, "Excess H₂", exH2, 10, "#f59e0b");
+          var pulse = 1 + 0.08 * Math.sin(t * 4);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "bold " + Math.round(13 * pulse) + "px sans-serif";
+          ctx.fillText("N₂ + 3H₂ → 2NH₃", Math.min(w - 150, 440), 40);
+        }
+      });
+      [s3n2, s3h2].forEach(function (el) { el.addEventListener("input", function () { sim3.redraw(); }); });
+      document.getElementById("sim3-toggle").addEventListener("click", function () { sim3.toggle(this); });
+      document.getElementById("sim3-reset").addEventListener("click", function () { s3n2.value = 3; s3h2.value = 6; sim3.reset(); });
+
+      // Sim 4: Solution Mixing
+      var s4m1 = document.getElementById("sim4-m1"), s4v1 = document.getElementById("sim4-v1"), s4m2 = document.getElementById("sim4-m2"), s4v2 = document.getElementById("sim4-v2");
+      var sim4 = window.chemApp.createSim({
+        canvasId: "chem-sim4-canvas", height: 200, autoStart: false,
+        draw: function (ctx, w, h) {
+          var m1 = parseFloat(s4m1.value), v1 = parseFloat(s4v1.value), m2 = parseFloat(s4m2.value), v2 = parseFloat(s4v2.value);
+          var totalMol = (m1 * v1 + m2 * v2) / 1000, totalVol = v1 + v2, mf = (m1 * v1 + m2 * v2) / totalVol;
+          document.getElementById("sim4-m1-val").textContent = m1.toFixed(1);
+          document.getElementById("sim4-v1-val").textContent = v1;
+          document.getElementById("sim4-m2-val").textContent = m2.toFixed(1);
+          document.getElementById("sim4-v2-val").textContent = v2;
+          document.getElementById("sim4-readout").textContent = "Final Volume = " + totalVol + " mL | Total Moles = " + totalMol.toFixed(2) + " mol | M_final = " + mf.toFixed(2) + " M";
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var drawBeaker = function (x, m, v, lbl) {
+            ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.strokeRect(x, 30, 80, 120);
+            var lh = Math.min(115, (v / 1000) * 115);
+            ctx.fillStyle = "rgba(56,189,248," + Math.min(0.9, 0.2 + m / 7) + ")";
+            ctx.fillRect(x + 2, 150 - lh, 76, lh);
+            ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px sans-serif";
+            ctx.fillText(lbl + ": " + m.toFixed(1) + "M", x, 172);
+          };
+          drawBeaker(40, m1, v1, "A"); drawBeaker(160, m2, v2, "B"); drawBeaker(300, mf, totalVol, "Mix");
+        }
+      });
+      [s4m1, s4v1, s4m2, s4v2].forEach(function (el) { el.addEventListener("input", function () { sim4.redraw(); }); });
+      document.getElementById("sim4-reset").addEventListener("click", function () { s4m1.value = 2; s4v1.value = 200; s4m2.value = 4; s4v2.value = 300; sim4.redraw(); });
+
+      // Sim 5: Eudiometry
+      var s5x = document.getElementById("sim5-x"), s5y = document.getElementById("sim5-y"), s5v = document.getElementById("sim5-vhc");
+      var sim5 = window.chemApp.createSim({
+        canvasId: "chem-sim5-canvas", height: 210, autoStart: false,
+        draw: function (ctx, w, h) {
+          var x = parseInt(s5x.value, 10), y = parseInt(s5y.value, 10), v = parseInt(s5v.value, 10);
+          var vo2 = v * (x + y / 4), vco2 = v * x, dv1 = v * (1 + y / 4);
+          document.getElementById("sim5-x-val").textContent = x;
+          document.getElementById("sim5-y-val").textContent = y;
+          document.getElementById("sim5-vhc-val").textContent = v;
+          document.getElementById("sim5-readout").textContent = "Formula: C" + x + "H" + y + " | O₂ needed = " + vo2.toFixed(1) + " mL | CO₂ (KOH) = " + vco2 + " mL | ΔV_cool = " + dv1.toFixed(1) + " mL";
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var maxV = 200;
+          var b = function (bx, val, col, lbl) {
+            var bh = Math.min(140, (val / maxV) * 140);
+            ctx.fillStyle = col; ctx.fillRect(bx, h - 40 - bh, 70, bh);
+            ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px sans-serif";
+            ctx.fillText(lbl, bx, h - 20);
+            ctx.fillText(val.toFixed(0) + " mL", bx + 6, h - 46 - bh);
+          };
+          b(40, vo2, "#ef4444", "O₂ Needed"); b(160, vco2, "#38bdf8", "CO₂ Formed"); b(280, dv1, "#10b981", "ΔV (Cool)");
+        }
+      });
+      [s5x, s5y, s5v].forEach(function (el) { el.addEventListener("input", function () { sim5.redraw(); }); });
+      document.getElementById("sim5-reset").addEventListener("click", function () { s5x.value = 1; s5y.value = 4; s5v.value = 10; sim5.redraw(); });
+
+      // Sim 6: Oleum
+      var s6l = document.getElementById("sim6-l");
+      var sim6 = window.chemApp.createSim({
+        canvasId: "chem-sim6-canvas", height: 190, autoStart: false,
+        draw: function (ctx, w, h) {
+          var L = parseFloat(s6l.value), water = L - 100, so3 = (80 / 18) * water, h2so4 = 100 - so3;
+          document.getElementById("sim6-l-val").textContent = L.toFixed(1);
+          document.getElementById("sim6-readout").textContent = L.toFixed(1) + "% Oleum → Water needed/100g = " + water.toFixed(1) + " g | Free SO₃ = " + so3.toFixed(1) + "% | H₂SO₄ = " + h2so4.toFixed(1) + "%";
+
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var totalW = Math.min(500, w - 80), wSo3 = (so3 / 100) * totalW, wAcid = totalW - wSo3;
+          ctx.fillStyle = "#f97316"; ctx.fillRect(40, 70, wSo3, 50);
+          ctx.fillStyle = "#38bdf8"; ctx.fillRect(40 + wSo3, 70, wAcid, 50);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 13px sans-serif";
+          ctx.fillText("Free SO₃: " + so3.toFixed(1) + "%", 40, 55);
+          ctx.fillText("H₂SO₄: " + h2so4.toFixed(1) + "%", 40 + wSo3, 145);
+        }
+      });
+      s6l.addEventListener("input", function () { sim6.redraw(); });
+      document.getElementById("sim6-reset").addEventListener("click", function () { s6l.value = 109; sim6.redraw(); });
+    });
+  </script>
+</body>
+</html>

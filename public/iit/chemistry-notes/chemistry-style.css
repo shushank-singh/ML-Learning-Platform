@@ -1,0 +1,800 @@
+/* ==========================================================================
+   IIT-JEE Chemistry Master Notes — Shared Stylesheet
+   All classes prefixed with .chem- for complete isolation.
+   ========================================================================== */
+
+:root {
+  --chem-bg: #f8fafc;
+  --chem-surface: #ffffff;
+  --chem-surface-2: #f1f5f9;
+  --chem-border: #e2e8f0;
+  --chem-text: #0f172a;
+  --chem-text-muted: #475569;
+  --chem-accent: #0ea5e9;
+  --chem-accent-2: #10b981;
+  --chem-topbar-bg: rgba(255, 255, 255, 0.92);
+  --chem-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+
+  /* Color-coded boxes (Light) */
+  --chem-def-bg: #eff6ff;
+  --chem-def-border: #3b82f6;
+  --chem-def-title: #1d4ed8;
+
+  --chem-form-bg: #ecfdf5;
+  --chem-form-border: #10b981;
+  --chem-form-title: #047857;
+
+  --chem-tip-bg: #fefce8;
+  --chem-tip-border: #eab308;
+  --chem-tip-title: #a16207;
+
+  --chem-warn-bg: #fef2f2;
+  --chem-warn-border: #ef4444;
+  --chem-warn-title: #b91c1c;
+
+  --chem-ex-bg: #faf5ff;
+  --chem-ex-border: #a855f7;
+  --chem-ex-title: #7e22ce;
+
+  --chem-rxn-bg: #fff7ed;
+  --chem-rxn-border: #f97316;
+  --chem-rxn-title: #c2410c;
+}
+
+[data-chem-theme="dark"] {
+  --chem-bg: #070910;
+  --chem-surface: #101322;
+  --chem-surface-2: #171b2e;
+  --chem-border: rgba(255, 255, 255, 0.1);
+  --chem-text: #f1f5f9;
+  --chem-text-muted: #94a3b8;
+  --chem-accent: #38bdf8;
+  --chem-accent-2: #34d399;
+  --chem-topbar-bg: rgba(16, 19, 34, 0.92);
+  --chem-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+
+  /* Color-coded boxes (Dark) */
+  --chem-def-bg: rgba(59, 130, 246, 0.11);
+  --chem-def-border: #60a5fa;
+  --chem-def-title: #93c5fd;
+
+  --chem-form-bg: rgba(16, 185, 129, 0.11);
+  --chem-form-border: #34d399;
+  --chem-form-title: #6ee7b7;
+
+  --chem-tip-bg: rgba(234, 179, 8, 0.11);
+  --chem-tip-border: #facc15;
+  --chem-tip-title: #fde047;
+
+  --chem-warn-bg: rgba(239, 68, 68, 0.11);
+  --chem-warn-border: #f87171;
+  --chem-warn-title: #fca5a5;
+
+  --chem-ex-bg: rgba(168, 85, 247, 0.11);
+  --chem-ex-border: #c084fc;
+  --chem-ex-title: #d8b4fe;
+
+  --chem-rxn-bg: rgba(249, 115, 22, 0.11);
+  --chem-rxn-border: #fb923c;
+  --chem-rxn-title: #fdba74;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--chem-bg);
+  color: var(--chem-text);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--chem-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Topbar ---------- */
+.chem-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: var(--chem-topbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--chem-border);
+}
+
+.chem-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.chem-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 800;
+  color: var(--chem-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.chem-brand-badge {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 6px;
+}
+
+.chem-topbar-title {
+  font-size: 0.9rem;
+  color: var(--chem-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chem-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.chem-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 8px;
+  border: 1px solid var(--chem-border);
+  background: var(--chem-surface);
+  color: var(--chem-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  text-decoration: none;
+}
+
+.chem-btn:hover {
+  border-color: var(--chem-accent);
+  text-decoration: none;
+}
+
+.chem-btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.chem-btn-primary:hover {
+  opacity: 0.93;
+  border-color: transparent;
+}
+
+.chem-btn-sm {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+}
+
+/* ---------- Layout ---------- */
+.chem-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  max-width: 1440px;
+  margin: 0 auto;
+  gap: 1.5rem;
+  padding: 1.25rem;
+}
+
+.chem-sidebar {
+  position: sticky;
+  top: 4.3rem;
+  align-self: start;
+  max-height: calc(100vh - 5.2rem);
+  overflow-y: auto;
+  background: var(--chem-surface);
+  border: 1px solid var(--chem-border);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: var(--chem-shadow);
+}
+
+.chem-sidebar-heading {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chem-text-muted);
+  margin: 0 0 0.65rem;
+}
+
+.chem-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.chem-toc-link {
+  display: block;
+  padding: 0.38rem 0.6rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  color: var(--chem-text-muted);
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+
+.chem-toc-link:hover,
+.chem-toc-link.chem-active {
+  background: var(--chem-surface-2);
+  color: var(--chem-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.chem-main {
+  min-width: 0;
+  background: var(--chem-surface);
+  border: 1px solid var(--chem-border);
+  border-radius: 16px;
+  padding: 2rem 2.4rem;
+  box-shadow: var(--chem-shadow);
+}
+
+/* ---------- Chapter Hero & Overview ---------- */
+.chem-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #064e3b 100%);
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.chem-hero h1 {
+  margin: 0.45rem 0 0.5rem;
+  font-size: 1.95rem;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.chem-hero p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.98rem;
+}
+
+.chem-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.chem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+
+.chem-pill-green {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.chem-pill-amber {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+/* ---------- Headings & Sections ---------- */
+.chem-section {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--chem-border);
+}
+
+.chem-section:first-of-type {
+  margin-top: 1rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.chem-section h2 {
+  font-size: 1.45rem;
+  margin: 0 0 1rem;
+  color: var(--chem-text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chem-subtopic {
+  margin-top: 2rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--chem-border);
+  border-radius: 14px;
+  background: var(--chem-bg);
+}
+
+.chem-subtopic h3 {
+  margin: 0 0 0.85rem;
+  font-size: 1.22rem;
+  color: var(--chem-text);
+  border-bottom: 2px solid var(--chem-accent);
+  padding-bottom: 0.4rem;
+}
+
+.chem-subtopic h4 {
+  margin: 1.15rem 0 0.45rem;
+  font-size: 1.02rem;
+  color: var(--chem-text);
+}
+
+/* ---------- Color-Coded Callout Boxes ---------- */
+.chem-box {
+  border-left: 4px solid;
+  border-radius: 10px;
+  padding: 0.95rem 1.15rem;
+  margin: 1rem 0;
+  break-inside: avoid;
+}
+
+.chem-box-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chem-box-definition {
+  background: var(--chem-def-bg);
+  border-color: var(--chem-def-border);
+}
+.chem-box-definition .chem-box-title { color: var(--chem-def-title); }
+
+.chem-box-formula {
+  background: var(--chem-form-bg);
+  border-color: var(--chem-form-border);
+}
+.chem-box-formula .chem-box-title { color: var(--chem-form-title); }
+
+.chem-box-tip {
+  background: var(--chem-tip-bg);
+  border-color: var(--chem-tip-border);
+}
+.chem-box-tip .chem-box-title { color: var(--chem-tip-title); }
+
+.chem-box-warning {
+  background: var(--chem-warn-bg);
+  border-color: var(--chem-warn-border);
+}
+.chem-box-warning .chem-box-title { color: var(--chem-warn-title); }
+
+.chem-box-example {
+  background: var(--chem-ex-bg);
+  border-color: var(--chem-ex-border);
+}
+.chem-box-example .chem-box-title { color: var(--chem-ex-title); }
+
+.chem-box-reaction {
+  background: var(--chem-rxn-bg);
+  border-color: var(--chem-rxn-border);
+}
+.chem-box-reaction .chem-box-title { color: var(--chem-rxn-title); }
+
+/* ---------- Tables ---------- */
+.chem-table-wrap {
+  overflow-x: auto;
+  margin: 1rem 0;
+  border: 1px solid var(--chem-border);
+  border-radius: 10px;
+}
+
+.chem-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.chem-table th,
+.chem-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--chem-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.chem-table th {
+  background: var(--chem-surface-2);
+  font-weight: 700;
+  color: var(--chem-text);
+}
+
+.chem-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- SVG & Concept Map ---------- */
+.chem-svg-wrap {
+  margin: 1.15rem 0;
+  padding: 1rem;
+  background: var(--chem-surface);
+  border: 1px solid var(--chem-border);
+  border-radius: 12px;
+  text-align: center;
+  overflow-x: auto;
+  break-inside: avoid;
+}
+
+.chem-svg-wrap svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.chem-svg-caption {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--chem-text-muted);
+  font-weight: 600;
+}
+
+/* ---------- Collapsible Solutions & Questions ---------- */
+.chem-question-card {
+  border: 1px solid var(--chem-border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin: 0.95rem 0;
+  background: var(--chem-surface);
+  break-inside: avoid;
+}
+
+.chem-q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.chem-q-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: var(--chem-surface-2);
+  color: var(--chem-text-muted);
+}
+
+.chem-q-easy { background: rgba(16, 185, 129, 0.15); color: #059669; }
+.chem-q-main { background: rgba(59, 130, 246, 0.15); color: #2563eb; }
+.chem-q-adv  { background: rgba(168, 85, 247, 0.15); color: #7e22ce; }
+
+[data-chem-theme="dark"] .chem-q-easy { color: #34d399; }
+[data-chem-theme="dark"] .chem-q-main { color: #60a5fa; }
+[data-chem-theme="dark"] .chem-q-adv  { color: #c084fc; }
+
+.chem-details {
+  margin-top: 0.75rem;
+}
+
+.chem-details summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  background: var(--chem-surface-2);
+  border: 1px solid var(--chem-border);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--chem-accent);
+  list-style: none;
+  user-select: none;
+}
+
+.chem-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.chem-details-body {
+  margin-top: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--chem-surface-2);
+  border-left: 3px solid var(--chem-accent);
+  font-size: 0.94rem;
+}
+
+/* ---------- Interactive Canvas Simulations ---------- */
+.chem-sim-card {
+  border: 1px solid var(--chem-border);
+  border-radius: 14px;
+  padding: 1.2rem;
+  margin: 1.35rem 0;
+  background: var(--chem-surface);
+  box-shadow: var(--chem-shadow);
+  break-inside: avoid;
+}
+
+.chem-sim-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.chem-sim-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--chem-text);
+}
+
+.chem-sim-canvas-wrap {
+  position: relative;
+  width: 100%;
+  background: #0b1120;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--chem-border);
+}
+
+.chem-sim-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chem-sim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+  padding: 0.85rem;
+  background: var(--chem-surface-2);
+  border-radius: 10px;
+}
+
+.chem-sim-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.chem-sim-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--chem-accent);
+}
+
+.chem-sim-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.chem-sim-readout {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 8px;
+  background: var(--chem-form-bg);
+  color: var(--chem-form-title);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.chem-sim-fallback {
+  display: none;
+  margin-top: 0.6rem;
+  padding: 0.65rem;
+  border-radius: 8px;
+  background: var(--chem-tip-bg);
+  font-size: 0.84rem;
+}
+
+/* ---------- Quick Revision Sheet & Nav ---------- */
+.chem-revision-sheet {
+  border: 2px dashed var(--chem-accent);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  background: var(--chem-bg);
+  break-inside: avoid;
+}
+
+.chem-chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--chem-border);
+}
+
+.chem-nav-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--chem-border);
+  background: var(--chem-surface-2);
+  min-width: 210px;
+  text-decoration: none;
+  color: var(--chem-text);
+}
+
+.chem-nav-card:hover {
+  border-color: var(--chem-accent);
+  text-decoration: none;
+}
+
+.chem-nav-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--chem-text-muted);
+}
+
+/* ---------- Index Page Specific ---------- */
+.chem-index-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.chem-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.chem-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.15rem;
+  border-radius: 14px;
+  background: var(--chem-surface);
+  border: 1px solid var(--chem-border);
+  box-shadow: var(--chem-shadow);
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.chem-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--chem-accent);
+}
+
+.chem-search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  align-items: center;
+}
+
+.chem-input {
+  flex: 1;
+  min-width: 240px;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--chem-border);
+  background: var(--chem-surface);
+  color: var(--chem-text);
+  font-size: 0.95rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .chem-layout {
+    grid-template-columns: 1fr;
+  }
+  .chem-sidebar {
+    position: static;
+    max-height: none;
+  }
+  .chem-main {
+    padding: 1.25rem 1.1rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .chem-topbar-title {
+    display: none;
+  }
+  .chem-sim-fallback {
+    display: block;
+  }
+}
+
+/* ---------- A4 Print Stylesheet ---------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .chem-topbar,
+  .chem-sidebar,
+  .chem-chapter-nav,
+  .chem-sim-btns,
+  .chem-sim-controls,
+  .chem-no-print {
+    display: none !important;
+  }
+  .chem-layout {
+    display: block;
+    padding: 0;
+  }
+  .chem-main {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    background: #ffffff !important;
+  }
+  .chem-hero {
+    background: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .chem-box,
+  .chem-question-card,
+  .chem-svg-wrap,
+  .chem-revision-sheet {
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .chem-details[open] .chem-details-body {
+    display: block;
+  }
+}
