@@ -3,152 +3,351 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 12: Surface Chemistry — IIT-JEE Chemistry</title>
-  <link rel="stylesheet" href="../chemistry-style.css" />
+  <title>Chapter 12: Surface Chemistry | IIT-JEE Chemistry</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
 </head>
-<body>
+<body class="chem-body">
   <header class="chem-topbar">
     <div class="chem-topbar-left">
-      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 12</span><span>IIT-JEE Notes</span></a>
-      <span class="chem-topbar-title">Surface Chemistry</span>
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 12</span>
+        <span>Surface Chemistry</span>
+      </a>
+      <span class="chem-topbar-title">Adsorption, Catalysis, Colloids &amp; Hardy–Schulze Rule</span>
     </div>
     <div class="chem-topbar-actions">
-      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
-      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
-      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
-      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="12" type="button">☐ Mark Complete</button>
-      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="12-surface-chemistry" type="button">☐ Mark Complete</button>
       <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
     </div>
   </header>
 
   <div class="chem-layout">
-    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 12 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Adsorption: Physisorption vs Chemisorption</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Freundlich &amp; Langmuir Isotherms</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Catalysis &amp; Zeolites</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Colloids, Lyophilic vs Lyophobic &amp; Micelles</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Properties of Colloids &amp; Hardy–Schulze Rule</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Emulsions &amp; Applications</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
 
     <main class="chem-main">
-      <div class="chem-hero">
-        <span class="chem-pill">⚗️ Physical Chemistry • Chapter 12</span>
+      <section class="chem-hero">
+        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 12 of 33</span>
         <h1>Chapter 12: Surface Chemistry</h1>
-        <p>Adsorption ($\Delta H < 0, \Delta S < 0$), Freundlich Isotherm ($x/m = kP^{1/n}$), Catalysis &amp; Zeolites, Colloids ($1\text{–}1000\text{ nm}$), Micelles &amp; CMC, Hardy-Schulze Rule, Gold Number, and Emulsions.</p>
-        <div class="chem-pill-row">
-          <span class="chem-pill chem-pill-green">JEE Weightage: 2–3% (1 Q in JEE Main)</span>
-          <span class="chem-pill chem-pill-amber">Difficulty: Easy (Pure NCERT Scoring!)</span>
-        </div>
-      </div>
-
-      <section class="chem-section">
-        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
-        <p>Surface Chemistry is the easiest guaranteed +4 marks in JEE Main! Almost every question comes word-for-word from NCERT tables: Physisorption vs Chemisorption, Freundlich log plot, Positive vs Negative Sols, and Hardy-Schulze coagulation power.</p>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Free marks in JEE Main! Master Physisorption vs Chemisorption, Freundlich isotherm, Zeolites, Micelles (CMC), Tyndall effect, Hardy–Schulze coagulation rule, and Gold Number.
+        </p>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
-        <div class="chem-svg-wrap">
-          <svg viewBox="0 0 860 200" width="860" height="200" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="8" width="844" height="184" rx="14" fill="#0f172a" />
-            <rect x="30" y="25" width="245" height="150" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <text x="152" y="55" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">Adsorption</text>
-            <text x="152" y="85" text-anchor="middle" fill="#cbd5e1" font-size="12">• ΔH &lt; 0, ΔS &lt; 0, ΔG &lt; 0</text>
-            <text x="152" y="110" text-anchor="middle" fill="#cbd5e1" font-size="12">• Physisorption (Multilayer)</text>
-            <text x="152" y="135" text-anchor="middle" fill="#cbd5e1" font-size="12">• Chemisorption (Monolayer)</text>
-            <text x="152" y="160" text-anchor="middle" fill="#cbd5e1" font-size="12">• x/m = k P^(1/n)</text>
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Surface Chemistry studies everything that happens at the boundary (interface) between two phases—why charcoal traps gases, how catalytic converters clean car exhaust, and why milk is a colloid!</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1 question (4 marks)</td><td>1 question (4 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Easy (NCERT factual + Freundlich graph)</td><td>Moderate (Hardy–Schulze, CMC, Gold Number)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-            <rect x="305" y="25" width="250" height="150" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
-            <text x="430" y="55" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">Catalysis</text>
-            <text x="430" y="85" text-anchor="middle" fill="#cbd5e1" font-size="12">• Homogeneous / Heterogeneous</text>
-            <text x="430" y="110" text-anchor="middle" fill="#cbd5e1" font-size="12">• Shape-selective: ZSM-5</text>
-            <text x="430" y="135" text-anchor="middle" fill="#cbd5e1" font-size="12">• Enzymes (Biocatalysts)</text>
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Surface Chemistry Concept Map">
+            <defs><marker id="chem-arr-12" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" /></marker></defs>
+            <rect width="860" height="320" rx="14" fill="#0f172a" />
+            <rect x="305" y="125" width="250" height="68" rx="14" fill="#0ea5e9" />
+            <text x="430" y="155" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">SURFACE CHEMISTRY</text>
+            <text x="430" y="177" text-anchor="middle" fill="#e0f2fe" font-size="12">Adsorption • Catalysis • Colloids</text>
 
-            <rect x="585" y="25" width="245" height="150" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
-            <text x="707" y="55" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">Colloids (1–1000 nm)</text>
-            <text x="707" y="85" text-anchor="middle" fill="#cbd5e1" font-size="12">• Tyndall, Brownian, Bredig</text>
-            <text x="707" y="110" text-anchor="middle" fill="#cbd5e1" font-size="12">• Hardy-Schulze: z⁴ &gt; z³ &gt; z²</text>
-            <text x="707" y="135" text-anchor="middle" fill="#cbd5e1" font-size="12">• Gold No. (Smaller = Better)</text>
+            <rect x="40" y="25" width="220" height="66" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="150" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Adsorption</text>
+            <text x="150" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">ΔH &lt; 0, ΔS &lt; 0 • x/m = kP^(1/n)</text>
+            <line x1="260" y1="70" x2="320" y2="130" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-12)" />
+
+            <rect x="600" y="25" width="220" height="66" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="710" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Catalysis</text>
+            <text x="710" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">ZSM-5 • Enzymes (Lock-Key)</text>
+            <line x1="600" y1="70" x2="540" y2="130" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-12)" />
+
+            <rect x="40" y="230" width="220" height="66" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="150" y="258" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Colloids (1–1000 nm)</text>
+            <text x="150" y="280" text-anchor="middle" fill="#cbd5e1" font-size="12">Lyophilic vs Lyophobic • CMC</text>
+            <line x1="335" y1="193" x2="225" y2="230" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-12)" />
+
+            <rect x="600" y="230" width="220" height="66" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="710" y="258" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Coagulation &amp; Tyndall</text>
+            <text x="710" y="280" text-anchor="middle" fill="#cbd5e1" font-size="12">Hardy–Schulze • Gold Number</text>
+            <line x1="525" y1="193" x2="635" y2="230" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-12)" />
           </svg>
+          <div class="chem-diagram-caption">Figure 12.1: Surface Chemistry Concept Map</div>
         </div>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-1">3.1 Adsorption &amp; Freundlich Isotherm</h3>
-          <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 Freundlich Adsorption Isotherm</div>
-            <p>$$\frac{x}{m} = k P^{1/n} \quad (n > 1) \implies \log\left(\frac{x}{m}\right) = \log k + \frac{1}{n}\log P$$</p>
-            <p>Slope $= \frac{1}{n}$ ($0 \le \frac{1}{n} \le 1$), Intercept $= \log k$. At very low $P$, $x/m \propto P^1$; at very high $P$, $x/m \propto P^0$ (saturation).</p>
-          </div>
-
-          <!-- Sim 12.1: Freundlich Isotherm -->
-          <div class="chem-sim-card">
-            <div class="chem-sim-header"><span class="chem-sim-title">📈 Interactive Sim 1: Freundlich Adsorption Isotherm ($x/m = k P^{1/n}$)</span></div>
-            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim121-canvas" height="190"></canvas></div>
-            <div class="chem-sim-controls">
-              <label class="chem-sim-control">$1/n$: <span id="sim121-n-val">0.50</span>
-                <input id="sim121-n" type="range" min="0.1" max="1.0" step="0.1" value="0.5" />
-              </label>
-            </div>
-            <div class="chem-sim-readout" id="sim121-readout">Slope of log(x/m) vs log(P) = 0.50</div>
-          </div>
-        </div>
-
-        <div class="chem-subtopic">
-          <h3 id="subtopic-2">3.2 Colloids, Charge on Sols, Hardy-Schulze Rule &amp; Gold Number</h3>
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Adsorption: Physisorption vs Chemisorption</h3>
+          <p>Adsorption is a <strong>surface phenomenon</strong> (unlike absorption, which is bulk). Since surface molecules have unbalanced inward forces, adsorption is always <strong>exothermic ($\Delta H &lt; 0$)</strong> and decreases randomness ($\Delta S &lt; 0$), so it is spontaneous only when $|\Delta H| &gt; |T\Delta S|$.</p>
           <div class="chem-table-wrap">
             <table class="chem-table">
-              <thead><tr><th>Positively Charged Sols</th><th>Negatively Charged Sols</th></tr></thead>
+              <thead><tr><th>Property</th><th>Physisorption</th><th>Chemisorption</th></tr></thead>
               <tbody>
-                <tr><td>Hydrated metallic oxides ($\ce{Fe2O3 \cdot xH2O, Al2O3 \cdot xH2O}$), Haemoglobin (blood), Basic dyes (Methylene blue), $\ce{TiO2}$ sol</td><td>Metals ($\ce{Cu, Ag, Au}$ sols), Metallic sulphides ($\ce{As2S3, CdS}$), Acid dyes (Eosin, Congo red), Starch, Gum, Gelatin, Clay</td></tr>
+                <tr><td><strong>Forces</strong></td><td>Weak van der Waals</td><td>Strong chemical bonds</td></tr>
+                <tr><td><strong>Specificity</strong></td><td>Non-specific</td><td>Highly specific</td></tr>
+                <tr><td><strong>Layers</strong></td><td>Multilayer</td><td>Unilayer (Monolayer)</td></tr>
+                <tr><td><strong>Effect of $T$</strong></td><td>Decreases with $T\uparrow$</td><td>First increases, then decreases with $T\uparrow$</td></tr>
+                <tr><td><strong>Enthalpy</strong></td><td>$20\text{–}40\text{ kJ mol}^{-1}$</td><td>$80\text{–}240\text{ kJ mol}^{-1}$</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="chem-box chem-box-tip">
-            <div class="chem-box-title">💡 Hardy-Schulze Rule &amp; Gold Number</div>
-            <p style="margin:0;"><strong>Hardy-Schulze:</strong> Higher the valency of the coagulating ion (opposite charge to sol), greater its coagulating power! For negative $\ce{As2S3}$ sol: $\ce{Al^3+ > Ba^2+ > Na+}$. For positive $\ce{Fe(OH)3}$ sol: $\ce{[Fe(CN)6]^4- > PO4^3- > SO4^2- > Cl-}$.<br/>
-            <strong>Gold Number:</strong> Milligrams of protective lyophilic colloid needed to prevent coagulation of $10\text{ mL}$ standard gold sol by $1\text{ mL}$ of $10\%\text{ NaCl}$. <strong>Smaller Gold Number = Stronger protective power</strong> (Gelatin $0.005$ is best; Starch $25$ is weakest).</p>
+        </div>
+
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Freundlich Adsorption Isotherm</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Freundlich Equation</div>
+            <p style="margin:0;">$$\frac{x}{m} = k P^{1/n} \quad (n &gt; 1) \implies \log\left(\frac{x}{m}\right) = \log k + \frac{1}{n}\log P$$
+            Slope $= 1/n$ ($0 \le 1/n \le 1$); Intercept $= \log k$.</p>
           </div>
-          <h4>✍️ Solved Examples</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 12.1</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>What happens when $\ce{FeCl3}$ is added to (a) hot water, and (b) $\ce{NaOH}$ solution?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>(a) Positively charged $\ce{Fe(OH)3}$ sol (adsorbs $\ce{Fe^3+}$). (b) Negatively charged $\ce{Fe(OH)3}$ sol (adsorbs $\ce{OH-}$)!</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 12.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which electrolyte has the minimum flocculation value for $\ce{As2S3}$ sol: $\ce{NaCl, MgSO4, AlCl3}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{As2S3}$ is negative, so $\ce{Al^3+}$ has highest coagulating power and therefore <strong>minimum flocculation value</strong>: $\mathbf{\ce{AlCl3}}$!</p></div></details></div>
+
+          <!-- Sim 1: Freundlich Isotherm -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">📈 Interactive Sim 1: Freundlich Adsorption Isotherm ($x/m = kP^{1/n}$)</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem12-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem12-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem12-sim1-canvas" class="chem-sim-canvas" width="760" height="190"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">$1/n$: <input id="chem12-sim1-invn" type="range" min="0.1" max="1.0" step="0.1" value="0.5" /> <span id="chem12-sim1-invnv">0.5</span></label>
+            </div>
+            <div id="chem12-sim1-readout" class="chem-sim-readout">1/n = 0.5 → Intermediate Pressure Region (x/m ∝ P^0.5)</div>
+            <div class="chem-sim-fallback">📱 Slide 1/n from 1.0 (low P) to 0.1 (high P saturation).</div>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Catalysis &amp; Zeolites</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Shape-Selective Catalysis &amp; Enzymes</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Homogeneous:</strong> Reactants and catalyst in same phase ($\ce{NO(g)}$ in Lead Chamber process).</li>
+              <li><strong>Heterogeneous:</strong> Different phases ($\ce{Fe}$ in Haber's process, $\ce{V2O5}$ in Contact process).</li>
+              <li><strong>Zeolites (ZSM-5):</strong> Honeycomb-like aluminosilicates; ZSM-5 converts alcohols directly into gasoline!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Colloids, Classification &amp; Micelles</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Colloidal Size &amp; Micelles</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Particle Size:</strong> True solution ($&lt;1\text{ nm}$), <strong>Colloid ($1\text{–}1000\text{ nm}$)</strong>, Suspension ($&gt;1000\text{ nm}$).</li>
+              <li><strong>Lyophilic (Solvent-loving):</strong> Reversible, stable, self-forming (starch, gum, gelatin).</li>
+              <li><strong>Lyophobic (Solvent-hating):</strong> Irreversible, unstable without stabilizer (metal sols, $\ce{As2S3}$, $\ce{Fe(OH)3}$).</li>
+              <li><strong>Micelles (Associated Colloids):</strong> Form above <strong>Kraft Temperature ($T_k$)</strong> and <strong>CMC</strong> (Critical Micelle Concentration, $\sim 10^{-4}\text{–}10^{-3}\text{ M}$ for soap).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Properties of Colloids &amp; Hardy–Schulze Rule</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Charge on Sols, Hardy–Schulze &amp; Gold Number</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Positively Charged Sols:</strong> $\ce{Fe(OH)3}$, $\ce{Al(OH)3}$, $\ce{TiO2}$, Haemoglobin, Basic dyes (Methylene blue).</li>
+              <li><strong>Negatively Charged Sols:</strong> Metals ($\ce{Au, Ag, Pt}$), Metal sulphides ($\ce{As2S3, CdS}$), Starch, Clay, Acidic dyes (Congo red).</li>
+              <li><strong>Hardy–Schulze Rule:</strong> Coagulating power $\propto (\text{valency of opposite-charged ion})^6$!
+                <br/>To coagulate negative $\ce{As2S3}$ sol: $\ce{Al^{3+} &gt; Ba^{2+} &gt; Na+}$. To coagulate positive $\ce{Fe(OH)3}$ sol: $\ce{[Fe(CN)6]^{4-} &gt; PO4^{3-} &gt; SO4^{2-} &gt; Cl-}$.</li>
+              <li><strong>Gold Number:</strong> Milligrams of protective lyophilic colloid needed to prevent coagulation of $10\text{ mL}$ gold sol by $1\text{ mL}$ of $10\%\ \ce{NaCl}$. <strong>Smaller Gold Number = Higher Protective Power</strong> (Gelatin is best!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Emulsions &amp; Applications</h3>
+          <p><strong>O/W (Oil in Water):</strong> Milk, vanishing cream. <strong>W/O (Water in Oil):</strong> Butter, cold cream. Applications: Cottrell smoke precipitator, delta formation at river-sea junctions, alum for purifying muddy water.</p>
         </div>
       </section>
 
-      <section class="chem-section"><h2 id="sec-jee-special">🔥 5. JEE Special</h2><div class="chem-box chem-box-warning"><div class="chem-box-title">⚠️ Remember!</div><p style="margin:0;">Flocculation Value is <em>inversely</em> proportional to Coagulating Power! ZSM-5 converts alcohols directly into gasoline.</p></div></section>
-      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">Adsorption: $\Delta H < 0, \Delta S < 0$ | $x/m = kP^{1/n}$ | CMC (Soap $\approx 10^{-4}\text{ to }10^{-3}\text{ M}$) | Kraft Temp ($T_k$) | Hardy-Schulze: higher charge $\implies$ lower flocculation value.</p></div></section>
-      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections</h2><ul><li><strong>Metallurgy (Ch 19):</strong> Froth floatation uses adsorption of pine oil on sulphide ores!</li></ul></section>
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Adsorption</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Why is adsorption always exothermic?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Because $\Delta S &lt; 0$ (gas molecules lose freedom), for $\Delta G = \Delta H - T\Delta S$ to be negative, $\Delta H$ must be negative.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>Which gas is adsorbed most on charcoal: $\ce{NH3, CO2, CH4, H2}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{NH3}$ (highest critical temperature $T_c$, easiest to liquefy).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>Why does chemisorption first increase with $T$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Chemisorption needs activation energy ($E_a$); rising $T$ supplies $E_a$ initially.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>Differentiate adsorption vs absorption with one example each.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Water vapour is <em>adsorbed</em> by silica gel (surface), whereas it is <em>absorbed</em> by anhydrous $\ce{CaCl2}$ (bulk).</p></div></div>
 
-      <nav class="chem-chapter-nav">
-        <a class="chem-nav-card" href="./11-solid-state.html"><span class="chem-nav-label">← Previous</span><strong>11. Solid State</strong></a>
-        <a class="chem-nav-card" href="./13-periodic-table.html" style="text-align:right;"><span class="chem-nav-label">Next (Inorganic) →</span><strong>13. Periodic Table</strong></a>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Freundlich Isotherm</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>In $\log(x/m)$ vs $\log P$, slope $= 0.5$ and intercept $= 0.301$. Find $x/m$ at $P = 4\text{ atm}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$k = 10^{0.301} = 2$, $1/n = 0.5 \implies x/m = 2 \times 4^{0.5} = 4$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>What is $1/n$ at very high pressure when surface is saturated?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$1/n = 0$ ($x/m$ becomes independent of $P$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>What is the range of $1/n$ in Freundlich isotherm?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$0 \le 1/n \le 1$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>Why does Freundlich isotherm fail at very high pressure?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>It is purely empirical and does not naturally predict saturation; Langmuir isotherm solves this.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Catalysis</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>Name the catalyst used in Haber's process and Contact process.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Haber's: Finely divided $\ce{Fe}$ (with $\ce{Mo}$ promoter); Contact: $\ce{V2O5}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>Which zeolite converts alcohols directly to gasoline?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>ZSM-5.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>Which enzyme converts glucose to ethyl alcohol?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Zymase.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>What is a catalytic poison? Give an example in Haber's process.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>A substance that destroys catalyst activity by strongly adsorbing on active sites (e.g., $\ce{H2S}$ or $\ce{CO}$ in Haber's process).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Colloids &amp; Micelles</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>What is the dispersed phase and dispersion medium of Smoke and Fog?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Smoke: Solid in Gas; Fog: Liquid in Gas (both are aerosols).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>What is Peptization?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Converting a freshly prepared precipitate into a colloidal sol by shaking with a small amount of suitable electrolyte (peptizing agent).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>What happens to soap in water below vs above CMC?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Below CMC it behaves as a normal strong electrolyte; above CMC it aggregates into spherical micelles.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>How is a colloidal sol purified from ionic impurities?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>By Dialysis (or Electrodialysis / Ultrafiltration).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Hardy–Schulze &amp; Gold Number</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Which ion is most effective for coagulating $\ce{Fe(OH)3}$ sol: $\ce{Cl-, SO4^{2-}, PO4^{3-}, [Fe(CN)6]^{4-}}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{[Fe(CN)6]^{4-}}$ ($\ce{Fe(OH)3}$ is positive sol, so highest negative charge wins!).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>What charge does $\ce{AgI}$ sol carry when $\ce{AgNO3}$ is added to excess $\ce{KI}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Negative ($\ce{AgI/I-}$) because excess $\ce{I-}$ is preferentially adsorbed.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>Gold numbers of A, B, C are $0.005, 0.25, 2.0$. Which is the best protective colloid?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>A (smallest Gold Number = highest protective power).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>If $10\text{ mL}$ of $0.01\text{ M AlCl3}$ is needed to coagulate $100\text{ mL}$ of $\ce{As2S3}$ sol, find flocculation value (in mmol/L).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Total volume $= 110\text{ mL} = 0.11\text{ L}$; mmol of $\ce{AlCl3} = 10 \times 0.01 = 0.1\text{ mmol}$. Flocculation value $= \dfrac{0.1}{0.11} \approx 0.91\text{ mmol L}^{-1}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Emulsions &amp; Applications</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>Classify Milk and Butter as O/W or W/O emulsions.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Milk = O/W; Butter = W/O.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>Why do deltas form where a river meets the sea?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>River water carries negatively charged clay colloids; seawater electrolytes ($\ce{Na+, Mg^{2+}}$) coagulate them.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>Why is alum added to muddy water?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Al^{3+}}$ ions from alum coagulate negatively charged mud particles.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>How does a Cottrell precipitator remove smoke?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Charged carbon particles in smoke are neutralized and precipitated on high-voltage opposite plates.</p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>Gold Number Inverse Trap:</strong> SMALLER Gold Number = BETTER protective colloid!</li>
+            <li><strong>$\ce{AgI}$ Sol Charge Trap:</strong> $\ce{AgNO3}$ in excess $\ce{KI} \to$ Negative ($\ce{AgI/I-}$); $\ce{KI}$ in excess $\ce{AgNO3} \to$ Positive ($\ce{AgI/Ag+}$).</li>
+            <li><strong>Tyndall Effect Condition:</strong> Wavelength of light must be comparable to particle diameter ($1\text{–}1000\text{ nm}$), and refractive indices must differ greatly (stronger in lyophobic than lyophilic sols).</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>Adsorption: $\Delta H &lt; 0, \Delta S &lt; 0$.</li>
+            <li>Freundlich: $x/m = kP^{1/n}$ ($0 \le 1/n \le 1$).</li>
+            <li>Physisorption = multilayer; Chemisorption = monolayer.</li>
+            <li>ZSM-5 converts alcohol to gasoline.</li>
+            <li>Colloid size: $1\text{–}1000\text{ nm}$.</li>
+            <li>Positive sols: $\ce{Fe(OH)3, Al(OH)3}$; Negative sols: $\ce{As2S3, Au}$.</li>
+            <li>Hardy–Schulze: higher valency = higher coagulating power.</li>
+            <li>Flocculation value $\propto 1 / \text{coagulating power}$.</li>
+            <li>Smaller Gold Number = higher protective power.</li>
+            <li>Milk = O/W; Butter = W/O.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Adsorption is always:<br/>(A) Endothermic &nbsp; (B) Exothermic &nbsp; (C) $\Delta S &gt; 0$ &nbsp; (D) $\Delta H = 0$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>Size of colloidal particles is:<br/>(A) $&lt;1\text{ nm}$ &nbsp; (B) $1\text{–}1000\text{ nm}$ &nbsp; (C) $&gt;1000\text{ nm}$ &nbsp; (D) $1\text{–}10\text{ cm}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>Most effective coagulant for $\ce{As2S3}$ (negative) sol is:<br/>(A) $\ce{NaCl}$ &nbsp; (B) $\ce{MgCl2}$ &nbsp; (C) $\ce{AlCl3}$ &nbsp; (D) $\ce{K2SO4}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong> ($\ce{Al^{3+}}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Best protective colloid (lowest Gold Number) is:<br/>(A) Starch &nbsp; (B) Gum arabic &nbsp; (C) Gelatin &nbsp; (D) Egg albumin</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>Movement of colloidal particles under electric field is:<br/>(A) Dialysis &nbsp; (B) Electrophoresis &nbsp; (C) Electro-osmosis &nbsp; (D) Peptization</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>Which is a positively charged sol?<br/>(A) $\ce{Au}$ &nbsp; (B) $\ce{As2S3}$ &nbsp; (C) $\ce{Fe(OH)3}$ &nbsp; (D) Starch</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Fog is a colloidal system of:<br/>(A) Gas in liquid &nbsp; (B) Liquid in gas &nbsp; (C) Solid in gas &nbsp; (D) Liquid in liquid</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>Cheese is an example of:<br/>(A) Sol &nbsp; (B) Gel &nbsp; (C) Foam &nbsp; (D) Aerosol</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>ZSM-5 is a:<br/>(A) Enzyme &nbsp; (B) Zeolite &nbsp; (C) Colloid &nbsp; (D) Emulsifier</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Brownian movement is caused by:<br/>(A) Gravity &nbsp; (B) Unbalanced bombardment by dispersion medium molecules &nbsp; (C) Repulsion &nbsp; (D) Light</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which are true for Physisorption?<br/>(A) Reversible &nbsp; (B) Multilayer &nbsp; (C) Low $\Delta H$ &nbsp; (D) Decreases with $T\uparrow$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Which are negatively charged sols?<br/>(A) $\ce{As2S3}$ &nbsp; (B) $\ce{Au}$ &nbsp; (C) Clay &nbsp; (D) $\ce{TiO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Methods to coagulate a lyophobic sol include:<br/>(A) Electrophoresis &nbsp; (B) Boiling &nbsp; (C) Adding electrolyte &nbsp; (D) Mixing oppositely charged sols</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>Which are lyophilic colloids?<br/>(A) Gelatin &nbsp; (B) Starch &nbsp; (C) Gum &nbsp; (D) Gold sol</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>For micelle formation:<br/>(A) $T &gt; T_k$ (Kraft temp) &nbsp; (B) $C &gt; \text{CMC}$ &nbsp; (C) Decreases molar conductivity abruptly &nbsp; (D) Forms associated colloid</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>In Freundlich isotherm, if $1/n = 0.5$ and $k = 3$, find $x/m$ at $P = 9\text{ atm}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>9</strong> ($3 \times \sqrt{9}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>How many of the following are positive sols: $\ce{Fe(OH)3, Al(OH)3, As2S3, Au, TiO2}$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>3</strong> ($\ce{Fe(OH)3, Al(OH)3, TiO2}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Numerical</span><p>If $\log(x/m)$ vs $\log P$ has slope $0.4$ and intercept $1.0$, find $x/m$ at $P=1$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>10</strong> ($k = 10^1 = 10$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>Total number of colloidal systems possible from solid, liquid, gas (excluding gas-in-gas) is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>8</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>Valency of the active coagulating ion of $\ce{K4[Fe(CN)6]}$ for $\ce{Fe(OH)3}$ sol is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Numerical</span><p>Minimum value of $1/n$ in Freundlich isotherm is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>0</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>Gold number uses how many mL of $10\%\ \ce{NaCl}$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match (P: Smoke, Q: Butter, R: Milk, S: Pumice stone) with type: (1) Solid foam, (2) W/O emulsion, (3) O/W emulsion, (4) Aerosol.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→4, Q→2, R→3, S→1.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match (P: Dialysis, Q: Peptization, R: Electrophoresis, S: Coagulation) with: (1) Precipitate $\to$ Sol, (2) Sol $\to$ Precipitate, (3) Purification, (4) Charge test.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→3, Q→1, R→4, S→2.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> Sky appears blue. <strong>R:</strong> Dust and water particles in air scatter shorter-wavelength blue light (Tyndall effect).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> Lyophilic sols are more stable than lyophobic sols. <strong>R:</strong> Lyophilic sols are both solvated and charged.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>Adsorption</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\Delta H &lt; 0, \Delta S &lt; 0$</li><li>$x/m = kP^{1/n}$</li></ul></div>
+          <div class="chem-revision-card"><h4>Colloids</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Size: $1\text{–}1000\text{ nm}$</li><li>Micelles: $T &gt; T_k, C &gt; \text{CMC}$</li></ul></div>
+          <div class="chem-revision-card"><h4>Coagulation</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Hardy–Schulze: higher charge = better</li><li>Smaller Gold No. = better protection</li></ul></div>
+          <div class="chem-revision-card"><h4>Emulsions</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>O/W: Milk | W/O: Butter</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./09-chemical-kinetics.html">Chapter 9: Chemical Kinetics</a> — Heterogeneous catalysis lowers $E_a$ via adsorption on active sites.</li>
+          <li><a href="./13-periodic-table.html">Chapter 13: Periodic Table</a> — Next up: Inorganic Chemistry begins!</li>
+          <li><strong>Advanced Extension — Langmuir Isotherm:</strong> $\theta = \dfrac{KP}{1 + KP}$ (monolayer, uniform sites, no lateral interactions).</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./11-solid-state.html">← Previous: Chapter 11 — Solid State</a>
+        <a class="chem-btn chem-btn-primary" href="./13-periodic-table.html">Next: Chapter 13 — Periodic Table →</a>
       </nav>
     </main>
   </div>
+
   <script src="../chemistry-script.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var s121 = document.getElementById("sim121-n");
-      var sim121 = window.chemApp.createSim({
-        canvasId: "chem-sim121-canvas", height: 190, autoStart: false,
-        draw: function (ctx, w, h) {
-          var invN = parseFloat(s121.value);
-          document.getElementById("sim121-n-val").textContent = invN.toFixed(2);
-          document.getElementById("sim121-readout").textContent = "Slope of log(x/m) vs log(P) = " + invN.toFixed(2);
-          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
-          ctx.beginPath();
-          for (var px = 0; px < w - 80; px += 4) {
-            var p = (px / (w - 80)) * 10;
-            var y = h - 30 - Math.pow(p, invN) * 35;
-            if (px === 0) ctx.moveTo(40 + px, y); else ctx.lineTo(40 + px, y);
-          }
-          ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.5; ctx.stroke();
+    (function () {
+      'use strict';
+      var invEl = document.getElementById('chem12-sim1-invn'), r1 = document.getElementById('chem12-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem12-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var invn = +invEl.value;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(60, 165); ctx.lineTo(680, 165); ctx.moveTo(60, 25); ctx.lineTo(60, 165); ctx.stroke();
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.beginPath();
+        for (var x = 0; x <= 600; x += 6) {
+          var P = x / 100;
+          var xm = Math.pow(P, invn);
+          var py = 165 - Math.min(130, xm * 22);
+          if (x === 0) ctx.moveTo(60 + x, py); else ctx.lineTo(60 + x, py);
         }
+        ctx.stroke();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.fillText('x/m', 25, 40); ctx.fillText('Pressure P →', 600, 182);
       });
-      s121.addEventListener("input", function () { sim121.redraw(); });
-    });
+      invEl.addEventListener('input', function () {
+        var invn = +invEl.value;
+        document.getElementById('chem12-sim1-invnv').textContent = invn.toFixed(1);
+        r1.textContent = '1/n = ' + invn.toFixed(1) + ' → x/m ∝ P^' + invn.toFixed(1);
+        if (sim1) sim1.redraw();
+      });
+      document.getElementById('chem12-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem12-sim1-reset').addEventListener('click', function () { invEl.value = 0.5; invEl.dispatchEvent(new Event('input')); sim1.reset(); });
+    })();
   </script>
 </body>
 </html>

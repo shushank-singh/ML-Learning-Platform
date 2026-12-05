@@ -3,159 +3,354 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 10: Solutions &amp; Colligative Properties — IIT-JEE Chemistry</title>
-  <link rel="stylesheet" href="../chemistry-style.css" />
+  <title>Chapter 10: Solutions &amp; Colligative Properties | IIT-JEE Chemistry</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
 </head>
-<body>
+<body class="chem-body">
   <header class="chem-topbar">
     <div class="chem-topbar-left">
-      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 10</span><span>IIT-JEE Notes</span></a>
-      <span class="chem-topbar-title">Solutions &amp; Colligative Properties</span>
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 10</span>
+        <span>Solutions</span>
+      </a>
+      <span class="chem-topbar-title">Henry, Raoult, Colligative Properties &amp; van 't Hoff Factor</span>
     </div>
     <div class="chem-topbar-actions">
-      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
-      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
-      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
-      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="10" type="button">☐ Mark Complete</button>
-      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="10-solutions-colligative" type="button">☐ Mark Complete</button>
       <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
     </div>
   </header>
 
   <div class="chem-layout">
-    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 10 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Henry's Law (Gas in Liquid)</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Raoult's Law &amp; Ideal vs Non-Ideal Solutions</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Relative Lowering of Vapour Pressure (RLVP)</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Elevation in BP &amp; Depression in FP</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Osmotic Pressure ($\pi$)</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 van 't Hoff Factor ($i$) &amp; Abnormal Molar Mass</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
 
     <main class="chem-main">
-      <div class="chem-hero">
-        <span class="chem-pill">⚗️ Physical Chemistry • Chapter 10</span>
+      <section class="chem-hero">
+        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 10 of 33</span>
         <h1>Chapter 10: Solutions &amp; Colligative Properties</h1>
-        <p>Henry's Law, Raoult's Law, Ideal vs Non-Ideal Solutions &amp; Azeotropes, Relative Lowering of Vapour Pressure, $\Delta T_b$, $\Delta T_f$, Osmotic Pressure ($\pi = iCRT$), and van 't Hoff Factor ($i$).</p>
-        <div class="chem-pill-row">
-          <span class="chem-pill chem-pill-green">JEE Weightage: 4–6% (1–2 Qs)</span>
-          <span class="chem-pill chem-pill-amber">Difficulty: Moderate</span>
-          <span class="chem-pill">Prerequisites: Mole Concept (Ch 01)</span>
-        </div>
-      </div>
-
-      <section class="chem-section">
-        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
-        <p>Colligative properties are "democratic" — they do NOT care whether a solute particle is a giant sugar molecule or a tiny $\ce{Na+}$ ion; they depend ONLY on the <strong>number</strong> of solute particles in solution! That is why adding salt to icy roads melts ice ($\Delta T_f$) and adding salt to pasta water raises the boiling point ($\Delta T_b$).</p>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Master Henry's Law, Raoult's Law, positive/negative deviations, Azeotropes, the 4 Colligative Properties (RLVP, $\Delta T_b$, $\Delta T_f$, $\pi$), and the van 't Hoff factor $i$!
+        </p>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
-        <div class="chem-svg-wrap">
-          <svg viewBox="0 0 860 210" width="860" height="210" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="8" width="844" height="194" rx="14" fill="#0f172a" />
-            <rect x="30" y="30" width="245" height="150" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <text x="152" y="58" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="700">Vapour Pressure Laws</text>
-            <text x="152" y="88" text-anchor="middle" fill="#cbd5e1" font-size="12">• Henry: p = K_H X</text>
-            <text x="152" y="114" text-anchor="middle" fill="#cbd5e1" font-size="12">• Raoult: P = P°_A X_A + P°_B X_B</text>
-            <text x="152" y="140" text-anchor="middle" fill="#cbd5e1" font-size="12">• +ve Dev → Min BP Azeotrope</text>
-            <text x="152" y="162" text-anchor="middle" fill="#cbd5e1" font-size="12">• -ve Dev → Max BP Azeotrope</text>
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Why do we add salt to icy roads in winter? Why do cold drinks fizz when opened? Solutions &amp; Colligative Properties explains all of these with clean, high-scoring formulas in JEE Main and Advanced.</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1–2 questions (4–8 marks)</td><td>1–2 questions (4–8 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Easy to Moderate</td><td>Moderate (Vapour-phase composition $y_A$, Association/Dissociation $i$)</td></tr>
+              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">Henry's Law, Raoult's Law, Azeotropes, $\Delta T_b, \Delta T_f, \pi$, van 't Hoff factor $i$.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-            <rect x="305" y="30" width="250" height="150" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
-            <text x="430" y="58" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">4 Colligative Properties</text>
-            <text x="430" y="88" text-anchor="middle" fill="#cbd5e1" font-size="12">1. RLVP: (P° - P)/P° = i X_B</text>
-            <text x="430" y="112" text-anchor="middle" fill="#cbd5e1" font-size="12">2. ΔT_b = i K_b m</text>
-            <text x="430" y="136" text-anchor="middle" fill="#cbd5e1" font-size="12">3. ΔT_f = i K_f m</text>
-            <text x="430" y="160" text-anchor="middle" fill="#cbd5e1" font-size="12">4. π = i C R T</text>
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Solutions Concept Map">
+            <defs><marker id="chem-arr-10" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" /></marker></defs>
+            <rect width="860" height="340" rx="14" fill="#0f172a" />
+            <rect x="305" y="135" width="250" height="68" rx="14" fill="#0ea5e9" />
+            <text x="430" y="165" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">SOLUTIONS</text>
+            <text x="430" y="187" text-anchor="middle" fill="#e0f2fe" font-size="12">Vapour Pressure &amp; Colligative Props</text>
 
-            <rect x="585" y="30" width="245" height="150" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
-            <text x="707" y="58" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">van 't Hoff Factor (i)</text>
-            <text x="707" y="92" text-anchor="middle" fill="#cbd5e1" font-size="12">• Dissoc: i = 1 + (n - 1)α</text>
-            <text x="707" y="120" text-anchor="middle" fill="#cbd5e1" font-size="12">• Assoc: i = 1 + (1/n - 1)α</text>
-            <text x="707" y="148" text-anchor="middle" fill="#cbd5e1" font-size="12">• i = M_theo / M_obs</text>
+            <rect x="35" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="145" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Henry's Law</text>
+            <text x="145" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">p = K_H · χ_gas</text>
+            <line x1="255" y1="75" x2="320" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-10)" />
+
+            <rect x="605" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="715" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Raoult's Law</text>
+            <text x="715" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">P_T = P°_A χ_A + P°_B χ_B</text>
+            <line x1="605" y1="75" x2="540" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-10)" />
+
+            <rect x="35" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="145" y="273" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">RLVP &amp; ΔTb, ΔTf</text>
+            <text x="145" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">ΔTb = i Kb m • ΔTf = i Kf m</text>
+            <line x1="335" y1="203" x2="225" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-10)" />
+
+            <rect x="320" y="247" width="220" height="68" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="430" y="275" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Osmotic Pressure (π)</text>
+            <text x="430" y="297" text-anchor="middle" fill="#cbd5e1" font-size="12">π = i C R T (Polymers)</text>
+            <line x1="430" y1="203" x2="430" y2="243" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-10)" />
+
+            <rect x="605" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
+            <text x="715" y="273" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">van 't Hoff Factor (i)</text>
+            <text x="715" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">Dissociation &amp; Association</text>
+            <line x1="525" y1="203" x2="635" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-10)" />
           </svg>
+          <div class="chem-diagram-caption">Figure 10.1: Solutions &amp; Colligative Properties Map</div>
         </div>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-1">3.1 Henry's Law, Raoult's Law &amp; Azeotropes</h3>
-          <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 Key Equations</div>
-            <p><strong>Henry's Law:</strong> $p = K_H X_{\text{gas}}$. Higher $K_H \implies$ lower solubility! ($K_H$ increases with $T$).</p>
-            <p><strong>Raoult's Law (Volatile A + B):</strong> $P_{\text{total}} = P_A^\circ X_A + P_B^\circ X_B$. Vapour mole fraction $Y_A = \frac{P_A}{P_{\text{total}}}$.</p>
-            <p><strong>Ideal Solution ($\Delta H_{\text{mix}} = 0, \Delta V_{\text{mix}} = 0$):</strong> Benzene + Toluene, $n$-Hexane + $n$-Heptane.</p>
-            <p><strong>Positive Deviation ($\Delta H > 0, \Delta V > 0$):</strong> Ethanol + Water, Acetone + $\ce{CS2}$ (Minimum Boiling Azeotrope).</p>
-            <p><strong>Negative Deviation ($\Delta H < 0, \Delta V < 0$):</strong> $\ce{CHCl3}$ + Acetone, $\ce{HNO3}$ + Water (Maximum Boiling Azeotrope).</p>
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Solubility &amp; Henry's Law</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Henry's Law</div>
+            <p style="margin:0;">$p_{\text{gas}} = K_H \chi_{\text{gas}}$.<br/>
+            Higher $K_H \implies$ <strong>lower solubility</strong> of gas at same $P$. Since $K_H$ increases with $T$, aquatic life is more comfortable in cold water!</p>
+          </div>
+        </div>
+
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Raoult's Law, Ideal &amp; Non-Ideal Solutions</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Raoult's Law &amp; Vapour Composition ($y_A$)</div>
+            <p style="margin:0;">$P_{\text{total}} = P_A^\circ \chi_A + P_B^\circ \chi_B$. Vapour mole fraction: $y_A = \dfrac{P_A}{P_{\text{total}}} = \dfrac{P_A^\circ \chi_A}{P_{\text{total}}}$.</p>
+          </div>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Property</th><th>Ideal Solution</th><th>Positive Deviation</th><th>Negative Deviation</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Interactions</strong></td><td>$A\text{–}B \approx A\text{–}A, B\text{–}B$</td><td>$A\text{–}B &lt; A\text{–}A, B\text{–}B$</td><td>$A\text{–}B &gt; A\text{–}A, B\text{–}B$</td></tr>
+                <tr><td><strong>$\Delta H_{\text{mix}}, \Delta V_{\text{mix}}$</strong></td><td>$0, 0$</td><td>$&gt;0, &gt;0$</td><td>$&lt;0, &lt;0$</td></tr>
+                <tr><td><strong>Azeotrope</strong></td><td>None</td><td>Minimum-boiling azeotrope</td><td>Maximum-boiling azeotrope</td></tr>
+                <tr><td><strong>Examples</strong></td><td>Benzene + Toluene; $n$-Hexane + $n$-Heptane</td><td>Ethanol + Water; Acetone + $\ce{CS2}$</td><td>$\ce{CHCl3}$ + Acetone; $\ce{HNO3}$ + Water</td></tr>
+              </tbody>
+            </table>
           </div>
 
-          <!-- Sim 10.1: Raoult's Law -->
+          <!-- Sim 1: Raoult's Law Plot -->
           <div class="chem-sim-card">
-            <div class="chem-sim-header"><span class="chem-sim-title">📊 Interactive Sim 1: Raoult's Law Binary Solution ($P_{\text{total}}$ &amp; $Y_A$)</span></div>
-            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim101-canvas" height="190"></canvas></div>
-            <div class="chem-sim-controls">
-              <label class="chem-sim-control">Liquid Mole Fraction $X_A$: <span id="sim101-xa-val">0.40</span>
-                <input id="sim101-xa" type="range" min="0" max="1" step="0.05" value="0.4" />
-              </label>
-              <label class="chem-sim-control">$P_A^\circ$: <span id="sim101-pa-val">100</span> torr
-                <input id="sim101-pa" type="range" min="40" max="200" step="10" value="100" />
-              </label>
-              <label class="chem-sim-control">$P_B^\circ$: <span id="sim101-pb-val">50</span> torr
-                <input id="sim101-pb" type="range" min="20" max="150" step="10" value="50" />
-              </label>
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">📊 Interactive Sim 1: Raoult's Law ($P_{\text{total}}$ vs $\chi_A$)</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem10-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem10-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
             </div>
-            <div class="chem-sim-readout" id="sim101-readout">P_total = 70.0 torr | Vapour Mole Fraction Y_A = 0.571</div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem10-sim1-canvas" class="chem-sim-canvas" width="760" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Liquid Mole Fraction $\chi_A$: <input id="chem10-sim1-xa" type="range" min="0" max="1" step="0.05" value="0.5" /> <span id="chem10-sim1-xav">0.50</span></label>
+            </div>
+            <div id="chem10-sim1-readout" class="chem-sim-readout">P°_A = 100 mmHg, P°_B = 40 mmHg | χ_A = 0.50 → P_total = 70.0 mmHg | Vapour y_A = 0.714</div>
+            <div class="chem-sim-fallback">📱 Notice that the vapour phase is always richer in the more volatile component (y_A &gt; χ_A)!</div>
           </div>
-
-          <h4>✍️ Solved Examples</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 10.1</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>At $300\text{ K}$, $P_A^\circ = 100\text{ torr}$ and $P_B^\circ = 200\text{ torr}$. For an equimolar liquid mixture ($X_A = 0.5$), find $Y_A$ in the vapour phase.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$P_{\text{total}} = 100(0.5) + 200(0.5) = 150\text{ torr}$. $Y_A = \frac{50}{150} = \mathbf{1/3}$.</p></div></details></div>
         </div>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-2">3.2 Colligative Properties &amp; van 't Hoff Factor ($i$)</h3>
-          <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 Exact Formulas</div>
-            <p><strong>RLVP (exact):</strong> $\frac{P^\circ - P_s}{P_s} = \frac{i n_B}{n_A}$ (Notice $P_s$ in denominator!).</p>
-            <p><strong>Boiling &amp; Freezing:</strong> $\Delta T_b = i K_b m$, $\Delta T_f = i K_f m$. For water: $K_b = 0.52\text{ K kg mol}^{-1}$, $K_f = 1.86\text{ K kg mol}^{-1}$.</p>
-            <p><strong>Osmotic Pressure:</strong> $\pi = i C R T$ (best for polymers/proteins because $\pi$ is measurable even at tiny concentrations!).</p>
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Relative Lowering of Vapour Pressure (RLVP)</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 RLVP Formula</div>
+            <p style="margin:0;">$$\frac{P^\circ - P_s}{P^\circ} = i \chi_{\text{solute}} \quad \text{and exact:} \quad \frac{P^\circ - P_s}{P_s} = \frac{i \cdot n_{\text{solute}}}{n_{\text{solvent}}}$$
+            </p>
           </div>
-          <h4>✍️ Solved Examples</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 10.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$0.1\text{ m}$ $\ce{K2SO4}$ is $80\%$ dissociated. Find $i$ and $\Delta T_f$ ($K_f = 1.86$).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$n = 3$. $i = 1 + (3 - 1)(0.8) = 2.6$. $\Delta T_f = 2.6 \times 1.86 \times 0.1 = \mathbf{0.484\text{ K}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 10.3</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Benzoic acid dimerizes in benzene ($2\ce{C6H5COOH} \rightleftharpoons (\ce{C6H5COOH})_2$). If $i = 0.6$, find the degree of association $\alpha$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$i = 1 + (1/2 - 1)\alpha \implies 0.6 = 1 - 0.5\alpha \implies \alpha = \mathbf{0.8}$ ($80\%$).</p></div></details></div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Elevation in Boiling Point ($\Delta T_b$) &amp; Depression in Freezing Point ($\Delta T_f$)</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 $\Delta T_b$ and $\Delta T_f$</div>
+            <p style="margin:0;">$$\Delta T_b = i K_b m, \qquad \Delta T_f = i K_f m$$
+            For water: $K_b = 0.52\text{ K kg mol}^{-1}$, $K_f = 1.86\text{ K kg mol}^{-1}$.</p>
+          </div>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Osmotic Pressure ($\pi$)</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Osmotic Pressure</div>
+            <p style="margin:0;">$$\pi = i C R T = i \frac{n}{V} R T$$
+            Best method for molar mass of polymers/proteins! If $\pi_{\text{ext}} &gt; \pi$, <strong>Reverse Osmosis (RO)</strong> occurs (desalination of seawater).</p>
+          </div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 van 't Hoff Factor ($i$) &amp; Abnormal Molar Mass</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 van 't Hoff Factor ($i$)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li>$i = \dfrac{\text{Normal Molar Mass}}{\text{Observed Molar Mass}} = \dfrac{\text{Observed Colligative Property}}{\text{Calculated Colligative Property}}$.</li>
+              <li><strong>Dissociation ($A \to n B$):</strong> $i = 1 + (n - 1)\alpha$ ($\ce{NaCl}: i\to 2$; $\ce{CaCl2}: i\to 3$; $\ce{K4[Fe(CN)6]}: i\to 5$).</li>
+              <li><strong>Association ($n A \to A_n$, e.g. dimer $n=2$):</strong> $i = 1 + \left(\dfrac{1}{n} - 1\right)\alpha = 1 - \dfrac{\alpha}{2}$ (acetic acid in benzene).</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section class="chem-section"><h2 id="sec-jee-special">🔥 5. JEE Special</h2><div class="chem-box chem-box-warning"><div class="chem-box-title">⚠️ Top JEE Trap</div><p style="margin:0;">For $0.1\text{ M}$ solutions, highest boiling point / osmotic pressure belongs to the one with maximum $i \times C$: $\ce{Al2(SO4)3}$ ($i=5$) $> \ce{K4[Fe(CN)6]}$ ($i=5$) $> \ce{BaCl2}$ ($i=3$) $> \ce{NaCl}$ ($i=2$) $>$ Urea ($i=1$).</p></div></section>
-      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">$p = K_H X$ | $P = P_A^\circ X_A + P_B^\circ X_B$ | $\Delta T_b = i K_b m$ | $\Delta T_f = i K_f m$ | $\pi = iCRT$ | $i_{\text{diss}} = 1 + (n-1)\alpha$ | $i_{\text{assoc}} = 1 + (1/n - 1)\alpha$.</p></div></section>
-      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections</h2><ul><li><strong>Ionic Equilibrium (Ch 07):</strong> $\alpha$ of weak acids ($i = 1 + \alpha$) connects directly to $K_a = C\alpha^2/(1-\alpha)$.</li></ul></section>
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Henry's Law</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Why do deep-sea divers suffer from "bends" when surfacing too fast?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>High underwater pressure dissolves excess $\ce{N2}$ in blood; sudden surfacing drops pressure, releasing $\ce{N2}$ bubbles that block capillaries.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>$K_H$ for $\ce{CO2}$ in water is $1.67 \times 10^8\text{ Pa}$ at $298\text{ K}$. Find moles of $\ce{CO2}$ in $500\text{ mL}$ soda at $2.5\text{ atm}$ ($2.5 \times 10^5\text{ Pa}$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\chi_{\ce{CO2}} = \dfrac{2.5 \times 10^5}{1.67 \times 10^8} = 1.5 \times 10^{-3}$. $n_{\ce{CO2}} \approx 1.5 \times 10^{-3} \times \frac{500}{18} = 0.042\text{ mol}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>Which gas is more soluble at same $P$: Gas A ($K_H = 40\text{ kbar}$) or Gas B ($K_H = 80\text{ kbar}$)?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Gas A (lower $K_H \implies$ higher solubility).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>Does Henry's law apply to $\ce{NH3}$ or $\ce{HCl}$ in water? Why not?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>No, because $\ce{NH3}$ and $\ce{HCl}$ react chemically/ionize in water.</p></div></div>
 
-      <nav class="chem-chapter-nav">
-        <a class="chem-nav-card" href="./09-chemical-kinetics.html"><span class="chem-nav-label">← Previous</span><strong>09. Chemical Kinetics</strong></a>
-        <a class="chem-nav-card" href="./11-solid-state.html" style="text-align:right;"><span class="chem-nav-label">Next →</span><strong>11. Solid State</strong></a>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Raoult's Law</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>$P_A^\circ = 100\text{ mmHg}$, $P_B^\circ = 200\text{ mmHg}$. Find $P_{\text{total}}$ for equimolar mixture.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$P_{\text{total}} = 100(0.5) + 200(0.5) = 150\text{ mmHg}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>In Example 5, find the mole fraction of $A$ in the vapour phase ($y_A$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$y_A = \dfrac{50}{150} = \dfrac{1}{3} \approx 0.333$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>What type of deviation is shown by $\ce{CHCl3 + (CH3)2CO}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Negative deviation (new H-bond $\ce{Cl3C-H\cdots O=C(CH3)2}$ forms).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>Can an azeotrope be separated by fractional distillation?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>No! At the azeotropic composition, $x_A = y_A$, so liquid and vapour have identical compositions.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: RLVP</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>Vapour pressure of water is $20\text{ mmHg}$. Adding $0.1\text{ mol}$ glucose to $9.9\text{ mol}$ water gives what VP?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\dfrac{20 - P_s}{20} = \dfrac{0.1}{10} = 0.01 \implies P_s = 19.8\text{ mmHg}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>Find molar mass of a non-volatile solute if $10\text{ g}$ in $100\text{ g}$ water lowers VP by $1\%$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\dfrac{\Delta P}{P_s} = \dfrac{1}{99} = \dfrac{10/M}{100/18} \implies M = \dfrac{10 \times 18 \times 99}{100} = 178.2\text{ g mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>Is RLVP equal to mole fraction of solute or solvent?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>RLVP $= \chi_{\text{solute}}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>If $1\text{ molal}$ aqueous urea solution has water VP $P^\circ = 23.8\text{ mmHg}$, find $\Delta P$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\chi_{\text{urea}} = \frac{1}{1 + 55.56} = 0.0177 \implies \Delta P = 23.8 \times 0.0177 = 0.42\text{ mmHg}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: $\Delta T_b$ &amp; $\Delta T_f$</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>Find boiling point of $1\text{ m}$ aqueous glucose ($K_b = 0.52$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$T_b = 100 + 0.52(1) = 100.52^\circ\text{C}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>How much ethylene glycol ($M=62$) must be added to $1\text{ kg}$ water to lower FP to $-9.3^\circ\text{C}$ ($K_f = 1.86$)?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$9.3 = 1.86 \times \dfrac{w}{62 \times 1} \implies w = 5 \times 62 = 310\text{ g}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>Which has higher boiling point: $0.1\text{ M NaCl}$ or $0.1\text{ M }\ce{BaCl2}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$0.1\text{ M }\ce{BaCl2}$ ($i=3 &gt; 2$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>$100\text{ g}$ of $1\text{ m}$ aqueous sucrose is cooled to $-3.72^\circ\text{C}$ ($K_f = 1.86$). How much ice separates?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>New molality needed $= 3.72/1.86 = 2\text{ m}$, so water halves! Wait: $0.1\text{ mol}$ sucrose in $100\text{ g}$ water $\to$ needs $50\text{ g}$ liquid water for $2\text{ m}$, so $50\text{ g}$ ice separates!</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Osmotic Pressure</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Find osmotic pressure of $0.1\text{ M}$ urea at $300\text{ K}$ ($R = 0.0821$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\pi = 0.1 \times 0.0821 \times 300 = 2.463\text{ atm}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>$5\%$ (w/v) cane sugar ($M=342$) is isotonic with $1\%$ (w/v) unknown solute $X$. Find $M_X$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\dfrac{5}{342} = \dfrac{1}{M_X} \implies M_X = 68.4\text{ g mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>What happens to a red blood cell placed in $2\%\ \ce{NaCl}$ (hypertonic)?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Water flows out of the cell (exosmosis) and it shrinks (plasmolysis).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>$100\text{ mL}$ of $0.1\text{ M}$ glucose and $100\text{ mL}$ of $0.2\text{ M}$ urea are mixed at $300\text{ K}$. Find $\pi_{\text{mix}}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$C_{\text{mix}} = \dfrac{0.1 + 0.2}{2} = 0.15\text{ M} \implies \pi = 0.15 \times 0.0821 \times 300 = 3.69\text{ atm}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: van 't Hoff Factor $i$</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>Find $i$ for $80\%$ dissociated $\ce{Ca(NO3)2}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$n = 3 \implies i = 1 + (3-1)(0.8) = 2.6$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>Benzoic acid dimerizes $60\%$ in benzene. Find $i$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$i = 1 - \dfrac{0.6}{2} = 0.7$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>Find $i$ for $\ce{K3[Fe(CN)6]}$ assuming $100\%$ ionization.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$3\ce{K+} + [\ce{Fe(CN)6}]^{3-} \implies i = 4$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>A $0.2\text{ m}$ aqueous $\ce{HX}$ freezes at $-0.446^\circ\text{C}$ ($K_f = 1.86$). Find $\%$ dissociation of $\ce{HX}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$i = \dfrac{0.446}{1.86 \times 0.2} = 1.20 \implies \alpha = 0.20$ ($20\%$).</p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>Complex Salt $i$ Trap:</strong> $\ce{K4[Fe(CN)6]}$ gives $4\ce{K+} + [\ce{Fe(CN)6}]^{4-}$ ($i = 5$, NOT $11$!).</li>
+            <li><strong>Lowest Freezing Point Trap:</strong> Higher $i \cdot m$ gives <em>higher</em> BP, <em>higher</em> $\pi$, <em>lower</em> VP, and <em>lower</em> FP!</li>
+            <li><strong>Isotonic Solutions:</strong> Have equal $i \cdot C$ (at same $T$), NOT equal % w/v!</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$p = K_H \chi$.</li>
+            <li>$P_T = P_A^\circ \chi_A + P_B^\circ \chi_B$.</li>
+            <li>$y_A = P_A / P_T$.</li>
+            <li>$\Delta P / P^\circ = i \chi_{\text{solute}}$.</li>
+            <li>$\Delta T_b = i K_b m$ ($K_b(\ce{H2O})=0.52$).</li>
+            <li>$\Delta T_f = i K_f m$ ($K_f(\ce{H2O})=1.86$).</li>
+            <li>$\pi = iCRT$.</li>
+            <li>$i = 1 + (n-1)\alpha$ (dissociation).</li>
+            <li>$i = 1 + (1/n - 1)\alpha$ (association).</li>
+            <li>Pos. dev. = min-boiling azeotrope; Neg. dev. = max-boiling.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Which is NOT a colligative property?<br/>(A) $\Delta T_b$ &nbsp; (B) $\Delta T_f$ &nbsp; (C) $\pi$ &nbsp; (D) Boiling point</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(D)</strong> ($\Delta T_b$ is colligative, not $T_b$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>Which has maximum $i$ (100% ionized)?<br/>(A) $\ce{NaCl}$ &nbsp; (B) $\ce{K2SO4}$ &nbsp; (C) $\ce{Al2(SO4)3}$ &nbsp; (D) Urea</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong> $i=5$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>Best method to find molar mass of proteins is:<br/>(A) RLVP &nbsp; (B) $\Delta T_b$ &nbsp; (C) $\Delta T_f$ &nbsp; (D) Osmotic pressure</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Which forms an ideal solution?<br/>(A) Ethanol + Water &nbsp; (B) Benzene + Toluene &nbsp; (C) $\ce{CHCl3}$ + Acetone &nbsp; (D) $\ce{HCl}$ + Water</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>Ethanol + Water forms:<br/>(A) Ideal solution &nbsp; (B) Min-boiling azeotrope &nbsp; (C) Max-boiling azeotrope &nbsp; (D) None</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>Which $0.1\text{ M}$ solution has lowest freezing point?<br/>(A) Glucose &nbsp; (B) $\ce{NaCl}$ &nbsp; (C) $\ce{CaCl2}$ &nbsp; (D) $\ce{AlCl3}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(D)</strong> Highest $i=4$.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>As temperature increases, $K_H$ of a gas in water:<br/>(A) Increases &nbsp; (B) Decreases &nbsp; (C) Constant &nbsp; (D) Becomes zero</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>Desalination of sea water uses:<br/>(A) Osmosis &nbsp; (B) Reverse osmosis &nbsp; (C) Distillation only &nbsp; (D) Dialysis</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>Observed molar mass of $\ce{CH3COOH}$ in benzene is:<br/>(A) $60$ &nbsp; (B) $120$ &nbsp; (C) $30$ &nbsp; (D) $90$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong> Dimerizes ($i = 0.5 \implies M_{\text{obs}} = 60/0.5 = 120$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Isotonic solutions have the same:<br/>(A) Density &nbsp; (B) Viscosity &nbsp; (C) Osmotic pressure &nbsp; (D) Mass %</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>For a non-ideal solution with negative deviation:<br/>(A) $\Delta H_{\text{mix}} &lt; 0$ &nbsp; (B) $\Delta V_{\text{mix}} &lt; 0$ &nbsp; (C) $P_{\text{obs}} &lt; P_{\text{Raoult}}$ &nbsp; (D) Forms max-boiling azeotrope</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Which $0.1\text{ M}$ solutions are isotonic with $0.1\text{ M NaCl}$ (100% ionized)?<br/>(A) $0.2\text{ M}$ Glucose &nbsp; (B) $0.1\text{ M KCl}$ &nbsp; (C) $0.2\text{ M}$ Urea &nbsp; (D) $0.1\text{ M }\ce{BaCl2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong> ($iC = 0.2$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Colligative properties depend on:<br/>(A) Number of solute particles &nbsp; (B) Nature of solvent &nbsp; (C) Nature of solute &nbsp; (D) Temperature (for $\pi$)</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>For an ideal solution:<br/>(A) $\Delta H_{\text{mix}} = 0$ &nbsp; (B) $\Delta V_{\text{mix}} = 0$ &nbsp; (C) $\Delta S_{\text{mix}} &gt; 0$ &nbsp; (D) $\Delta G_{\text{mix}} &lt; 0$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>Which show positive deviation from Raoult's Law?<br/>(A) Acetone + Ethanol &nbsp; (B) Acetone + $\ce{CS2}$ &nbsp; (C) $\ce{CCl4}$ + $\ce{CH3OH}$ &nbsp; (D) $\ce{H2O}$ + $\ce{HCl}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>van 't Hoff factor $i$ for $100\%$ ionized $\ce{K4[Fe(CN)6]}$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>5</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Numerical</span><p>Find $\Delta T_f$ (in K) for $0.5\text{ m}$ aqueous urea ($K_f = 1.86$).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>0.93 K</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Integer</span><p>If $P_A^\circ = 80\text{ mmHg}$ and $P_B^\circ = 120\text{ mmHg}$, find $P_{\text{total}}$ (in mmHg) for $\chi_A = 0.5$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>100</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Numerical</span><p>Find $i$ for $50\%$ dissociated $\ce{CH3COOH}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1.5</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>An electrolyte $\ce{AB2}$ is $50\%$ dissociated. What is $10 \times i$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>20</strong> ($i = 1 + 2(0.5) = 2$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Numerical</span><p>Calculate $\Delta T_b$ (in K) for $0.1\text{ m}$ $\ce{KCl}$ ($i=1.9, K_b=0.52$).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>0.0988 K</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>How many grams of urea ($M=60$) in $500\text{ g}$ water give a $2\text{ m}$ solution?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>60</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match (P: Ideal, Q: Pos. dev., R: Neg. dev., S: Dimerization) with: (1) $\Delta H &gt; 0$, (2) $\Delta H &lt; 0$, (3) $\Delta H = 0$, (4) $i &lt; 1$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→3, Q→1, R→2, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match (P: $\ce{NaCl}$, Q: $\ce{CaCl2}$, R: $\ce{AlCl3}$, S: Urea) with ideal $i$: (1) $1$, (2) $2$, (3) $3$, (4) $4$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→2, Q→3, R→4, S→1.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> Cooking is faster in a pressure cooker. <strong>R:</strong> Higher pressure inside raises the boiling point of water.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> Aquatic species are more comfortable in cold water than warm water. <strong>R:</strong> Solubility of $\ce{O2}$ increases at lower temperature as $K_H$ decreases.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>Henry &amp; Raoult</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$p = K_H \chi$</li><li>$P_T = P_A^\circ \chi_A + P_B^\circ \chi_B$</li><li>$y_A = P_A / P_T$</li></ul></div>
+          <div class="chem-revision-card"><h4>4 Colligative Props</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\Delta P/P^\circ = i \chi_s$</li><li>$\Delta T_b = i K_b m$</li><li>$\Delta T_f = i K_f m$</li><li>$\pi = iCRT$</li></ul></div>
+          <div class="chem-revision-card"><h4>van 't Hoff $i$</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Dissoc: $1 + (n-1)\alpha$</li><li>Assoc: $1 + (1/n - 1)\alpha$</li></ul></div>
+          <div class="chem-revision-card"><h4>Deviations</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Pos: $\Delta H&gt;0$, min BP azeotrope</li><li>Neg: $\Delta H&lt;0$, max BP azeotrope</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./01-some-basic-concepts.html">Chapter 1: Mole Concept</a> — Molarity, molality, mole fraction definitions.</li>
+          <li><a href="./04-states-of-matter.html">Chapter 4: States of Matter</a> — Vapour pressure &amp; boiling point.</li>
+          <li><strong>Advanced Extension — Konowaloff's Rule:</strong> The vapour phase is always richer in the component whose addition increases the total vapour pressure of the solution.</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./09-chemical-kinetics.html">← Previous: Chapter 9 — Chemical Kinetics</a>
+        <a class="chem-btn chem-btn-primary" href="./11-solid-state.html">Next: Chapter 11 — Solid State →</a>
       </nav>
     </main>
   </div>
+
   <script src="../chemistry-script.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var s101xa = document.getElementById("sim101-xa"), s101pa = document.getElementById("sim101-pa"), s101pb = document.getElementById("sim101-pb");
-      var sim101 = window.chemApp.createSim({
-        canvasId: "chem-sim101-canvas", height: 190, autoStart: false,
-        draw: function (ctx, w, h) {
-          var xa = parseFloat(s101xa.value), pa = parseFloat(s101pa.value), pb = parseFloat(s101pb.value);
-          var pt = pa * xa + pb * (1 - xa), ya = (pa * xa) / pt;
-          document.getElementById("sim101-xa-val").textContent = xa.toFixed(2);
-          document.getElementById("sim101-pa-val").textContent = pa;
-          document.getElementById("sim101-pb-val").textContent = pb;
-          document.getElementById("sim101-readout").textContent = "P_total = " + pt.toFixed(1) + " torr | Vapour Y_A = " + ya.toFixed(3);
-          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.beginPath();
-          ctx.moveTo(40, h - 30 - pb * 0.6); ctx.lineTo(w - 40, h - 30 - pa * 0.6); ctx.stroke();
-          var px = 40 + xa * (w - 80), py = h - 30 - pt * 0.6;
-          ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fillStyle = "#10b981"; ctx.fill();
-        }
+    (function () {
+      'use strict';
+      var xaEl = document.getElementById('chem10-sim1-xa'), r1 = document.getElementById('chem10-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem10-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var xa = +xaEl.value, pa0 = 100, pb0 = 40;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(60, 170); ctx.lineTo(420, 170); ctx.moveTo(60, 30); ctx.lineTo(60, 170); ctx.stroke();
+        // Total P line
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(60, 170 - 40 * 1.2); ctx.lineTo(420, 170 - 100 * 1.2); ctx.stroke();
+        var pt = pa0 * xa + pb0 * (1 - xa), ya = (pa0 * xa) / pt;
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.arc(60 + xa * 360, 170 - pt * 1.2, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.fillText('P_total = ' + pt.toFixed(1) + ' mmHg', 460, 80);
+        ctx.fillStyle = '#34d399';
+        ctx.fillText('Vapour y_A = ' + ya.toFixed(3), 460, 115);
       });
-      [s101xa, s101pa, s101pb].forEach(function (el) { el.addEventListener("input", function () { sim101.redraw(); }); });
-    });
+      xaEl.addEventListener('input', function () {
+        var xa = +xaEl.value, pt = 100 * xa + 40 * (1 - xa), ya = (100 * xa) / pt;
+        document.getElementById('chem10-sim1-xav').textContent = xa.toFixed(2);
+        r1.textContent = 'P°_A = 100, P°_B = 40 | χ_A = ' + xa.toFixed(2) + ' → P_total = ' + pt.toFixed(1) + ' mmHg | Vapour y_A = ' + ya.toFixed(3);
+        if (sim1) sim1.redraw();
+      });
+      document.getElementById('chem10-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem10-sim1-reset').addEventListener('click', function () { xaEl.value = 0.5; xaEl.dispatchEvent(new Event('input')); sim1.reset(); });
+    })();
   </script>
 </body>
 </html>

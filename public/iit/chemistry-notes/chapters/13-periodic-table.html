@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 13: Periodic Table &amp; Periodicity — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 13</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Periodic Table &amp; Periodicity</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="13" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 13</span>
+        <h1>Chapter 13: Periodic Table &amp; Periodicity</h1>
+        <p>Modern Periodic Law, IUPAC Naming ($Z > 100$), Slater's Rules ($Z_{\text{eff}}$), Atomic/Ionic Radii, Ionization Enthalpy, Electron Gain Enthalpy, Electronegativity, Diagonal Relationship &amp; Oxide Nature.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 4–6% (1–2 Qs + Foundation of all Inorganic)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Easy → Moderate (Trap-heavy exceptions!)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
+        <p>Every trend in Inorganic Chemistry flows from two tug-of-war forces inside an atom: <strong>Nuclear Attraction ($Z_{\text{eff}}$)</strong> pulling electrons inward, and <strong>Shielding / Electron-Electron Repulsion</strong> pushing them outward. Master the exceptions in IE ($\ce{Be > B, N > O}$), Electron Affinity ($\ce{Cl > F, S > O}$), and Radii ($\ce{Al \approx Ga}$, Lanthanoid contraction $\ce{Zr \approx Hf}$), and you unlock Chapters 14–20!</p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 860 220" width="860" height="220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="844" height="204" rx="14" fill="#0f172a" />
+            <rect x="30" y="30" width="190" height="155" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="125" y="58" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Z_eff (Slater)</text>
+            <text x="125" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Z_eff = Z - σ</text>
+            <text x="125" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Shielding: s &gt; p &gt; d &gt; f</text>
+            <text x="125" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Period → Z_eff ↑</text>
+
+            <rect x="240" y="30" width="190" height="155" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="335" y="58" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">Atomic &amp; Ionic Radii</text>
+            <text x="335" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Isoelectronic: r ∝ 1/Z</text>
+            <text x="335" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11.5">r_vdW &gt; r_met &gt; r_cov</text>
+            <text x="335" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Ga ≈ Al | Zr ≈ Hf</text>
+
+            <rect x="450" y="30" width="190" height="155" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="545" y="58" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">IE &amp; Electron Affinity</text>
+            <text x="545" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11.5">IE₁: Be &gt; B | N &gt; O</text>
+            <text x="545" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11.5">EA: Cl &gt; F &gt; Br &gt; I</text>
+            <text x="545" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11.5">EA: S &gt; Se &gt; Te &gt; Po &gt; O</text>
+
+            <rect x="660" y="30" width="170" height="155" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="745" y="58" text-anchor="middle" fill="#d8b4fe" font-size="13" font-weight="700">EN &amp; Oxides</text>
+            <text x="745" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Pauling: F(4.0) &gt; O(3.5)</text>
+            <text x="745" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Amphoteric: Al, Zn, Be,</text>
+            <text x="745" y="134" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Sn, Pb, Cr, Ga, As, Sb</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Exceptions</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Slater's Rules, Radii &amp; Isoelectronic Series</h3>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Slater's Shielding ($\sigma$) &amp; Radii Rules</div>
+            <p>For an $s$ or $p$ valence electron: each other $e^-$ in same $n$ contributes $0.35$ ($0.30$ for $1s$); each $e^-$ in $(n-1)$ contributes $0.85$; each $e^-$ in $(n-2)$ or lower contributes $1.00$. $Z_{\text{eff}} = Z - \sigma$.</p>
+            <p><strong>Isoelectronic Radius Order:</strong> $\ce{N^3- > O^2- > F- > Na+ > Mg^2+ > Al^3+}$ (higher nuclear charge $Z$ pulls the 10-electron cloud tighter!).</p>
+            <p><strong>Important Radius Exceptions:</strong> $\ce{Ga < Al}$ (poor $3d$ shielding, $d$-block contraction); $\ce{Hf \approx Zr}$ (poor $4f$ shielding, Lanthanoid contraction); $\ce{B < Ga < Al < In < Tl}$.</p>
+          </div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Ionization Enthalpy (IE) &amp; Electron Gain Enthalpy ($\Delta_{eg}H$)</h3>
+          <div class="chem-box chem-box-warning">
+            <div class="chem-box-title">⚠️ Must-Memorise Period 2 &amp; Group Exceptions</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Period 2 $\text{IE}_1$:</strong> $\ce{Li < B < Be < C < O < N < F < Ne}$! (Why? $\ce{Be}$ has full $2s^2$, $\ce{N}$ has half-filled $2p^3$!).</li>
+              <li><strong>Period 2 $\text{IE}_2$:</strong> $\ce{Li > Ne > O > F > N > B > C > Be}$ ($\ce{Li+}$ has $1s^2$ noble core; $\ce{O+}$ has $2p^3$ half-filled!).</li>
+              <li><strong>Group 13 $\text{IE}_1$:</strong> $\ce{B > Tl > Ga > Al > In}$ (very famous JEE question!).</li>
+              <li><strong>Electron Affinity (EA):</strong> $\ce{Cl > F > Br > I}$ and $\ce{S > Se > Te > Po > O}$! Why? $\ce{F}$ and $\ce{O}$ have tiny $2p$ orbitals with high electron-electron repulsion.</li>
+              <li><strong>Successive $\Delta_{eg}H$:</strong> $\Delta_{eg}H_1$ is usually exothermic ($-$), whereas $\Delta_{eg}H_2$ (adding $e^-$ to an already negative ion like $\ce{O- + e- -> O^2-}$) is ALWAYS endothermic ($+$)!</li>
+            </ul>
+          </div>
+
+          <!-- Sim 13.1: Period 2 IE1 Trend -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">📊 Interactive Sim 1: Period 2 Ionization Enthalpy Sawtooth ($\ce{Li \to Ne}$)</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim131-canvas" height="200"></canvas></div>
+            <div class="chem-sim-readout">Notice the two famous peaks: Be &gt; B (2s² vs 2p¹) and N &gt; O (half-filled 2p³ vs 2p⁴)!</div>
+          </div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Electronegativity, Diagonal Relationship &amp; Nature of Oxides</h3>
+          <div class="chem-box chem-box-tip">
+            <div class="chem-box-title">💡 Amphoteric &amp; Neutral Oxides Mnemonic</div>
+            <p style="margin:0;"><strong>Amphoteric Oxides (react with both acid &amp; base):</strong> "<strong>Al</strong>l <strong>Z</strong>oo <strong>Be</strong>ars <strong>Sn</strong>ap <strong>Pb</strong> <strong>Cr</strong>azily <strong>Ga</strong>sping <strong>As</strong> <strong>Sb</strong>" $\rightarrow$ $\ce{Al2O3, ZnO, BeO, SnO, SnO2, PbO, PbO2, Cr2O3, Ga2O3, As2O3, Sb2O3}$.<br/>
+            <strong>Neutral Oxides (neither acid nor base):</strong> $\ce{CO, NO, N2O}$ (only 3 in NCERT!).<br/>
+            <strong>Diagonal Relationships:</strong> $\ce{Li \leftrightarrow Mg}$, $\ce{Be \leftrightarrow Al}$, $\ce{B \leftrightarrow Si}$ (same polarizing power $q/r^2$).</p>
+          </div>
+          <h4>✍️ Solved Examples</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 13.1</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>What is the IUPAC name and symbol for element $Z = 119$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>1=un, 1=un, 9=enn + ium $\implies$ <strong>Ununennium (Uue)</strong>.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 13.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $\ce{N, O, F, Cl}$ in decreasing order of negative electron gain enthalpy.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Cl > F > O > N}$ ($\ce{N}$ has positive/zero $\Delta_{eg}H$ due to half-filled $2p^3$).</p></div></details></div>
+        </div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-jee-special">🔥 5. JEE Special &amp; Quick Revision</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">$\text{IE}_1$: $\ce{Li < B < Be < C < O < N < F < Ne}$ | EA: $\ce{Cl > F > Br > I}$ | Neutral oxides: $\ce{CO, NO, N2O}$ | Amphoteric: $\ce{Al2O3, ZnO, BeO, SnO2, PbO2}$.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections</h2><ul><li><strong>Hydrogen &amp; s-Block (Ch 14):</strong> Diagonal relationship of $\ce{Li-Mg}$ and $\ce{Be-Al}$ explained directly!</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./12-surface-chemistry.html"><span class="chem-nav-label">← Previous</span><strong>12. Surface Chemistry</strong></a>
+        <a class="chem-nav-card" href="./14-hydrogen-s-block.html" style="text-align:right;"><span class="chem-nav-label">Next →</span><strong>14. Hydrogen &amp; s-Block</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.chemApp.createSim({
+        canvasId: "chem-sim131-canvas", height: 200, autoStart: false,
+        draw: function (ctx, w, h) {
+          var els = [["Li",520],["Be",899],["B",801],["C",1086],["N",1402],["O",1314],["F",1681],["Ne",2081]];
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.beginPath();
+          els.forEach(function (item, idx) {
+            var x = 45 + idx * ((w - 90) / 7), y = h - 35 - (item[1] / 2200) * 140;
+            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.stroke();
+          els.forEach(function (item, idx) {
+            var x = 45 + idx * ((w - 90) / 7), y = h - 35 - (item[1] / 2200) * 140;
+            ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2);
+            ctx.fillStyle = (item[0] === "Be" || item[0] === "N") ? "#f59e0b" : "#34d399"; ctx.fill();
+            ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px sans-serif";
+            ctx.fillText(item[0], x - 6, h - 14);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
