@@ -19,8 +19,8 @@
 - [x] 5. Chemical Thermodynamics — `chapters/05-chemical-thermodynamics.html`
 - [x] 6. Chemical Equilibrium — `chapters/06-chemical-equilibrium.html`
 - [x] 7. Ionic Equilibrium — `chapters/07-ionic-equilibrium.html`
-- [ ] 8. Redox & Electrochemistry — `chapters/08-redox-electrochemistry.html`
-- [ ] 9. Chemical Kinetics — `chapters/09-chemical-kinetics.html`
+- [x] 8. Redox & Electrochemistry — `chapters/08-redox-electrochemistry.html`
+- [x] 9. Chemical Kinetics — `chapters/09-chemical-kinetics.html`
 - [ ] 10. Solutions & Colligative Properties — `chapters/10-solutions-colligative.html`
 - [ ] 11. Solid State — `chapters/11-solid-state.html`
 - [ ] 12. Surface Chemistry — `chapters/12-surface-chemistry.html`

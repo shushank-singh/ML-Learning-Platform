@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 9: Chemical Kinetics | IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+</head>
+<body class="chem-body">
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 09</span>
+        <span>Chemical Kinetics</span>
+      </a>
+      <span class="chem-topbar-title">Rate Laws, Order, Half-Life, Arrhenius &amp; Mechanisms</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="09-chemical-kinetics" type="button">☐ Mark Complete</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 9 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Rate of Reaction &amp; Rate Law</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Order vs Molecularity</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Zero, First &amp; $n$-th Order Integrated Laws</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 First-Order Gas, Pressure &amp; Radioactivity</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Temperature Effect &amp; Arrhenius Equation</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Collision Theory, Catalysts &amp; Mechanisms</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
+
+    <main class="chem-main">
+      <section class="chem-hero">
+        <span class="chem-pill">⚛️ Physical Chemistry • Chapter 9 of 33</span>
+        <h1>Chapter 9: Chemical Kinetics</h1>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Thermodynamics tells us <em>if</em> a reaction can happen; Kinetics tells us <em>how fast</em>! Master rate laws, zero &amp; first-order half-lives, Arrhenius activation energy $E_a$, parallel/sequential kinetics, and reaction mechanisms.
+        </p>
+      </section>
+
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Diamond is thermodynamically unstable compared to graphite ($\Delta G &lt; 0$), yet diamonds last forever—because the conversion rate is infinitely slow! Chemical Kinetics is one of the highest-scoring chapters in JEE because the math is clean and predictable.</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1–2 questions (4–8 marks)</td><td>1–2 questions (4–8 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Easy to Moderate</td><td>Moderate (Gas-phase $P_t$, Optical rotation, Parallel/Sequential)</td></tr>
+              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">First-order kinetics &amp; $t_{1/2}$, Units of $k$, Arrhenius equation, Catalyst effect on $E_a$, Rate-determining step (RDS).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chemical Kinetics Concept Map">
+            <defs><marker id="chem-arr-9" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" /></marker></defs>
+            <rect width="860" height="340" rx="14" fill="#0f172a" />
+            <rect x="305" y="135" width="250" height="68" rx="14" fill="#0ea5e9" />
+            <text x="430" y="165" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">CHEMICAL KINETICS</text>
+            <text x="430" y="187" text-anchor="middle" fill="#e0f2fe" font-size="12">Rates, Order &amp; Mechanisms</text>
+
+            <rect x="35" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="145" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Rate Law &amp; Order</text>
+            <text x="145" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">r = k[A]^x[B]^y • Units of k</text>
+            <line x1="255" y1="75" x2="320" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-9)" />
+
+            <rect x="605" y="25" width="220" height="68" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="715" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Zero &amp; First Order</text>
+            <text x="715" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">[A]₀−[A]=kt • k=(2.303/t)log(a/(a−x))</text>
+            <line x1="605" y1="75" x2="540" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-9)" />
+
+            <rect x="35" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="145" y="273" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Half-Life (t₁/₂)</text>
+            <text x="145" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">t₁/₂ ∝ [A]₀^(1−n) • 0.693/k</text>
+            <line x1="335" y1="203" x2="225" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-9)" />
+
+            <rect x="320" y="247" width="220" height="68" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="430" y="275" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Arrhenius &amp; Catalyst</text>
+            <text x="430" y="297" text-anchor="middle" fill="#cbd5e1" font-size="12">k = A e^(−Ea/RT) • ΔH unchanged</text>
+            <line x1="430" y1="203" x2="430" y2="243" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-9)" />
+
+            <rect x="605" y="245" width="220" height="68" rx="12" fill="#1e293b" stroke="#fb923c" stroke-width="2" />
+            <text x="715" y="273" text-anchor="middle" fill="#fb923c" font-size="14" font-weight="700">Mechanisms &amp; RDS</text>
+            <text x="715" y="295" text-anchor="middle" fill="#cbd5e1" font-size="12">Slowest step • Steady-state</text>
+            <line x1="525" y1="203" x2="635" y2="245" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr-9)" />
+          </svg>
+          <div class="chem-diagram-caption">Figure 9.1: Chemical Kinetics Roadmap</div>
+        </div>
+      </section>
+
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Rate of Reaction &amp; Rate Law</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Rate Expression</div>
+            <p style="margin:0;">For $a\ce{A} + b\ce{B} \to c\ce{C} + d\ce{D}$:
+            $$\text{Rate} = -\frac{1}{a}\frac{d[\ce{A}]}{dt} = -\frac{1}{b}\frac{d[\ce{B}]}{dt} = +\frac{1}{c}\frac{d[\ce{C}]}{dt} = +\frac{1}{d}\frac{d[\ce{D}]}{dt}$$
+            <strong>Rate Law:</strong> $r = k[\ce{A}]^x[\ce{B}]^y$, where overall order $n = x + y$ (determined experimentally!).<br/>
+            <strong>Units of $k$:</strong> $(\text{mol L}^{-1})^{1-n}\text{ s}^{-1}$ (Zero: $\text{mol L}^{-1}\text{ s}^{-1}$; First: $\text{s}^{-1}$; Second: $\text{L mol}^{-1}\text{ s}^{-1}$).</p>
+          </div>
+        </div>
+
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Order vs Molecularity</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Order of Reaction</th><th>Molecularity</th></tr></thead>
+              <tbody>
+                <tr><td>Experimental quantity (from rate law)</td><td>Theoretical (reacting molecules in an elementary step)</td></tr>
+                <tr><td>Can be $0$, fractional, or negative</td><td>Always a positive integer ($1, 2$, rarely $3$)</td></tr>
+                <tr><td>Applies to both elementary &amp; complex reactions</td><td>Applies ONLY to elementary reactions</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Integrated Rate Laws (Zero, First &amp; $n$-th Order)</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Order</th><th>Integrated Equation</th><th>Half-Life ($t_{1/2}$)</th><th>Linear Plot</th></tr></thead>
+              <tbody>
+                <tr><td><strong>0</strong></td><td>$[A]_t = [A]_0 - kt$</td><td>$\dfrac{[A]_0}{2k}$ ($\propto [A]_0$)</td><td>$[A]_t$ vs $t$ (slope $-k$)</td></tr>
+                <tr><td><strong>1</strong></td><td>$k = \dfrac{2.303}{t}\log_{10}\dfrac{[A]_0}{[A]_t}$</td><td>$\dfrac{0.693}{k}$ (Indep. of $[A]_0$!)</td><td>$\ln[A]_t$ vs $t$ (slope $-k$)</td></tr>
+                <tr><td><strong>2</strong></td><td>$\dfrac{1}{[A]_t} - \dfrac{1}{[A]_0} = kt$</td><td>$\dfrac{1}{k[A]_0}$ ($\propto 1/[A]_0$)</td><td>$1/[A]_t$ vs $t$ (slope $+k$)</td></tr>
+                <tr><td><strong>$n$ ($\neq 1$)</strong></td><td>$\dfrac{1}{[A]_t^{n-1}} - \dfrac{1}{[A]_0^{n-1}} = (n-1)kt$</td><td>$t_{1/2} \propto [A]_0^{1-n}$</td><td>$1/[A]^{n-1}$ vs $t$</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Sim 1: Zero vs First vs Second Order Decay -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">📉 Interactive Sim 1: Concentration $[A]_t$ vs Time for Order $0, 1, 2$</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem9-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem9-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem9-sim1-canvas" class="chem-sim-canvas" width="760" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Rate Constant $k$: <input id="chem9-sim1-k" type="range" min="0.1" max="1.0" step="0.1" value="0.4" /> <span id="chem9-sim1-kv">0.4</span></label>
+            </div>
+            <div id="chem9-sim1-readout" class="chem-sim-readout">Zero Order finishes at t = 2.50 s | First Order t₁/₂ = 1.73 s (never finishes!)</div>
+            <div class="chem-sim-fallback">📱 Compare how Zero Order hits zero in finite time while First &amp; Second Order decay asymptotically.</div>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 First-Order Gas Phase &amp; Radioactivity</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 First-Order Shortcuts</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Gas Phase ($\ce{A(g) -> B(g) + C(g)}$):</strong> $k = \dfrac{2.303}{t}\log_{10}\dfrac{P_0}{2P_0 - P_t}$ (where $P_0$ = initial pressure, $P_t$ = total pressure at time $t$).</li>
+              <li><strong>Milestone Ratios (1st Order):</strong> $t_{75\%} = 2\, t_{50\%}$; $t_{87.5\%} = 3\, t_{50\%}$; $t_{99.9\%} \approx 10\, t_{50\%}$.</li>
+              <li><strong>Radioactive Decay:</strong> $N = N_0 e^{-\lambda t} = N_0 (1/2)^n$ ($n = t/t_{1/2}$). Average life $\tau = 1/\lambda = 1.44\, t_{1/2}$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Temperature Dependence &amp; Arrhenius Equation</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Arrhenius Equation &amp; Activation Energy ($E_a$)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Arrhenius Equation:</strong> $k = A e^{-E_a / RT}$ ($A$ = pre-exponential / frequency factor; $e^{-E_a/RT}$ = fraction of molecules with $E \ge E_a$).</li>
+              <li><strong>Two-Temperature Form:</strong> $\log_{10}\dfrac{k_2}{k_1} = \dfrac{E_a}{2.303 R}\left(\dfrac{1}{T_1} - \dfrac{1}{T_2}\right)$.</li>
+              <li><strong>Enthalpy from Activation Energies:</strong> $\Delta H = E_{a,\text{forward}} - E_{a,\text{backward}}$.</li>
+              <li><strong>Catalyst Effect:</strong> Lowers $E_a$ for BOTH forward and backward reactions by the same amount $\implies$ $\Delta H$ and $K_{\text{eq}}$ are unchanged!</li>
+            </ul>
+          </div>
+
+          <!-- Sim 2: Arrhenius Energy Barrier -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">⛰️ Interactive Sim 2: Potential Energy Diagram &amp; Catalyst Effect</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem9-sim2-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem9-sim2-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem9-sim2-canvas" class="chem-sim-canvas" width="760" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Catalyst Lowering $\Delta E_a$ (kJ): <input id="chem9-sim2-cat" type="range" min="0" max="40" step="5" value="20" /> <span id="chem9-sim2-catv">20 kJ</span></label>
+            </div>
+            <div id="chem9-sim2-readout" class="chem-sim-readout">Uncatalyzed Ea = 80 kJ → Catalyzed Ea = 60 kJ | ΔH = −30 kJ (Unchanged!)</div>
+            <div class="chem-sim-fallback">📱 Slide catalyst barrier lowering to see Ea drop while ΔH stays fixed.</div>
+          </div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Collision Theory &amp; Reaction Mechanisms</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Mechanism Rules</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Collision Theory:</strong> $r = P Z_{AB} e^{-E_a / RT}$ ($P$ = steric/orientation factor, $Z_{AB}$ = collision frequency).</li>
+              <li><strong>Rate-Determining Step (RDS):</strong> The slowest elementary step governs the overall rate law!</li>
+              <li><strong>Intermediate Elimination:</strong> If an intermediate appears in the RDS rate law, replace it using the fast pre-equilibrium step!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Rate &amp; Rate Law</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>For $\ce{N2 + 3H2 -> 2NH3}$, if $\frac{d[\ce{NH3}]}{dt} = 2 \times 10^{-4}\text{ M s}^{-1}$, find $-\frac{d[\ce{H2}]}{dt}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$-\frac{1}{3}\frac{d[\ce{H2}]}{dt} = \frac{1}{2}\frac{d[\ce{NH3}]}{dt} \implies -\frac{d[\ce{H2}]}{dt} = 3 \times 10^{-4}\text{ M s}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>For $r = k[A]^{1/2}[B]^{3/2}$, find overall order and units of $k$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Order $= 0.5 + 1.5 = 2$. Units of $k$: $\text{L mol}^{-1}\text{ s}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>Doubling $[A]$ doubles rate; doubling $[B]$ quadruples rate. Write the rate law.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$r = k[A]^1[B]^2$ (3rd order overall).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>If volume of a gaseous vessel for $\ce{2NO + O2 -> 2NO2}$ ($r = k[\ce{NO}]^2[\ce{O2}]$) is halved, by what factor does rate increase?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Concentrations double: $r' = k(2)^2(2) = 8r$ ($8$ times).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Order vs Molecularity</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>Why is hydrolysis of ethyl acetate in excess water called pseudo-first-order?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Molecularity is 2, but $[\ce{H2O}]$ is in huge excess (practically constant), so $r = k'[\ce{CH3COOC2H5}]$ (order = 1).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>Give an example of a zero-order reaction.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Thermal decomposition of $\ce{NH3}$ on hot $\ce{Pt}$ surface at high pressure, or photochemical $\ce{H2 + Cl2 -> 2HCl}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>Can molecularity be zero or $1.5$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>No! Molecularity is the count of colliding molecules in an elementary step, always an integer $\ge 1$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>For $\ce{H2 + Br2 -> 2HBr}$, $r = \dfrac{k[\ce{H2}][\ce{Br2}]^{1/2}}{1 + k'[\ce{HBr}]/[\ce{Br2}]}$. What is the initial order (when $[\ce{HBr}]=0$)?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Initially $r = k[\ce{H2}][\ce{Br2}]^{1/2}$, so initial order $= 1 + 0.5 = 1.5$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Integrated Rate Laws</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>A 1st order reaction has $k = 0.0693\text{ min}^{-1}$. Find $t_{1/2}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$t_{1/2} = \dfrac{0.693}{0.0693} = 10\text{ min}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>A 1st order reaction is $75\%$ complete in $20\text{ min}$. Find time for $87.5\%$ completion.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$t_{75\%} = 2 t_{1/2} = 20 \implies t_{1/2} = 10\text{ min}$. $t_{87.5\%} = 3 t_{1/2} = 30\text{ min}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>For a zero-order reaction, $[A]_0 = 1.0\text{ M}$ and $k = 0.05\text{ M s}^{-1}$. When does it finish?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$t_{100\%} = \dfrac{[A]_0}{k} = \dfrac{1.0}{0.05} = 20\text{ s}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>For a reaction, $t_{1/2}$ doubles when $[A]_0$ is halved. Find the order $n$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$t_{1/2} \propto [A]_0^{1-n} \implies 2 = (1/2)^{1-n} \implies 1 - n = -1 \implies n = 2$ (2nd order).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Gas Phase &amp; Radioactivity</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>A radioactive sample has $t_{1/2} = 5\text{ days}$. What fraction remains after $15\text{ days}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$n = 15/5 = 3$ half-lives $\implies (1/2)^3 = 1/8$ ($12.5\%$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>For $\ce{A(g) -> B(g) + C(g)}$ (1st order), $P_0 = 100\text{ mmHg}$ and after $10\text{ min}$, $P_t = 150\text{ mmHg}$. Find $k$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$k = \dfrac{2.303}{10}\log_{10}\dfrac{100}{200 - 150} = \dfrac{2.303 \times 0.301}{10} = 0.0693\text{ min}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>Find the average life $\tau$ of a radioactive isotope with $t_{1/2} = 10\text{ hr}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\tau = 1.44 \times 10 = 14.4\text{ hr}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>In parallel 1st order decay $A \xrightarrow{k_1} B$ and $A \xrightarrow{k_2} C$, find effective rate constant $k_{\text{eff}}$ and $\%$ yield of $B$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$k_{\text{eff}} = k_1 + k_2$; $\% B = \dfrac{k_1}{k_1 + k_2} \times 100$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Arrhenius Equation</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Slope of $\ln k$ vs $1/T$ is $-5000\text{ K}$. Find $E_a$ ($R = 8.314$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$-E_a / R = -5000 \implies E_a = 5000 \times 8.314 = 41.57\text{ kJ mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>A reaction has $E_{a,f} = 60\text{ kJ}$ and $E_{a,b} = 90\text{ kJ}$. Find $\Delta H$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\Delta H = 60 - 90 = -30\text{ kJ mol}^{-1}$ (exothermic).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>Rate constant doubles when $T$ rises from $300\text{ K}$ to $310\text{ K}$. Estimate $E_a$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\log 2 = \dfrac{E_a}{19.147}\left(\dfrac{10}{300 \times 310}\right) \implies E_a \approx 53.6\text{ kJ mol}^{-1}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>At $T \to \infty$, what does $k$ approach in $k = Ae^{-E_a/RT}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$e^{-0} = 1 \implies k \to A$ (the frequency factor).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Mechanisms &amp; Catalysts</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>Mechanism: Step 1 (slow): $\ce{NO2 + NO2 -> NO3 + NO}$; Step 2 (fast): $\ce{NO3 + CO -> NO2 + CO2}$. Write rate law.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>From slow step (RDS): $r = k[\ce{NO2}]^2$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>If a catalyst lowers $E_a$ by $11.5\text{ kJ/mol}$ at $300\text{ K}$, by what factor does $k$ increase? ($2.303 RT = 5.75\text{ kJ/mol}$)</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\log(k_{\text{cat}}/k) = \dfrac{\Delta E_a}{2.303 RT} = \dfrac{11.5}{5.75} = 2 \implies 10^2 = 100$ times!</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>Step 1 (fast eq, $K$): $\ce{2NO <=> N2O2}$; Step 2 (slow, $k_2$): $\ce{N2O2 + H2 -> N2O + H2O}$. Find rate law.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$r = k_2[\ce{N2O2}][\ce{H2}] = k_2 K [\ce{NO}]^2[\ce{H2}]$ (3rd order).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>Does a catalyst change $\Delta G$, $\Delta H$, or $K_{\text{eq}}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>No! It only lowers $E_a$ (and increases $k_f, k_b$ equally), leaving $\Delta G, \Delta H, K_{\text{eq}}$ completely unchanged.</p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>Rate of Reaction vs Rate of Disappearance:</strong> For $\ce{N2 + 3H2 -> 2NH3}$, rate of disappearance of $\ce{H2}$ is $3\times$ the rate of reaction!</li>
+            <li><strong>First Order $t_{1/2}$:</strong> Independent of initial concentration $[A]_0$ ONLY for 1st order!</li>
+            <li><strong>Arrhenius Plot Units:</strong> Slope of $\ln k$ vs $1/T$ is $-E_a/R$; slope of $\log_{10} k$ vs $1/T$ is $-E_a / (2.303 R)$.</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>Units of $k$: $(\text{mol L}^{-1})^{1-n}\text{ s}^{-1}$.</li>
+            <li>Zero order: $[A]_t = [A]_0 - kt$; $t_{1/2} = [A]_0/2k$.</li>
+            <li>First order: $k = \frac{2.303}{t}\log\frac{[A]_0}{[A]_t}$; $t_{1/2} = 0.693/k$.</li>
+            <li>$t_{75\%} = 2 t_{50\%}$; $t_{99.9\%} \approx 10 t_{50\%}$ (1st order).</li>
+            <li>$n$-th order: $t_{1/2} \propto [A]_0^{1-n}$.</li>
+            <li>$k = Ae^{-E_a/RT}$.</li>
+            <li>$\Delta H = E_{a,f} - E_{a,b}$.</li>
+            <li>Parallel: $k_{\text{eff}} = k_1 + k_2$.</li>
+            <li>Average life $\tau = 1.44\, t_{1/2}$.</li>
+            <li>Catalyst lowers $E_a$, never changes $\Delta H$ or $K_{\text{eq}}$.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Units of rate constant for a zero-order reaction are:<br/>(A) $\text{s}^{-1}$ &nbsp; (B) $\text{mol L}^{-1}\text{ s}^{-1}$ &nbsp; (C) $\text{L mol}^{-1}\text{ s}^{-1}$ &nbsp; (D) $\text{mol}^2\text{ L}^{-2}\text{ s}^{-1}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>For a 1st order reaction, $t_{1/2}$ is:<br/>(A) $\propto [A]_0$ &nbsp; (B) $\propto 1/[A]_0$ &nbsp; (C) Independent of $[A]_0$ &nbsp; (D) $\propto [A]_0^2$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>In $k = A e^{-E_a/RT}$, the pre-exponential factor $A$ has the same units as:<br/>(A) $E_a$ &nbsp; (B) $k$ &nbsp; (C) $R$ &nbsp; (D) $T$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>A catalyst increases rate by:<br/>(A) Increasing $\Delta H$ &nbsp; (B) Decreasing $E_a$ &nbsp; (C) Increasing $K_{\text{eq}}$ &nbsp; (D) Increasing $\Delta G$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>Plot of $\log[A]$ vs $t$ is a straight line with negative slope for:<br/>(A) Zero order &nbsp; (B) First order &nbsp; (C) Second order &nbsp; (D) Third order</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>If $t_{1/2} = 10\text{ min}$ for a 1st order reaction, $t_{75\%}$ is:<br/>(A) $15\text{ min}$ &nbsp; (B) $20\text{ min}$ &nbsp; (C) $30\text{ min}$ &nbsp; (D) $40\text{ min}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Radioactive decay follows:<br/>(A) Zero order &nbsp; (B) First order &nbsp; (C) Second order &nbsp; (D) Fractional order</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>For an endothermic reaction with $\Delta H = +20\text{ kJ}$ and $E_{a,b} = 30\text{ kJ}$, $E_{a,f}$ is:<br/>(A) $10\text{ kJ}$ &nbsp; (B) $50\text{ kJ}$ &nbsp; (C) $20\text{ kJ}$ &nbsp; (D) $30\text{ kJ}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>The rate-determining step is always the:<br/>(A) Fastest step &nbsp; (B) Slowest step &nbsp; (C) First step &nbsp; (D) Last step</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Which has order $1$ but molecularity $2$?<br/>(A) Inversion of cane sugar &nbsp; (B) $\ce{NH4NO2 -> N2 + 2H2O}$ &nbsp; (C) $\ce{2HI -> H2 + I2}$ &nbsp; (D) $\ce{2N2O5 -> 4NO2 + O2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> Pseudo-first-order.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>For a 1st order reaction:<br/>(A) $t_{1/2} = \ln 2 / k$ &nbsp; (B) $t_{99.9\%} \approx 10\, t_{1/2}$ &nbsp; (C) $[A]_t = [A]_0 e^{-kt}$ &nbsp; (D) Reaction completes in finite time</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Rate of a reaction generally increases on increasing:<br/>(A) Temperature &nbsp; (B) Reactant concentration ($n&gt;0$) &nbsp; (C) Surface area of solid &nbsp; (D) Catalyst</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Which statements about molecularity are correct?<br/>(A) Cannot be zero &nbsp; (B) Cannot be fractional &nbsp; (C) Defined for elementary steps &nbsp; (D) Rarely exceeds 3</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>When a positive catalyst is added:<br/>(A) $E_{a,f}$ decreases &nbsp; (B) $E_{a,b}$ decreases &nbsp; (C) $k_f$ and $k_b$ increase equally &nbsp; (D) $\Delta H$ changes</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>For a zero-order reaction:<br/>(A) Rate $= k$ (constant) &nbsp; (B) $t_{1/2} \propto [A]_0$ &nbsp; (C) Finishes at $t = [A]_0/k$ &nbsp; (D) Units of $k$ = $\text{M s}^{-1}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>A 1st order reaction takes $40\text{ min}$ for $50\%$ completion. Time (in min) for $75\%$ completion is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>80</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>If $t_{1/2} = 10\text{ days}$, how many days for $16\text{ g}$ sample to reduce to $1\text{ g}$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>40</strong> (4 half-lives).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Integer</span><p>For $r = k[A]^2[B]^1$, if $[A]$ is tripled and $[B]$ is constant, rate increases by factor:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>9</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Numerical</span><p>Find $k$ (in $\text{s}^{-1}$) for a 1st order reaction with $t_{1/2} = 693\text{ s}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>0.001 s⁻¹</strong> ($10^{-3}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>If $E_{a,f} = 50\text{ kJ}$ and $\Delta H = -20\text{ kJ}$, find $E_{a,b}$ (in kJ).</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>70</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Integer</span><p>For a reaction, $k$ has units $\text{L}^2\text{ mol}^{-2}\text{ s}^{-1}$. Find the order of reaction.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>3</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Numerical</span><p>If $k_1 = 0.2\text{ s}^{-1}$ and $k_2 = 0.3\text{ s}^{-1}$ in parallel 1st order decay, find effective $k$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>0.5 s⁻¹</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match order (P: 0, Q: 1, R: 2, S: $n$) with $t_{1/2}$: (1) $[A]_0/2k$, (2) $0.693/k$, (3) $1/(k[A]_0)$, (4) $\propto [A]_0^{1-n}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match linear plot (P: $[A]$ vs $t$, Q: $\ln[A]$ vs $t$, R: $1/[A]$ vs $t$, S: $\ln k$ vs $1/T$) with slope: (1) $-k$, (2) $+k$, (3) $-E_a/R$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→1, R→2, S→3.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> Order of reaction can be zero or fractional. <strong>R:</strong> Order is an experimental quantity equal to sum of powers in the rate law.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> A catalyst does not alter the equilibrium constant. <strong>R:</strong> A catalyst lowers $E_a$ of both forward and backward reactions by the same amount.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>Zero Order</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$[A]_t = [A]_0 - kt$</li><li>$t_{1/2} = [A]_0/2k$</li><li>$t_{100\%} = [A]_0/k$</li></ul></div>
+          <div class="chem-revision-card"><h4>First Order</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$k = \frac{2.303}{t}\log\frac{[A]_0}{[A]_t}$</li><li>$t_{1/2} = 0.693/k$</li><li>$t_{75\%} = 2t_{1/2}$</li></ul></div>
+          <div class="chem-revision-card"><h4>Arrhenius</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$k = Ae^{-E_a/RT}$</li><li>$\log\frac{k_2}{k_1} = \frac{E_a}{2.303R}(\frac{1}{T_1}-\frac{1}{T_2})$</li></ul></div>
+          <div class="chem-revision-card"><h4>Mechanisms</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>RDS = slowest step</li><li>$\Delta H = E_{a,f} - E_{a,b}$</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./06-chemical-equilibrium.html">Chapter 6: Chemical Equilibrium</a> — $K_{\text{eq}} = k_f / k_b$ links kinetics to equilibrium!</li>
+          <li><a href="./26-haloalkanes-haloarenes.html">Chapter 26: Haloalkanes</a> — $\text{S}_\text{N}1$ (1st order) vs $\text{S}_\text{N}2$ (2nd order) kinetics.</li>
+          <li><strong>Advanced Extension — Steady-State Approximation (SSA):</strong> For reactive intermediates $I$, set $d[I]/dt \approx 0$ to derive complex rate laws (e.g., Lindemann unimolecular mechanism).</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./08-redox-electrochemistry.html">← Previous: Chapter 8 — Electrochemistry</a>
+        <a class="chem-btn chem-btn-primary" href="./10-solutions-colligative.html">Next: Chapter 10 — Solutions &amp; Colligative →</a>
+      </nav>
+    </main>
+  </div>
+
+  <script src="../chemistry-script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var kEl = document.getElementById('chem9-sim1-k'), r1 = document.getElementById('chem9-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem9-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var k = +kEl.value;
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(55, 170); ctx.lineTo(680, 170); ctx.moveTo(55, 25); ctx.lineTo(55, 170); ctx.stroke();
+        // Zero order (red), First order (blue), Second order (green)
+        var styles = [
+          { c: '#f87171', fn: function (tm) { return Math.max(0, 1 - k * tm); } },
+          { c: '#38bdf8', fn: function (tm) { return Math.exp(-k * tm); } },
+          { c: '#34d399', fn: function (tm) { return 1 / (1 + k * tm); } }
+        ];
+        styles.forEach(function (s) {
+          ctx.strokeStyle = s.c; ctx.lineWidth = 2.5; ctx.beginPath();
+          for (var x = 0; x <= 600; x += 6) {
+            var tm = (x / 600) * 6, val = s.fn(tm);
+            var py = 170 - val * 135;
+            if (x === 0) ctx.moveTo(55 + x, py); else ctx.lineTo(55 + x, py);
+          }
+          ctx.stroke();
+        });
+        ctx.fillStyle = '#f87171'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillText('— Order 0', 560, 42);
+        ctx.fillStyle = '#38bdf8'; ctx.fillText('— Order 1', 560, 60);
+        ctx.fillStyle = '#34d399'; ctx.fillText('— Order 2', 560, 78);
+      });
+      kEl.addEventListener('input', function () {
+        var k = +kEl.value;
+        document.getElementById('chem9-sim1-kv').textContent = k.toFixed(1);
+        r1.textContent = 'Zero Order finishes at t = ' + (1 / k).toFixed(2) + ' s | First Order t₁/₂ = ' + (0.693 / k).toFixed(2) + ' s';
+        if (sim1) sim1.redraw();
+      });
+      document.getElementById('chem9-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem9-sim1-reset').addEventListener('click', function () { kEl.value = 0.4; kEl.dispatchEvent(new Event('input')); sim1.reset(); });
+
+      // Sim 2: Energy barrier
+      var catEl = document.getElementById('chem9-sim2-cat'), r2 = document.getElementById('chem9-sim2-readout');
+      var sim2 = window.chemApp.createSimLoop('chem9-sim2-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var dEa = +catEl.value;
+        // Uncatalyzed curve
+        ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2.5; ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(60, 120); ctx.quadraticCurveTo(350, -30, 680, 155); ctx.stroke(); ctx.setLineDash([]);
+        // Catalyzed curve
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(60, 120); ctx.quadraticCurveTo(350, -30 + dEa * 2.2, 680, 155); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 14px Inter, sans-serif';
+        ctx.fillText('Reactants', 50, 145); ctx.fillText('Products (ΔH = −30 kJ)', 560, 175);
+        ctx.fillStyle = '#34d399'; ctx.fillText('Catalyzed Ea = ' + (80 - dEa) + ' kJ', 290, 182);
+      });
+      catEl.addEventListener('input', function () {
+        var dEa = +catEl.value;
+        document.getElementById('chem9-sim2-catv').textContent = dEa + ' kJ';
+        r2.textContent = 'Uncatalyzed Ea = 80 kJ → Catalyzed Ea = ' + (80 - dEa) + ' kJ | ΔH = −30 kJ (Unchanged!)';
+        if (sim2) sim2.redraw();
+      });
+      document.getElementById('chem9-sim2-play').addEventListener('click', function () { this.textContent = sim2.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem9-sim2-reset').addEventListener('click', function () { catEl.value = 20; catEl.dispatchEvent(new Event('input')); sim2.reset(); });
+    })();
+  </script>
+</body>
+</html>
