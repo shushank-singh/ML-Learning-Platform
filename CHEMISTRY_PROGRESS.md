@@ -29,9 +29,9 @@
 - [x] 13. Periodic Table & Periodicity — `chapters/13-periodic-table.html`
 - [x] 14. Hydrogen & s-Block — `chapters/14-hydrogen-s-block.html`
 - [x] 15. p-Block (Group 13, 14) — `chapters/15-p-block-13-14.html`
-- [ ] 16. p-Block (Group 15–18) — `chapters/16-p-block-15-18.html`
-- [ ] 17. d- and f-Block — `chapters/17-d-f-block.html`
-- [ ] 18. Coordination Compounds — `chapters/18-coordination-compounds.html`
+- [x] 16. p-Block (Group 15–18) — `chapters/16-p-block-15-18.html`
+- [x] 17. d- and f-Block — `chapters/17-d-f-block.html`
+- [x] 18. Coordination Compounds — `chapters/18-coordination-compounds.html`
 - [ ] 19. Metallurgy — `chapters/19-metallurgy.html`
 - [ ] 20. Qualitative Salt Analysis — `chapters/20-qualitative-salt-analysis.html`
 - [ ] 21. Environmental Chemistry — `chapters/21-environmental-chemistry.html`

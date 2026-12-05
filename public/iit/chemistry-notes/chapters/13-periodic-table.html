@@ -3,161 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 13: Periodic Table &amp; Periodicity — IIT-JEE Chemistry</title>
-  <link rel="stylesheet" href="../chemistry-style.css" />
+  <title>Chapter 13: Periodic Table &amp; Periodicity | IIT-JEE Chemistry</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
 </head>
-<body>
+<body class="chem-body">
   <header class="chem-topbar">
     <div class="chem-topbar-left">
-      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 13</span><span>IIT-JEE Notes</span></a>
-      <span class="chem-topbar-title">Periodic Table &amp; Periodicity</span>
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 13</span>
+        <span>Periodic Table</span>
+      </a>
+      <span class="chem-topbar-title">Periodicity, Slater's Rule, IE, EA, EN &amp; Oxides</span>
     </div>
     <div class="chem-topbar-actions">
-      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
-      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
-      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
-      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="13" type="button">☐ Mark Complete</button>
-      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="13-periodic-table" type="button">☐ Mark Complete</button>
       <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
     </div>
   </header>
 
   <div class="chem-layout">
-    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 13 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Modern Periodic Law &amp; IUPAC Naming ($Z&gt;100$)</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Shielding, $Z_{\text{eff}}$ &amp; Slater's Rules</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Atomic, Ionic &amp; Isoelectronic Radii</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Ionization Enthalpy (IE) &amp; Exceptions</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Electron Gain Enthalpy ($\Delta_{eg}H$) &amp; Electronegativity</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Diagonal Relationship &amp; Nature of Oxides</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
 
     <main class="chem-main">
-      <div class="chem-hero">
-        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 13</span>
+      <section class="chem-hero">
+        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 13 of 33</span>
         <h1>Chapter 13: Periodic Table &amp; Periodicity</h1>
-        <p>Modern Periodic Law, IUPAC Naming ($Z > 100$), Slater's Rules ($Z_{\text{eff}}$), Atomic/Ionic Radii, Ionization Enthalpy, Electron Gain Enthalpy, Electronegativity, Diagonal Relationship &amp; Oxide Nature.</p>
-        <div class="chem-pill-row">
-          <span class="chem-pill chem-pill-green">JEE Weightage: 4–6% (1–2 Qs + Foundation of all Inorganic)</span>
-          <span class="chem-pill chem-pill-amber">Difficulty: Easy → Moderate (Trap-heavy exceptions!)</span>
-        </div>
-      </div>
-
-      <section class="chem-section">
-        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
-        <p>Every trend in Inorganic Chemistry flows from two tug-of-war forces inside an atom: <strong>Nuclear Attraction ($Z_{\text{eff}}$)</strong> pulling electrons inward, and <strong>Shielding / Electron-Electron Repulsion</strong> pushing them outward. Master the exceptions in IE ($\ce{Be > B, N > O}$), Electron Affinity ($\ce{Cl > F, S > O}$), and Radii ($\ce{Al \approx Ga}$, Lanthanoid contraction $\ce{Zr \approx Hf}$), and you unlock Chapters 14–20!</p>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          The master key to Inorganic Chemistry! Master Slater's $Z_{\text{eff}}$, Lanthanoid contraction, IE exceptions ($\ce{Be &gt; B}$, $\ce{N &gt; O}$, $\ce{Al \approx Ga}$), $\Delta_{eg}H$ ($\ce{Cl &gt; F}$, $\ce{S &gt; O}$), and acidic/basic/amphoteric oxides.
+        </p>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
-        <div class="chem-svg-wrap">
-          <svg viewBox="0 0 860 220" width="860" height="220" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="8" width="844" height="204" rx="14" fill="#0f172a" />
-            <rect x="30" y="30" width="190" height="155" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <text x="125" y="58" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Z_eff (Slater)</text>
-            <text x="125" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Z_eff = Z - σ</text>
-            <text x="125" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Shielding: s &gt; p &gt; d &gt; f</text>
-            <text x="125" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Period → Z_eff ↑</text>
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Every trend in Inorganic Chemistry—why $\ce{Cs}$ is the most reactive metal, why $\ce{F}$ is the most electronegative element, and why $\ce{Cl}$ has a more negative electron gain enthalpy than $\ce{F}$—comes directly from this chapter!</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1–2 questions (4–8 marks)</td><td>1–2 questions (4–8 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Easy to Moderate (Exceptions!)</td><td>Moderate (Successive IE jumps, Slater's rule, Oxide trends)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-            <rect x="240" y="30" width="190" height="155" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
-            <text x="335" y="58" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">Atomic &amp; Ionic Radii</text>
-            <text x="335" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Isoelectronic: r ∝ 1/Z</text>
-            <text x="335" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11.5">r_vdW &gt; r_met &gt; r_cov</text>
-            <text x="335" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Ga ≈ Al | Zr ≈ Hf</text>
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Periodic Table Concept Map">
+            <defs><marker id="chem-arr-13" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#34d399" /></marker></defs>
+            <rect width="860" height="320" rx="14" fill="#0f172a" />
+            <rect x="305" y="125" width="250" height="68" rx="14" fill="#10b981" />
+            <text x="430" y="155" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">PERIODICITY (Z_eff &amp; n)</text>
+            <text x="430" y="177" text-anchor="middle" fill="#d1fae5" font-size="12">s, p, d, f Blocks &amp; Trends</text>
 
-            <rect x="450" y="30" width="190" height="155" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
-            <text x="545" y="58" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">IE &amp; Electron Affinity</text>
-            <text x="545" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11.5">IE₁: Be &gt; B | N &gt; O</text>
-            <text x="545" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11.5">EA: Cl &gt; F &gt; Br &gt; I</text>
-            <text x="545" y="138" text-anchor="middle" fill="#cbd5e1" font-size="11.5">EA: S &gt; Se &gt; Te &gt; Po &gt; O</text>
+            <rect x="40" y="25" width="220" height="66" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="150" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Atomic &amp; Ionic Radii</text>
+            <text x="150" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">Anion &gt; Atom &gt; Cation</text>
+            <line x1="260" y1="70" x2="320" y2="130" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-13)" />
 
-            <rect x="660" y="30" width="170" height="155" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
-            <text x="745" y="58" text-anchor="middle" fill="#d8b4fe" font-size="13" font-weight="700">EN &amp; Oxides</text>
-            <text x="745" y="86" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Pauling: F(4.0) &gt; O(3.5)</text>
-            <text x="745" y="112" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Amphoteric: Al, Zn, Be,</text>
-            <text x="745" y="134" text-anchor="middle" fill="#cbd5e1" font-size="11.5">Sn, Pb, Cr, Ga, As, Sb</text>
+            <rect x="600" y="25" width="220" height="66" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="710" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Ionization Enthalpy (IE)</text>
+            <text x="710" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">Be &gt; B • N &gt; O • He max</text>
+            <line x1="600" y1="70" x2="540" y2="130" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-13)" />
+
+            <rect x="40" y="230" width="220" height="66" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="150" y="258" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Electron Gain (ΔegH)</text>
+            <text x="150" y="280" text-anchor="middle" fill="#cbd5e1" font-size="12">Cl &gt; F • S &gt; O (Repulsion)</text>
+            <line x1="335" y1="193" x2="225" y2="230" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-13)" />
+
+            <rect x="600" y="230" width="220" height="66" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="710" y="258" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">EN &amp; Oxides</text>
+            <text x="710" y="280" text-anchor="middle" fill="#cbd5e1" font-size="12">F (4.0) • Amphoteric Oxides</text>
+            <line x1="525" y1="193" x2="635" y2="230" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-13)" />
           </svg>
+          <div class="chem-diagram-caption">Figure 13.1: Periodic Trends &amp; Exceptions Map</div>
         </div>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Exceptions</h2>
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-1">3.1 Slater's Rules, Radii &amp; Isoelectronic Series</h3>
-          <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 Slater's Shielding ($\sigma$) &amp; Radii Rules</div>
-            <p>For an $s$ or $p$ valence electron: each other $e^-$ in same $n$ contributes $0.35$ ($0.30$ for $1s$); each $e^-$ in $(n-1)$ contributes $0.85$; each $e^-$ in $(n-2)$ or lower contributes $1.00$. $Z_{\text{eff}} = Z - \sigma$.</p>
-            <p><strong>Isoelectronic Radius Order:</strong> $\ce{N^3- > O^2- > F- > Na+ > Mg^2+ > Al^3+}$ (higher nuclear charge $Z$ pulls the 10-electron cloud tighter!).</p>
-            <p><strong>Important Radius Exceptions:</strong> $\ce{Ga < Al}$ (poor $3d$ shielding, $d$-block contraction); $\ce{Hf \approx Zr}$ (poor $4f$ shielding, Lanthanoid contraction); $\ce{B < Ga < Al < In < Tl}$.</p>
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Modern Periodic Law &amp; IUPAC Naming ($Z &gt; 100$)</h3>
+          <p><strong>Modern Periodic Law (Moseley):</strong> Physical and chemical properties of elements are periodic functions of their <strong>atomic number ($Z$)</strong>. 7 Periods, 18 Groups, 4 Blocks ($s, p, d, f$).</p>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 IUPAC Nomenclature for $Z &gt; 100$</div>
+            <p style="margin:0;">Digits: $0=\text{nil}$, $1=\text{un}$, $2=\text{bi}$, $3=\text{tri}$, $4=\text{quad}$, $5=\text{pent}$, $6=\text{hex}$, $7=\text{sept}$, $8=\text{oct}$, $9=\text{enn}$, ending in <strong>-ium</strong>.<br/>
+            Example: $Z=119 \implies$ <strong>Ununennium (Uue)</strong>; $Z=104 \implies$ Unnilquadium (Unq).</p>
           </div>
         </div>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-2">3.2 Ionization Enthalpy (IE) &amp; Electron Gain Enthalpy ($\Delta_{eg}H$)</h3>
-          <div class="chem-box chem-box-warning">
-            <div class="chem-box-title">⚠️ Must-Memorise Period 2 &amp; Group Exceptions</div>
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Effective Nuclear Charge ($Z_{\text{eff}}$) &amp; Slater's Rules</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Shielding Order &amp; $Z_{\text{eff}}$</div>
+            <p style="margin:0;">$Z_{\text{eff}} = Z - \sigma$, where $\sigma$ is the screening/shielding constant.<br/>
+            <strong>Shielding power order:</strong> $s &gt; p &gt; d &gt; f$ (because $s$-orbitals penetrate closest to the nucleus, while $f$-orbitals are diffuse and shield poorly!).</p>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Atomic, Ionic &amp; Isoelectronic Radii</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Key Radius Rules &amp; Exceptions</div>
             <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Period 2 $\text{IE}_1$:</strong> $\ce{Li < B < Be < C < O < N < F < Ne}$! (Why? $\ce{Be}$ has full $2s^2$, $\ce{N}$ has half-filled $2p^3$!).</li>
-              <li><strong>Period 2 $\text{IE}_2$:</strong> $\ce{Li > Ne > O > F > N > B > C > Be}$ ($\ce{Li+}$ has $1s^2$ noble core; $\ce{O+}$ has $2p^3$ half-filled!).</li>
-              <li><strong>Group 13 $\text{IE}_1$:</strong> $\ce{B > Tl > Ga > Al > In}$ (very famous JEE question!).</li>
-              <li><strong>Electron Affinity (EA):</strong> $\ce{Cl > F > Br > I}$ and $\ce{S > Se > Te > Po > O}$! Why? $\ce{F}$ and $\ce{O}$ have tiny $2p$ orbitals with high electron-electron repulsion.</li>
-              <li><strong>Successive $\Delta_{eg}H$:</strong> $\Delta_{eg}H_1$ is usually exothermic ($-$), whereas $\Delta_{eg}H_2$ (adding $e^-$ to an already negative ion like $\ce{O- + e- -> O^2-}$) is ALWAYS endothermic ($+$)!</li>
+              <li><strong>Across a period:</strong> Decreases ($Z_{\text{eff}}\uparrow$), EXCEPT Noble gases (van der Waals radius is largest in the period!).</li>
+              <li><strong>Down a group:</strong> Increases (new shell added), EXCEPT $\ce{Ga} \approx \ce{Al}$ ($d$-block contraction) and $\ce{Zr} \approx \ce{Hf}$ ($4f$ <strong>Lanthanoid contraction</strong>!).</li>
+              <li><strong>Isoelectronic Species:</strong> Radius $\propto \dfrac{1}{Z}$ (more protons pull the same $e^-$ cloud tighter!). Example: $\ce{N^{3-} &gt; O^{2-} &gt; F- &gt; Na+ &gt; Mg^{2+} &gt; Al^{3+}}$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Ionization Enthalpy (IE) &amp; Crucial Exceptions</h3>
+          <div class="chem-warn-box chem-box">
+            <div class="chem-box-title">⚠️ Must-Memorize IE Exceptions (NCERT + JEE)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Period 2 $\text{IE}_1$:</strong> $\ce{Li &lt; B &lt; Be &lt; C &lt; O &lt; N &lt; F &lt; Ne}$ ($\ce{Be}$ $2s^2 &gt; \ce{B}$ $2p^1$ penetration; $\ce{N}$ $2p^3$ half-filled $&gt; \ce{O}$ $2p^4$).</li>
+              <li><strong>Period 3 $\text{IE}_1$:</strong> $\ce{Na &lt; Al &lt; Mg &lt; Si &lt; S &lt; P &lt; Cl &lt; Ar}$.</li>
+              <li><strong>Group 13 $\text{IE}_1$:</strong> $\ce{B &gt; Tl &gt; Ga &gt; Al &gt; In}$ (due to $d$- and $f$-contraction!).</li>
+              <li><strong>$\text{IE}_2$ of $\ce{O}$ vs $\ce{N}$:</strong> $\ce{O+}$ ($2p^3$, half-filled) $&gt; \ce{N+}$ ($2p^2$)!</li>
             </ul>
           </div>
 
-          <!-- Sim 13.1: Period 2 IE1 Trend -->
+          <!-- Sim 1: Period 2 IE & Radius Explorer -->
           <div class="chem-sim-card">
-            <div class="chem-sim-header"><span class="chem-sim-title">📊 Interactive Sim 1: Period 2 Ionization Enthalpy Sawtooth ($\ce{Li \to Ne}$)</span></div>
-            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim131-canvas" height="200"></canvas></div>
-            <div class="chem-sim-readout">Notice the two famous peaks: Be &gt; B (2s² vs 2p¹) and N &gt; O (half-filled 2p³ vs 2p⁴)!</div>
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">📊 Interactive Sim 1: Period 2 Ionization Enthalpy ($\text{IE}_1$) Saw-Tooth Trend</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem13-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem13-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem13-sim1-canvas" class="chem-sim-canvas" width="760" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Highlight Element:
+                <select id="chem13-sim1-el" class="chem-btn">
+                  <option value="0">Li (520 kJ/mol)</option>
+                  <option value="1">Be (899 kJ/mol)</option>
+                  <option value="2">B (801 kJ/mol)</option>
+                  <option value="3">C (1086 kJ/mol)</option>
+                  <option value="4" selected>N (1402 kJ/mol)</option>
+                  <option value="5">O (1314 kJ/mol)</option>
+                  <option value="6">F (1681 kJ/mol)</option>
+                  <option value="7">Ne (2080 kJ/mol)</option>
+                </select>
+              </label>
+            </div>
+            <div id="chem13-sim1-readout" class="chem-sim-readout">N (2p³ half-filled): IE₁ = 1402 kJ/mol &gt; O (1314 kJ/mol)!</div>
+            <div class="chem-sim-fallback">📱 Select any Period 2 element to inspect the Be &gt; B and N &gt; O exceptions.</div>
           </div>
         </div>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-3">3.3 Electronegativity, Diagonal Relationship &amp; Nature of Oxides</h3>
-          <div class="chem-box chem-box-tip">
-            <div class="chem-box-title">💡 Amphoteric &amp; Neutral Oxides Mnemonic</div>
-            <p style="margin:0;"><strong>Amphoteric Oxides (react with both acid &amp; base):</strong> "<strong>Al</strong>l <strong>Z</strong>oo <strong>Be</strong>ars <strong>Sn</strong>ap <strong>Pb</strong> <strong>Cr</strong>azily <strong>Ga</strong>sping <strong>As</strong> <strong>Sb</strong>" $\rightarrow$ $\ce{Al2O3, ZnO, BeO, SnO, SnO2, PbO, PbO2, Cr2O3, Ga2O3, As2O3, Sb2O3}$.<br/>
-            <strong>Neutral Oxides (neither acid nor base):</strong> $\ce{CO, NO, N2O}$ (only 3 in NCERT!).<br/>
-            <strong>Diagonal Relationships:</strong> $\ce{Li \leftrightarrow Mg}$, $\ce{Be \leftrightarrow Al}$, $\ce{B \leftrightarrow Si}$ (same polarizing power $q/r^2$).</p>
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Electron Gain Enthalpy ($\Delta_{eg}H$) &amp; Electronegativity (EN)</h3>
+          <div class="chem-warn-box chem-box">
+            <div class="chem-box-title">⚠️ Top $\Delta_{eg}H$ &amp; EN Facts</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Halogens (most negative $\Delta_{eg}H$):</strong> $\ce{Cl &gt; F &gt; Br &gt; I}$ ($\ce{F}$ is tiny $2p$, so incoming $e^-$ faces strong inter-electronic repulsion!).</li>
+              <li><strong>Chalcogens (Group 16):</strong> $\ce{S &gt; Se &gt; Te &gt; Po &gt; O}$ ($\ce{O}$ has the <em>least</em> negative $\Delta_{eg}H$ in Group 16!).</li>
+              <li><strong>Second $\Delta_{eg}H$ ($\ce{O- + e- -> O^{2-}}$):</strong> Always <strong>endothermic ($\Delta_{eg}H_2 &gt; 0$)</strong> due to electrostatic repulsion.</li>
+              <li><strong>Electronegativity (Pauling):</strong> $\ce{F}(4.0) &gt; \ce{O}(3.5) &gt; \ce{N}(3.0) \approx \ce{Cl}(3.0) &gt; \ce{Br}(2.8) &gt; \ce{C} \approx \ce{S} \approx \ce{I}(2.5) &gt; \ce{H}(2.1)$.</li>
+            </ul>
           </div>
-          <h4>✍️ Solved Examples</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 13.1</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>What is the IUPAC name and symbol for element $Z = 119$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>1=un, 1=un, 9=enn + ium $\implies$ <strong>Ununennium (Uue)</strong>.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 13.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $\ce{N, O, F, Cl}$ in decreasing order of negative electron gain enthalpy.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Cl > F > O > N}$ ($\ce{N}$ has positive/zero $\Delta_{eg}H$ due to half-filled $2p^3$).</p></div></details></div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Diagonal Relationship &amp; Nature of Oxides</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Oxide Classification (Memorize!)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Basic Oxides:</strong> Metal oxides in low OS ($\ce{Na2O, CaO, MgO, FeO}$).</li>
+              <li><strong>Acidic Oxides:</strong> Non-metal oxides &amp; high-OS metal oxides ($\ce{CO2, SO3, Cl2O7, Mn2O7, CrO3}$).</li>
+              <li><strong>Amphoteric Oxides ("Zanabe Ali Gaye Punjabi Sabzi..."):</strong> $\ce{ZnO, Al2O3, BeO, PbO, PbO2, SnO, SnO2, Ga2O3, Cr2O3, As2O3}$.</li>
+              <li><strong>Neutral Oxides (Only 3 in NCERT!):</strong> $\ce{CO, NO, N2O}$.</li>
+              <li><strong>Diagonal Pairs:</strong> $(\ce{Li, Mg})$, $(\ce{Be, Al})$, $(\ce{B, Si})$ — similar $q/r$ (ionic potential).</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section class="chem-section"><h2 id="sec-jee-special">🔥 5. JEE Special &amp; Quick Revision</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">$\text{IE}_1$: $\ce{Li < B < Be < C < O < N < F < Ne}$ | EA: $\ce{Cl > F > Br > I}$ | Neutral oxides: $\ce{CO, NO, N2O}$ | Amphoteric: $\ce{Al2O3, ZnO, BeO, SnO2, PbO2}$.</p></div></section>
-      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections</h2><ul><li><strong>Hydrogen &amp; s-Block (Ch 14):</strong> Diagonal relationship of $\ce{Li-Mg}$ and $\ce{Be-Al}$ explained directly!</li></ul></section>
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Periodic Law &amp; IUPAC</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Write IUPAC name and symbol for $Z = 117$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Ununseptium ($\text{Uus}$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>Find the Period, Group, and Block of $Z = 29$ ($\ce{Cu}$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$[\ce{Ar}] 3d^{10} 4s^1 \implies$ Period 4, Group 11, $d$-block.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>Which group will element $Z = 114$ belong to?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Period 7, Group 14 (Carbon family, below Pb).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>Why are there only 18 elements in Period 4 even though $n=4$ has $4s, 4p, 4d, 4f$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>By $(n+l)$ rule, Period 4 fills $4s(2) + 3d(10) + 4p(6) = 18$ electrons before $5s$ starts.</p></div></div>
 
-      <nav class="chem-chapter-nav">
-        <a class="chem-nav-card" href="./12-surface-chemistry.html"><span class="chem-nav-label">← Previous</span><strong>12. Surface Chemistry</strong></a>
-        <a class="chem-nav-card" href="./14-hydrogen-s-block.html" style="text-align:right;"><span class="chem-nav-label">Next →</span><strong>14. Hydrogen &amp; s-Block</strong></a>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Slater's Rules</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>Which orbital shields nuclear charge least effectively: $4s, 4p, 4d, 4f$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$4f$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>Calculate $Z_{\text{eff}}$ for the $3s$ electron of $\ce{Na}$ ($Z=11$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\sigma = (8 \times 0.85) + (2 \times 1.0) = 8.80 \implies Z_{\text{eff}} = 11 - 8.80 = 2.20$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>Compare $Z_{\text{eff}}$ of $\ce{N}$ and $\ce{O}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$Z_{\text{eff}}$ increases across a period by $0.65$ per proton: $\ce{O} &gt; \ce{N}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>Why do $\ce{Zr}$ ($Z=40$) and $\ce{Hf}$ ($Z=72$) have nearly identical radii?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Poor shielding by the intervening $14\ 4f$ electrons in $\ce{Hf}$ causes Lanthanoid contraction, cancelling the extra shell.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Radii</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>Arrange $\ce{I+, I, I-}$ in increasing order of radius.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{I+ &lt; I &lt; I-}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>Arrange $\ce{F-, Na+, Mg^{2+}, O^{2-}}$ in decreasing order of ionic radius.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Isoelectronic ($10e^-$): $\ce{O^{2-} &gt; F- &gt; Na+ &gt; Mg^{2+}}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>Compare radii of $\ce{Al}$ and $\ce{Ga}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$r(\ce{Ga}) = 135\text{ pm} &lt; r(\ce{Al}) = 143\text{ pm}$ due to poor shielding by $3d^{10}$ electrons.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>Why is $\ce{Li+}$ the smallest alkali ion in crystal, yet largest in aqueous solution?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Tiny $\ce{Li+}$ has highest charge density, so it attracts the thickest shell of water molecules (highest hydration!).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Ionization Enthalpy</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>Which has higher $\text{IE}_1$: $\ce{N}$ or $\ce{O}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{N}$ ($2p^3$ half-filled stability).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>Which has higher $\text{IE}_2$: $\ce{N}$ or $\ce{O}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{O}$ ($\ce{O+}$ is $2p^3$ half-filled!).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>Successive IEs of element $X$ are $580, 1815, 2740, 11600\text{ kJ/mol}$. Find its group.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Huge jump between $\text{IE}_3$ and $\text{IE}_4 \implies 3$ valence electrons $\implies$ Group 13 ($\ce{Al}$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>Arrange $\ce{Na+, Mg^{2+}, F-, O^{2-}}$ in increasing order of IE.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Higher $+ve$ charge / $Z$ holds $e^-$ tighter: $\ce{O^{2-} &lt; F- &lt; Na+ &lt; Mg^{2+}}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: $\Delta_{eg}H$ &amp; EN</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Arrange $\ce{F, Cl, Br, I}$ in order of magnitude of $\Delta_{eg}H$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Cl &gt; F &gt; Br &gt; I}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>Is $\ce{O(g) + 2e- -> O^{2-}(g)}$ exothermic or endothermic?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Endothermic ($\Delta_{eg}H_1 = -141\text{ kJ}$, $\Delta_{eg}H_2 = +780\text{ kJ} \implies \text{net } +639\text{ kJ}$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>How does electronegativity vary with $\% s$-character of carbon?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\text{EN}$ increases with $\% s$: $sp(3.25) &gt; sp^2(2.75) &gt; sp^3(2.50)$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>Convert Mulliken EN ($EN_M$) to Pauling EN ($EN_P$).</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$EN_P = \dfrac{EN_M}{2.8} = \dfrac{\text{IE} + \text{EA}}{5.6}$ (when IE, EA in eV).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Diagonal &amp; Oxides</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>Classify $\ce{CO, Al2O3, Na2O, SO3}$ as acidic, basic, amphoteric, or neutral.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{CO}$: Neutral; $\ce{Al2O3}$: Amphoteric; $\ce{Na2O}$: Basic; $\ce{SO3}$: Acidic.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>Arrange $\ce{MnO, MnO2, Mn2O7}$ in increasing order of acidic character.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Higher oxidation state = more acidic: $\ce{MnO}$ (basic) $&lt; \ce{MnO2}$ (amphoteric) $&lt; \ce{Mn2O7}$ (acidic).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>Why do $\ce{Li}$ and $\ce{Mg}$ show diagonal relationship?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Similar atomic/ionic radii and polarizing power ($q/r$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>Which oxide reacts with both $\ce{HCl}$ and $\ce{NaOH}$: $\ce{BeO, MgO, CaO, BaO}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{BeO}$ (amphoteric).</p></div></div>
+      </section>
+
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>$\ce{Cl}$ vs $\ce{F}$ Trap:</strong> $\ce{F}$ has highest <em>Electronegativity</em>, but $\ce{Cl}$ has most negative <em>Electron Gain Enthalpy</em>!</li>
+            <li><strong>$\ce{O}$ in Group 16 Trap:</strong> $\ce{O}$ has the LEAST negative $\Delta_{eg}H$ in Group 16 (even less than $\ce{Po}$!).</li>
+            <li><strong>Neutral Oxides Trap:</strong> Only $\ce{CO, NO, N2O}$ are neutral (NOT $\ce{NO2}$ or $\ce{CO2}$!).</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>Shielding: $s &gt; p &gt; d &gt; f$.</li>
+            <li>Isoelectronic radius $\propto 1/Z$.</li>
+            <li>$r(\ce{Ga}) &lt; r(\ce{Al})$; $r(\ce{Zr}) \approx r(\ce{Hf})$.</li>
+            <li>$\text{IE}_1$: $\ce{Li &lt; B &lt; Be &lt; C &lt; O &lt; N &lt; F &lt; Ne}$.</li>
+            <li>$\text{IE}_2$: $\ce{O &gt; N}$.</li>
+            <li>$\Delta_{eg}H$: $\ce{Cl &gt; F &gt; Br &gt; I}$.</li>
+            <li>$\Delta_{eg}H$: $\ce{S &gt; Se &gt; Te &gt; Po &gt; O}$.</li>
+            <li>EN: $\ce{F}(4.0) &gt; \ce{O}(3.5) &gt; \ce{N}=\ce{Cl}(3.0)$.</li>
+            <li>Amphoteric: $\ce{ZnO, Al2O3, BeO, SnO, PbO}$.</li>
+            <li>Neutral: $\ce{CO, NO, N2O}$.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Smallest ion among the following is:<br/>(A) $\ce{Na+}$ &nbsp; (B) $\ce{Mg^{2+}}$ &nbsp; (C) $\ce{Al^{3+}}$ &nbsp; (D) $\ce{F-}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>Element with most negative electron gain enthalpy is:<br/>(A) $\ce{F}$ &nbsp; (B) $\ce{Cl}$ &nbsp; (C) $\ce{O}$ &nbsp; (D) $\ce{S}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>Which has highest $\text{IE}_1$?<br/>(A) $\ce{B}$ &nbsp; (B) $\ce{C}$ &nbsp; (C) $\ce{N}$ &nbsp; (D) $\ce{O}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Which is an amphoteric oxide?<br/>(A) $\ce{Na2O}$ &nbsp; (B) $\ce{MgO}$ &nbsp; (C) $\ce{ZnO}$ &nbsp; (D) $\ce{CO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>IUPAC symbol for $Z=118$ is:<br/>(A) $\text{Uuo}$ &nbsp; (B) $\text{Uus}$ &nbsp; (C) $\text{Ubn}$ &nbsp; (D) $\text{Uue}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> Ununoctium.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>Lanthanoid contraction is due to poor shielding by:<br/>(A) $4s$ &nbsp; (B) $4p$ &nbsp; (C) $4d$ &nbsp; (D) $4f$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Which is a neutral oxide?<br/>(A) $\ce{N2O5}$ &nbsp; (B) $\ce{NO2}$ &nbsp; (C) $\ce{N2O}$ &nbsp; (D) $\ce{P4O10}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>$\ce{Li}$ shows diagonal relationship with:<br/>(A) $\ce{Na}$ &nbsp; (B) $\ce{Be}$ &nbsp; (C) $\ce{Mg}$ &nbsp; (D) $\ce{Al}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>Which has positive $\Delta_{eg}H$ (endothermic)?<br/>(A) $\ce{F -> F-}$ &nbsp; (B) $\ce{Cl -> Cl-}$ &nbsp; (C) $\ce{O- -> O^{2-}}$ &nbsp; (D) $\ce{S -> S-}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Most acidic oxide is:<br/>(A) $\ce{Cl2O7}$ &nbsp; (B) $\ce{SO3}$ &nbsp; (C) $\ce{P4O10}$ &nbsp; (D) $\ce{SiO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which are amphoteric oxides?<br/>(A) $\ce{Al2O3}$ &nbsp; (B) $\ce{BeO}$ &nbsp; (C) $\ce{PbO}$ &nbsp; (D) $\ce{SnO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Which are isoelectronic with $\ce{Ne}$ ($10e^-$)?<br/>(A) $\ce{N^{3-}}$ &nbsp; (B) $\ce{Mg^{2+}}$ &nbsp; (C) $\ce{F-}$ &nbsp; (D) $\ce{S^{2-}}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Which pairs have nearly identical atomic radii?<br/>(A) $\ce{Zr, Hf}$ &nbsp; (B) $\ce{Nb, Ta}$ &nbsp; (C) $\ce{Mo, W}$ &nbsp; (D) $\ce{Al, Ga}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>Which processes are always endothermic?<br/>(A) $\text{IE}_1$ &nbsp; (B) $\text{IE}_2$ &nbsp; (C) $\Delta_{eg}H_2$ ($\ce{O- -> O^{2-}}$) &nbsp; (D) $\Delta_{eg}H_1(\ce{Cl})$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>Which are neutral oxides?<br/>(A) $\ce{CO}$ &nbsp; (B) $\ce{NO}$ &nbsp; (C) $\ce{N2O}$ &nbsp; (D) $\ce{CO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>Number of groups in the modern periodic table is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>18</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>How many of the following are amphoteric: $\ce{ZnO, Al2O3, Na2O, BeO, CO, PbO}$?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong> ($\ce{ZnO, Al2O3, BeO, PbO}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Numerical</span><p>Pauling electronegativity of Fluorine is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4.0</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>Period number of element with $Z = 35$ ($\ce{Br}$) is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>How many $f$-block elements are in the Lanthanoid series?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>14</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Integer</span><p>Element $X$ has $\text{IE}_1=500, \text{IE}_2=4500\text{ kJ/mol}$. Number of valence electrons in $X$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>Group number of element with configuration $[\ce{Ar}] 3d^5 4s^1$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>6</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match oxide (P: $\ce{Na2O}$, Q: $\ce{CO2}$, R: $\ce{Al2O3}$, S: $\ce{NO}$) with nature: (1) Acidic, (2) Basic, (3) Amphoteric, (4) Neutral.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→2, Q→1, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match (P: Highest EN, Q: Most negative $\Delta_{eg}H$, R: Highest $\text{IE}_1$, S: Smallest $r_{\text{vdW}}$) with: (1) $\ce{F}$, (2) $\ce{Cl}$, (3) $\ce{He}$, (4) $\ce{Ne}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→3.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> $\text{IE}_1$ of $\ce{N}$ is greater than $\ce{O}$. <strong>R:</strong> $\ce{N}$ has half-filled $2p^3$ subshell.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> $\Delta_{eg}H$ of $\ce{Cl}$ is more negative than $\ce{F}$. <strong>R:</strong> Small $2p$ orbital of $\ce{F}$ causes strong inter-electronic repulsion.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>Radii</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Isoelectronic: $\ce{N^{3-} &gt; O^{2-} &gt; F- &gt; Na+ &gt; Mg^{2+}}$</li><li>$\ce{Ga &lt; Al}$; $\ce{Zr \approx Hf}$</li></ul></div>
+          <div class="chem-revision-card"><h4>IE Exceptions</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{Be &gt; B}$, $\ce{N &gt; O}$</li><li>$\text{IE}_2$: $\ce{O &gt; N}$</li></ul></div>
+          <div class="chem-revision-card"><h4>$\Delta_{eg}H$ &amp; EN</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{Cl &gt; F &gt; Br &gt; I}$</li><li>$\ce{S &gt; Se &gt; Te &gt; Po &gt; O}$</li><li>EN: $\ce{F}(4.0)$</li></ul></div>
+          <div class="chem-revision-card"><h4>Oxides</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Amphoteric: $\ce{ZnO, Al2O3, BeO, PbO}$</li><li>Neutral: $\ce{CO, NO, N2O}$</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./02-atomic-structure.html">Chapter 2: Atomic Structure</a> — $s, p, d, f$ orbital penetration explains $\ce{Be &gt; B}$.</li>
+          <li><a href="./14-hydrogen-s-block.html">Chapter 14: Hydrogen &amp; s-Block</a> — Diagonal $\ce{Li-Mg}$ and $\ce{Be-Al}$ trends in action.</li>
+          <li><strong>Advanced Extension — Inert Pair Effect:</strong> Down Groups 13–15 ($\ce{Tl+, Pb^{2+}, Bi^{3+}}$), poor shielding by $d$ and $f$ electrons makes $ns^2$ reluctant to ionize.</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./12-surface-chemistry.html">← Previous: Chapter 12 — Surface Chemistry</a>
+        <a class="chem-btn chem-btn-primary" href="./14-hydrogen-s-block.html">Next: Chapter 14 — Hydrogen &amp; s-Block →</a>
       </nav>
     </main>
   </div>
+
   <script src="../chemistry-script.js"></script>
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      window.chemApp.createSim({
-        canvasId: "chem-sim131-canvas", height: 200, autoStart: false,
-        draw: function (ctx, w, h) {
-          var els = [["Li",520],["Be",899],["B",801],["C",1086],["N",1402],["O",1314],["F",1681],["Ne",2081]];
-          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
-          ctx.beginPath();
-          els.forEach(function (item, idx) {
-            var x = 45 + idx * ((w - 90) / 7), y = h - 35 - (item[1] / 2200) * 140;
-            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          });
-          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.stroke();
-          els.forEach(function (item, idx) {
-            var x = 45 + idx * ((w - 90) / 7), y = h - 35 - (item[1] / 2200) * 140;
-            ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2);
-            ctx.fillStyle = (item[0] === "Be" || item[0] === "N") ? "#f59e0b" : "#34d399"; ctx.fill();
-            ctx.fillStyle = "#f8fafc"; ctx.font = "bold 11px sans-serif";
-            ctx.fillText(item[0], x - 6, h - 14);
-          });
-        }
+    (function () {
+      'use strict';
+      var P2 = [
+        { s:'Li', ie:520, note:'2s¹' }, { s:'Be', ie:899, note:'2s² (Be > B!)' },
+        { s:'B', ie:801, note:'2p¹' }, { s:'C', ie:1086, note:'2p²' },
+        { s:'N', ie:1402, note:'2p³ half-filled (N > O!)' }, { s:'O', ie:1314, note:'2p⁴' },
+        { s:'F', ie:1681, note:'2p⁵' }, { s:'Ne', ie:2080, note:'2p⁶ noble gas' }
+      ];
+      var el1 = document.getElementById('chem13-sim1-el'), r1 = document.getElementById('chem13-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem13-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var sel = +el1.value;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.beginPath();
+        P2.forEach(function (d, i) {
+          var px = 70 + i * 88, py = 170 - (d.ie / 2200) * 135;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        P2.forEach(function (d, i) {
+          var px = 70 + i * 88, py = 170 - (d.ie / 2200) * 135;
+          ctx.fillStyle = i === sel ? '#fbbf24' : '#34d399';
+          ctx.beginPath(); ctx.arc(px, py, i === sel ? 8 : 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(d.s, px, 188);
+        });
+        ctx.textAlign = 'left';
       });
-    });
+      el1.addEventListener('change', function () {
+        var d = P2[+el1.value];
+        r1.textContent = d.s + ' (' + d.note + '): IE₁ = ' + d.ie + ' kJ/mol';
+        if (sim1) sim1.redraw();
+      });
+      document.getElementById('chem13-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem13-sim1-reset').addEventListener('click', function () { el1.value = '4'; el1.dispatchEvent(new Event('change')); sim1.reset(); });
+    })();
   </script>
 </body>
 </html>
