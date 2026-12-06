@@ -27,18 +27,15 @@
   </header>
 
   <div class="chem-layout">
-    <aside class="chem-sidebar chem-no-print">
-      <div class="chem-sidebar-heading">Chapter Contents</div>
-      <ul id="chem-toc-list" class="chem-toc-list"></ul>
-    </aside>
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
 
     <main class="chem-main">
       <div class="chem-hero">
         <span class="chem-pill">⚗️ Physical Chemistry • Chapter 04</span>
-        <h1>Chapter 4: States of Matter</h1>
-        <p>Ideal Gas Laws, Dalton's Partial Pressures, Graham's Diffusion, Kinetic Theory of Gases, Maxwell-Boltzmann Distribution, Real Gases (van der Waals &amp; Compressibility Factor $Z$), Liquefaction &amp; Liquid Properties.</p>
+        <h1>Chapter 4: States of Matter (Gaseous &amp; Liquid States)</h1>
+        <p>Ideal Gas Laws, Barometer &amp; Manometer traps, Dalton's Partial Pressures, Graham's Diffusion, Kinetic Theory of Gases, Maxwell-Boltzmann Speeds, Real Gases (van der Waals &amp; $Z$), Critical Constants, and Liquid Properties.</p>
         <div class="chem-pill-row">
-          <span class="chem-pill chem-pill-green">JEE Weightage: 3–5% (1–2 Qs)</span>
+          <span class="chem-pill chem-pill-green">JEE Weightage: 3–5% (1–2 Qs + overlaps KTG in Physics)</span>
           <span class="chem-pill chem-pill-amber">Difficulty: Easy → Moderate</span>
           <span class="chem-pill">Prerequisites: Mole Concept (Ch 01)</span>
         </div>
@@ -48,47 +45,54 @@
       <section class="chem-section">
         <h2 id="sec-overview">🎯 1. Chapter Overview &amp; Study Roadmap</h2>
         <p>
-          Think of gas molecules as hyperactive ping-pong balls bouncing inside a room. Squeeze the room smaller (decrease $V$), and they hit the walls more often (pressure $P$ rises!). Heat the room up (increase $T$), and they move faster (kinetic energy rises!). Real gases only misbehave when you cram them so close together (high $P$, low $T$) that they start noticing each other's size and attraction.
+          Imagine a thousand hyperactive ping-pong balls trapped inside a sealed room, zooming around and bouncing off the walls billions of times every second. Every time a ball hits the wall, it gives a tiny push. Add up all those pushes per unit area, and you get <strong>Gas Pressure ($P$)</strong>! Shrink the room (decrease $V$), and the balls hit the walls more often ($P$ goes up!). Heat the room up (increase $T$), and the balls move faster and hit harder ($P$ or $V$ goes up!).
+        </p>
+        <p>
+          In real life, however, gas molecules are NOT zero-volume mathematical points, and they DO slightly attract each other when pushed very close together. That is why at high pressure and low temperature, gases deviate from ideal behaviour and can even be compressed into liquids! Just like Chapter 2 overlaps Modern Physics, Chapter 4 overlaps <strong>Kinetic Theory of Gases (KTG)</strong> in JEE Physics — giving you double value for your study time.
         </p>
       </section>
 
       <!-- SECTION 2 -->
       <section class="chem-section">
-        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
+        <h2 id="sec-concept-map">🧠 2. Concept Map (Visual Flowchart)</h2>
         <div class="chem-svg-wrap">
-          <svg viewBox="0 0 860 280" width="860" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="States of Matter Concept Map">
-            <rect x="8" y="8" width="844" height="264" rx="14" fill="#0f172a" />
-            <rect x="315" y="22" width="230" height="54" rx="10" fill="#0ea5e9" />
-            <text x="430" y="54" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">GASEOUS STATE</text>
+          <svg viewBox="0 0 880 310" width="880" height="310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="States of Matter Concept Map">
+            <rect x="8" y="8" width="864" height="294" rx="14" fill="#0f172a" />
+            <rect x="315" y="20" width="250" height="54" rx="10" fill="#0ea5e9" />
+            <text x="440" y="52" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">STATES OF MATTER</text>
 
-            <rect x="30" y="110" width="185" height="135" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
-            <text x="122" y="136" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">Ideal Gas Laws</text>
-            <text x="122" y="160" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Boyle, Charles, Gay-Lussac</text>
-            <text x="122" y="182" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• PV = nRT | PM = dRT</text>
-            <text x="122" y="204" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Dalton: P_i = X_i P_total</text>
-            <text x="122" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Graham: r ∝ P / √M</text>
+            <rect x="25" y="105" width="195" height="175" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="122" y="132" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">1–2. Ideal &amp; Mixtures</text>
+            <text x="122" y="158" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Boyle, Charles, Gay-Lussac</text>
+            <text x="122" y="180" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• PV = nRT | PM = dRT</text>
+            <text x="122" y="202" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Dalton: P_i = X_i P_total</text>
+            <text x="122" y="224" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• P_dry = P_total - Aq. Tens.</text>
+            <text x="122" y="246" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Graham: r ∝ P / √M</text>
 
-            <rect x="240" y="110" width="190" height="135" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
-            <text x="335" y="136" text-anchor="middle" fill="#d8b4fe" font-size="13" font-weight="700">Kinetic Theory (KTG)</text>
-            <text x="335" y="160" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• PV = ⅓ mN u_rms²</text>
-            <text x="335" y="182" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• KE_avg = (3/2) k_B T</text>
-            <text x="335" y="204" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• u_mp : u_avg : u_rms</text>
-            <text x="335" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11.5">  = 1 : 1.128 : 1.224</text>
+            <rect x="235" y="105" width="200" height="175" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="335" y="132" text-anchor="middle" fill="#d8b4fe" font-size="13" font-weight="700">3–4. KTG &amp; Speeds</text>
+            <text x="335" y="158" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• PV = ⅓ mN u_rms²</text>
+            <text x="335" y="180" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• KE_avg = (3/2) k_B T</text>
+            <text x="335" y="202" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• u_mp = √(2RT/M)</text>
+            <text x="335" y="224" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• u_avg = √(8RT/πM)</text>
+            <text x="335" y="246" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• u_rms = √(3RT/M)</text>
 
-            <rect x="455" y="110" width="195" height="135" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
-            <text x="552" y="136" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">Real Gases</text>
-            <text x="552" y="160" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Z = PV / nRT</text>
-            <text x="552" y="182" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• (P + an²/V²)(V - nb) = nRT</text>
-            <text x="552" y="204" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Boyle Temp T_B = a / Rb</text>
-            <text x="552" y="226" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• T_c = 8a / 27Rb</text>
+            <rect x="450" y="105" width="210" height="175" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="555" y="132" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">5. Real Gases</text>
+            <text x="555" y="158" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Z = PV / nRT</text>
+            <text x="555" y="180" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• (P + an²/V²)(V - nb) = nRT</text>
+            <text x="555" y="202" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Boyle Temp T_B = a / Rb</text>
+            <text x="555" y="224" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• T_c = 8a / 27Rb, V_c = 3b</text>
+            <text x="555" y="246" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• P_c = a / 27b², Z_c = 3/8</text>
 
-            <rect x="675" y="110" width="155" height="135" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <text x="752" y="136" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Liquid State</text>
-            <text x="752" y="164" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Vapour Pressure</text>
-            <text x="752" y="188" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Surface Tension</text>
-            <text x="752" y="212" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Viscosity (Poise)</text>
+            <rect x="675" y="105" width="180" height="175" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="765" y="132" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">6. Liquid State</text>
+            <text x="765" y="162" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Vapour Pressure (T only)</text>
+            <text x="765" y="188" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Boiling Point (VP = P_ext)</text>
+            <text x="765" y="214" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Surface Tension (J/m²)</text>
+            <text x="765" y="240" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Viscosity (Poise, ↓ with T)</text>
           </svg>
-          <div class="chem-svg-caption">Figure 4.1: States of Matter Architecture.</div>
+          <div class="chem-svg-caption">Figure 4.1: Complete roadmap of Gaseous and Liquid State concepts.</div>
         </div>
       </section>
 
@@ -96,22 +100,32 @@
       <section class="chem-section">
         <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
 
-        <!-- SUBTOPIC 1 -->
+        <!-- SUBTOPIC 4.1 -->
         <div class="chem-subtopic">
           <h3 id="subtopic-1">3.1 Ideal Gas Laws, Combined Equation &amp; Gas Density</h3>
+          <p>
+            Four variables completely describe any gas sample: Pressure ($P$), Volume ($V$), Temperature ($T$ in Kelvin!), and Moles ($n$). Keep any two fixed, and you get the classic gas laws.
+          </p>
           <div class="chem-box chem-box-formula">
             <div class="chem-box-title">📐 Gas Laws &amp; Universal Gas Constant $R$</div>
-            <p><strong>Boyle's Law ($T, n$ const):</strong> $P_1 V_1 = P_2 V_2$ (Isotherm: hyperbola $PV = \text{const}$).</p>
-            <p><strong>Charles' Law ($P, n$ const):</strong> $\frac{V_1}{T_1} = \frac{V_2}{T_2}$ (Isobar, $T$ in Kelvin!).</p>
-            <p><strong>Ideal Gas Equation:</strong> $PV = nRT \implies PM = dRT$ (where $d = \text{density}$).</p>
-            <p><strong>Values of $R$:</strong> $0.0821\text{ L atm K}^{-1}\text{mol}^{-1} = 0.08314\text{ L bar K}^{-1}\text{mol}^{-1} = 8.314\text{ J K}^{-1}\text{mol}^{-1} \approx 2\text{ cal K}^{-1}\text{mol}^{-1}$.</p>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Boyle's Law ($T, n$ const):</strong> $P_1 V_1 = P_2 V_2$ (Graph of $P$ vs $V$ is a rectangular hyperbola called an <em>Isotherm</em>; $\log P$ vs $\log V$ is a straight line with slope $-1$).</li>
+              <li><strong>Charles' Law ($P, n$ const):</strong> $\frac{V_1}{T_1} = \frac{V_2}{T_2}$ (Graph of $V$ vs $t(^\circ\text{C})$ extrapolates to zero volume at $-273.15^\circ\text{C}$ — Absolute Zero!).</li>
+              <li><strong>Gay-Lussac's Law ($V, n$ const):</strong> $\frac{P_1}{T_1} = \frac{P_2}{T_2}$ (Isochore).</li>
+              <li><strong>Ideal Gas Equation:</strong> $PV = nRT \implies PM = dRT$ (where $d = \text{density in g L}^{-1}$).</li>
+              <li><strong>Values of $R$:</strong> $0.0821\text{ L atm K}^{-1}\text{mol}^{-1} = 0.08314\text{ L bar K}^{-1}\text{mol}^{-1} = 8.314\text{ J K}^{-1}\text{mol}^{-1} \approx 2\text{ cal K}^{-1}\text{mol}^{-1}$.</li>
+              <li><strong>Pressure Units:</strong> $1\text{ atm} = 76\text{ cm Hg} = 760\text{ torr} = 1.01325\text{ bar} = 1.01325 \times 10^5\text{ Pa}$.</li>
+            </ul>
           </div>
 
-          <!-- Sim 4.1: Boyle & Charles -->
+          <!-- Sim 4.1 -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
               <span class="chem-sim-title">🎈 Interactive Sim 1: Ideal Gas Piston ($PV = nRT$)</span>
-              <div class="chem-sim-btns" style="margin:0;"><button class="chem-btn chem-btn-sm" id="sim41-toggle" type="button">⏸ Pause</button></div>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim41-toggle" type="button">⏸ Pause</button>
+                <button class="chem-btn chem-btn-sm" id="sim41-reset" type="button">↺ Reset</button>
+              </div>
             </div>
             <div class="chem-sim-canvas-wrap"><canvas id="chem-sim41-canvas" height="200"></canvas></div>
             <div class="chem-sim-controls">
@@ -122,85 +136,142 @@
                 <input id="sim41-t" type="range" min="150" max="600" step="10" value="300" />
               </label>
             </div>
-            <div class="chem-sim-readout" id="sim41-readout">n = 1.0 mol | P = (1 × 0.0821 × 300) / 24.6 = 1.00 atm</div>
+            <div class="chem-sim-readout" id="sim41-readout">n = 1.0 mol | P = 1.00 atm</div>
+            <div class="chem-sim-fallback">📱 Adjust Volume and Temperature to see molecular collision rate and pressure change.</div>
           </div>
 
           <h4>✍️ Solved Examples — Subtopic 3.1</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Find the density of $\ce{CO2}$ at $27^\circ\text{C}$ and $2\text{ atm}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$d = \frac{PM}{RT} = \frac{2 \times 44}{0.0821 \times 300} = \mathbf{3.57\text{ g L}^{-1}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>An open vessel at $27^\circ\text{C}$ is heated until $2/5$th of the air in it escapes. Find the final temperature.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$P, V$ constant $\implies n_1 T_1 = n_2 T_2$. Let $n_1 = 1$, then $n_2 = 1 - 2/5 = 3/5$. $1 \times 300 = \frac{3}{5} T_2 \implies T_2 = \mathbf{500\text{ K}}$ ($227^\circ\text{C}$).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>A gas bulb of $1\text{ L}$ has $\ce{O2}$ at $1\text{ atm}$ and $300\text{ K}$. It is connected to an evacuated $3\text{ L}$ bulb at the same temperature. Find the final pressure.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$P_1 V_1 = P_2 V_2 \implies 1 \times 1 = P_2 (1 + 3) \implies P_2 = \mathbf{0.25\text{ atm}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A faulty barometer tube ($90\text{ cm}$ long) has some trapped air above mercury. When true atmospheric pressure is $76\text{ cm Hg}$, it reads $74\text{ cm}$. What will it read when true pressure is $74\text{ cm Hg}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Case 1: $P_{\text{air},1} = 76 - 74 = 2\text{ cm}$, $V_1 \propto (90 - 74) = 16\text{ cm}$.<br/>Case 2: Let reading be $h$. $P_{\text{air},2} = 74 - h$, $V_2 \propto (90 - h)$.<br/>By Boyle's law: $2 \times 16 = (74 - h)(90 - h) \implies h^2 - 164h + 6628 = 0 \implies h \approx \mathbf{72.18\text{ cm}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Calculate the density of $\ce{CO2}$ gas at $27^\circ\text{C}$ and $2\text{ atm}$ pressure.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$T = 27 + 273 = 300\text{ K}$, $M = 44\text{ g mol}^{-1}$.<br/>$d = \frac{PM}{RT} = \frac{2 \times 44}{0.0821 \times 300} = \frac{88}{24.63} = \mathbf{3.57\text{ g L}^{-1}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>An open flask contains air at $27^\circ\text{C}$. To what temperature must it be heated so that $2/5$th of the air originally present escapes?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>For an open vessel, $P$ and $V$ remain constant, so $n_1 T_1 = n_2 T_2$.<br/>Let $n_1 = 1\text{ mol}$, then $n_2 = 1 - \frac{2}{5} = \frac{3}{5}\text{ mol}$.<br/>$1 \times 300 = \frac{3}{5} T_2 \implies T_2 = \mathbf{500\text{ K}} = 227^\circ\text{C}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>A $2\text{ L}$ flask at $2\text{ atm}$ is connected via a stopcock to a $3\text{ L}$ flask at $4\text{ atm}$ at constant temperature. Find the final pressure after opening the stopcock.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Total moles stay constant ($T$ constant): $P_f (V_1 + V_2) = P_1 V_1 + P_2 V_2$.<br/>$P_f (2 + 3) = (2 \times 2) + (4 \times 3) = 4 + 12 = 16 \implies P_f = \frac{16}{5} = \mathbf{3.2\text{ atm}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A faulty barometer tube ($90\text{ cm}$ long) has some trapped air above mercury. When true atmospheric pressure is $76\text{ cm Hg}$, it reads $74\text{ cm}$. What will it read when true pressure is $74\text{ cm Hg}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Case 1: $P_{\text{air},1} = 76 - 74 = 2\text{ cm Hg}$, air column length $L_1 = 90 - 74 = 16\text{ cm}$.<br/>Case 2: Let reading be $h$. Then $P_{\text{air},2} = 74 - h$ and $L_2 = 90 - h$.<br/>By Boyle's law ($P_1 L_1 = P_2 L_2$): $2 \times 16 = (74 - h)(90 - h) \implies h^2 - 164h + 6628 = 0 \implies h = \frac{164 - \sqrt{164^2 - 4(6628)}}{2} \approx \mathbf{72.18\text{ cm}}$.</p></div></details></div>
         </div>
 
-        <!-- SUBTOPIC 2 -->
+        <!-- SUBTOPIC 4.2 -->
         <div class="chem-subtopic">
-          <h3 id="subtopic-2">3.2 Dalton's Law of Partial Pressures &amp; Graham's Law of Diffusion</h3>
+          <h3 id="subtopic-2">3.2 Dalton's Law of Partial Pressures &amp; Aqueous Tension</h3>
+          <p>
+            Imagine two roommates sharing an apartment without fighting. Each roommate pushes on the door independently! Similarly, in a mixture of <strong>non-reacting gases</strong>, the total pressure is the sum of the partial pressures each gas would exert if it were alone in that container.
+          </p>
           <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 Dalton &amp; Graham Formulas</div>
-            <p><strong>Dalton's Law (Non-reacting gases):</strong> $P_{\text{total}} = \sum P_i$, and $P_i = X_i P_{\text{total}}$.<br/>For gas collected over water: $P_{\text{dry gas}} = P_{\text{total}} - \text{Aqueous Tension}$.</p>
-            <p><strong>Graham's Law of Diffusion/Effusion:</strong> Rate $r = \frac{\text{Volume diffused}}{t} = \frac{\text{moles diffused}}{t} \propto \frac{P}{\sqrt{M}}$.</p>
+            <div class="chem-box-title">📐 Dalton's Law &amp; Moist Gas Correction</div>
+            <p>$$P_{\text{total}} = P_1 + P_2 + P_3 + \dots \qquad \text{and} \qquad P_i = X_i P_{\text{total}}$$
+            where $X_i = \frac{n_i}{n_{\text{total}}}$ is the mole fraction of gas $i$.<br/>
+            <strong>Gas Collected Over Water:</strong> $P_{\text{dry gas}} = P_{\text{total}} - \text{Aqueous Tension}$ (Note: Aqueous tension is the vapour pressure of water, which depends <strong>only on temperature</strong>!).</p>
           </div>
+
           <h4>✍️ Solved Examples — Subtopic 3.2</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Compare the rates of diffusion of $\ce{CH4}$ ($M=16$) and $\ce{SO2}$ ($M=64$) at identical $T$ and $P$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{r_{\ce{CH4}}}{r_{\ce{SO2}}} = \sqrt{\frac{64}{16}} = \mathbf{2:1}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$50\text{ mL}$ of $\ce{H2}$ diffuses through a pinhole in $20\text{ s}$. How long will $40\text{ mL}$ of $\ce{O2}$ take under identical conditions?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{50/20}{40/t} = \sqrt{\frac{32}{2}} = 4 \implies \frac{2.5 t}{40} = 4 \implies t = \mathbf{64\text{ s}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$2\text{ mol}$ $\ce{N2}$ and $3\text{ mol}$ $\ce{O2}$ are in a vessel at $5\text{ atm}$. Find the partial pressure of $\ce{N2}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$P_{\ce{N2}} = \frac{2}{2+3} \times 5 = \mathbf{2\text{ atm}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A $1:4$ molar mixture of $\ce{H2}$ and $\ce{He}$ effuses through a pinhole. Find the molar ratio of $\ce{H2}:\ce{He}$ in the gas coming out initially.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{n_{\ce{H2}}'}{n_{\ce{He}}'} = \frac{P_{\ce{H2}}}{P_{\ce{He}}} \sqrt{\frac{M_{\ce{He}}}{M_{\ce{H2}}}} = \frac{1}{4}\sqrt{\frac{4}{2}} = \mathbf{1 : 2\sqrt{2}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>A $10\text{ L}$ vessel holds $2\text{ mol}\ \ce{N2}$ and $3\text{ mol}\ \ce{O2}$ at total pressure $5\text{ atm}$. Find $P_{\ce{N2}}$ and $P_{\ce{O2}}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$X_{\ce{N2}} = \frac{2}{5} = 0.4 \implies P_{\ce{N2}} = 0.4 \times 5 = \mathbf{2\text{ atm}}$; $P_{\ce{O2}} = \mathbf{3\text{ atm}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$300\text{ mL}$ of $\ce{N2}$ is collected over water at $27^\circ\text{C}$ and $750\text{ mmHg}$ total pressure (aqueous tension $= 25\text{ mmHg}$). Find the volume of dry $\ce{N2}$ at STP ($760\text{ mmHg}, 273\text{ K}$).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$P_{\text{dry}} = 750 - 25 = 725\text{ mmHg}$.<br/>$\frac{725 \times 300}{300} = \frac{760 \times V_2}{273} \implies V_2 = \frac{725 \times 273}{760} = \mathbf{260.4\text{ mL}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Equal masses of $\ce{CH4}$ ($M=16$) and $\ce{O2}$ ($M=32$) are mixed in an empty container at $25^\circ\text{C}$. What fraction of the total pressure is exerted by $\ce{O2}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Let mass $= 32\text{ g}$ each: $n_{\ce{CH4}} = \frac{32}{16} = 2$, $n_{\ce{O2}} = \frac{32}{32} = 1$.<br/>$X_{\ce{O2}} = \frac{1}{2+1} = \mathbf{\frac{1}{3}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Does Dalton's law apply to a mixture of $\ce{NH3(g)}$ and $\ce{HCl(g)}$ at room temperature? Explain.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>No!</strong> Dalton's law applies ONLY to <em>non-reacting</em> gases. $\ce{NH3(g)}$ and $\ce{HCl(g)}$ react immediately to form solid $\ce{NH4Cl(s)}$ ($\Delta n_g$ drops to zero!).</p></div></details></div>
         </div>
 
-        <!-- SUBTOPIC 3 -->
+        <!-- SUBTOPIC 4.3 -->
         <div class="chem-subtopic">
-          <h3 id="subtopic-3">3.3 Kinetic Theory of Gases (KTG) &amp; Maxwell-Boltzmann Distribution</h3>
+          <h3 id="subtopic-3">3.3 Graham's Law of Diffusion &amp; Effusion</h3>
+          <p>
+            If someone opens a perfume bottle in one corner of a room and a rotten-egg gas bottle in the other, the lighter molecules zoom through the air faster! <strong>Diffusion</strong> is spontaneous mixing of gases; <strong>Effusion</strong> is gas escaping through a tiny pinhole into vacuum.
+          </p>
           <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 KTG &amp; Molecular Speeds</div>
-            <p>$$PV = \frac{1}{3} m N u_{\text{rms}}^2 \qquad \text{Avg KE per mole} = \frac{3}{2} RT \qquad \text{Avg KE per molecule} = \frac{3}{2} k_B T$$ </p>
-            <p>$$u_{\text{mp}} = \sqrt{\frac{2RT}{M}} \quad < \quad u_{\text{avg}} = \sqrt{\frac{8RT}{\pi M}} \quad < \quad u_{\text{rms}} = \sqrt{\frac{3RT}{M}}$$</p>
-            <p><strong>Ratio:</strong> $u_{\text{mp}} : u_{\text{avg}} : u_{\text{rms}} = 1 : 1.128 : 1.224$.</p>
+            <div class="chem-box-title">📐 Graham's Law Formulas</div>
+            <p>$$r = \frac{\text{Volume diffused } (V)}{t} = \frac{\text{Moles diffused } (n)}{t} \propto \frac{P \cdot A}{\sqrt{M T}}$$
+            At constant $T$ and $P$ (and same orifice area $A$):
+            $$\frac{r_1}{r_2} = \sqrt{\frac{M_2}{M_1}} = \sqrt{\frac{d_2}{d_1}}$$</p>
           </div>
 
-          <!-- Sim 4.2: Maxwell Distribution -->
+          <!-- Sim 2: Graham's Effusion -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">📊 Interactive Sim 2: Maxwell-Boltzmann Speed Distribution</span>
+              <span class="chem-sim-title">💨 Interactive Sim 2: Graham's Effusion Race ($\ce{H2}$ vs Heavy Gas)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim44-toggle" type="button">⏸ Pause</button>
+                <button class="chem-btn chem-btn-sm" id="sim44-reset" type="button">↺ Reset</button>
+              </div>
             </div>
-            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim42-canvas" height="210"></canvas></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim44-canvas" height="180"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Gas B Molar Mass ($M_B$): <span id="sim44-m-val">32</span> g/mol ($\ce{O2}$)
+                <input id="sim44-m" type="range" min="4" max="64" step="2" value="32" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim44-readout">r(H₂) / r(Gas B) = √(32/2) = 4.00 : 1</div>
+            <div class="chem-sim-fallback">📱 Slide M_B to see how lighter molecules effuse $\sqrt{M_B/2}$ times faster than H₂.</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Compare the diffusion rates of $\ce{CH4}$ ($M=16$) and $\ce{SO2}$ ($M=64$) at the same $T$ and $P$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{r_{\ce{CH4}}}{r_{\ce{SO2}}} = \sqrt{\frac{64}{16}} = \mathbf{2:1}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$50\text{ mL}$ of $\ce{H2}$ effuses through a pinhole in $20\text{ s}$. How long will $40\text{ mL}$ of $\ce{O2}$ take under identical conditions?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{50/20}{40/t} = \sqrt{\frac{32}{2}} = 4 \implies \frac{2.5 t}{40} = 4 \implies t = \mathbf{64\text{ s}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>A gas diffuses $1/5$th as fast as $\ce{H2}$ at the same $T$ and $P$. Find its molar mass.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{r_{\ce{H2}}}{r_{\text{gas}}} = 5 = \sqrt{\frac{M}{2}} \implies \frac{M}{2} = 25 \implies M = \mathbf{50\text{ g mol}^{-1}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>A $1:4$ molar mixture of $\ce{H2}$ and $\ce{He}$ effuses through a pinhole. Find the initial molar ratio $\ce{H2}:\ce{He}$ coming out.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Rate depends on both partial pressure ($P \propto n$) and $1/\sqrt{M}$:<br/>$\frac{n'_{\ce{H2}}}{n'_{\ce{He}}} = \frac{P_{\ce{H2}}}{P_{\ce{He}}} \sqrt{\frac{M_{\ce{He}}}{M_{\ce{H2}}}} = \frac{1}{4}\sqrt{\frac{4}{2}} = \mathbf{\frac{1}{2\sqrt{2}}}$.</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 4.4 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-4">3.4 Kinetic Theory of Gases (KTG) &amp; Maxwell-Boltzmann Distribution</h3>
+          <p>
+            KTG derives gas pressure from pure Newtonian mechanics of elastic collisions:
+          </p>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 KTG Master Equations &amp; 3 Molecular Speeds</div>
+            <p>$$PV = \frac{1}{3} m N u_{\text{rms}}^2 \qquad \implies \qquad \text{Avg Translational KE per mole} = \frac{3}{2} RT, \quad \text{per molecule} = \frac{3}{2} k_B T$$
+            (Note: $k_B = R/N_A = 1.38 \times 10^{-23}\text{ J K}^{-1}$. Notice translational KE depends <strong>ONLY on temperature $T$</strong>, NOT on molar mass or pressure!)</p>
+            <p>$$u_{\text{mp}} = \sqrt{\frac{2RT}{M}} \quad < \quad u_{\text{avg}} = \sqrt{\frac{8RT}{\pi M}} \quad < \quad u_{\text{rms}} = \sqrt{\frac{3RT}{M}}$$
+            <strong>Fixed Ratio:</strong> $u_{\text{mp}} : u_{\text{avg}} : u_{\text{rms}} = \sqrt{2} : \sqrt{8/\pi} : \sqrt{3} = 1 : 1.128 : 1.224$.</p>
+          </div>
+
+          <!-- Sim 3: Maxwell -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">📊 Interactive Sim 3: Maxwell-Boltzmann Speed Distribution</span>
+              <div class="chem-sim-btns" style="margin:0;"><button class="chem-btn chem-btn-sm" id="sim42-reset" type="button">↺ Reset</button></div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim42-canvas" height="200"></canvas></div>
             <div class="chem-sim-controls">
               <label class="chem-sim-control">Temperature ($T$): <span id="sim42-t-val">300</span> K
                 <input id="sim42-t" type="range" min="150" max="900" step="30" value="300" />
               </label>
-              <label class="chem-sim-control">Molar Mass ($M$): <span id="sim42-m-val">28</span> g/mol ($\ce{N2}$)
+              <label class="chem-sim-control">Molar Mass ($M$): <span id="sim42-m-val">28</span> g/mol
                 <input id="sim42-m" type="range" min="2" max="64" step="2" value="28" />
               </label>
             </div>
             <div class="chem-sim-readout" id="sim42-readout">u_mp = 422 m/s | u_avg = 476 m/s | u_rms = 517 m/s</div>
+            <div class="chem-sim-fallback">📱 Raise T or lower M to watch the curve broaden and shift right while keeping area = 1.</div>
           </div>
 
-          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>At what temperature will $u_{\text{rms}}$ of $\ce{SO2}$ ($M=64$) equal $u_{\text{rms}}$ of $\ce{CH4}$ ($M=16$) at $27^\circ\text{C}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{T}{64} = \frac{300}{16} \implies T = \mathbf{1200\text{ K}}$ ($927^\circ\text{C}$).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Calculate the total translational KE of $2\text{ mol}$ of $\ce{O2}$ at $27^\circ\text{C}$ (in kJ).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\text{KE} = \frac{3}{2} n R T = 1.5 \times 2 \times 8.314 \times 300 = \mathbf{7.48\text{ kJ}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>If $u_{\text{mp}}$ of a gas is $400\text{ m/s}$, find its $u_{\text{rms}}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$u_{\text{rms}} = \sqrt{\frac{3}{2}} u_{\text{mp}} = 1.2247 \times 400 = \mathbf{489.9\text{ m/s}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>What happens to the Maxwell curve when $T$ increases? (a) Peak shifts right and lowers (b) Peak shifts left and rises (c) Area under curve increases (d) Both (a) and (c).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>(a)</strong> Higher $T$ increases $u_{\text{mp}}$ (shifts right), flattens the peak, and keeps total area $= 1$ constant!</p></div></details></div>
+          <h4>✍️ Solved Examples — Subtopic 3.4</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.13</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>At what temperature will $u_{\text{rms}}$ of $\ce{SO2}$ ($M=64$) equal $u_{\text{rms}}$ of $\ce{CH4}$ ($M=16$) at $27^\circ\text{C}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\frac{T}{64} = \frac{300}{16} \implies T = \mathbf{1200\text{ K}} = 927^\circ\text{C}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.14</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Calculate the total translational KE of $2\text{ mol}$ of $\ce{O2}$ at $27^\circ\text{C}$ (in kJ).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\text{KE} = \frac{3}{2} n R T = 1.5 \times 2 \times 8.314 \times 300 = \mathbf{7.48\text{ kJ}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.15</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Compare the average translational kinetic energy of $1\text{ molecule}$ of $\ce{H2}$ and $1\text{ molecule}$ of $\ce{CO2}$ at $400\text{ K}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Both equal $\frac{3}{2} k_B T$ at the same temperature $\implies \mathbf{1:1}$ (independent of molar mass!).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.16</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>What happens to the fraction of molecules having speed $u_{\text{mp}}$ when temperature is doubled?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>As $T$ increases, the curve flattens and shifts right (total area under curve $= 1$ stays constant), so the peak height (fraction at $u_{\text{mp}}$) <strong>decreases</strong>!</p></div></details></div>
         </div>
 
-        <!-- SUBTOPIC 4 -->
+        <!-- SUBTOPIC 4.5 -->
         <div class="chem-subtopic">
-          <h3 id="subtopic-4">3.4 Real Gases, Compressibility Factor ($Z$) &amp; van der Waals Equation</h3>
+          <h3 id="subtopic-5">3.5 Real Gases, Compressibility Factor ($Z$) &amp; van der Waals Equation</h3>
+          <p>
+            KTG assumed two white lies: (1) gas molecules have zero volume, and (2) gas molecules have zero attraction for each other. At high pressure or low temperature, both assumptions fail! van der Waals fixed both:
+          </p>
           <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 Real Gas Equations</div>
-            <p><strong>Compressibility Factor:</strong> $Z = \frac{PV_{\text{real}}}{nRT} = \frac{V_{\text{real}}}{V_{\text{ideal}}}$.</p>
-            <p>$Z = 1$ (Ideal); $Z < 1$ (Attractive forces dominate, more compressible); $Z > 1$ (Repulsive/size forces dominate).</p>
-            <p><strong>van der Waals Equation:</strong> $\left(P + \frac{an^2}{V^2}\right)(V - nb) = nRT$.</p>
+            <div class="chem-box-title">📐 Real Gas &amp; Critical Constant Equations</div>
+            <p><strong>Compressibility Factor:</strong> $Z = \dfrac{P V_{\text{real}}}{nRT} = \dfrac{V_{\text{real}}}{V_{\text{ideal}}}$.<br/>
+            $Z = 1$ (Ideal); $Z &lt; 1$ (Attractive forces win, easier to compress); $Z &gt; 1$ (Repulsive/size forces win, harder to compress).</p>
+            <p><strong>van der Waals Equation:</strong> $\left(P + \dfrac{an^2}{V^2}\right)(V - nb) = nRT$.</p>
             <ul>
-              <li>$a$ measures intermolecular attraction ($\text{atm L}^2\text{ mol}^{-2}$). Higher $a \implies$ easier liquefaction!</li>
-              <li>$b = 4 \times (\text{actual volume of 1 mol molecules})$ ($\text{L mol}^{-1}$).</li>
-              <li><strong>Boyle Temperature ($T_B$):</strong> $T_B = \frac{a}{Rb}$ (where $Z \approx 1$ over a wide low-$P$ range).</li>
-              <li><strong>Critical Constants:</strong> $V_c = 3b,\quad P_c = \frac{a}{27b^2},\quad T_c = \frac{8a}{27Rb},\quad Z_c = \frac{P_c V_c}{R T_c} = \frac{3}{8} = 0.375$.</li>
+              <li>$a$ ($\text{atm L}^2\text{mol}^{-2}$): measures intermolecular attraction. Higher $a \implies$ easier to liquefy!</li>
+              <li>$b$ ($\text{L mol}^{-1}$): excluded volume $= 4 \times (\text{actual volume of } 1\text{ mol spheres}) = 4 N_A \left(\frac{4}{3}\pi r^3\right)$.</li>
+              <li><strong>At Low $P$ ($V$ large, neglect $b$):</strong> $Z \approx 1 - \dfrac{a}{RTV}$ ($Z &lt; 1$).</li>
+              <li><strong>At High $P$ (neglect $a/V^2$):</strong> $Z \approx 1 + \dfrac{Pb}{RT}$ ($Z &gt; 1$, linear with slope $b/RT$).</li>
+              <li><strong>Boyle Temperature ($T_B$):</strong> $T_B = \dfrac{a}{Rb}$ (temperature where $Z \approx 1$ over a wide low-$P$ range).</li>
+              <li><strong>Critical Constants:</strong> $V_c = 3b,\quad P_c = \dfrac{a}{27b^2},\quad T_c = \dfrac{8a}{27Rb},\quad Z_c = \dfrac{P_c V_c}{R T_c} = \dfrac{3}{8} = 0.375$.</li>
             </ul>
           </div>
 
-          <!-- Sim 4.3: Real Gas Z vs P -->
+          <!-- Sim 4: Z vs P -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">📉 Interactive Sim 3: Compressibility Factor $Z$ vs Pressure $P$</span>
+              <span class="chem-sim-title">📉 Interactive Sim 4: Compressibility Factor $Z$ vs Pressure $P$</span>
+              <div class="chem-sim-btns" style="margin:0;"><button class="chem-btn chem-btn-sm" id="sim43-reset" type="button">↺ Reset</button></div>
             </div>
             <div class="chem-sim-canvas-wrap"><canvas id="chem-sim43-canvas" height="200"></canvas></div>
             <div class="chem-sim-controls">
@@ -211,51 +282,133 @@
                 <input id="sim43-t" type="range" min="150" max="800" step="25" value="300" />
               </label>
             </div>
-            <div class="chem-sim-readout" id="sim43-readout">At low P: Z ≈ 1 - a/(RTV) (Dip below 1) | At high P: Z ≈ 1 + Pb/RT (Rises above 1)</div>
+            <div class="chem-sim-readout" id="sim43-readout">Low P: Z &lt; 1 (attraction) | High P: Z &gt; 1 (molecular volume)</div>
+            <div class="chem-sim-fallback">📱 Set a = 0.2 (like H₂/He) to see Z &gt; 1 for all pressures at 300 K.</div>
           </div>
 
-          <h4>✍️ Solved Examples — Subtopic 3.4</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.13</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>At STP, $1\text{ mol}$ of a real gas occupies $20\text{ L}$. Find its compressibility factor $Z$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$Z = \frac{V_{\text{real}}}{V_{\text{ideal}}} = \frac{20}{22.4} = \mathbf{0.893}$ ($Z < 1 \implies$ attractive forces dominate).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.14</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>For $\ce{H2}$ and $\ce{He}$ at $273\text{ K}$, $Z$ is always $> 1$ for all pressures. Why?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Their $a$ values are extremely small (tiny attraction), and $273\text{ K}$ is well above their Boyle temperatures ($T_B \approx 110\text{ K}$ for $\ce{H2}$, $23\text{ K}$ for $\ce{He}$). So $Z \approx 1 + \frac{Pb}{RT} > 1$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.15</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Given $a = 3.6\text{ atm L}^2\text{mol}^{-2}$ and $b = 0.043\text{ L mol}^{-1}$ for $\ce{CO2}$, find its Boyle temperature $T_B$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$T_B = \frac{a}{Rb} = \frac{3.6}{0.0821 \times 0.043} = \mathbf{1019.7\text{ K}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.16</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Find the excluded volume $b$ in terms of molecular radius $r$ for $1\text{ mole}$ of spherical molecules.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Volume of 1 molecule $= \frac{4}{3}\pi r^3$. Co-volume per molecule $= 4 \times \frac{4}{3}\pi r^3$. For $1\text{ mol}$: $b = \mathbf{4 N_A \left(\frac{4}{3}\pi r^3\right)}$.</p></div></details></div>
+          <h4>✍️ Solved Examples — Subtopic 3.5</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.17</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>At STP, $1\text{ mol}$ of a real gas occupies $20\text{ L}$. Find $Z$ and state which force dominates.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$Z = \frac{20}{22.4} = \mathbf{0.893} &lt; 1 \implies$ attractive forces dominate.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.18</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $\ce{NH3, CO2, N2, H2}$ in decreasing order of ease of liquefaction.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Ease of liquefaction $\propto a \propto T_c$: $\mathbf{\ce{NH3}(T_c=405\text{ K}) &gt; \ce{CO2}(304\text{ K}) &gt; \ce{N2}(126\text{ K}) &gt; \ce{H2}(33\text{ K})}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.19</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Given $a = 3.6\text{ atm L}^2\text{mol}^{-2}$ and $b = 0.043\text{ L mol}^{-1}$, calculate the Boyle temperature $T_B$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$T_B = \frac{3.6}{0.0821 \times 0.043} = \mathbf{1019.7\text{ K}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.20</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>At $300\text{ K}$ and $100\text{ atm}$, $Z = 1.05$ for a gas with negligible $a$. Calculate $b$ (in $\text{L mol}^{-1}$).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$Z = 1 + \frac{Pb}{RT} \implies 0.05 = \frac{100 \cdot b}{0.0821 \times 300} \implies b = \mathbf{0.0123\text{ L mol}^{-1}}$.</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 4.6 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-6">3.6 Liquefaction (Andrews Isotherms) &amp; Liquid State Properties</h3>
+          <div class="chem-box chem-box-definition">
+            <div class="chem-box-title">📘 Liquid State Essentials</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Critical Temperature ($T_c$):</strong> Maximum temperature above which a gas CANNOT be liquefied by pressure alone (for $\ce{CO2}$, $T_c = 30.98^\circ\text{C}$).</li>
+              <li><strong>Vapour Pressure (VP):</strong> Depends ONLY on temperature and nature of liquid (NOT on container volume or surface area!).</li>
+              <li><strong>Boiling Point:</strong> Temperature at which $\text{VP} = P_{\text{external}}$. Normal BP is at $1\text{ atm}$ ($100^\circ\text{C}$ for water); Standard BP is at $1\text{ bar}$ ($99.6^\circ\text{C}$).</li>
+              <li><strong>Surface Tension ($\gamma$):</strong> Energy needed to increase surface area by $1\text{ m}^2$ ($\text{J m}^{-2}$ or $\text{N m}^{-1}$). Decreases with $T\uparrow$, becomes $0$ at $T_c$. Makes raindrops spherical!</li>
+              <li><strong>Viscosity ($\eta$):</strong> Internal friction to flow ($F = \eta A \frac{dv}{dx}$, unit $\text{Pa s}$ or $\text{Poise}$, $1\text{ Pa s} = 10\text{ Poise}$). Decreases rapidly as $T$ increases!</li>
+            </ul>
+          </div>
+
+          <!-- Sim 5: Liquid VP vs T -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🌡️ Interactive Sim 5: Vapour Pressure vs Temperature &amp; Boiling Point</span>
+              <div class="chem-sim-btns" style="margin:0;"><button class="chem-btn chem-btn-sm" id="sim45-reset" type="button">↺ Reset</button></div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim45-canvas" height="180"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">External Pressure ($P_{\text{ext}}$): <span id="sim45-p-val">760</span> mmHg
+                <input id="sim45-p" type="range" min="300" max="1000" step="20" value="760" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim45-readout">P_ext = 760 mmHg (Sea Level) → Water Boils at 100.0 °C</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.6</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.21</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Why do raindrops and mercury droplets take spherical shapes?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Because of <strong>surface tension</strong>: for a given volume, a sphere has the minimum surface area (minimum surface energy).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.22</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why does honey flow faster when warmed?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Viscosity of liquids <em>decreases</em> exponentially as temperature rises (molecules overcome intermolecular attractions more easily).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.23</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why does food cook slower in an open pot on a high mountain?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>At high altitude, atmospheric $P_{\text{ext}}$ is lower, so water boils below $100^\circ\text{C}$ ($\sim 70\text{–}85^\circ\text{C}$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 4.24</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Can $\ce{CO2}$ ($T_c = 30.98^\circ\text{C}$) be liquefied by applying $1000\text{ atm}$ at $40^\circ\text{C}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>No!</strong> Since $40^\circ\text{C} &gt; T_c$, no amount of pressure can liquefy $\ce{CO2}$ above its critical temperature.</p></div></details></div>
         </div>
       </section>
 
-      <!-- SECTION 5 & 6 & 7 & 8 & 9 -->
+      <!-- SECTION 5 -->
       <section class="chem-section">
-        <h2 id="sec-jee-special">🔥 5. JEE Special: Traps &amp; Must-Remember Results</h2>
+        <h2 id="sec-jee-special">🔥 5. JEE Special: Traps &amp; 10 Must-Remember Results</h2>
         <div class="chem-box chem-box-warning">
-          <div class="chem-box-title">⚠️ Top JEE Traps</div>
-          <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-            <li>Always convert Celsius to <strong>Kelvin</strong> before using any gas law!</li>
-            <li>$b = 4 \times V_{\text{molecule}} \times N_A$ (factor of $4$, NOT $1$ and NOT $8$).</li>
-            <li>For $\ce{H2}$ and $\ce{He}$ at room temperature, $Z > 1$ at all pressures.</li>
-            <li>Aqueous tension depends ONLY on temperature, not on volume!</li>
-          </ul>
+          <div class="chem-box-title">⚠️ Top 5 JEE Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>Kelvin Trap:</strong> Never plug $^\circ\text{C}$ into $PV=nRT$ or $u_{\text{rms}}$!</li>
+            <li><strong>$b = 4 V_m$ Trap:</strong> Excluded volume $b$ is $4 \times$ actual molecular volume, NOT $1\times$ or $8\times$.</li>
+            <li><strong>$\ce{H2}$ &amp; $\ce{He}$ at $273\text{ K}$:</strong> $Z &gt; 1$ at ALL pressures because $273\text{ K} &gt; T_B$!</li>
+            <li><strong>VP Independence:</strong> Vapour pressure depends ONLY on $T$, not on container size!</li>
+            <li><strong>Gas vs Liquid Viscosity:</strong> Liquid viscosity <em>decreases</em> with $T\uparrow$, while gas viscosity <em>increases</em> with $T\uparrow$!</li>
+          </ol>
+        </div>
+        <div class="chem-box chem-box-tip">
+          <div class="chem-box-title">🏆 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$PM = dRT$.</li>
+            <li>$P_i = X_i P_{\text{total}}$.</li>
+            <li>$r_1/r_2 = (P_1/P_2)\sqrt{M_2/M_1}$.</li>
+            <li>$\text{KE}_{\text{avg}} = \frac{3}{2}RT/\text{mol}$.</li>
+            <li>$u_{\text{mp}}:u_{\text{avg}}:u_{\text{rms}} = 1:1.128:1.224$.</li>
+            <li>$Z = PV_{\text{real}}/(nRT)$.</li>
+            <li>$T_B = a/(Rb)$.</li>
+            <li>$V_c = 3b, P_c = a/(27b^2), T_c = 8a/(27Rb)$.</li>
+            <li>$Z_c = 3/8 = 0.375$.</li>
+            <li>$1\text{ Pa s} = 10\text{ Poise}$.</li>
+          </ol>
         </div>
       </section>
 
+      <!-- SECTION 6: 26 PRACTICE QUESTIONS -->
       <section class="chem-section">
-        <h2 id="sec-practice">📝 6. Practice Arena (25+ Questions)</h2>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q5 (Quick Concept Checks)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Q1: Value of $Z_c$ for any van der Waals gas? Q2: Units of $a$? Q3: Temp at which $u_{\text{rms}}$ of $\ce{O2}$ doubles from $300\text{ K}$? Q4: Which liquefies easiest: $\ce{NH3}$ ($a=4.17$) or $\ce{N2}$ ($a=1.39$)? Q5: Slope of $PV$ vs $P$ for an ideal gas at constant $T$?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1: $3/8 = 0.375$ | Q2: $\text{atm L}^2\text{mol}^{-2}$ | Q3: $1200\text{ K}$ | Q4: $\ce{NH3}$ (higher $a$) | Q5: Zero (horizontal line).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q6 (Main)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$3.2\text{ g}$ of $\ce{O2}$ and $0.2\text{ g}$ of $\ce{H2}$ are in a $1.12\text{ L}$ flask at $0^\circ\text{C}$. Find total pressure.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>4 atm</strong> ($n = 0.1 + 0.1 = 0.2\text{ mol}$; $P = 0.2 \times 22.4 / 1.12 = 4\text{ atm}$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q7 (Main)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Ratio of $u_{\text{rms}}$ of $\ce{H2}$ at $50\text{ K}$ to $\ce{O2}$ at $800\text{ K}$ is:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>1 : 1</strong> ($\sqrt{50/2} : \sqrt{800/32} = 5 : 5$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q8 (Advanced)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>At high pressure, the van der Waals equation reduces to $Z = 1 + \frac{Pb}{RT}$. If $Z = 1.05$ at $100\text{ atm}$ and $300\text{ K}$, find $b$ in $\text{L mol}^{-1}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>0.0123 L/mol</strong> ($0.05 = 100b / (0.0821 \times 300)$).</div></details></div>
+        <h2 id="sec-practice">📝 6. Practice Arena (26 JEE Questions)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1 (Single)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Value of $Z_c$ for any van der Waals gas is: (a) $0.25$ (b) $0.375$ (c) $0.50$ (d) $1.00$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(b) $3/8 = 0.375$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q2 (Single)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Units of van der Waals constant $a$: (a) $\text{L mol}^{-1}$ (b) $\text{atm L}^2\text{mol}^{-2}$ (c) $\text{atm L mol}^{-1}$ (d) $\text{K}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(b)</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q3 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Ratio of $u_{\text{rms}}$ of $\ce{H2}$ at $50\text{ K}$ to $\ce{O2}$ at $800\text{ K}$: (a) $1:1$ (b) $2:1$ (c) $1:2$ (d) $4:1$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a) $1:1$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q4 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$3.2\text{ g}\ \ce{O2}$ and $0.2\text{ g}\ \ce{H2}$ in $1.12\text{ L}$ at $0^\circ\text{C}$ exert pressure: (a) $1\text{ atm}$ (b) $2\text{ atm}$ (c) $4\text{ atm}$ (d) $8\text{ atm}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(c) $4\text{ atm}$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q5 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Gas easiest to liquefy: (a) $\ce{NH3}$ ($a=4.17$) (b) $\ce{N2}$ ($a=1.39$) (c) $\ce{H2}$ ($a=0.24$) (d) $\ce{He}$ ($a=0.034$).</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a) $\ce{NH3}$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q6 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Rate of diffusion of $\ce{He}$ to $\ce{CH4}$ at same $T, P$: (a) $1:2$ (b) $2:1$ (c) $4:1$ (d) $1:4$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(b) $2:1$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q7 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>At Boyle temperature $T_B$, a real gas obeys ideal gas law at: (a) High $P$ (b) Low $P$ (c) All $P$ (d) $P=0$ only.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(b) Low $P$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q8 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Surface tension of water becomes zero at: (a) $0^\circ\text{C}$ (b) $100^\circ\text{C}$ (c) Critical temperature (d) $273\text{ K}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(c)</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q9 (Single)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>At high $P$, van der Waals equation gives $Z =$: (a) $1 - Pb/RT$ (b) $1 + Pb/RT$ (c) $1 - a/RTV$ (d) $1 + a/RTV$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(b)</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q10 (Single)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Slope of $PV$ vs $P$ for an ideal gas at constant $T$ is: (a) $1$ (b) $-1$ (c) $0$ (d) $RT$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(c) $0$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q11 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>For $\ce{H2}$ and $\ce{He}$ at $300\text{ K}$: (a) $Z &gt; 1$ (b) $300\text{ K} &gt; T_B$ (c) $Z$ increases with $P$ (d) Easily liquefied.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a), (b), (c)</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q12 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Vapour pressure of a liquid depends on: (a) Temperature (b) Intermolecular forces (c) Surface area (d) Volume of vessel.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a), (b)</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q13 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Equal volumes of $\ce{N2}$ and $\ce{CO}$ at same $T, P$ have equal: (a) Molecules (b) Mass (c) $u_{\text{rms}}$ (d) KE per mole.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a), (b), (c), (d)</strong> (both $M=28$!).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q14 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Temperature (in K) at which $u_{\text{rms}}$ of $\ce{O2}$ doubles compared to $300\text{ K}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>1200</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q15 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>If $V_c = 90\text{ mL/mol}$, find $b$ in $\text{mL/mol}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>30</strong> ($V_c = 3b$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q16 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>$10\text{ L}$ gas at $2\text{ atm}$ is compressed isothermally to $4\text{ atm}$. New volume (L):</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>5</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q17 (Numerical)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Ratio $T_B / T_c$ for a van der Waals gas:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>3.375</strong> ($27/8$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q18 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Find $Z$ when $1\text{ mol}$ gas at $273\text{ K}, 1\text{ atm}$ occupies $25\text{ L}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>1.116</strong> ($25/22.4$).</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q19 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Value of $8 \times Z_c$ for a van der Waals gas:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>3</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q20 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Average KE (in J) of $1\text{ mol}$ ideal gas at $200\text{ K}$ ($R=8.314$):</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>2494.2 J</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q21 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>A:</strong> Viscosity of liquids decreases with rise in $T$. <strong>R:</strong> Rising $T$ increases kinetic energy of molecules to overcome cohesive forces.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>Both A and R are true, and R explains A.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q22 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>A:</strong> $Z &lt; 1$ means attractive forces dominate. <strong>R:</strong> Attractive forces pull molecules closer, making $V_{\text{real}} &lt; V_{\text{ideal}}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>Both A and R are true, and R explains A.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q23 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p><strong>A:</strong> $\ce{CH4}$ diffuses faster than $\ce{O2}$. <strong>R:</strong> $\ce{CH4}$ has lower molar mass than $\ce{O2}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>Both A and R are true, and R explains A.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q24 (Matrix Matching)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Match (A: $u_{\text{mp}}$, B: $u_{\text{avg}}$, C: $u_{\text{rms}}$, D: $T_B$) with: (p) $\sqrt{3RT/M}$, (q) $\sqrt{2RT/M}$, (r) $\sqrt{8RT/\pi M}$, (s) $a/Rb$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>A→q, B→r, C→p, D→s.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q25 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Ratio of molecular volume to excluded volume $b$ is $1/x$. Find $x$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>4</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q26 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>How many Poise equal $1\text{ Pa s}$?</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>10</strong>.</div></details></div>
       </section>
 
+      <!-- SECTION 7 -->
       <section class="chem-section">
         <h2 id="sec-revision">⚡ 7. One-Page Quick Revision Sheet</h2>
-        <div class="chem-revision-sheet">
-          <p style="font-size:0.9rem;margin:0;">$PV=nRT$ | $PM=dRT$ | $r \propto P/\sqrt{M}$ | $u_{\text{mp}}:u_{\text{avg}}:u_{\text{rms}} = \sqrt{2}:\sqrt{8/\pi}:\sqrt{3}$ | $Z = PV/nRT$ | $(P + an^2/V^2)(V - nb) = nRT$ | $T_B = a/Rb$ | $T_c = 8a/27Rb$ | $Z_c = 3/8$.</p>
-        </div>
+        <div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">$PV=nRT$ | $PM=dRT$ | $P_i = X_i P_T$ | $r \propto P/\sqrt{M}$ | $u_{\text{mp}}:u_{\text{avg}}:u_{\text{rms}} = \sqrt{2}:\sqrt{8/\pi}:\sqrt{3}$ | $Z = PV/nRT$ | $(P + an^2/V^2)(V - nb) = nRT$ | $T_B = a/Rb$ | $T_c = 8a/27Rb, V_c=3b, P_c=a/27b^2, Z_c = 3/8$.</p></div>
       </section>
 
+      <!-- SECTION 8 -->
       <section class="chem-section">
-        <h2 id="sec-links">🔗 8. Connections to Other Chapters</h2>
-        <ul><li><strong>Chemical Thermodynamics (Ch 05):</strong> Uses $PV = nRT$ for work $W = -nRT \ln(V_2/V_1)$ and $C_p - C_v = R$.</li><li><strong>Chemical Equilibrium (Ch 06):</strong> Uses partial pressures $K_p = K_c (RT)^{\Delta n_g}$.</li></ul>
+        <h2 id="sec-links">🔗 8. Connections to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><strong>Chemical Thermodynamics (Ch 05):</strong> Uses $PV=nRT$ for isothermal/adiabatic work and $C_p - C_v = R$.</li>
+          <li><strong>Chemical Equilibrium (Ch 06):</strong> Uses Dalton's partial pressures for $K_p = K_c(RT)^{\Delta n_g}$.</li>
+          <li><strong>Solutions (Ch 10):</strong> Connects vapour pressure &amp; boiling point elevation ($\Delta T_b$).</li>
+          <li><strong>Advanced Extension — Barometric Height Formula:</strong> $P(h) = P_0 e^{-Mgh/RT}$ describes atmospheric pressure drop with altitude $h$.</li>
+        </ul>
       </section>
 
+      <!-- SECTION 9 -->
       <nav class="chem-chapter-nav" aria-label="Chapter Navigation">
         <a class="chem-nav-card" href="./03-chemical-bonding.html"><span class="chem-nav-label">← Previous Chapter</span><strong>03. Chemical Bonding</strong></a>
         <a class="chem-nav-card" href="./05-chemical-thermodynamics.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>05. Chemical Thermodynamics</strong></a>
@@ -273,7 +426,7 @@
           var V = parseFloat(s41v.value), T = parseFloat(s41t.value), P = (0.0821 * T) / V;
           document.getElementById("sim41-v-val").textContent = V.toFixed(1);
           document.getElementById("sim41-t-val").textContent = T;
-          document.getElementById("sim41-readout").textContent = "n = 1.0 mol | P = (1 × 0.0821 × " + T + ") / " + V.toFixed(1) + " = " + P.toFixed(2) + " atm";
+          document.getElementById("sim41-readout").textContent = "n = 1.0 mol | P = " + P.toFixed(2) + " atm";
           ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
           var boxW = Math.min(w - 80, V * 10);
           ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.strokeRect(40, 35, boxW, 130);
@@ -287,10 +440,30 @@
       });
       [s41v, s41t].forEach(function (el) { el.addEventListener("input", function () { sim41.redraw(); }); });
       document.getElementById("sim41-toggle").addEventListener("click", function () { sim41.toggle(this); });
+      document.getElementById("sim41-reset").addEventListener("click", function () { s41v.value = 24.6; s41t.value = 300; sim41.reset(); });
+
+      var s44m = document.getElementById("sim44-m");
+      var sim44 = window.chemApp.createSim({
+        canvasId: "chem-sim44-canvas", height: 180,
+        draw: function (ctx, w, h, t) {
+          var mb = parseFloat(s44m.value), ratio = Math.sqrt(mb / 2);
+          document.getElementById("sim44-m-val").textContent = mb;
+          document.getElementById("sim44-readout").textContent = "r(H₂) / r(Gas B) = √(" + mb + "/2) = " + ratio.toFixed(2) + " : 1";
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          var x1 = 40 + ((t * 160) % (w - 80)), x2 = 40 + ((t * (160 / ratio)) % (w - 80));
+          ctx.fillStyle = "#38bdf8"; ctx.beginPath(); ctx.arc(x1, 60, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(x2, 120, 11, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#cbd5e1"; ctx.font = "12px sans-serif";
+          ctx.fillText("H₂ (fast)", 40, 35); ctx.fillText("Gas B (M=" + mb + ")", 40, 155);
+        }
+      });
+      s44m.addEventListener("input", function () { sim44.redraw(); });
+      document.getElementById("sim44-toggle").addEventListener("click", function () { sim44.toggle(this); });
+      document.getElementById("sim44-reset").addEventListener("click", function () { s44m.value = 32; sim44.reset(); });
 
       var s42t = document.getElementById("sim42-t"), s42m = document.getElementById("sim42-m");
       var sim42 = window.chemApp.createSim({
-        canvasId: "chem-sim42-canvas", height: 210, autoStart: false,
+        canvasId: "chem-sim42-canvas", height: 200, autoStart: false,
         draw: function (ctx, w, h) {
           var T = parseFloat(s42t.value), M = parseFloat(s42m.value);
           var ump = Math.sqrt((2 * 8.314 * T) / (M * 1e-3));
@@ -300,16 +473,14 @@
           ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
           ctx.beginPath();
           for (var px = 0; px < w - 60; px += 3) {
-            var u = (px / (w - 60)) * 2000;
-            var r = u / ump;
-            var f = r * r * Math.exp(-r * r);
-            var y = h - 30 - f * 350;
+            var u = (px / (w - 60)) * 2000, r = u / ump, f = r * r * Math.exp(-r * r), y = h - 30 - f * 330;
             if (px === 0) ctx.moveTo(30 + px, y); else ctx.lineTo(30 + px, y);
           }
           ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 2.5; ctx.stroke();
         }
       });
       [s42t, s42m].forEach(function (el) { el.addEventListener("input", function () { sim42.redraw(); }); });
+      document.getElementById("sim42-reset").addEventListener("click", function () { s42t.value = 300; s42m.value = 28; sim42.redraw(); });
 
       var s43a = document.getElementById("sim43-a"), s43t = document.getElementById("sim43-t");
       var sim43 = window.chemApp.createSim({
@@ -319,13 +490,10 @@
           document.getElementById("sim43-a-val").textContent = a.toFixed(1);
           document.getElementById("sim43-t-val").textContent = T;
           ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
-          ctx.strokeStyle = "#475569"; ctx.setLineDash([4,4]);
-          ctx.beginPath(); ctx.moveTo(30, h / 2); ctx.lineTo(w - 20, h / 2); ctx.stroke(); ctx.setLineDash([]);
+          ctx.strokeStyle = "#475569"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(30, h / 2); ctx.lineTo(w - 20, h / 2); ctx.stroke(); ctx.setLineDash([]);
           ctx.beginPath();
           for (var px = 0; px < w - 60; px += 3) {
-            var p = (px / (w - 60)) * 500;
-            var z = 1 - (a * p) / (0.0821 * T * 80) + (p * 0.04) / (0.0821 * T);
-            var y = h / 2 - (z - 1) * 70;
+            var p = (px / (w - 60)) * 500, z = 1 - (a * p) / (0.0821 * T * 80) + (p * 0.04) / (0.0821 * T), y = h / 2 - (z - 1) * 70;
             if (px === 0) ctx.moveTo(30 + px, y); else ctx.lineTo(30 + px, y);
           }
           ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2.5; ctx.stroke();
@@ -333,6 +501,22 @@
         }
       });
       [s43a, s43t].forEach(function (el) { el.addEventListener("input", function () { sim43.redraw(); }); });
+      document.getElementById("sim43-reset").addEventListener("click", function () { s43a.value = 3.6; s43t.value = 300; sim43.redraw(); });
+
+      var s45p = document.getElementById("sim45-p");
+      var sim45 = window.chemApp.createSim({
+        canvasId: "chem-sim45-canvas", height: 180, autoStart: false,
+        draw: function (ctx, w, h) {
+          var P = parseFloat(s45p.value), bp = 100 + (P - 760) * 0.036;
+          document.getElementById("sim45-p-val").textContent = P;
+          document.getElementById("sim45-readout").textContent = "P_ext = " + P + " mmHg → Water Boils at " + bp.toFixed(1) + " °C";
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#38bdf8"; ctx.fillRect(60, 65, (bp / 120) * (w - 140), 38);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif"; ctx.fillText("BP = " + bp.toFixed(1) + " °C", 65, 130);
+        }
+      });
+      s45p.addEventListener("input", function () { sim45.redraw(); });
+      document.getElementById("sim45-reset").addEventListener("click", function () { s45p.value = 760; sim45.redraw(); });
     });
   </script>
 </body>
