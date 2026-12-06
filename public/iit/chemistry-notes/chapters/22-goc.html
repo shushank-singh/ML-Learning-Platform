@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 22: General Organic Chemistry (GOC) — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 22</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">General Organic Chemistry (GOC)</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="22" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧬 Organic Chemistry • Chapter 22</span>
+        <h1>Chapter 22: General Organic Chemistry (GOC)</h1>
+        <p>The master foundation of all Organic Chemistry! Master IUPAC naming, Tautomerism, Carbocation stability &amp; rearrangements, Inductive, Resonance ($+M/-M$), Hyperconjugation, Aromaticity ($4n+2$), Ortho/SIR effects, and Acidity/Basicity orders.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 8–10% (2–3 Qs direct + powers ALL Organic!)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: High (Core Logic)</span>
+          <span class="chem-pill">Prerequisites: Chemical Bonding (Ch 03)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview &amp; Study Roadmap</h2>
+        <p>
+          If you try to memorize 500 organic reactions without knowing GOC, Organic Chemistry feels like memorizing a phonebook. With GOC, you learn <strong>why</strong> electrons flow from nucleophiles ($\delta^-$) to electrophiles ($\delta^+$), <strong>why</strong> a tertiary carbocation is rock-solid, and <strong>why</strong> $p$-nitrophenol is $1000\times$ more acidic than phenol. Every mechanism in Chapters 24–32 becomes predictable!
+        </p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map (GOC Architecture)</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 880 280" width="880" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GOC Concept Map">
+            <rect x="8" y="8" width="864" height="264" rx="14" fill="#0f172a" />
+            <rect x="25" y="30" width="195" height="220" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="122" y="58" text-anchor="middle" fill="#7dd3fc" font-size="13.5" font-weight="700">1–2. IUPAC &amp; Isomers</text>
+            <text x="122" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Priority Table</text>
+            <text x="122" y="118" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Chain, Position, Funct.</text>
+            <text x="122" y="146" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Metamerism</text>
+            <text x="122" y="174" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Keto–Enol Tautomerism</text>
+            <text x="122" y="202" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• DBE = C + 1 - (H+X-N)/2</text>
+
+            <rect x="238" y="30" width="200" height="220" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="338" y="58" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">3–5. Electronic Effects</text>
+            <text x="338" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Inductive (±I): σ-bond</text>
+            <text x="338" y="118" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Resonance (±M): π-bond</text>
+            <text x="338" y="146" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Hyperconjugation (α-H)</text>
+            <text x="338" y="174" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Priority: M &gt; H &gt; I</text>
+            <text x="338" y="202" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Intermediates: R⁺, R⁻, R•</text>
+
+            <rect x="456" y="30" width="195" height="220" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="553" y="58" text-anchor="middle" fill="#d8b4fe" font-size="13.5" font-weight="700">6. Aromaticity</text>
+            <text x="553" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Cyclic, Planar, Conjugated</text>
+            <text x="553" y="118" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• (4n + 2)π e⁻ → Aromatic</text>
+            <text x="553" y="146" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• (4n)π e⁻ → Anti-aromatic</text>
+            <text x="553" y="174" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Stability: Arom &gt; Non &gt; Anti</text>
+
+            <rect x="668" y="30" width="187" height="220" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="761" y="58" text-anchor="middle" fill="#fcd34d" font-size="13.5" font-weight="700">7. Acid &amp; Base</text>
+            <text x="761" y="90" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• K_a ∝ Stab. of Conj. Base</text>
+            <text x="761" y="118" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Ortho Effect (Benzoic)</text>
+            <text x="761" y="146" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• SIR Effect (Anilines)</text>
+            <text x="761" y="174" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Amine Basicity (Aq vs Gas)</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <!-- 3.1 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 IUPAC Nomenclature &amp; Degree of Unsaturation (DBE)</h3>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Priority Order &amp; DBE Formula</div>
+            <p><strong>Functional Group Priority (Highest to Lowest):</strong><br/>
+            $-\ce{COOH} &gt; -\ce{SO3H} &gt; \text{Anhydride} &gt; -\ce{COOR} &gt; -\ce{COCl} &gt; -\ce{CONH2} &gt; -\ce{CN} &gt; -\ce{CHO} &gt; \ce{&gt;C=O} &gt; -\ce{OH} &gt; -\ce{SH} &gt; -\ce{NH2} &gt; \ce{C=C} &gt; \ce{C#C} &gt; -\ce{OR}, -\ce{X}, -\ce{NO2}$.</p>
+            <p><strong>Degree of Unsaturation (Double Bond Equivalent, DBE):</strong>
+            $$\text{DBE} = C + 1 - \frac{H + X - N}{2}$$
+            (Ignore Oxygen and Sulphur! Each ring $= 1$, double bond $= 1$, triple bond $= 2$, benzene ring $= 4$).</p>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Find DBE of Benzene ($\ce{C6H6}$) and Pyridine ($\ce{C5H5N}$).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Benzene: $6 + 1 - 6/2 = \mathbf{4}$. Pyridine: $5 + 1 - (5-1)/2 = \mathbf{4}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Write IUPAC name of $\ce{CH3-CH(OH)-CH2-COOH}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$-\ce{COOH}$ is C-1; $-\ce{OH}$ is prefix *hydroxy*: <strong>3-Hydroxybutanoic acid</strong>.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Write IUPAC name of $\ce{CH2=CH-C#CH}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Alkene and alkyne tie for lowest locant, so double bond gets priority: <strong>But-1-en-3-yne</strong>.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Write IUPAC name of $\ce{OHC-CH2-CH(CHO)-CH2-CHO}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>When 3 identical $-\ce{CHO}$ groups attach to a chain, use suffix *-tricarbaldehyde*: <strong>Propane-1,2,3-tricarbaldehyde</strong>.</p></div></details></div>
+        </div>
+
+        <!-- 3.2 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Structural Isomerism &amp; Keto–Enol Tautomerism</h3>
+          <p><strong>Tautomerism</strong> is a rapid dynamic equilibrium between two structural isomers involving migration of an $\alpha$-hydrogen ($\ce{H+}$) and a $\pi$-bond! Condition: Must have at least one <strong>acidic $\alpha$-H</strong> on an $sp^3$ carbon next to $\ce{C=O, NO2, C=N}$.</p>
+          <div class="chem-box chem-box-tip">
+            <div class="chem-box-title">💡 Enol Content Order (JEE Favourite!)</div>
+            <p style="margin:0;">Acetone ($&lt;0.01\%$) $&lt;$ Ethyl acetoacetate ($\sim 8\%$) $&lt;$ Acetylacetone ($\sim 76\%$, conjugated + intramolecular H-bond!) $&lt;$ Phenol ($\sim 100\%$, aromaticity!).</p>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which of $\ce{CH3CHO}$, $\ce{(CH3)3C-CHO}$, and $\ce{C6H5CHO}$ shows tautomerism?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Only $\ce{CH3CHO}$ (has $3\ \alpha$-H atoms; the other two have $0\ \alpha$-H!).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many structural isomers exist for $\ce{C4H10O}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$4$ alcohols + $3$ ethers $= \mathbf{7}$ structural isomers.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why does acetylacetone ($\ce{CH3-CO-CH2-CO-CH3}$) have $\sim 76\%$ enol content?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Its enol form is stabilized by <strong>conjugation</strong> ($\ce{C=C-C=O}$) AND a 6-membered <strong>intramolecular H-bond</strong> ring!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which has higher enol content: cyclohexanone or cyclohexane-1,3-dione?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Cyclohexane-1,3-dione ($\sim 95\%$ enol due to active methylene $-\ce{CH2}-$ between two carbonyls + conjugation).</p></div></details></div>
+        </div>
+
+        <!-- 3.3 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Electronic Effects ($I, M, H$) &amp; Reactive Intermediates</h3>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Electronic Effect Groups &amp; Stability Rules</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>$+I$ (Electron Donating):</strong> $-\ce{O-} &gt; -\ce{COO-} &gt; 3^\circ &gt; 2^\circ &gt; 1^\circ &gt; -\ce{CH3} &gt; -\ce{D} &gt; -\ce{H}$.</li>
+              <li><strong>$-I$ (Electron Withdrawing):</strong> $-\ce{NF3+} &gt; -\ce{NR3+} &gt; -\ce{NO2} &gt; -\ce{SO3H} &gt; -\ce{CN} &gt; -\ce{COOH} &gt; -\ce{F} &gt; -\ce{Cl} &gt; -\ce{Br} &gt; -\ce{I} &gt; -\ce{OR} &gt; -\ce{OH}$.</li>
+              <li><strong>$+M$ (Ortho/Para Directing, Activating):</strong> $-\ce{O-} &gt; -\ce{NH2} &gt; -\ce{OH} &gt; -\ce{OR} &gt; -\ce{NHCOCH3} &gt; -\ce{R} &gt; -\ce{X}$ (Note: Halogens are $-I &gt; +M$, so deactivating yet $o/p$-directing!).</li>
+              <li><strong>$-M$ (Meta Directing, Deactivating):</strong> $-\ce{NO2} &gt; -\ce{CN} &gt; -\ce{SO3H} &gt; -\ce{CHO} &gt; -\ce{COR} &gt; -\ce{COOH} &gt; -\ce{COOR}$.</li>
+              <li><strong>Carbocation &amp; Free Radical Stability:</strong> $3^\circ &gt; 2^\circ &gt; 1^\circ &gt; \ce{CH3+}$ (and Allyl/Benzyl &gt; $3^\circ$ due to resonance! Cyclopropylmethyl $\ce{c-Pr-CH2+}$ is extraordinarily stable via dancing resonance!).</li>
+              <li><strong>Carbanion Stability:</strong> $\ce{CH3-} &gt; 1^\circ &gt; 2^\circ &gt; 3^\circ$; $sp (\ce{HC#C-}) &gt; sp^2 &gt; sp^3$.</li>
+            </ul>
+          </div>
+
+          <!-- Bond-line SVG -->
+          <div class="chem-svg-wrap">
+            <svg viewBox="0 0 760 190" width="760" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Resonance in Phenoxide">
+              <rect x="6" y="6" width="748" height="178" rx="12" fill="#0f172a" />
+              <text x="380" y="28" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">Why Phenol is Acidic: Resonance Stabilization of Phenoxide Ion</text>
+              <!-- Benzene 1 -->
+              <polygon points="110,60 145,80 145,120 110,140 75,120 75,80" fill="none" stroke="#38bdf8" stroke-width="2" />
+              <line x1="110" y1="60" x2="110" y2="42" stroke="#f59e0b" stroke-width="2" />
+              <text x="110" y="38" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">O⁻</text>
+              <text x="180" y="105" fill="#94a3b8" font-size="18">↔</text>
+              <!-- Benzene 2 -->
+              <polygon points="260,60 295,80 295,120 260,140 225,120 225,80" fill="none" stroke="#38bdf8" stroke-width="2" />
+              <line x1="257" y1="60" x2="257" y2="42" stroke="#f59e0b" stroke-width="2" />
+              <line x1="263" y1="60" x2="263" y2="42" stroke="#f59e0b" stroke-width="2" />
+              <text x="260" y="38" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">O</text>
+              <text x="303" y="83" fill="#ef4444" font-size="13" font-weight="700">⊖</text>
+              <text x="340" y="105" fill="#94a3b8" font-size="18">↔</text>
+              <!-- Benzene 3 -->
+              <polygon points="415,60 450,80 450,120 415,140 380,120 380,80" fill="none" stroke="#38bdf8" stroke-width="2" />
+              <line x1="412" y1="60" x2="412" y2="42" stroke="#f59e0b" stroke-width="2" />
+              <line x1="418" y1="60" x2="418" y2="42" stroke="#f59e0b" stroke-width="2" />
+              <text x="415" y="38" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">O</text>
+              <text x="415" y="156" text-anchor="middle" fill="#ef4444" font-size="13" font-weight="700">⊖</text>
+              <text x="495" y="105" fill="#6ee7b7" font-size="13" font-weight="700">Negative charge delocalizes to o, p!</text>
+            </svg>
+          </div>
+
+          <!-- Sim 1 & 2 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">⚡ Interactive Sim 1: Carbocation Stability &amp; $\alpha$-H Hyperconjugation</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim221-canvas" height="170"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Carbocation:
+                <select id="sim221-cat" class="chem-btn">
+                  <option value="ch3">CH₃⁺ (0 α-H)</option>
+                  <option value="1deg">CH₃CH₂⁺ (3 α-H)</option>
+                  <option value="2deg">(CH₃)₂CH⁺ (6 α-H)</option>
+                  <option value="3deg" selected>(CH₃)₃C⁺ (9 α-H)</option>
+                  <option value="benzyl">C₆H₅CH₂⁺ (Resonance!)</option>
+                  <option value="tropylium">Tropylium C₇H₇⁺ (Aromatic!)</option>
+                </select>
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim221-readout">(CH₃)₃C⁺: 9 α-H hyperconjugating structures → Very Stable!</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>How many $\alpha$-H atoms stabilize propene ($\ce{CH3-CH=CH2}$) and 2-methylbut-2-ene?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Propene: $3\ \alpha$-H; 2-methylbut-2-ene ($\ce{(CH3)2C=CH-CH3}$): $3 + 3 + 3 = \mathbf{9\ \alpha\text{-H}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange stability of: $\ce{(C6H5)3C+}$, $\ce{(CH3)3C+}$, $\ce{C6H5CH2+}$, $\ce{CH2=CH-CH2+}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\mathbf{\ce{(C6H5)3C+ &gt; C6H5CH2+ &gt; (CH3)3C+ &gt; CH2=CH-CH2+}}$ (Note: $\ce{(CH3)3C+}$ with $9\ \alpha$-H beats simple allyl $\ce{CH2=CH-CH2+}$, while benzyl beats $3^\circ$!).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why does $\ce{CH3-CH(CH3)-CH2+}$ rearrange rapidly to $\ce{(CH3)3C+}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>A <strong>1,2-hydride shift</strong> converts a less stable $1^\circ$ carbocation ($1\ \alpha$-H) into a much more stable $3^\circ$ carbocation ($9\ \alpha$-H)!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Compare the $\ce{C-Cl}$ bond length in chlorobenzene vs chloroethane.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In chlorobenzene, $+M$ resonance gives partial double-bond character ($\ce{C=Cl+}$) and C is $sp^2$, making the $\ce{C-Cl}$ bond shorter and stronger than in chloroethane ($sp^3$).</p></div></details></div>
+        </div>
+
+        <!-- 3.4 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-4">3.4 Aromaticity (Hückel's Rule) &amp; Acidity/Basicity Orders</h3>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Hückel's Rule &amp; Acid–Base Superstars</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Aromatic:</strong> Cyclic + Planar + Complete Conjugation + $(4n + 2)\pi$ electrons ($2, 6, 10, 14$). Examples: Benzene, Cyclopropenyl cation ($2\pi$), Cyclopentadienyl anion ($6\pi$), Tropylium cation ($6\pi$), Pyrrole, Furan, Pyridine.</li>
+              <li><strong>Anti-aromatic:</strong> Cyclic + Planar + Complete Conjugation + $(4n)\pi$ electrons ($4, 8, 12$). Very unstable! Examples: Cyclobutadiene ($4\pi$), Cyclopentadienyl cation ($4\pi$). (Note: Cyclooctatetraene $8\pi$ bends into a tub shape to become <em>Non-aromatic</em>!).</li>
+              <li><strong>Carboxylic Acid Ortho Effect:</strong> ANY ortho-substituted benzoic acid (even $+M$ $-\ce{OH}$ or $-\ce{CH3}$!) is stronger than benzoic acid due to steric inhibition of resonance (SIR) forcing $-\ce{COOH}$ out of the ring plane!</li>
+              <li><strong>Amine Basicity in Water:</strong>
+                <ul>
+                  <li>Methylamines: $2^\circ &gt; 1^\circ &gt; 3^\circ &gt; \ce{NH3}$ ($\ce{(CH3)2NH &gt; CH3NH2 &gt; (CH3)3N &gt; NH3}$).</li>
+                  <li>Ethylamines: $2^\circ &gt; 3^\circ &gt; 1^\circ &gt; \ce{NH3}$ ($\ce{(C2H5)2NH &gt; (C2H5)3N &gt; C2H5NH2 &gt; NH3}$).</li>
+                  <li>In Gas Phase: $3^\circ &gt; 2^\circ &gt; 1^\circ &gt; \ce{NH3}$ (purely $+I$ effect!).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sim 2: Aromaticity Checker -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">💍 Interactive Sim 2: Hückel's Aromaticity Checker ($(4n+2)\pi$ vs $4n\pi$)</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim222-canvas" height="160"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Conjugated $\pi$-electrons: <span id="sim222-pi-val">6</span>
+                <input id="sim222-pi" type="range" min="2" max="14" step="2" value="6" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim222-readout">6 π e⁻ (n=1, 4n+2) → AROMATIC (Extra Stable!)</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.4</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.13</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Why is cyclopentadienyl anion ($\ce{C5H5-}$) extraordinarily acidic ($\text{p}K_a \approx 16$) compared to cyclopentane ($\text{p}K_a \approx 50$)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Removing $\ce{H+}$ creates a $6\pi$-electron <strong>aromatic</strong> cyclopentadienyl anion!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.14</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $p$-nitrophenol, phenol, and $p$-cresol in decreasing order of acidity.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$-M$ ($-\ce{NO2}$) stabilizes phenoxide; $+H/+I$ ($-\ce{CH3}$) destabilizes it: <strong>$p$-nitrophenol &gt; phenol &gt; $p$-cresol</strong>.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.15</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Compare basicity of Pyrrole vs Pyridine in water.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In <strong>Pyrrole</strong>, the $\ce{N}$ lone pair is part of the $6\pi$ aromatic sextet (unavailable for $\ce{H+}$!). In <strong>Pyridine</strong>, the lone pair sits in an $sp^2$ orbital outside the ring, so Pyridine is much more basic!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 22.16</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Arrange $o$-, $m$-, $p$-toluic acids and benzoic acid in decreasing order of acid strength.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>By Ortho Effect, $o$-toluic acid is strongest! For $m$ and $p$, $-\ce{CH3}$ donates by $+H$ at $p$ (weakening acid) and only $+I$ at $m$. Order: <strong>$o$-toluic &gt; benzoic &gt; $m$-toluic &gt; $p$-toluic</strong>.</p></div></details></div>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-jee-special">🔥 5. JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-box chem-box-warning"><div class="chem-box-title">⚠️ Top JEE Traps</div><ol style="margin:0.3rem 0 0;padding-left:1.25rem;"><li><strong>Amine Basicity:</strong> Methyl $= 2^\circ &gt; 1^\circ &gt; 3^\circ$; Ethyl $= 2^\circ &gt; 3^\circ &gt; 1^\circ$!</li><li><strong>Squaric Acid ($\ce{H2C4O4}$):</strong> Strong organic diacid because its dianion is $2\pi$-aromatic!</li><li><strong>Guanidine ($\ce{(NH2)2C=NH}$):</strong> Strongest neutral organic nitrogen base (resonance-equivalent conjugate acid!).</li></ol></div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (26 JEE Questions)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q10 (Quick Drill)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Number of $\pi$-electrons in tropylium cation? Q2: Strongest acid among $\ce{HCOOH, CH3COOH, ClCH2COOH, FCH2COOH}$? Q3: Most stable carbanion among $\ce{CH3-, C2H5-, (CH3)2CH-, (CH3)3C-}$? Q4: Hybridisation of allene ($\ce{CH2=C=CH2}$) carbons? Q5: Basicity order of $\ce{CH3NH2, (CH3)2NH, (CH3)3N}$ in gas phase?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:$6\pi$ | Q2:$\ce{FCH2COOH}$ | Q3:$\ce{CH3-}$ | Q4:$sp^2, sp, sp^2$ | Q5:$3^\circ &gt; 2^\circ &gt; 1^\circ$.</div></details></div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet &amp; Electronic Effect Cheat Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">DBE $= C+1-(H+X-N)/2$ | Stability: Aromatic $(4n+2)\pi &gt;$ Non-aromatic $&gt;$ Anti-aromatic $(4n)\pi$ | Carbocation: Benzyl $&gt; 3^\circ &gt; 2^\circ &gt; 1^\circ$ | Methylamines (aq): $2^\circ &gt; 1^\circ &gt; 3^\circ$ | Ethylamines (aq): $2^\circ &gt; 3^\circ &gt; 1^\circ$ | Ortho effect boosts benzoic acid acidity.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Stereochemistry (Ch 23):</strong> Next chapter! Builds on $sp^3/sp^2$ geometry &amp; structural isomerism.</li><li><strong>Haloalkanes (Ch 26):</strong> Carbocation stability drives $\text{S}_\text{N}1$ and E1 reaction rates!</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./21-environmental-chemistry.html"><span class="chem-nav-label">← Previous Chapter</span><strong>21. Environmental Chemistry</strong></a>
+        <a class="chem-nav-card" href="./23-stereochemistry.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>23. Stereochemistry</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s221 = document.getElementById("sim221-cat");
+      var CATS = {
+        ch3: { s:15, txt:"CH₃⁺: 0 α-H → Least Stable" },
+        "1deg": { s:35, txt:"CH₃CH₂⁺: 3 α-H → Weakly Stabilized" },
+        "2deg": { s:55, txt:"(CH₃)₂CH⁺: 6 α-H → Moderately Stable" },
+        "3deg": { s:75, txt:"(CH₃)₃C⁺: 9 α-H → Very Stable!" },
+        benzyl: { s:85, txt:"C₆H₅CH₂⁺: Resonance Stabilized!" },
+        tropylium: { s:98, txt:"Tropylium C₇H₇⁺: 6π Aromatic → Ultra Stable!" }
+      };
+      var sim221 = window.chemApp.createSim({
+        canvasId: "chem-sim221-canvas", height: 170, autoStart: false,
+        draw: function (ctx, w, h) {
+          var d = CATS[s221.value];
+          document.getElementById("sim221-readout").textContent = d.txt;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#10b981"; ctx.fillRect(50, 55, (d.s / 100) * (w - 100), 38);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif"; ctx.fillText(d.txt, 50, 125);
+        }
+      });
+      s221.addEventListener("change", function () { sim221.redraw(); });
+
+      var s222 = document.getElementById("sim222-pi");
+      var sim222 = window.chemApp.createSim({
+        canvasId: "chem-sim222-canvas", height: 160, autoStart: false,
+        draw: function (ctx, w, h) {
+          var pi = parseInt(s222.value, 10), arom = (pi - 2) % 4 === 0;
+          document.getElementById("sim222-pi-val").textContent = pi;
+          document.getElementById("sim222-readout").textContent = pi + " π e⁻ → " + (arom ? "AROMATIC (4n+2, Extra Stable!)" : "ANTI-AROMATIC (4n, Unstable!)");
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = arom ? "#10b981" : "#ef4444"; ctx.font = "bold 18px sans-serif";
+          ctx.fillText(pi + " π e⁻ → " + (arom ? "AROMATIC" : "ANTI-AROMATIC"), 60, 88);
+        }
+      });
+      s222.addEventListener("input", function () { sim222.redraw(); });
+    });
+  </script>
+</body>
+</html>

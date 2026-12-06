@@ -37,7 +37,7 @@
 - [x] 21. Environmental Chemistry — `chapters/21-environmental-chemistry.html`
 
 ## Organic Chemistry (Chapters 22–33)
-- [ ] 22. GOC (Nomenclature, Isomerism, Electronic Effects) — `chapters/22-goc.html`
+- [x] 22. GOC (Nomenclature, Isomerism, Electronic Effects) — `chapters/22-goc.html`
 - [ ] 23. Stereochemistry — `chapters/23-stereochemistry.html`
 - [ ] 24. Hydrocarbons — `chapters/24-hydrocarbons.html`
 - [ ] 25. Aromatic Hydrocarbons & EAS — `chapters/25-aromatic-hydrocarbons.html`
