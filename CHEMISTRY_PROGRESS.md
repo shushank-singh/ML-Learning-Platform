@@ -16,7 +16,7 @@
 - [x] 2. Atomic Structure — `chapters/02-atomic-structure.html`
 - [x] 3. Chemical Bonding & Molecular Structure — `chapters/03-chemical-bonding.html`
 - [x] 4. States of Matter — `chapters/04-states-of-matter.html`
-- [ ] 5. Chemical Thermodynamics — `chapters/05-chemical-thermodynamics.html`
+- [x] 5. Chemical Thermodynamics — `chapters/05-chemical-thermodynamics.html`
 - [ ] 6. Chemical Equilibrium — `chapters/06-chemical-equilibrium.html`
 - [ ] 7. Ionic Equilibrium — `chapters/07-ionic-equilibrium.html`
 - [ ] 8. Redox & Electrochemistry — `chapters/08-redox-electrochemistry.html`
