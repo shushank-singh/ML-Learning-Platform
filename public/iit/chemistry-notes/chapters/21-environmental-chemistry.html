@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 21: Environmental Chemistry — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 21</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Environmental Chemistry</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="21" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 21</span>
+        <h1>Chapter 21: Environmental Chemistry</h1>
+        <p>Easy 4 marks in JEE Main! Master Acid Rain (pH &lt; 5.6), Classical vs Photochemical Smog (PAN, O₃), Ozone Depletion (CFCs &amp; Cl• radicals), BOD/COD, Drinking Water ppm limits, and Green Chemistry.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 3–4% (1 Q in JEE Main)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Easy (Pure NCERT)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
+        <p>Environmental Chemistry is the easiest, highest-ROI chapter for JEE Main: 100% of questions come straight from NCERT facts, reactions, and ppm limits (like Fluoride $= 1\text{ ppm}$ for teeth, $&gt;2\text{ ppm}$ mottling, Nitrate $&gt;50\text{ ppm}$ blue-baby syndrome!).</p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 860 210" width="860" height="210" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="844" height="194" rx="14" fill="#0f172a" />
+            <rect x="25" y="30" width="190" height="150" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="120" y="58" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Troposphere</text>
+            <text x="120" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Acid Rain (pH &lt; 5.6)</text>
+            <text x="120" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Greenhouse (CO₂, CH₄)</text>
+            <text x="120" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Classical vs Photochem.</text>
+
+            <rect x="235" y="30" width="190" height="150" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="330" y="58" text-anchor="middle" fill="#d8b4fe" font-size="13" font-weight="700">Stratosphere</text>
+            <text x="330" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Ozone Layer (O₃)</text>
+            <text x="330" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• CFCs → Cl• + O₃</text>
+            <text x="330" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Polar Strat. Clouds</text>
+
+            <rect x="445" y="30" width="195" height="150" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="542" y="58" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">Water Pollution</text>
+            <text x="542" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Clean BOD &lt; 5 ppm</text>
+            <text x="542" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Eutrophication</text>
+            <text x="542" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• F⁻, NO₃⁻, Pb²⁺ limits</text>
+
+            <rect x="660" y="30" width="175" height="150" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="747" y="58" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">Green Chemistry</text>
+            <text x="747" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Liquid CO₂ dry clean</text>
+            <text x="747" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• H₂O₂ bleaching</text>
+            <text x="747" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Tamarind seeds (turb.)</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Core NCERT Theory &amp; Solved Examples</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Acid Rain, Greenhouse Gases &amp; Smog Comparison</h3>
+          <ul>
+            <li><strong>Normal Rain pH:</strong> $5.6$ (due to dissolved $\ce{CO2 + H2O <=> H2CO3}$). <strong>Acid Rain:</strong> $\text{pH} &lt; 5.6$ (due to $\ce{H2SO4}$ and $\ce{HNO3}$).</li>
+            <li><strong>Greenhouse Gases:</strong> $\ce{CO2, CH4, H2O\text{ vapour}, N2O, CFCs, O3}$ (Note: $\ce{N2, O2, Ar}$ are NOT greenhouse gases!).</li>
+          </ul>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Feature</th><th>Classical Smog (London)</th><th>Photochemical Smog (Los Angeles)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Climate</strong></td><td>Cool, humid</td><td>Warm, dry, sunny</td></tr>
+                <tr><td><strong>Components</strong></td><td>Smoke + Fog + $\ce{SO2}$</td><td>$\ce{NO_x}$ + Hydrocarbons + Sunlight $\to$ $\ce{O3}$, PAN, Acrolein, $\ce{HCHO}$</td></tr>
+                <tr><td><strong>Chemical Nature</strong></td><td><strong>Reducing</strong> smog</td><td><strong>Oxidizing</strong> smog</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 21.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>What is PAN in photochemical smog?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Peroxyacetyl nitrate ($\ce{CH3C(=O)OONO2}$), a powerful eye irritant.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 21.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which plants help control photochemical smog by metabolizing nitrogen oxides?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><em>Pinus, Juniparus, Quercus, Pyrus, Vitis</em>.</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Stratospheric Ozone Depletion (CFCs)</h3>
+          <div class="chem-box chem-box-reaction">
+            <div class="chem-box-title">🧪 Ozone Depletion Chain Reaction</div>
+            <p style="margin:0;">$$\ce{CF2Cl2(g) ->[h\nu] Cl^\bullet(g) + ^\bullet CF2Cl(g)} \qquad \ce{Cl^\bullet + O3 -> ClO^\bullet + O2} \qquad \ce{ClO^\bullet + O -> Cl^\bullet + O2}$$
+            One $\ce{Cl^\bullet}$ radical destroys up to $100{,}000$ $\ce{O3}$ molecules! In Antarctica (spring), Polar Stratospheric Clouds convert chlorine sinks ($\ce{ClONO2, HCl}$) back into $\ce{Cl2}$ and $\ce{HOCl}$, causing the Ozone Hole.</p>
+          </div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Water Pollution, BOD &amp; Drinking Water Standards (NCERT)</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Ion / Parameter</th><th>Max Permissible Limit</th><th>Harm if Exceeded</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Fluoride ($\ce{F-}$)</strong></td><td>$1\text{ ppm}$ (ideal)</td><td>$&gt;2\text{ ppm}$: brown mottling of teeth; $&gt;10\text{ ppm}$: harmful to bones!</td></tr>
+                <tr><td><strong>Lead ($\ce{Pb}$)</strong></td><td>$50\text{ ppb}$</td><td>Damages kidney, liver, reproductive system</td></tr>
+                <tr><td><strong>Sulphate ($\ce{SO4^2-}$)</strong></td><td>$500\text{ ppm}$</td><td>Laxative effect</td></tr>
+                <tr><td><strong>Nitrate ($\ce{NO3-}$)</strong></td><td>$50\text{ ppm}$</td><td>Methemoglobinemia ("Blue baby syndrome")</td></tr>
+                <tr><td><strong>BOD (Biochem. Oxygen Demand)</strong></td><td>$&lt;5\text{ ppm}$ (Clean water)</td><td>$&ge;17\text{ ppm}$ = Highly polluted! (Dissolved $\ce{O2}$ in cold water $\le 10\text{ ppm}$)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Sim 21.1 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">💧 Interactive Sim 1: Water Quality BOD &amp; Rain pH Gauge</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim211-canvas" height="160"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">BOD (ppm): <span id="sim211-b-val">4</span> <input id="sim211-b" type="range" min="1" max="25" step="1" value="4" /></label>
+            </div>
+            <div class="chem-sim-readout" id="sim211-readout">BOD = 4 ppm (&lt; 5 ppm) → Clean Water!</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (25+ Quick NCERT Questions)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q10</strong><span class="chem-q-badge chem-q-easy">JEE Main</span></div><p>Q1: pH of acid rain? Q2: BOD of clean water? Q3: Max $\ce{NO3-}$ limit in drinking water? Q4: Max $\ce{Pb}$ limit? Q5: Classical smog is oxidizing or reducing? Q6: Solvents replacing tetrachloroethene in green dry cleaning? Q7: Causes "Blue baby syndrome"? Q8: Formula of Freon-12? Q9: Gas causing Bhopal gas tragedy? Q10: Which is NOT a greenhouse gas ($\ce{CO2, CH4, N2, N2O}$)?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:$&lt;5.6$ | Q2:$&lt;5\text{ ppm}$ | Q3:$50\text{ ppm}$ | Q4:$50\text{ ppb}$ | Q5:Reducing | Q6:Liquefied $\ce{CO2}$ | Q7:Excess $\ce{NO3-}$ | Q8:$\ce{CCl2F2}$ | Q9:Methyl isocyanate ($\ce{CH3N=C=O}$) | Q10:$\ce{N2}$.</div></details></div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">Acid rain $&lt;5.6$ | Classical smog = Reducing ($\ce{SO2}$) | Photochemical = Oxidizing ($\ce{NO_x + HC} \to \text{PAN}, \ce{O3}$) | Clean BOD $&lt;5\text{ ppm}$ | $\ce{F-}(1\text{ ppm}), \ce{Pb}(50\text{ ppb}), \ce{NO3-}(50\text{ ppm}), \ce{SO4^2-}(500\text{ ppm})$.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Ionic Equilibrium (Ch 07):</strong> $\text{pH} = -\log[\ce{H+}]$ of $\ce{H2CO3}$ explains normal rain $\text{pH} = 5.6$.</li><li><strong>GOC (Ch 22):</strong> Next up — Organic Chemistry begins!</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./20-qualitative-salt-analysis.html"><span class="chem-nav-label">← Previous Chapter</span><strong>20. Qualitative Salt Analysis</strong></a>
+        <a class="chem-nav-card" href="./22-goc.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>22. GOC (General Organic Chemistry)</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s211b = document.getElementById("sim211-b");
+      var sim211 = window.chemApp.createSim({
+        canvasId: "chem-sim211-canvas", height: 160, autoStart: false,
+        draw: function (ctx, w, h) {
+          var b = parseInt(s211b.value, 10);
+          var msg = b < 5 ? "Clean Water (<5 ppm)" : (b < 17 ? "Moderately Polluted" : "Highly Polluted (≥17 ppm)!");
+          document.getElementById("sim211-b-val").textContent = b;
+          document.getElementById("sim211-readout").textContent = "BOD = " + b + " ppm → " + msg;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = b < 5 ? "#10b981" : (b < 17 ? "#f59e0b" : "#ef4444");
+          ctx.fillRect(60, 55, (b / 25) * (w - 120), 38);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif"; ctx.fillText(msg, 60, 125);
+        }
+      });
+      s211b.addEventListener("input", function () { sim211.redraw(); });
+    });
+  </script>
+</body>
+</html>

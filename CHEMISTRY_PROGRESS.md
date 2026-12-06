@@ -34,7 +34,7 @@
 - [ ] 18. Coordination Compounds — `chapters/18-coordination-compounds.html`
 - [x] 19. Metallurgy — `chapters/19-metallurgy.html`
 - [x] 20. Qualitative Salt Analysis — `chapters/20-qualitative-salt-analysis.html`
-- [ ] 21. Environmental Chemistry — `chapters/21-environmental-chemistry.html`
+- [x] 21. Environmental Chemistry — `chapters/21-environmental-chemistry.html`
 
 ## Organic Chemistry (Chapters 22–33)
 - [ ] 22. GOC (Nomenclature, Isomerism, Electronic Effects) — `chapters/22-goc.html`
