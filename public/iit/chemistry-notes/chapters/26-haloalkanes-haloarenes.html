@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 26: Haloalkanes &amp; Haloarenes — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 26</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Haloalkanes &amp; Haloarenes (SN1, SN2, E1, E2, SNAr)</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="26" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧬 Organic Chemistry • Chapter 26</span>
+        <h1>Chapter 26: Haloalkanes &amp; Haloarenes</h1>
+        <p>The mechanism powerhouse of Organic Chemistry! Master $\text{S}_\text{N}1$ vs $\text{S}_\text{N}2$ (Walden inversion vs racemization), E1 vs E2 vs E1cb (Saytzeff vs Hofmann), Ambident nucleophiles ($\ce{CN-, NO2-}$), Darzens/Finkelstein/Swarts, and $\text{S}_\text{N}\text{Ar}$ &amp; Benzyne!</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 5–7% (1–2 Qs every paper)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: High (Mechanism Logic)</span>
+          <span class="chem-pill">Prerequisites: GOC (Ch 22), Stereochemistry (Ch 23)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
+        <p>Think of <strong>$\text{S}_\text{N}2$</strong> like a crowded bus: a new passenger ($\ce{Nu-}$) pushes in from the back door at the exact moment the old passenger ($\ce{X-}$) steps out the front door — flipping the umbrella inside out (<strong>100% Walden Inversion</strong>)! Think of <strong>$\text{S}_\text{N}1$</strong> like an empty seat: the old passenger leaves first (forming a flat $sp^2$ <strong>carbocation</strong>), and then the new passenger can sit from either side (<strong>Racemization</strong>).</p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map ($\text{S}_\text{N}1$ vs $\text{S}_\text{N}2$ vs E1 vs E2)</h2>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Feature</th><th>$\text{S}_\text{N}2$</th><th>$\text{S}_\text{N}1$</th><th>E2</th><th>E1</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Kinetics</strong></td><td>$r = k[\ce{RX}][\ce{Nu-}]$ (2nd order)</td><td>$r = k[\ce{RX}]$ (1st order)</td><td>$r = k[\ce{RX}][\text{Base}]$</td><td>$r = k[\ce{RX}]$</td></tr>
+              <tr><td><strong>Steps &amp; Interm.</strong></td><td>1 concerted step (TS)</td><td>2 steps (Carbocation $R^+$)</td><td>1 concerted step (anti-periplanar)</td><td>2 steps ($R^+$)</td></tr>
+              <tr><td><strong>Substrate Order</strong></td><td>$\ce{CH3X} &gt; 1^\circ &gt; 2^\circ \gg 3^\circ$</td><td>$3^\circ &gt; 2^\circ &gt; 1^\circ$ (Allyl/Benzyl fast)</td><td>$3^\circ &gt; 2^\circ &gt; 1^\circ$</td><td>$3^\circ &gt; 2^\circ &gt; 1^\circ$</td></tr>
+              <tr><td><strong>Stereochemistry</strong></td><td><strong>100% Walden Inversion</strong></td><td><strong>Racemization</strong> (partial inversion)</td><td><strong>Anti-elimination</strong></td><td>Non-stereospecific</td></tr>
+              <tr><td><strong>Favoured Solvent</strong></td><td>Polar <strong>Aprotic</strong> (DMSO, DMF, Acetone)</td><td>Polar <strong>Protic</strong> ($\ce{H2O, ROH}$)</td><td>Alcoholic $\ce{KOH}$, heat</td><td>Polar Protic, heat</td></tr>
+              <tr><td><strong>Rearrangement?</strong></td><td>No</td><td><strong>Yes!</strong></td><td>No</td><td><strong>Yes!</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Preparation &amp; Classic Named Conversions</h3>
+          <ul>
+            <li><strong>Darzens Method (Best for $\ce{R-Cl}$):</strong> $\ce{R-OH + SOCl2 ->[\text{pyridine}] R-Cl + SO2\uparrow + HCl\uparrow}$ (gaseous byproducts escape! Note: with pyridine $\to$ inversion; without pyridine ($\text{S}_\text{N}i$) $\to$ retention!).</li>
+            <li><strong>Finkelstein Reaction:</strong> $\ce{R-Cl/Br + NaI ->[\text{dry acetone}] R-I + NaCl/NaBr \downarrow}$ ($\ce{NaCl/NaBr}$ precipitates in acetone, driving reaction forward!).</li>
+            <li><strong>Swarts Reaction:</strong> $\ce{R-Br + AgF/Hg2F2/SbF3 -> R-F}$ (best for alkyl fluorides).</li>
+            <li><strong>Hunsdiecker Reaction:</strong> $\ce{RCOOAg + Br2 ->[\ce{CCl4}] R-Br + CO2 + AgBr}$ (1 carbon less!).</li>
+          </ul>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 26.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Why is $\ce{SOCl2}$ preferred over $\ce{PCl5}$ for converting $\ce{ROH}$ to $\ce{RCl}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>The byproducts $\ce{SO2}$ and $\ce{HCl}$ are gases that escape, leaving pure $\ce{RCl}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 26.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Reaction of $\ce{R-Br}$ with $\ce{KCN}$ vs $\ce{AgCN}$ gives different products. Why?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{KCN}$ is ionic ($\ce{C}$-end attacks $\to \ce{R-CN}$ nitrile). $\ce{AgCN}$ is covalent ($\ce{Ag-C#N}$), so only $\ce{N}$ lone pair is free ($\to \ce{R-NC}$ isocyanide)! Similarly: $\ce{KNO2 -> R-O-N=O}$ (nitrite), $\ce{AgNO2 -> R-NO2}$ (nitroalkane).</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Substitution vs Elimination &amp; Haloarenes ($\text{S}_\text{N}\text{Ar}$, Benzyne)</h3>
+          <!-- Sim 26.1 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">⚡ Interactive Sim 1: $\text{S}_\text{N}1$ / $\text{S}_\text{N}2$ / E2 Mechanism Predictor</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim261-canvas" height="160"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Substrate + Reagent:
+                <select id="sim261-rxn" class="chem-btn">
+                  <option value="sn2" selected>1° R–Br + NaCN / DMSO</option>
+                  <option value="e2_bulky">2°/3° R–Br + t-BuOK (Bulky Base)</option>
+                  <option value="sn1">3° R–Br + H₂O / EtOH (Weak Nu, Protic)</option>
+                  <option value="e2_alc">2° R–Br + alc. KOH, Δ</option>
+                  <option value="snar">2,4-Dinitrochlorobenzene + NaOH (Warm)</option>
+                </select>
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim261-readout">SN2: Back-side attack → 100% Walden Inversion!</div>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 26.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is chlorobenzene $10^6\times$ less reactive toward aqueous $\ce{NaOH}$ than chloroethane?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>1) Partial $\ce{C=Cl}$ double-bond character from $+M$ resonance; 2) $sp^2$ C holds Cl tighter; 3) Phenyl cation is unstable; 4) Electronic repulsion to $\ce{Nu-}$. Needs $623\text{ K}, 300\text{ atm}$ (Dow's process) unless $-\ce{NO2}$ groups sit at $o/p$ ($\text{S}_\text{N}\text{Ar}$)! </p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 26.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Reaction of $p$-chlorotoluene with $\ce{NaNH2 / liq. NH3}$ gives what products?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Proceeds via <strong>Benzyne</strong> elimination–addition intermediate, giving a mixture of <strong>$p$-toluidine and $m$-toluidine</strong> (cine-substitution)!</p></div></details></div>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (25+ Quick Drill)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Major product of 2-bromobutane + alc. $\ce{KOH}$? Q2: Major product of 2-bromobutane + $t\text{-BuOK}$? Q3: Solvent favouring $\text{S}_\text{N}2$? Q4: Leaving group order among $\ce{F-, Cl-, Br-, I-}$? Q5: Does bridgehead halide ($\ce{1-bromobicyclo[2.2.1]heptane}$) undergo $\text{S}_\text{N}1$ or $\text{S}_\text{N}2$?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:But-2-ene (Saytzeff) | Q2:But-1-ene (Hofmann, bulky base!) | Q3:Polar aprotic (DMSO/Acetone) | Q4:$\ce{I- &gt; Br- &gt; Cl- &gt; F-}$ | Q5:NEITHER (Bredt's rule: bridgehead cannot flatten to $sp^2$ for $\text{S}_\text{N}1$, and back-side is blocked for $\text{S}_\text{N}2$!).</div></details></div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision &amp; Reagent Cheat Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">$\text{S}_\text{N}2$: $1^\circ$, inversion, polar aprotic | $\text{S}_\text{N}1$: $3^\circ$, racemic, polar protic | E2: alc. $\ce{KOH}$, anti-periplanar | $\ce{KCN -> RCN}$, $\ce{AgCN -> RNC}$ | $\ce{KNO2 -> RONO}$, $\ce{AgNO2 -> RNO2}$ | $o/p\text{-}\ce{NO2}$ speeds $\text{S}_\text{N}\text{Ar}$.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Alcohols, Phenols, Ethers (Ch 27):</strong> Next chapter! $\ce{ROH + HX}$, Williamson ether synthesis ($\text{S}_\text{N}2$), and Dow's process for phenol.</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./25-aromatic-hydrocarbons.html"><span class="chem-nav-label">← Previous Chapter</span><strong>25. Aromatic Hydrocarbons</strong></a>
+        <a class="chem-nav-card" href="./27-alcohols-phenols-ethers.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>27. Alcohols, Phenols, Ethers</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s261 = document.getElementById("sim261-rxn");
+      var MAP = {
+        sn2: "SN2: 1-step back-side attack → 100% Walden Inversion!",
+        e2_bulky: "E2 (Hofmann): Bulky t-BuO⁻ abstracts less-hindered β-H → Less substituted alkene!",
+        sn1: "SN1: 2-step via planar 3° Carbocation → Racemization (+ Rearrangement if possible)!",
+        e2_alc: "E2 (Saytzeff): Strong base + heat → More substituted alkene!",
+        snar: "SNAr (Addition–Elimination): –NO₂ stabilizes Meisenheimer carbanion → 2,4-Dinitrophenol!"
+      };
+      var sim261 = window.chemApp.createSim({
+        canvasId: "chem-sim261-canvas", height: 160, autoStart: false,
+        draw: function (ctx, w, h) {
+          var txt = MAP[s261.value];
+          document.getElementById("sim261-readout").textContent = txt;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#38bdf8"; ctx.font = "bold 14px sans-serif"; ctx.fillText(txt, 35, 85);
+        }
+      });
+      s261.addEventListener("change", function () { sim261.redraw(); });
+    });
+  </script>
+</body>
+</html>
