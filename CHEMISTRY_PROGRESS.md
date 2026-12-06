@@ -47,5 +47,5 @@
 - [x] 29. Amines & Diazonium Salts — `chapters/29-amines-diazonium.html`
 - [x] 30. Biomolecules & Polymers — `chapters/30-biomolecules-polymers.html`
 - [x] 31. Chemistry in Everyday Life — `chapters/31-chemistry-everyday-life.html`
-- [ ] 32. Named Reactions & Conversions — `chapters/32-named-reactions.html`
+- [x] 32. Named Reactions & Conversions — `chapters/32-named-reactions.html`
 - [ ] 33. Organic Practical & Purification — `chapters/33-organic-practical.html`
