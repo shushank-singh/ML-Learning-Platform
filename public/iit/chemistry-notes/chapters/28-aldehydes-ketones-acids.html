@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 28: Aldehydes, Ketones &amp; Carboxylic Acids — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 28</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Aldehydes, Ketones &amp; Carboxylic Acids</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="28" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧬 Organic Chemistry • Chapter 28</span>
+        <h1>Chapter 28: Aldehydes, Ketones &amp; Carboxylic Acids</h1>
+        <p>The crown jewel of Organic Synthesis! Master Rosenmund, Stephen, Etard, DIBAL-H, Nucleophilic Addition ($\ce{HCN, RMgX}$, 2,4-DNP), Tollens'/Fehling's/Iodoform tests, Aldol &amp; Cannizzaro mechanisms, Clemmensen vs Wolff–Kishner, and HVZ reaction.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 7–9% (2–3 Qs every paper!)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: High</span>
+          <span class="chem-pill">Prerequisites: GOC (Ch 22), Alcohols (Ch 27)</span>
+        </div>
+      </div>
+
+      <section class="chem-section"><h2 id="sec-overview">🎯 1. Chapter Overview</h2><p>The $\ce{C=O}$ carbonyl group is polarized ($\ce{C^{\delta+}=O^{\delta-}}$), making the carbonyl carbon an irresistible target for nucleophiles! Aldehydes are more reactive than ketones for two reasons: (1) less steric hindrance, and (2) fewer $+I$ alkyl groups reducing the $\delta+$ charge.</p></section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 860 220" width="860" height="220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="844" height="204" rx="14" fill="#0f172a" />
+            <rect x="25" y="28" width="250" height="164" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="150" y="54" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">Preparation &amp; Nu-Add</text>
+            <text x="150" y="82" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Rosenmund (Pd/BaSO₄)</text>
+            <text x="150" y="106" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Stephen, DIBAL-H, Etard</text>
+            <text x="150" y="130" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• HCHO &gt; RCHO &gt; R₂CO</text>
+            <text x="150" y="154" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• 2,4-DNP (Orange-red ppt)</text>
+
+            <rect x="305" y="28" width="250" height="164" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="430" y="54" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">Tests &amp; α-H Reactions</text>
+            <text x="430" y="82" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Tollens' (Ag mirror), Fehling's</text>
+            <text x="430" y="106" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Iodoform (CH₃CO– / CH₃CH(OH)–)</text>
+            <text x="430" y="130" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Aldol (α-H) vs Cannizzaro (No α-H)</text>
+            <text x="430" y="154" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Clemmensen vs Wolff–Kishner</text>
+
+            <rect x="585" y="28" width="250" height="164" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="710" y="54" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">Carboxylic Acids</text>
+            <text x="710" y="82" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• HVZ (X₂ / Red P → α-haloacid)</text>
+            <text x="710" y="106" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Esterification (RCOOH + ROH)</text>
+            <text x="710" y="130" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• RCOCl &gt; (RCO)₂O &gt; RCOOR &gt; RCONH₂</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Classic Preparations &amp; Diagnostic Tests</h3>
+          <ul>
+            <li><strong>Rosenmund Reduction:</strong> $\ce{R-COCl + H2 ->[\text{Pd-BaSO4}] R-CHO + HCl}$ ($\ce{BaSO4}$ poisons Pd to stop at aldehyde!).</li>
+            <li><strong>Stephen Reaction:</strong> $\ce{R-CN + SnCl2 + HCl -> R-CH=NH ->[\text{H3O+}] R-CHO}$ (or use <strong>DIBAL-H</strong> at $-78^\circ\text{C}$!).</li>
+            <li><strong>Etard Reaction:</strong> Toluene $+\ \ce{CrO2Cl2}$ in $\ce{CS2}$ $\xrightarrow{\ce{H3O+}}$ <strong>Benzaldehyde</strong>.</li>
+            <li><strong>Gattermann–Koch:</strong> Benzene $+\ \ce{CO + HCl ->[\text{anhyd. AlCl3/CuCl}] C6H5CHO}$.</li>
+            <li><strong>Tollens' Test ($[\ce{Ag(NH3)2}]+$):</strong> Given by ALL aldehydes (aliphatic + aromatic) + $\ce{HCOOH}$ (formic acid!) + $\alpha$-hydroxyketones (fructose!). Gives <strong>Silver mirror</strong>.</li>
+            <li><strong>Fehling's Test ($\ce{Cu^2+}$ + Rochelle salt):</strong> Given by aliphatic aldehydes ONLY (<strong>aromatic aldehydes like $\ce{PhCHO}$ do NOT give Fehling's!</strong>). Gives <strong>red-brown $\ce{Cu2O}$ ppt</strong>.</li>
+            <li><strong>Iodoform Test ($\ce{I2 + NaOH}$):</strong> Yellow $\ce{CHI3}$ ppt for $\ce{CH3-C(=O)-}$ or $\ce{CH3-CH(OH)-}$ groups (e.g., Ethanol, Acetaldehyde, Acetone, Propan-2-ol, Acetophenone — NOT Methanol, NOT Pentan-3-one!).</li>
+          </ul>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 28.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>How do you distinguish Benzaldehyde from Acetaldehyde?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Fehling's test</strong> (or Iodoform test): Acetaldehyde gives red $\ce{Cu2O}$ ppt with Fehling's and yellow $\ce{CHI3}$ with $\ce{I2/NaOH}$; Benzaldehyde gives neither!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 28.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which of pentan-2-one and pentan-3-one gives a positive iodoform test?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Pentan-2-one</strong> (has $\ce{CH3-C(=O)-}$ group).</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Aldol, Cannizzaro, Reductions &amp; Carboxylic Acids</h3>
+          <div class="chem-box chem-box-reaction">
+            <div class="chem-box-title">🧪 Aldol vs Cannizzaro &amp; Acid Derivatives</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Aldol Condensation (needs $\alpha$-H, dil. $\ce{NaOH}$):</strong> $\ce{2CH3CHO ->[\text{dil. NaOH}] CH3-CH(OH)-CH2-CHO ->[\Delta] CH3-CH=CH-CHO}$ ($\alpha,\beta$-unsaturated aldehyde).</li>
+              <li><strong>Cannizzaro Reaction (NO $\alpha$-H, conc. $\ce{NaOH}$, disproportionation):</strong> $\ce{2HCHO ->[\text{conc. NaOH}] HCOONa + CH3OH}$. In <em>Crossed Cannizzaro</em> ($\ce{HCHO + PhCHO}$), $\ce{HCHO}$ is ALWAYS oxidized ($\to \ce{HCOONa}$) and $\ce{PhCHO}$ is reduced ($\to \ce{PhCH2OH}$)!</li>
+              <li><strong>Clemmensen ($\ce{Zn\text{-}Hg / conc. HCl}$) vs Wolff–Kishner ($\ce{NH2NH2 / KOH, glycol}$):</strong> Both reduce $\ce{C=O -> CH2}$. Use Clemmensen if base-sensitive group present; use Wolff–Kishner if acid-sensitive group ($-\ce{OH}$, acetal) present!</li>
+              <li><strong>HVZ Reaction:</strong> $\ce{R-CH2-COOH + X2 ->[\text{Red P}] R-CH(X)-COOH}$ ($\alpha$-haloacid).</li>
+            </ul>
+          </div>
+
+          <!-- Sim 28.1 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">🔬 Interactive Sim 1: Carbonyl Test &amp; Reaction Predictor</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim281-canvas" height="155"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Compound:
+                <select id="sim281-cmp" class="chem-btn">
+                  <option value="hcho" selected>HCHO (Formaldehyde)</option>
+                  <option value="ch3cho">CH₃CHO (Acetaldehyde)</option>
+                  <option value="phcho">C₆H₅CHO (Benzaldehyde)</option>
+                  <option value="acetone">CH₃COCH₃ (Acetone)</option>
+                  <option value="pentan3">CH₃CH₂COCH₂CH₃ (Pentan-3-one)</option>
+                </select>
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim281-readout">HCHO: Tollens (+), Fehling (+), Iodoform (–), Cannizzaro (+)</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-practice">📝 6. Practice Arena (25+ Quick Drill)</h2><div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Product of $\ce{PhCHO + HCHO + conc. NaOH}$? Q2: Reagent for $\ce{R-CH=CH-CHO -> R-CH=CH-CH2OH}$ without touching $\ce{C=C}$? Q3: Product of $\ce{CH3COOH + Cl2 / Red P}$? Q4: Why is $\ce{HCHO}$ more reactive than $\ce{CH3COCH3}$ toward $\ce{HCN}$? Q5: Which gives $\ce{Ag}$ mirror: Formic acid or Acetic acid?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:$\ce{HCOONa + PhCH2OH}$ | Q2:$\ce{NaBH4}$ | Q3:$\ce{ClCH2COOH}$ (HVZ) | Q4:Less steric hindrance &amp; no $+I$ groups | Q5:Formic acid ($\ce{HCOOH}$).</div></details></div></section>
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">Rosenmund: $\ce{RCOCl -> RCHO}$ | Etard: Toluene $+\ \ce{CrO2Cl2} \to \ce{PhCHO}$ | Tollens: all aldehydes + $\ce{HCOOH}$ | Fehling: aliphatic aldehydes only | Iodoform: $\ce{CH3CO-}$ / $\ce{CH3CH(OH)-}$ | Aldol: $\alpha$-H; Cannizzaro: no $\alpha$-H | HVZ: $\ce{X2/Red P} \to \alpha$-haloacid.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Amines (Ch 29):</strong> Next chapter! $\ce{RCONH2 ->[\text{Br2/KOH}] RNH2}$ (Hofmann bromamide) &amp; reductive amination.</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./27-alcohols-phenols-ethers.html"><span class="chem-nav-label">← Previous Chapter</span><strong>27. Alcohols, Phenols, Ethers</strong></a>
+        <a class="chem-nav-card" href="./29-amines-diazonium.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>29. Amines &amp; Diazonium Salts</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s281 = document.getElementById("sim281-cmp");
+      var MAP = {
+        hcho:    "HCHO: Tollens (+), Fehling (+), Iodoform (–), Cannizzaro (+), Aldol (–)",
+        ch3cho:  "CH₃CHO: Tollens (+), Fehling (+), Iodoform (+), Aldol (+), Cannizzaro (–)",
+        phcho:   "PhCHO: Tollens (+), Fehling (–!), Iodoform (–), Cannizzaro (+), Aldol (–)",
+        acetone: "Acetone: Tollens (–), Fehling (–), Iodoform (+), Aldol (+)",
+        pentan3: "Pentan-3-one: Tollens (–), Fehling (–), Iodoform (–), Aldol (+)"
+      };
+      var sim281 = window.chemApp.createSim({
+        canvasId: "chem-sim281-canvas", height: 155, autoStart: false,
+        draw: function (ctx, w, h) {
+          var txt = MAP[s281.value];
+          document.getElementById("sim281-readout").textContent = txt;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#38bdf8"; ctx.font = "bold 14px sans-serif"; ctx.fillText(txt, 30, 82);
+        }
+      });
+      s281.addEventListener("change", function () { sim281.redraw(); });
+    });
+  </script>
+</body>
+</html>
