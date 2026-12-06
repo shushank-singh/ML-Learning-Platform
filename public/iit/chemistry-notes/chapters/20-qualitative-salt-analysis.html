@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 20: Qualitative Salt Analysis — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 20</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Qualitative Salt Analysis</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="20" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 20</span>
+        <h1>Chapter 20: Qualitative Salt Analysis</h1>
+        <p>Master every single precipitate colour, gas evolution, Chromyl Chloride Test, Brown Ring Test, Cation Groups 0–VI, $K_{sp}$ selective precipitation, Nessler's reagent, and $\ce{Ni(DMG)2}$!</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 4–6% (1–2 Qs in JEE Main &amp; Adv!)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Moderate → High (Memory + $K_{sp}$)</span>
+          <span class="chem-pill">Prerequisites: Ionic Equilibrium (Ch 07), Coordination (Ch 18)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
+        <p>Qualitative Salt Analysis is detective work in a test tube! You are given an unknown white or coloured salt, and step-by-step reagents reveal both the <strong>Anion (acidic radical)</strong> and the <strong>Cation (basic radical)</strong> through unmistakable gas smells, flame colours, and precipitate colours.</p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map (Cation Groups 0–VI)</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 880 240" width="880" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cation Groups Flowchart">
+            <rect x="8" y="8" width="864" height="224" rx="14" fill="#0f172a" />
+            <rect x="20" y="35" width="125" height="165" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="82" y="60" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="700">Group 0 &amp; I</text>
+            <text x="82" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11">0: NH₄⁺ (NaOH)</text>
+            <text x="82" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11">I: dil. HCl</text>
+            <text x="82" y="138" text-anchor="middle" fill="#f8fafc" font-size="11">Pb²⁺, Ag⁺, Hg₂²⁺</text>
+            <text x="82" y="162" text-anchor="middle" fill="#cbd5e1" font-size="10.5">(White Chlorides)</text>
+
+            <rect x="160" y="35" width="135" height="165" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="227" y="60" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="700">Group II</text>
+            <text x="227" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11">H₂S + dil. HCl</text>
+            <text x="227" y="114" text-anchor="middle" fill="#f8fafc" font-size="11">Cu²⁺, Pb²⁺, Bi³⁺,</text>
+            <text x="227" y="136" text-anchor="middle" fill="#f8fafc" font-size="11">Cd²⁺, Hg²⁺, As³⁺,</text>
+            <text x="227" y="158" text-anchor="middle" fill="#f8fafc" font-size="11">Sb³⁺, Sn²⁺/Sn⁴⁺</text>
+            <text x="227" y="180" text-anchor="middle" fill="#cbd5e1" font-size="10.5">(Low K_sp Sulphides)</text>
+
+            <rect x="310" y="35" width="130" height="165" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="375" y="60" text-anchor="middle" fill="#fcd34d" font-size="12.5" font-weight="700">Group III</text>
+            <text x="375" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11">NH₄OH + NH₄Cl</text>
+            <text x="375" y="116" text-anchor="middle" fill="#f8fafc" font-size="11">Fe³⁺ (Red-brown)</text>
+            <text x="375" y="140" text-anchor="middle" fill="#f8fafc" font-size="11">Al³⁺ (Gel. white)</text>
+            <text x="375" y="164" text-anchor="middle" fill="#f8fafc" font-size="11">Cr³⁺ (Dirty green)</text>
+
+            <rect x="455" y="35" width="135" height="165" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="522" y="60" text-anchor="middle" fill="#d8b4fe" font-size="12.5" font-weight="700">Group IV</text>
+            <text x="522" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11">H₂S + NH₄OH</text>
+            <text x="522" y="116" text-anchor="middle" fill="#f8fafc" font-size="11">Zn²⁺ (White)</text>
+            <text x="522" y="140" text-anchor="middle" fill="#f8fafc" font-size="11">Mn²⁺ (Buff/Pink)</text>
+            <text x="522" y="164" text-anchor="middle" fill="#f8fafc" font-size="11">Ni²⁺, Co²⁺ (Black)</text>
+
+            <rect x="605" y="35" width="125" height="165" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="2" />
+            <text x="667" y="60" text-anchor="middle" fill="#fdba74" font-size="12.5" font-weight="700">Group V</text>
+            <text x="667" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11">(NH₄)₂CO₃ + NH₄Cl</text>
+            <text x="667" y="118" text-anchor="middle" fill="#f8fafc" font-size="11">Ba²⁺, Sr²⁺, Ca²⁺</text>
+            <text x="667" y="142" text-anchor="middle" fill="#cbd5e1" font-size="10.5">(White Carbonates)</text>
+
+            <rect x="745" y="35" width="115" height="165" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="2" />
+            <text x="802" y="60" text-anchor="middle" fill="#f9a8d4" font-size="12.5" font-weight="700">Group VI</text>
+            <text x="802" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11">Na₂HPO₄</text>
+            <text x="802" y="118" text-anchor="middle" fill="#f8fafc" font-size="11">Mg²⁺</text>
+            <text x="802" y="142" text-anchor="middle" fill="#cbd5e1" font-size="10.5">(White MgNH₄PO₄)</text>
+          </svg>
+          <div class="chem-svg-caption">Figure 20.1: Complete Cation Group Separation Scheme (Groups 0–VI).</div>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Dry Tests: Flame Test &amp; Borax Bead Test</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Ion</th><th>Flame Colour</th><th>Ion (Borax Bead)</th><th>Oxidizing Flame (Hot/Cold)</th><th>Reducing Flame (Hot/Cold)</th></tr></thead>
+              <tbody>
+                <tr><td>$\ce{Cu^2+}$</td><td>Bluish green</td><td>$\ce{Cu^2+}$</td><td>Green / Blue</td><td>Colourless / Red opaque</td></tr>
+                <tr><td>$\ce{Ca^2+}$</td><td>Brick red</td><td>$\ce{Fe^3+}$</td><td>Yellow / Pale yellow</td><td>Bottle green / Bottle green</td></tr>
+                <tr><td>$\ce{Sr^2+}$</td><td>Crimson red</td><td>$\ce{Co^2+}$</td><td>Deep Blue / Deep Blue</td><td>Deep Blue / Deep Blue</td></tr>
+                <tr><td>$\ce{Ba^2+}$</td><td>Apple green</td><td>$\ce{Cr^3+}$</td><td>Green / Green</td><td>Green / Green</td></tr>
+                <tr><td>$\ce{Na+ / K+}$</td><td>Golden Yellow / Violet</td><td>$\ce{Mn^2+}$</td><td>Violet / Amethyst</td><td>Colourless / Colourless</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which cation gives a deep blue borax bead in both oxidizing and reducing flames?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Co^2+}$ (cobalt metaborate, $\ce{Co(BO2)2}$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{HCl}$ used to make a paste for the flame test instead of $\ce{H2SO4}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Metal chlorides are much more <strong>volatile</strong> than sulphates, vaporizing easily in the Bunsen flame.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>What happens when $\ce{CO2}$ is passed into lime water ($\ce{Ca(OH)2}$) briefly vs in excess?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Briefly: turns milky ($\ce{CaCO3 \downarrow}$). In excess: milkiness disappears due to soluble $\ce{Ca(HCO3)2}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>What is the formula of the blue compound formed when $\ce{Co(NO3)2}$ is heated with $\ce{Al2O3}$ on charcoal (Thenard's blue)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Cobalt aluminate, $\ce{CoO \cdot Al2O3}$ ($\ce{CoAl2O4}$).</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Anion Analysis: Dilute &amp; Concentrated $\ce{H2SO4}$ Groups</h3>
+          <div class="chem-box chem-box-reaction">
+            <div class="chem-box-title">🧪 Key Anion Confirmatory Tests</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Dil. $\ce{H2SO4}$ Group:</strong> $\ce{CO3^2-}$ ($\ce{CO2}$, lime water milky), $\ce{SO3^2-}$ ($\ce{SO2}$, turns $\ce{K2Cr2O7}$ paper green), $\ce{S^2-}$ ($\ce{H2S}$, rotten egg smell, turns lead acetate paper black $\ce{PbS}$), $\ce{NO2-}$ (red-brown $\ce{NO2}$ gas), $\ce{CH3COO-}$ (vinegar smell).</li>
+              <li><strong>Conc. $\ce{H2SO4}$ Group:</strong> $\ce{Cl-}$ (pungent $\ce{HCl}$), $\ce{Br-}$ (red-brown $\ce{Br2}$), $\ce{I-}$ (violet $\ce{I2}$), $\ce{NO3-}$ (brown $\ce{NO2}$ intensified by Cu turnings), $\ce{C2O4^2-}$ ($\ce{CO + CO2}$).</li>
+              <li><strong>Chromyl Chloride Test (for $\ce{Cl-}$ ONLY!):</strong>
+                $$\ce{4NaCl + K2Cr2O7 + 6H2SO4 -> 2CrO2Cl2 (Red vapours) + 2KHSO4 + 4NaHSO4 + 3H2O}$$
+                Red vapours dissolve in $\ce{NaOH}$ to give yellow $\ce{Na2CrO4}$ $\xrightarrow{\ce{Pb(CH3COO)2}}$ yellow $\ce{PbCrO4 \downarrow}$.<br/>
+                <em>Exceptions (do NOT give Chromyl Chloride test):</em> Covalent/insoluble chlorides $\ce{HgCl2, AgCl, PbCl2, SnCl2}$!</li>
+              <li><strong>Brown Ring Test (for $\ce{NO3-}$):</strong> Fresh $\ce{FeSO4}$ + conc. $\ce{H2SO4}$ gives brown ring $[\ce{Fe(H2O)5(NO)}]\ce{SO4}$ (Fe is in $+1$ oxidation state!).</li>
+            </ul>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which gas turns acidified $\ce{K2Cr2O7}$ paper green without forming a yellow turbidity?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{SO2}$ (from $\ce{SO3^2-}$). $\ce{H2S}$ also turns it green, but deposits yellow sulphur!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>What is the oxidation state of $\ce{Fe}$ in the brown ring complex $[\ce{Fe(H2O)5(NO)}]^2+$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{NO}$ acts as $\ce{NO+}$ ($+1$), so $\text{Fe} + 1 = +2 \implies \mathbf{+1}$! (Magnetic moment $\mu = \sqrt{15} = 3.87\text{ BM}$, $3$ unpaired $e^-$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which of $\ce{NaCl, KCl, AgCl, BaCl2}$ does NOT give the chromyl chloride test?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{AgCl}$ (insoluble/covalent chloride).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>How do you distinguish $\ce{CO3^2-}$ from $\ce{SO3^2-}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Both turn lime water milky, but only $\ce{SO2}$ (from $\ce{SO3^2-}$) decolorizes $\ce{KMnO4}$ and turns acidified $\ce{K2Cr2O7}$ green!</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Cation Analysis: Groups 0–VI, $K_{sp}$ &amp; Precipitate Colours</h3>
+          <div class="chem-box chem-box-warning">
+            <div class="chem-box-title">⚠️ Crucial Sulphide Colours &amp; $K_{sp}$ Logic</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Why HCl in Group II and $\ce{NH4OH}$ in Group IV?</strong> Group II sulphides ($\ce{CuS, PbS, CdS}$) have ultra-low $K_{sp}$, so dil. $\ce{HCl}$ suppresses $\ce{H2S}$ ionization (Common Ion Effect) so ONLY Group II precipitates! Group IV sulphides ($\ce{ZnS, MnS, NiS, CoS}$) have higher $K_{sp}$, so $\ce{NH4OH}$ boosts $[\ce{S^2-}]$ to precipitate them!</li>
+              <li><strong>Must-Know Precipitate Colours:</strong>
+                <ul>
+                  <li>Black: $\ce{PbS, CuS, HgS, Bi2S3, NiS, CoS, Ag2S}$</li>
+                  <li>Yellow: $\ce{CdS, As2S3, SnS2, AgI, PbI2, PbCrO4}$</li>
+                  <li>White: $\ce{AgCl, PbCl2, Hg2Cl2, ZnS, BaSO4, Al(OH)3}$</li>
+                  <li>Special: $\ce{MnS}$ (Buff/Flesh-pink), $\ce{Sb2S3}$ (Orange), $\ce{Fe(OH)3}$ (Red-brown), $\ce{Cr(OH)3}$ (Dirty green).</li>
+                </ul>
+              </li>
+              <li><strong>Confirmatory Superstars:</strong>
+                <ul>
+                  <li>$\ce{NH4+}$ + Nessler's Reagent ($\ce{K2[HgI4] + KOH}$) $\to$ Brown ppt of $\ce{NH2HgO\cdot HgI}$ (Iodide of Millon's base).</li>
+                  <li>$\ce{Fe^3+}$ + $\ce{K4[Fe(CN)6]}$ $\to$ <strong>Prussian Blue</strong> $\ce{Fe4[Fe(CN)6]3}$; $\ce{Fe^3+}$ + $\ce{SCN-}$ $\to$ <strong>Blood red</strong> $[\ce{Fe(SCN)(H2O)5}]^2+$.</li>
+                  <li>$\ce{Cu^2+}$ + $\ce{K4[Fe(CN)6]}$ $\to$ <strong>Chocolate brown</strong> $\ce{Cu2[Fe(CN)6]}$.</li>
+                  <li>$\ce{Ni^2+}$ + DMG ($\ce{NH4OH}$) $\to$ <strong>Rosy red</strong> ppt $[\ce{Ni(DMG)2}]$.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sim 1 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🧪 Interactive Sim 1: Cation Precipitate &amp; Confirmatory Colour Explorer</span>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim201-canvas" height="170"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Select Test:
+                <select id="sim201-test" class="chem-btn">
+                  <option value="fe_blue" selected>Fe³⁺ + K₄[Fe(CN)₆] (Prussian Blue)</option>
+                  <option value="fe_red">Fe³⁺ + SCN⁻ (Blood Red)</option>
+                  <option value="cu_choc">Cu²⁺ + K₄[Fe(CN)₆] (Chocolate Brown)</option>
+                  <option value="ni_dmg">Ni²⁺ + DMG (Rosy Red)</option>
+                  <option value="cds">Cd²⁺ + H₂S (Canary Yellow)</option>
+                  <option value="mns">Mn²⁺ + H₂S/NH₄OH (Buff Pink)</option>
+                </select>
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim201-readout">Fe³⁺ + K₄[Fe(CN)₆] → Fe₄[Fe(CN)₆]₃ (Prussian Blue ppt)</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>How is $\ce{AgCl}$ separated from $\ce{PbCl2}$ in Group I?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Boil with water: $\ce{PbCl2}$ dissolves in hot water, while $\ce{AgCl}$ remains insoluble (dissolves in $\ce{NH4OH}$ forming $[\ce{Ag(NH3)2}]Cl$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which Group II sulphides are soluble in yellow ammonium sulphide ($\ce{(NH4)2S_x}$)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Group IIB: $\ce{As2S3, Sb2S3, SnS}$ (forming thioanions $\ce{AsS4^3-, SbS4^3-, SnS3^2-}$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{NH4Cl}$ added before $\ce{NH4OH}$ in Group III?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Common ion $\ce{NH4+}$ suppresses $[\ce{OH-}]$ so that only low-$K_{sp}$ hydroxides ($\ce{Fe(OH)3, Al(OH)3, Cr(OH)3}$) precipitate, keeping $\ce{Mg(OH)2}$ in solution!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 20.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>What happens when $\ce{NH4Cl}$ is omitted before adding $\ce{(NH4)2CO3}$ in Group V?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Mg^2+}$ (Group VI) would also precipitate prematurely as basic magnesium carbonate!</p></div></details></div>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (25+ JEE Questions)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q10 (Quick Drill)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Colour of $\ce{Ni(DMG)2}$? Q2: Formula of Nessler's reagent? Q3: Gas turning lead acetate black? Q4: Group V reagent? Q5: Colour of $\ce{CdS}$? Q6: Colour of $\ce{Sb2S3}$? Q7: Why use $\ce{K2CrO4}$ in Group V? Q8: Which halide gives white ppt soluble in $\ce{NH4OH}$? Q9: OS of Fe in Brown ring? Q10: Which cation gives blood red with $\ce{SCN-}$?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:Rosy red | Q2:$\ce{K2[HgI4] + KOH}$ | Q3:$\ce{H2S}$ | Q4:$\ce{(NH4)2CO3 + NH4Cl}$ | Q5:Yellow | Q6:Orange | Q7:To precipitate $\ce{Ba^2+}$ as yellow $\ce{BaCrO4}$ | Q8:$\ce{Cl-}$ ($\ce{AgCl}$) | Q9:$+1$ | Q10:$\ce{Fe^3+}$.</div></details></div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">Chromyl Chloride = $\ce{CrO2Cl2}$ (red, $\ce{Cl-}$) | Brown Ring = $[\ce{Fe(H2O)5(NO)}]^2+$ | Nessler = $\ce{NH4+}$ (brown) | DMG = $\ce{Ni^2+}$ (rosy red) | Prussian Blue = $\ce{Fe^3+ + [Fe(CN)6]^4-}$ | Chocolate Brown = $\ce{Cu^2+ + [Fe(CN)6]^4-}$.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Ionic Equilibrium (Ch 07):</strong> Common ion effect &amp; $K_{sp}$ govern Groups II, III, IV, V!</li><li><strong>Coordination Compounds (Ch 18):</strong> Complexation tests ($[\ce{Cu(NH3)4}]^2+$, $[\ce{Ag(NH3)2}]+$, $[\ce{Ni(DMG)2}]$).</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./19-metallurgy.html"><span class="chem-nav-label">← Previous Chapter</span><strong>19. Metallurgy</strong></a>
+        <a class="chem-nav-card" href="./21-environmental-chemistry.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>21. Environmental Chemistry</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s201 = document.getElementById("sim201-test");
+      var TESTS = {
+        fe_blue: { col:"#1d4ed8", txt:"Fe³⁺ + K₄[Fe(CN)₆] → Fe₄[Fe(CN)₆]₃ (Prussian Blue ppt)" },
+        fe_red:  { col:"#991b1b", txt:"Fe³⁺ + SCN⁻ → [Fe(SCN)(H₂O)₅]²⁺ (Blood Red solution)" },
+        cu_choc: { col:"#78350f", txt:"Cu²⁺ + K₄[Fe(CN)₆] → Cu₂[Fe(CN)₆] (Chocolate Brown ppt)" },
+        ni_dmg:  { col:"#e11d48", txt:"Ni²⁺ + DMG (NH₄OH) → [Ni(DMG)₂] (Rosy Red ppt)" },
+        cds:     { col:"#eab308", txt:"Cd²⁺ + H₂S (dil. HCl) → CdS (Canary Yellow ppt)" },
+        mns:     { col:"#f4a29e", txt:"Mn²⁺ + H₂S (NH₄OH) → MnS (Buff / Flesh-Pink ppt)" }
+      };
+      var sim201 = window.chemApp.createSim({
+        canvasId: "chem-sim201-canvas", height: 170, autoStart: false,
+        draw: function (ctx, w, h) {
+          var d = TESTS[s201.value];
+          document.getElementById("sim201-readout").textContent = d.txt;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.strokeRect(80, 30, 60, 110);
+          ctx.fillStyle = d.col; ctx.fillRect(82, 80, 56, 58);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif"; ctx.fillText(d.txt, 175, 90);
+        }
+      });
+      s201.addEventListener("change", function () { sim201.redraw(); });
+    });
+  </script>
+</body>
+</html>
