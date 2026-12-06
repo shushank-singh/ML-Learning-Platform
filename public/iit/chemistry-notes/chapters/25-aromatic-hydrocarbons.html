@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 25: Aromatic Hydrocarbons &amp; EAS — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 25</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Aromatic Hydrocarbons &amp; Electrophilic Aromatic Substitution</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="25" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧬 Organic Chemistry • Chapter 25</span>
+        <h1>Chapter 25: Aromatic Hydrocarbons &amp; EAS</h1>
+        <p>Master Benzene's stability, Electrophilic Aromatic Substitution (Nitration, Sulphonation, Halogenation, Friedel–Crafts Alkylation/Acylation), Directing Effects ($o/p$ vs $m$), Kinetic Isotope Effect (Sulphonation), and Side-Chain Oxidation/Halogenation.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 5–7% (1–2 Qs + powers Phenols/Anilines!)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Moderate → High</span>
+          <span class="chem-pill">Prerequisites: GOC (Ch 22)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
+        <p>Benzene ($\ce{C6H6}$) has 3 conjugated $\pi$-bonds, yet it refuses to undergo addition like alkenes! Why? Addition would destroy its $150\text{ kJ/mol}$ aromatic resonance energy. Instead, benzene undergoes <strong>Electrophilic Aromatic Substitution (EAS)</strong> — swapping an $\ce{H+}$ for an electrophile $\ce{E+}$ so its aromatic ring stays intact!</p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map (5 Classic EAS Reactions)</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 860 230" width="860" height="230" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="844" height="214" rx="14" fill="#0f172a" />
+            <rect x="330" y="80" width="200" height="68" rx="12" fill="#0ea5e9" />
+            <text x="430" y="110" text-anchor="middle" fill="#fff" font-size="15" font-weight="800">BENZENE (C₆H₆)</text>
+            <text x="430" y="132" text-anchor="middle" fill="#e0f2fe" font-size="11.5">EAS via Arenium Ion (σ-complex)</text>
+
+            <rect x="25" y="20" width="230" height="65" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
+            <text x="140" y="45" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">Nitration: conc. HNO₃ + H₂SO₄</text>
+            <text x="140" y="66" text-anchor="middle" fill="#cbd5e1" font-size="11">E⁺ = NO₂⁺ → Nitrobenzene</text>
+
+            <rect x="605" y="20" width="230" height="65" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+            <text x="720" y="45" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">Sulphonation: Oleum / H₂SO₄</text>
+            <text x="720" y="66" text-anchor="middle" fill="#cbd5e1" font-size="11">E⁺ = SO₃ (Reversible! KIE!)</text>
+
+            <rect x="25" y="145" width="230" height="65" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5" />
+            <text x="140" y="170" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="700">Halogenation: X₂ / FeX₃</text>
+            <text x="140" y="191" text-anchor="middle" fill="#cbd5e1" font-size="11">E⁺ = X⁺ → Halobenzene</text>
+
+            <rect x="605" y="145" width="230" height="65" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="1.5" />
+            <text x="720" y="170" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="700">Friedel–Crafts: RCl / RCOCl + AlCl₃</text>
+            <text x="720" y="191" text-anchor="middle" fill="#cbd5e1" font-size="11">Alkylation (Rearr.!) / Acylation</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 EAS Mechanism &amp; Kinetic Isotope Effect (KIE)</h3>
+          <p><strong>2-Step Mechanism:</strong><br/>
+          1. <em>Slow (RDS):</em> $\pi$-electrons attack $\ce{E+}$ to form a resonance-stabilized <strong>Arenium ion ($\sigma$-complex)</strong> (aromaticity temporarily lost!).<br/>
+          2. <em>Fast:</em> Base removes $\ce{H+}$ to restore aromaticity!</p>
+          <div class="chem-box chem-box-warning">
+            <div class="chem-box-title">⚠️ Crucial JEE Exception: Sulphonation &amp; KIE</div>
+            <p style="margin:0;">For Nitration, Halogenation, and Friedel–Crafts, Step 1 ($\ce{C-E}$ bond formation) is the RDS, so $\ce{C6H6}$ and $\ce{C6D6}$ react at the <strong>same rate ($k_H/k_D = 1$)</strong>. For <strong>Sulphonation</strong>, Step 2 ($\ce{C-H}$ cleavage) is slow/reversible, so $\ce{C6H6}$ reacts faster than $\ce{C6D6}$ ($k_H &gt; k_D$)! Also, sulphonation is <strong>reversible</strong> (desulphonation with steam/dil. $\ce{H2SO4}$ is used as a blocking group trick in synthesis!).</p>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 25.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>What is the active electrophile in nitration of benzene using $\ce{HNO3 + H2SO4}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Nitronium ion, $\ce{NO2+}$ (linear, $sp$ hybridized).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 25.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>In $\ce{C6H5-N(CH3)2}$ vs $\ce{C6H5-NO2}$, which reacts faster with $\ce{Br2/FeBr3}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{C6H5-N(CH3)2}$ ($-\ce{N(CH3)2}$ is a strong $+M$ activating group, while $-\ce{NO2}$ is strong $-M$ deactivating).</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Friedel–Crafts Traps &amp; Directing Effects</h3>
+          <ul>
+            <li><strong>FC Alkylation Rearrangement:</strong> $\ce{C6H6 + CH3CH2CH2Cl ->[\ce{AlCl3}] Isopropylbenzene (Cumene)}$! (1,2-hydride shift turns $1^\circ$ $\ce{CH3CH2CH2+}$ into $2^\circ$ $\ce{CH3CH+CH3}$!). Use <strong>FC Acylation + Clemmensen ($\ce{Zn-Hg/HCl}$)</strong> to get $n$-propylbenzene cleanly!</li>
+            <li><strong>Who FAILS Friedel–Crafts?</strong>
+              <ol>
+                <li>Strongly deactivated rings ($\ce{-NO2, -SO3H, -CN, -CHO, -COR, -NR3+}$). Nitrobenzene is used as a <em>solvent</em> for FC!</li>
+                <li>Aniline ($\ce{-NH2}$) and Phenol ($\ce{-OH}$): they form acid-base complexes with Lewis acid $\ce{AlCl3}$ ($\ce{C6H5NH2+AlCl3-}$), deactivating the ring!</li>
+              </ol>
+            </li>
+            <li><strong>Directing Rules:</strong> $+M/+H$ ($-\ce{OH, -NH2, -OR, -R}$) $\to o/p$-directing (activating). Halogens ($-\ce{F, Cl, Br, I}$) $\to o/p$-directing yet <strong>deactivating</strong> ($-I &gt; +M$). $-M/-I$ ($-\ce{NO2, -CN, -CHO, -COOH}$) $\to m$-directing (deactivating).</li>
+          </ul>
+
+          <!-- Sim 25.1 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">🎯 Interactive Sim 1: Substituted Benzene EAS Rate &amp; Position Predictor</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim251-canvas" height="160"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Substituent $G$:
+                <select id="sim251-g" class="chem-btn">
+                  <option value="oh">–OH (Phenol: +M, Very Fast, o/p)</option>
+                  <option value="ch3" selected>–CH₃ (Toluene: +H/+I, Fast, o/p)</option>
+                  <option value="cl">–Cl (Chlorobenzene: -I > +M, Slow, o/p)</option>
+                  <option value="no2">–NO₂ (Nitrobenzene: -M/-I, Very Slow, meta)</option>
+                </select>
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim251-readout">Toluene (–CH₃): Activating (+H/+I) → Major products: ortho &amp; para</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 25.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why does $\ce{C6H6 + CH3CH2CH2Cl + AlCl3}$ give isopropylbenzene as major product?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Initial $1^\circ$ carbocation $\ce{CH3CH2CH2+}$ rearranges via 1,2-hydride shift to more stable $2^\circ$ $\ce{CH3-CH+-CH3}$ before attacking benzene.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 25.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>What is the product of toluene with (a) $\ce{Cl2 / FeCl3}$ (dark) and (b) $\ce{Cl2 / h\nu}$ (sunlight)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>(a) Ring EAS $\to o$- and $p$-chlorotoluene. (b) Side-chain free radical substitution $\to$ benzyl chloride ($\ce{C6H5CH2Cl}$) $\to$ benzal chloride $\to$ benzotrichloride!</p></div></details></div>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (25+ Quick Drill)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Product of benzene + excess $\ce{Cl2 / h\nu}$? Q2: Product of ethylbenzene + hot $\ce{KMnO4 / KOH}$ followed by $\ce{H3O+}$? Q3: Why does aniline fail Friedel–Crafts? Q4: Active electrophile in sulphonation? Q5: Major product of nitration of acetanilide?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:BHC / Gammaxane ($\ce{C6H6Cl6}$) | Q2:Benzoic acid ($\ce{C6H5COOH}$, all alkyl chains with $\ge 1$ benzylic H oxidize to $-\ce{COOH}$!) | Q3:Forms salt with $\ce{AlCl3}$ | Q4:$\ce{SO3}$ | Q5:$p$-nitroacetanilide.</div></details></div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">EAS: $\ce{NO2+}$ (Nitration), $\ce{SO3}$ (Sulphonation, reversible + KIE), $\ce{X+/FeX3}$, $\ce{R+/AlCl3}$ (rearranges!), $\ce{RCO+/AlCl3}$ (no rearr.) | Halogens = $o/p$-directing + deactivating | Side-chain $\ce{KMnO4}$ requires $\ge 1$ benzylic H $\to \ce{Ar-COOH}$.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Haloarenes (Ch 26):</strong> Next chapter! Covers $\text{S}_\text{N}\text{Ar}$ &amp; benzyne vs EAS.</li><li><strong>Amines (Ch 29):</strong> Why nitration of aniline gives $47\%$ meta-nitroaniline (anilinium ion!).</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./24-hydrocarbons.html"><span class="chem-nav-label">← Previous Chapter</span><strong>24. Hydrocarbons</strong></a>
+        <a class="chem-nav-card" href="./26-haloalkanes-haloarenes.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>26. Haloalkanes &amp; Haloarenes</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s251 = document.getElementById("sim251-g");
+      var MAP = {
+        oh:  { rate:95, col:"#10b981", txt:"Phenol (–OH): Strong +M Activating → Fast o/p substitution" },
+        ch3: { rate:75, col:"#38bdf8", txt:"Toluene (–CH₃): +H/+I Activating → Fast o/p substitution" },
+        cl:  { rate:35, col:"#f59e0b", txt:"Chlorobenzene (–Cl): -I > +M Deactivating → Slow, yet o/p!" },
+        no2: { rate:10, col:"#ef4444", txt:"Nitrobenzene (–NO₂): Strong -M/-I Deactivating → Very Slow, meta" }
+      };
+      var sim251 = window.chemApp.createSim({
+        canvasId: "chem-sim251-canvas", height: 160, autoStart: false,
+        draw: function (ctx, w, h) {
+          var d = MAP[s251.value];
+          document.getElementById("sim251-readout").textContent = d.txt;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = d.col; ctx.fillRect(50, 50, (d.rate / 100) * (w - 100), 38);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif"; ctx.fillText(d.txt, 50, 120);
+        }
+      });
+      s251.addEventListener("change", function () { sim251.redraw(); });
+    });
+  </script>
+</body>
+</html>
