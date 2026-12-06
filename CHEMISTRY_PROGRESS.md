@@ -39,7 +39,7 @@
 ## Organic Chemistry (Chapters 22–33)
 - [x] 22. GOC (Nomenclature, Isomerism, Electronic Effects) — `chapters/22-goc.html`
 - [x] 23. Stereochemistry — `chapters/23-stereochemistry.html`
-- [ ] 24. Hydrocarbons — `chapters/24-hydrocarbons.html`
+- [x] 24. Hydrocarbons — `chapters/24-hydrocarbons.html`
 - [ ] 25. Aromatic Hydrocarbons & EAS — `chapters/25-aromatic-hydrocarbons.html`
 - [ ] 26. Haloalkanes & Haloarenes — `chapters/26-haloalkanes-haloarenes.html`
 - [ ] 27. Alcohols, Phenols, Ethers — `chapters/27-alcohols-phenols-ethers.html`

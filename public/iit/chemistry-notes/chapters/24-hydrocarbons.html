@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 24: Hydrocarbons — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 24</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Hydrocarbons (Alkanes, Alkenes &amp; Alkynes)</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="24" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧬 Organic Chemistry • Chapter 24</span>
+        <h1>Chapter 24: Hydrocarbons (Alkanes, Alkenes &amp; Alkynes)</h1>
+        <p>Master every mechanism, stereochemistry, and regioselectivity: Free Radical Halogenation, Wurtz/Kolbe/Corey-House, Markovnikov vs Peroxide Effect, OM-DM vs HBO, Syn vs Anti addition, Ozonolysis, and Terminal Alkyne acidity.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 5–7% (1–2 Qs + core reagents)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Moderate</span>
+          <span class="chem-pill">Prerequisites: GOC (Ch 22), Stereochemistry (Ch 23)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
+        <p>Alkanes ($\ce{C-C}$ single bonds) are lazy and only react under harsh free-radical conditions ($\text{UV}$ light, heat). Alkenes ($\ce{C=C}$) and Alkynes ($\ce{C#C}$), however, have exposed $\pi$-electron clouds that act like an open buffet for electrophiles ($\ce{H+, Br+, BH3}$)!</p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 860 230" width="860" height="230" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="844" height="214" rx="14" fill="#0f172a" />
+            <rect x="25" y="30" width="250" height="170" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="150" y="58" text-anchor="middle" fill="#7dd3fc" font-size="13.5" font-weight="700">Alkanes (C–C)</text>
+            <text x="150" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Wurtz, Corey–House, Kolbe</text>
+            <text x="150" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• FRS: Cl₂ (1:3.8:5) vs Br₂ (1:82:1600)</text>
+            <text x="150" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Aromatization (Cr₂O₃/Al₂O₃)</text>
+
+            <rect x="305" y="30" width="250" height="170" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="430" y="58" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">Alkenes (C=C)</text>
+            <text x="430" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Lindlar (cis) vs Birch (trans)</text>
+            <text x="430" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• HX (Mark. + Rearr.) vs HBr/ROOR</text>
+            <text x="430" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• OM-DM (Mark.) vs HBO (Anti-Mark.)</text>
+            <text x="430" y="166" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Ozonolysis • OsO₄ (syn) • Br₂ (anti)</text>
+
+            <rect x="585" y="30" width="250" height="170" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="710" y="58" text-anchor="middle" fill="#fcd34d" font-size="13.5" font-weight="700">Alkynes (C≡C)</text>
+            <text x="710" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Acidic sp C–H (NaNH₂, Ag⁺, Cu⁺)</text>
+            <text x="710" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Hg²⁺/H⁺ → Ketone (Tautomerism)</text>
+            <text x="710" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• 3 HC≡CH → Benzene (Red-hot Fe)</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Alkanes: Preparation &amp; Free Radical Halogenation</h3>
+          <div class="chem-box chem-box-reaction">
+            <div class="chem-box-title">🧪 Key Alkane Reactions</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Wurtz Reaction:</strong> $\ce{2R-X + 2Na ->[\text{dry ether}] R-R + 2NaX}$ (Best for symmetrical even-carbon alkanes; fails for $3^\circ$ halides $\to$ gives alkene!).</li>
+              <li><strong>Corey–House Synthesis:</strong> $\ce{R2CuLi + R'-X -> R-R'}$ (Best for <strong>unsymmetrical</strong> alkanes; $R'$ must be $1^\circ$ or methyl!).</li>
+              <li><strong>Kolbe's Electrolysis:</strong> $\ce{2RCOO- Na+ ->[\text{electrolysis}] R-R + 2CO2}$ (at Anode) $+\ \ce{H2 + 2NaOH}$ (at Cathode).</li>
+              <li><strong>Soda-Lime Decarboxylation:</strong> $\ce{RCOONa + NaOH ->[\ce{CaO}, \Delta] R-H + Na2CO3}$ (loses 1 carbon!).</li>
+              <li><strong>Free Radical Halogenation (Reactivity vs Selectivity):</strong> Reactivity: $\ce{F2 &gt; Cl2 &gt; Br2 &gt; I2}$. $\ce{Br2}$ is super selective ($1^\circ:2^\circ:3^\circ = 1 : 82 : 1600$), while $\ce{Cl2}$ is less selective ($1 : 3.8 : 5$).</li>
+            </ul>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 24.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>What is the major product of monobromination of isobutane ($\ce{(CH3)3CH}$)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>tert-Butyl bromide ($\ce{(CH3)3C-Br}$)</strong> ($&gt;99\%$, because $\ce{Br2}$ strongly prefers the $3^\circ$ radical!). </p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 24.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{I2}$ used with $\ce{HIO3}$ or $\ce{HNO3}$ during iodination of methane?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{CH4 + I2 <=> CH3I + HI}$ is reversible because $\ce{HI}$ reduces $\ce{CH3I}$ back! $\ce{HIO3}$ oxidizes $\ce{HI}$ to $\ce{I2}$, driving it forward.</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Alkenes: Hydration, Stereochemistry &amp; Ozonolysis</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Reagent</th><th>Regioselectivity</th><th>Stereochemistry</th><th>Rearrangement?</th></tr></thead>
+              <tbody>
+                <tr><td><strong>$\ce{H2 / Pd\text{-}BaSO4}$ (Lindlar)</strong> on Alkyne</td><td>—</td><td><strong>syn</strong> ($\to$ <em>cis</em>-alkene)</td><td>No</td></tr>
+                <tr><td><strong>$\ce{Na / liq. NH3}$ (Birch)</strong> on Alkyne</td><td>—</td><td><strong>anti</strong> ($\to$ <em>trans</em>-alkene)</td><td>No</td></tr>
+                <tr><td><strong>$\ce{H3O+}$ (Acid hydration)</strong></td><td>Markovnikov</td><td>Non-stereospecific</td><td><strong>YES!</strong> ($R^+$)</td></tr>
+                <tr><td><strong>$\ce{Hg(OAc)2, H2O / NaBH4}$ (OM-DM)</strong></td><td><strong>Markovnikov</strong></td><td>Anti overall</td><td><strong>NO!</strong></td></tr>
+                <tr><td><strong>$\ce{BH3\cdot THF / H2O2, OH-}$ (HBO)</strong></td><td><strong>Anti-Markovnikov</strong></td><td><strong>syn</strong> addition of H, OH</td><td><strong>NO!</strong></td></tr>
+                <tr><td><strong>$\ce{HBr + ROOR}$ (Kharasch)</strong></td><td><strong>Anti-Markovnikov</strong> (only HBr!)</td><td>Non-stereospecific (radical)</td><td><strong>NO!</strong></td></tr>
+                <tr><td><strong>$\ce{Br2 / CCl4}$</strong></td><td>—</td><td><strong>anti</strong> addition (bromonium)</td><td>No</td></tr>
+                <tr><td><strong>Cold dil. $\ce{KMnO4}$ or $\ce{OsO4}$</strong></td><td>—</td><td><strong>syn</strong> dihydroxylation</td><td>No</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Sim 24.1 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">⚗️ Interactive Sim 1: Propene ($\ce{CH3-CH=CH2}$) Reagent Predictor</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim241-canvas" height="160"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Reagent:
+                <select id="sim241-r" class="chem-btn">
+                  <option value="omdm" selected>1. Hg(OAc)₂, H₂O / 2. NaBH₄ (OM-DM)</option>
+                  <option value="hbo">1. BH₃·THF / 2. H₂O₂, OH⁻ (HBO)</option>
+                  <option value="hbr_roor">HBr + Peroxide (ROOR)</option>
+                  <option value="hcl_roor">HCl + Peroxide (ROOR) — TRAP!</option>
+                  <option value="o3">1. O₃ / 2. Zn, H₂O (Reductive Ozonolysis)</option>
+                </select>
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim241-readout">OM-DM → Propan-2-ol (Markovnikov, NO rearrangement)</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 24.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>What is the product of 3,3-dimethylbut-1-ene with (a) dil. $\ce{H2SO4}$ and (b) OM-DM?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>(a) Carbocation rearranges via 1,2-methyl shift $\to$ <strong>2,3-dimethylbutan-2-ol</strong>.<br/>(b) OM-DM has NO rearrangement $\to$ <strong>3,3-dimethylbutan-2-ol</strong>!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 24.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Why does the peroxide effect work ONLY with $\ce{HBr}$ and NOT with $\ce{HCl}$ or $\ce{HI}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>For $\ce{HCl}$, adding $\ce{Cl^\bullet}$ is exothermic, but $\ce{H}$-abstraction from strong $\ce{H-Cl}$ bond is endothermic! For $\ce{HI}$, adding $\ce{I^\bullet}$ to $\ce{C=C}$ is endothermic. Only $\ce{HBr}$ has BOTH propagation steps exothermic!</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Alkynes: Acidity, Hydration &amp; Trimerization</h3>
+          <ul>
+            <li><strong>Acidity:</strong> Terminal alkynes ($\ce{R-C#C-H}$, $sp$ C, $\text{p}K_a \approx 25$) react with $\ce{NaNH2}$, ammoniacal $\ce{AgNO3}$ (white ppt $\ce{R-C#CAg}$), and ammoniacal $\ce{Cu2Cl2}$ (red ppt $\ce{R-C#CCu}$)!</li>
+            <li><strong>Hydration ($\ce{HgSO4 / H2SO4}$):</strong> $\ce{HC#CH -> CH3CHO}$ (only acetylene gives aldehyde!); all other alkynes give <strong>ketones</strong> ($\ce{CH3-C#CH -> CH3COCH3}$).</li>
+            <li><strong>Cyclic Polymerization:</strong> $\ce{3 HC#CH ->[\text{Red-hot Fe}, 873\text{ K}] C6H6}$ (Benzene!).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (25+ Quick Drill)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Product of but-2-yne + $\ce{Na/liq. NH3}$? Q2: Product of <em>cis</em>-but-2-ene + $\ce{Br2/CCl4}$? Q3: Product of <em>trans</em>-but-2-ene + $\ce{OsO4}$? Q4: Reductive ozonolysis of 2-methylbut-2-ene? Q5: Does propyne give white ppt with Tollens' reagent?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:<em>trans</em>-but-2-ene | Q2:Racemic $(d,l)$ 2,3-dibromobutane (<em>cis</em> + <em>anti</em> = racemic: <strong>CAR</strong>!) | Q3:Racemic 2,3-butanediol (<strong>TAS</strong>: <em>trans</em> + <em>anti</em> = meso, <em>trans</em> + <em>syn</em> = racemic!) | Q4:Acetone + Acetaldehyde | Q5:Yes (terminal alkyne!).</div></details></div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet &amp; Stereochemistry Trick</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;"><strong>CAR / TAM Trick:</strong> <strong>C</strong>is + <strong>A</strong>nti = <strong>R</strong>acemic ($\ce{Br2}$); <strong>C</strong>is + <strong>S</strong>yn = <strong>M</strong>eso ($\ce{OsO4}$); <strong>T</strong>rans + <strong>A</strong>nti = <strong>M</strong>eso; <strong>T</strong>rans + <strong>S</strong>yn = <strong>R</strong>acemic! | OM-DM = Mark. (no rearr.); HBO = Anti-Mark. (syn, no rearr.); HBr/ROOR = Anti-Mark.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Aromatic Hydrocarbons (Ch 25):</strong> Next chapter! $\ce{3 HC#CH -> C6H6}$ bridges alkynes directly to benzene!</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./23-stereochemistry.html"><span class="chem-nav-label">← Previous Chapter</span><strong>23. Stereochemistry</strong></a>
+        <a class="chem-nav-card" href="./25-aromatic-hydrocarbons.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>25. Aromatic Hydrocarbons</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s241 = document.getElementById("sim241-r");
+      var RX = {
+        omdm: "OM-DM → CH₃–CH(OH)–CH₃ (Propan-2-ol, Markovnikov)",
+        hbo: "HBO → CH₃–CH₂–CH₂–OH (Propan-1-ol, Anti-Markovnikov, syn)",
+        hbr_roor: "HBr/ROOR → CH₃–CH₂–CH₂–Br (1-Bromopropane, Anti-Markovnikov)",
+        hcl_roor: "TRAP! HCl + ROOR STILL gives Markovnikov 2-Chloropropane (no peroxide effect for HCl!)",
+        o3: "Ozonolysis → CH₃CHO (Ethanal) + HCHO (Methanal)"
+      };
+      var sim241 = window.chemApp.createSim({
+        canvasId: "chem-sim241-canvas", height: 160, autoStart: false,
+        draw: function (ctx, w, h) {
+          var txt = RX[s241.value];
+          document.getElementById("sim241-readout").textContent = txt;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#10b981"; ctx.font = "bold 14px sans-serif";
+          ctx.fillText("Propene + Reagent →", 40, 55);
+          ctx.fillStyle = "#f8fafc"; ctx.fillText(txt, 40, 95);
+        }
+      });
+      s241.addEventListener("change", function () { sim241.redraw(); });
+    });
+  </script>
+</body>
+</html>
