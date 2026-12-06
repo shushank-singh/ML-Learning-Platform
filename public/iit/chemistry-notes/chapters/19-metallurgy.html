@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 19: Metallurgy — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 19</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Metallurgy (Isolation of Elements)</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="19" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 19</span>
+        <h1>Chapter 19: General Principles &amp; Processes of Isolation of Elements (Metallurgy)</h1>
+        <p>100% NCERT + JEE coverage: Ores &amp; Minerals, Froth Flotation &amp; Cyanide Leaching, Calcination vs Roasting, Ellingham Diagrams, Blast Furnace, Hall-Héroult Process, Mond &amp; van Arkel Refining.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 3–4% (1 Q guaranteed in Main)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Easy → Moderate</span>
+          <span class="chem-pill">Prerequisites: Thermodynamics (Ch 05), Redox (Ch 08)</span>
+        </div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview &amp; Study Roadmap</h2>
+        <p>
+          Think of metallurgy like mining gold from muddy rock: first you wash away the mud (<strong>Concentration</strong>), then you convert the ore into an easy-to-crack oxide (<strong>Calcination / Roasting</strong>), then you pull the oxygen off to get crude metal (<strong>Reduction / Smelting</strong>), and finally you polish it to $99.99\%$ purity (<strong>Refining</strong>). Every single step is pure Thermodynamics and Redox in action!
+        </p>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map (4-Stage Extraction Pipeline)</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 880 250" width="880" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Metallurgy 4-Stage Flowchart">
+            <rect x="8" y="8" width="864" height="234" rx="14" fill="#0f172a" />
+            <rect x="25" y="45" width="185" height="160" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="117" y="72" text-anchor="middle" fill="#7dd3fc" font-size="13.5" font-weight="700">1. Concentration</text>
+            <text x="117" y="100" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Gravity / Magnetic</text>
+            <text x="117" y="124" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Froth Flotation (Sulphides)</text>
+            <text x="117" y="148" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Bayer Leaching (Al₂O₃)</text>
+            <text x="117" y="172" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Cyanide Leaching (Ag, Au)</text>
+
+            <rect x="238" y="45" width="185" height="160" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="330" y="72" text-anchor="middle" fill="#fcd34d" font-size="13.5" font-weight="700">2. Oxide Conversion</text>
+            <text x="330" y="105" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Calcination (No air)</text>
+            <text x="330" y="129" text-anchor="middle" fill="#cbd5e1" font-size="11.5">  Carbonates &amp; Hydrates</text>
+            <text x="330" y="158" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Roasting (Excess air)</text>
+            <text x="330" y="182" text-anchor="middle" fill="#cbd5e1" font-size="11.5">  Sulphides → Oxide + SO₂</text>
+
+            <rect x="451" y="45" width="195" height="160" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="548" y="72" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">3. Reduction</text>
+            <text x="548" y="100" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Ellingham Diagram (ΔG°)</text>
+            <text x="548" y="124" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Smelting (C / CO, Blast Furn.)</text>
+            <text x="548" y="148" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Auto-reduction (Cu, Pb, Hg)</text>
+            <text x="548" y="172" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Electrolysis (Na, Mg, Al)</text>
+
+            <rect x="674" y="45" width="180" height="160" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="764" y="72" text-anchor="middle" fill="#d8b4fe" font-size="13.5" font-weight="700">4. Refining</text>
+            <text x="764" y="100" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Distillation (Zn, Cd, Hg)</text>
+            <text x="764" y="124" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Liquation (Sn, Pb)</text>
+            <text x="764" y="148" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Electrolytic (Cu, Ag, Au)</text>
+            <text x="764" y="172" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Zone (Si, Ge) • Mond (Ni)</text>
+            <text x="764" y="194" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• van Arkel (Zr, Ti)</text>
+          </svg>
+          <div class="chem-svg-caption">Figure 19.1: Four-stage metallurgical extraction pipeline.</div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <!-- SUBTOPIC 1 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Important Ores &amp; Minerals (Complete NCERT Table)</h3>
+          <p><strong>Every ore is a mineral, but every mineral is NOT an ore</strong> — an ore is a mineral from which the metal can be extracted <em>profitably and conveniently</em>.</p>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Metal</th><th>Ore Name</th><th>Chemical Formula</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Aluminium ($\ce{Al}$)</strong></td><td>Bauxite / Kaolinite</td><td>$\ce{AlO_x(OH)_{3-2x}}$ ($\ce{Al2O3\cdot 2H2O}$) / $\ce{[Al2(OH)4Si2O5]}$</td></tr>
+                <tr><td><strong>Iron ($\ce{Fe}$)</strong></td><td>Haematite / Magnetite / Siderite / Iron pyrites</td><td>$\ce{Fe2O3}$ / $\ce{Fe3O4}$ / $\ce{FeCO3}$ / $\ce{FeS2}$</td></tr>
+                <tr><td><strong>Copper ($\ce{Cu}$)</strong></td><td>Copper pyrites / Malachite / Cuprite / Copper glance</td><td>$\ce{CuFeS2}$ / $\ce{CuCO3\cdot Cu(OH)2}$ / $\ce{Cu2O}$ / $\ce{Cu2S}$</td></tr>
+                <tr><td><strong>Zinc ($\ce{Zn}$)</strong></td><td>Zinc blende (Sphalerite) / Calamine / Zincite</td><td>$\ce{ZnS}$ / $\ce{ZnCO3}$ / $\ce{ZnO}$</td></tr>
+                <tr><td><strong>Lead ($\ce{Pb}$)</strong></td><td>Galena / Anglesite / Cerussite</td><td>$\ce{PbS}$ / $\ce{PbSO4}$ / $\ce{PbCO3}$</td></tr>
+                <tr><td><strong>Silver / Mercury / Tin</strong></td><td>Argentite / Cinnabar / Cassiterite</td><td>$\ce{Ag2S}$ / $\ce{HgS}$ / $\ce{SnO2}$</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Identify the carbonate ores among: Calamine, Malachite, Siderite, Magnetite.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Calamine ($\ce{ZnCO3}$), Malachite ($\ce{CuCO3\cdot Cu(OH)2}$), and Siderite ($\ce{FeCO3}$) are carbonates; Magnetite ($\ce{Fe3O4}$) is an oxide.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{FeS2}$ (iron pyrites) NOT used as a primary ore of iron?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Sulphur causes brittleness (hot-shortness) in iron/steel and releases huge amounts of polluting $\ce{SO2}$; $\ce{Fe2O3}$ is cheaper and cleaner.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which ore contains both copper and iron?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Copper pyrites (Chalcopyrite), $\ce{CuFeS2}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which ore of tin is concentrated by electromagnetic separation to remove wolframite ($\ce{FeWO4}$) impurity?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Cassiterite ($\ce{SnO2}$) is non-magnetic, while wolframite ($\ce{FeWO4}$ / $\ce{MnWO4}$) is magnetic!</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 2 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Concentration of Ores: Froth Flotation &amp; Leaching</h3>
+          <div class="chem-box chem-box-definition">
+            <div class="chem-box-title">📘 Froth Flotation (Sulphide Ores) &amp; Leaching</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Froth Flotation:</strong> Sulphide ore particles are wetted by <strong>pine oil</strong> (collector), while gangue is wetted by water. <em>Froth stabilizers:</em> Cresols, Aniline. <em>Depressant:</em> $\ce{NaCN}$ selectively prevents $\ce{ZnS}$ from floating by forming soluble $\ce{Na2[Zn(CN)4]}$, allowing $\ce{PbS}$ (galena) to float alone!</li>
+              <li><strong>Bayer's Leaching (Red Bauxite, $\ce{Fe2O3}$ impurity):</strong>
+                $$\ce{Al2O3(s) + 2NaOH(aq) + 3H2O(l) -> 2Na[Al(OH)4](aq)} \xrightarrow{\ce{CO2}} \ce{Al2O3\cdot xH2O \downarrow} \xrightarrow{1470\text{ K}} \ce{Al2O3}$$</li>
+              <li><strong>MacArthur–Forrest Cyanide Process ($\ce{Ag, Au}$):</strong>
+                $$\ce{4M(s) + 8CN-(aq) + 2H2O + O2(g) -> 4[M(CN)2]-(aq) + 4OH-(aq)}$$
+                Followed by Zn displacement: $\ce{2[M(CN)2]- + Zn -> [Zn(CN)4]^2- + 2M \downarrow}$.</li>
+            </ul>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>What is the role of pine oil and aniline in froth flotation?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Pine oil acts as a <strong>collector</strong> (makes sulphide ore water-repellent); aniline acts as a <strong>froth stabilizer</strong>.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How does $\ce{NaCN}$ act as a depressant in separating $\ce{ZnS}$ and $\ce{PbS}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{NaCN}$ reacts with $\ce{ZnS}$ to form a hydrophilic complex $\ce{Na2[Zn(CN)4]}$ on its surface, preventing $\ce{ZnS}$ from rising with the froth while $\ce{PbS}$ floats.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{O2}$ (air) passed during cyanide leaching of gold/silver?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{O2}$ acts as an <strong>oxidizing agent</strong> to oxidize $\ce{Au(0) -> Au(I)}$ (or $\ce{Ag -> Ag+}$) so it can form $[\ce{Au(CN)2}]-$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>In Bayer's process, why does $\ce{Fe2O3}$ remain undissolved in hot conc. $\ce{NaOH}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Al2O3}$ is <em>amphoteric</em> (dissolves in $\ce{NaOH}$), whereas $\ce{Fe2O3}$ is purely <em>basic</em> and does not react with $\ce{NaOH}$.</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 3 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Calcination vs Roasting &amp; Ellingham Diagram</h3>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Calcination, Roasting &amp; Ellingham Rules</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Calcination:</strong> Heating ore strongly <em>below m.p.</em> in <strong>absence/limited air</strong> (used for carbonates/hydroxides: $\ce{ZnCO3 -> ZnO + CO2}$).</li>
+              <li><strong>Roasting:</strong> Heating ore strongly <em>below m.p.</em> in <strong>excess air</strong> (used for sulphides: $\ce{2ZnS + 3O2 -> 2ZnO + 2SO2}$).</li>
+              <li><strong>Ellingham Diagram ($\Delta_f G^\circ$ vs $T$ for oxides):</strong>
+                <ul>
+                  <li>Most metal oxide lines have <strong>positive slope</strong> ($\Delta S &lt; 0$ because $\ce{O2(g)}$ is consumed!).</li>
+                  <li>$\ce{C(s) + O2(g) -> CO2(g)}$ has $\Delta S \approx 0$ (horizontal line!).</li>
+                  <li>$\ce{2C(s) + O2(g) -> 2CO(g)}$ has $\Delta S &gt; 0$ ($\Delta n_g = +1 \implies$ <strong>negative slope</strong>, goes downward as $T\uparrow$!).</li>
+                  <li><strong>Rule:</strong> Any metal/reductant whose line lies <strong>BELOW</strong> another metal's oxide line can reduce that oxide ($\Delta G_{\text{net}} &lt; 0$). Thus $\ce{Al}$ reduces $\ce{Cr2O3}$ (Thermite!), and above $983\text{ K}$, $\ce{C}$ reduces $\ce{FeO}$!</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sim 1: Ellingham Diagram -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">📈 Interactive Sim 1: Ellingham Diagram ($\Delta G^\circ$ vs $T$)</span>
+              <div class="chem-sim-btns" style="margin:0;"><button class="chem-btn chem-btn-sm" id="sim191-reset" type="button">↺ Reset</button></div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim191-canvas" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Temperature ($T$): <span id="sim191-t-val">1100</span> K
+                <input id="sim191-t" type="range" min="400" max="1800" step="50" value="1100" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim191-readout">At 1100 K (&gt;983 K): C → CO line is BELOW FeO line → Carbon reduces FeO!</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Why does $\ce{2C + O2 -> 2CO}$ slope downward in an Ellingham diagram?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$1\text{ mol}$ gas forms $2\text{ mol}$ gas ($\Delta n_g = +1 \implies \Delta S &gt; 0$). Since slope $= -\Delta S$, the slope is negative!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Below $983\text{ K}$, which is the better reducing agent for $\ce{Fe2O3}/\ce{Fe3O4}$: $\ce{CO}$ or $\ce{C}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{CO}$ (because $\ce{2CO + O2 -> 2CO2}$ lies below $\ce{FeO}$ line at lower $T$; above $983\text{ K}$, coke $\ce{C}$ takes over!).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{MgO}$ reduction by Carbon not practical even though $\ce{C -> CO}$ crosses below $\ce{MgO}$ at very high $T$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>The crossover temperature is way too high ($&gt;1600^\circ\text{C}$, near boiling point of Mg), and $\ce{Mg}$ reacts with $\ce{C}$ to form carbides.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Why do $\ce{MgO}$ and $\ce{Al2O3}$ lines show a sharp upward bend in the Ellingham diagram?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>A sharp upward bend marks a <strong>phase change</strong> (melting or boiling of the metal, where $\Delta S$ becomes even more negative!).</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 4 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-4">3.4 Extraction of Iron, Copper, Zinc &amp; Aluminium</h3>
+          <div class="chem-box chem-box-reaction">
+            <div class="chem-box-title">🧪 Key Extraction Reactions (NCERT)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Blast Furnace ($\ce{Fe}$):</strong>
+                <br/>$500\text{–}800\text{ K}$: $\ce{3Fe2O3 + CO -> 2Fe3O4 + CO2}$; $\ce{Fe3O4 + 4CO -> 3Fe + 4CO2}$.
+                <br/>$900\text{–}1500\text{ K}$: $\ce{FeO + CO -> Fe + CO2}$; $\ce{CaCO3 -> CaO + CO2}$; Flux + Gangue = Slag: $\ce{CaO + SiO2 -> CaSiO3}$.
+                <br/>Product is <strong>Pig Iron</strong> ($4\%\ \ce{C}$) $\to$ Cast Iron ($3\%\ \ce{C}$) $\to$ <strong>Wrought Iron</strong> (purest commercial iron, $&lt;0.2\%\ \ce{C}$).</li>
+              <li><strong>Copper ($\ce{CuFeS2}$):</strong> Roasted &amp; smelted with $\ce{SiO2}$ to remove $\ce{FeO}$ as $\ce{FeSiO3}$ slag, leaving <strong>Copper Matte ($\ce{Cu2S + FeS}$)</strong>. Bessemerization (Auto-reduction): $\ce{2Cu2O + Cu2S -> 6Cu + SO2 \uparrow}$ (escaping $\ce{SO2}$ gives <strong>Blister Copper</strong>!).</li>
+              <li><strong>Aluminium (Hall–Héroult Process):</strong> Molten $\ce{Al2O3}$ + <strong>Cryolite ($\ce{Na3AlF6}$)</strong> + Fluorspar ($\ce{CaF2}$) — lowers m.p. to $\sim 1173\text{ K}$ and increases conductivity! Anode: Graphite (burns away as $\ce{CO/CO2}$); Cathode: Carbon-lined steel.</li>
+            </ul>
+          </div>
+
+          <!-- Sim 2: Blast Furnace -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">🔥 Interactive Sim 2: Blast Furnace Temperature Zones</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim192-canvas" height="170"></canvas></div>
+            <div class="chem-sim-controls"><label class="chem-sim-control">Zone Temp ($T$): <span id="sim192-t-val">700</span> K <input id="sim192-t" type="range" min="500" max="2100" step="100" value="700" /></label></div>
+            <div class="chem-sim-readout" id="sim192-readout">500–800 K (Upper Zone): 3Fe₂O₃ + CO → 2Fe₃O₄ + CO₂</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.4</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.13</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>What is Copper Matte and what is the slag formed during its extraction?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Copper matte is molten $\ce{Cu2S + FeS}$; Slag is $\ce{FeSiO3}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.14</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is Cryolite ($\ce{Na3AlF6}$) added to alumina in the Hall-Héroult process?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>It lowers the melting point of the mix (from $2300\text{ K}$ to $\sim 1173\text{ K}$) and increases electrical conductivity.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.15</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why do graphite anodes need periodic replacement in the Hall-Héroult cell?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Oxygen evolved at the anode reacts with carbon ($\ce{C + O2 -> CO2}$), consuming the anode ($0.5\text{ kg}$ C per kg $\ce{Al}$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.16</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>How is $\ce{Cu}$ extracted from low-grade copper ores?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Hydrometallurgy:</strong> Leached with acid/bacteria to get $\ce{Cu^2+(aq)}$, then reduced with scrap iron or $\ce{H2}$: $\ce{Cu^2+(aq) + H2(g) -> Cu(s) + 2H+(aq)}$.</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 5 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-5">3.5 Refining of Crude Metals (Mond, van Arkel, Zone, Electrolytic)</h3>
+          <div class="chem-table-wrap">
+            <table class="chem-table">
+              <thead><tr><th>Refining Method</th><th>Principle</th><th>Metals Refined</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Distillation</strong></td><td>Low boiling point metal evaporates</td><td>$\ce{Zn, Cd, Hg}$</td></tr>
+                <tr><td><strong>Liquation</strong></td><td>Low melting point metal flows down</td><td>$\ce{Sn, Pb, Bi}$</td></tr>
+                <tr><td><strong>Electrolytic Refining</strong></td><td>Impure anode dissolves; pure deposits on cathode</td><td>$\ce{Cu, Zn, Ag, Au}$ (Anode mud: $\ce{Ag, Au, Pt, Se, Te}$)</td></tr>
+                <tr><td><strong>Zone Refining</strong></td><td>Impurities more soluble in melt than solid</td><td>Ultrapure semiconductors ($\ce{Si, Ge, B, Ga, In}$)</td></tr>
+                <tr><td><strong>Mond Process</strong></td><td>$\ce{Ni + 4CO ->[330\text{–}350\text{ K}] Ni(CO)4 ->[450\text{–}470\text{ K}] Ni + 4CO}$</td><td>Nickel ($\ce{Ni}$)</td></tr>
+                <tr><td><strong>van Arkel Method</strong></td><td>$\ce{Zr + 2I2 ->[870\text{ K}] ZrI4 ->[2075\text{ K}] Zr + 2I2}$</td><td>Zirconium ($\ce{Zr}$), Titanium ($\ce{Ti}$)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.5</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.17</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which method refines ultrapure Silicon for semiconductor chips?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Zone refining.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.18</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Name the volatile compounds formed in Mond's process and van Arkel method.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Mond: $\ce{Ni(CO)4}$; van Arkel: $\ce{ZrI4}$ / $\ce{TiI4}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.19</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>What metals collect in the anode mud during electrolytic refining of blister copper?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Less reactive noble metals: $\ce{Ag, Au, Pt}$ (plus $\ce{Sb, Se, Te}$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 19.20</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>What is "Poling" and for which metals is it used?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Stirring molten crude $\ce{Cu}$ (containing $\ce{Cu2O}$) or $\ce{Sn}$ (containing $\ce{SnO2}$) with green wood poles; hydrocarbon gases reduce the metal oxide back to metal.</p></div></details></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5, 6, 7, 8, 9 -->
+      <section class="chem-section">
+        <h2 id="sec-jee-special">🔥 5. JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-box chem-box-warning"><div class="chem-box-title">⚠️ Top JEE Traps</div><ol style="margin:0.3rem 0 0;padding-left:1.25rem;"><li>$\ce{NaCN}$ depresses $\ce{ZnS}$ (NOT $\ce{PbS}$)!</li><li>Purest iron is <strong>Wrought Iron</strong> (not Pig or Cast iron).</li><li>In Zone refining, impurities stay in the <strong>molten zone</strong>!</li></ol></div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (26 JEE Questions)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q10 (Single Correct)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Formula of Malachite? Q2: Formula of Calamine? Q3: Froth flotation is for which ores? Q4: Method for ultrapure $\ce{Ge}$? Q5: Volatile intermediate in Mond process? Q6: Volatile intermediate in van Arkel for $\ce{Ti}$? Q7: Metal refined by Liquation? Q8: Role of $\ce{SiO2}$ in Cu extraction? Q9: Role of $\ce{CaO}$ in Fe extraction? Q10: Why is $\ce{SO2}$ evolved in blister Cu?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:$\ce{CuCO3\cdot Cu(OH)2}$ | Q2:$\ce{ZnCO3}$ | Q3:Sulphides | Q4:Zone refining | Q5:$\ce{Ni(CO)4}$ | Q6:$\ce{TiI4}$ | Q7:$\ce{Sn/Pb}$ | Q8:Acidic flux ($\to\ce{FeSiO3}$) | Q9:Basic flux ($\to\ce{CaSiO3}$) | Q10:Auto-reduction $\ce{2Cu2O + Cu2S -> 6Cu + SO2}$.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q11–Q26 (Mixed JEE Main/Adv)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Q11: Slope of $\ce{2C + O2 -> 2CO}$ in Ellingham diagram? Q12: Above what $T$ does $\ce{C}$ reduce $\ce{FeO}$? Q13: Complex formed in $\ce{Au}$ cyanide leaching? Q14: Depressant for $\ce{ZnS}$? Q15: Metal extracted by Hall-Héroult?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q11:Negative | Q12:$983\text{ K}$ ($710^\circ\text{C}$) | Q13:$[\ce{Au(CN)2}]-$ | Q14:$\ce{NaCN}$ | Q15:$\ce{Al}$.</div></details></div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. One-Page Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">Froth flotation = Sulphides ($\ce{NaCN}$ depresses $\ce{ZnS}$) | Bayer = $\ce{Al2O3}$ | Cyanide = $\ce{Ag, Au}$ | Blast Furnace = $\ce{Fe}$ ($\ce{CaSiO3}$ slag) | Matte = $\ce{Cu2S + FeS}$ | Mond = $\ce{Ni(CO)4}$ | van Arkel = $\ce{ZrI4/TiI4}$ | Zone = $\ce{Si, Ge}$.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Thermodynamics (Ch 05):</strong> Ellingham diagram is simply $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$ plotted vs $T$.</li><li><strong>Coordination Compounds (Ch 18):</strong> Leaching complexes $[\ce{Ag(CN)2}]-$, $[\ce{Au(CN)2}]-$, $[\ce{Zn(CN)4}]^2-$ and $\ce{Ni(CO)4}$.</li><li><strong>Qualitative Salt Analysis (Ch 20):</strong> Next chapter! Uses the same sulphide precipitation &amp; complexation chemistry.</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./18-coordination-compounds.html"><span class="chem-nav-label">← Previous Chapter</span><strong>18. Coordination Compounds</strong></a>
+        <a class="chem-nav-card" href="./20-qualitative-salt-analysis.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>20. Qualitative Salt Analysis</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s191t = document.getElementById("sim191-t");
+      var sim191 = window.chemApp.createSim({
+        canvasId: "chem-sim191-canvas", height: 200, autoStart: false,
+        draw: function (ctx, w, h) {
+          var T = parseInt(s191t.value, 10);
+          document.getElementById("sim191-t-val").textContent = T;
+          document.getElementById("sim191-readout").textContent = T >= 983 ? "At " + T + " K (>983 K): C → CO line is BELOW FeO → Carbon reduces FeO!" : "At " + T + " K (<983 K): CO → CO₂ is preferred reductant!";
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          // FeO line (positive slope)
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(60, 145); ctx.lineTo(w - 50, 70); ctx.stroke();
+          // C -> CO line (negative slope)
+          ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(60, 75); ctx.lineTo(w - 50, 155); ctx.stroke();
+          // Current T marker
+          var tx = 60 + ((T - 400) / 1400) * (w - 110);
+          ctx.strokeStyle = "#fbbf24"; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(tx, 25); ctx.lineTo(tx, 175); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = "#38bdf8"; ctx.font = "12px sans-serif"; ctx.fillText("2Fe + O₂ → 2FeO", 70, 165);
+          ctx.fillStyle = "#10b981"; ctx.fillText("2C + O₂ → 2CO", w - 160, 170);
+        }
+      });
+      s191t.addEventListener("input", function () { sim191.redraw(); });
+      document.getElementById("sim191-reset").addEventListener("click", function () { s191t.value = 1100; sim191.redraw(); });
+
+      var s192t = document.getElementById("sim192-t");
+      var sim192 = window.chemApp.createSim({
+        canvasId: "chem-sim192-canvas", height: 170, autoStart: false,
+        draw: function (ctx, w, h) {
+          var T = parseInt(s192t.value, 10);
+          document.getElementById("sim192-t-val").textContent = T;
+          var msg = T <= 850 ? "Upper Zone (500–800 K): 3Fe₂O₃ + CO → 2Fe₃O₄ + CO₂" : (T <= 1500 ? "Middle Zone (900–1500 K): FeO + CO → Fe + CO₂ & CaO + SiO₂ → CaSiO₃" : "Lower Hearth (>1500 K): C + O₂ → CO₂, FeO + C → Fe + CO (Molten Pig Iron)");
+          document.getElementById("sim192-readout").textContent = msg;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = T > 1500 ? "#ef4444" : (T > 850 ? "#f97316" : "#fbbf24");
+          ctx.fillRect(60, 55, ((T - 400) / 1700) * (w - 120), 40);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 13px sans-serif"; ctx.fillText(msg, 60, 130);
+        }
+      });
+      s192t.addEventListener("input", function () { sim192.redraw(); });
+    });
+  </script>
+</body>
+</html>

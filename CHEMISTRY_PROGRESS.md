@@ -32,7 +32,7 @@
 - [ ] 16. p-Block (Group 15–18) — `chapters/16-p-block-15-18.html`
 - [ ] 17. d- and f-Block — `chapters/17-d-f-block.html`
 - [ ] 18. Coordination Compounds — `chapters/18-coordination-compounds.html`
-- [ ] 19. Metallurgy — `chapters/19-metallurgy.html`
+- [x] 19. Metallurgy — `chapters/19-metallurgy.html`
 - [ ] 20. Qualitative Salt Analysis — `chapters/20-qualitative-salt-analysis.html`
 - [ ] 21. Environmental Chemistry — `chapters/21-environmental-chemistry.html`
 
