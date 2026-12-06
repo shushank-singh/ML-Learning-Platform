@@ -44,7 +44,7 @@
 - [x] 26. Haloalkanes & Haloarenes — `chapters/26-haloalkanes-haloarenes.html`
 - [x] 27. Alcohols, Phenols, Ethers — `chapters/27-alcohols-phenols-ethers.html`
 - [x] 28. Aldehydes, Ketones, Carboxylic Acids — `chapters/28-aldehydes-ketones-acids.html`
-- [ ] 29. Amines & Diazonium Salts — `chapters/29-amines-diazonium.html`
+- [x] 29. Amines & Diazonium Salts — `chapters/29-amines-diazonium.html`
 - [ ] 30. Biomolecules & Polymers — `chapters/30-biomolecules-polymers.html`
 - [ ] 31. Chemistry in Everyday Life — `chapters/31-chemistry-everyday-life.html`
 - [ ] 32. Named Reactions & Conversions — `chapters/32-named-reactions.html`
