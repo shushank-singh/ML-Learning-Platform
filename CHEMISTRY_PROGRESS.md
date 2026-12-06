@@ -14,7 +14,7 @@
 ## Physical Chemistry (Chapters 1–12)
 - [x] 1. Some Basic Concepts (Mole Concept) — `chapters/01-some-basic-concepts.html`
 - [x] 2. Atomic Structure — `chapters/02-atomic-structure.html`
-- [ ] 3. Chemical Bonding & Molecular Structure — `chapters/03-chemical-bonding.html`
+- [x] 3. Chemical Bonding & Molecular Structure — `chapters/03-chemical-bonding.html`
 - [ ] 4. States of Matter — `chapters/04-states-of-matter.html`
 - [ ] 5. Chemical Thermodynamics — `chapters/05-chemical-thermodynamics.html`
 - [ ] 6. Chemical Equilibrium — `chapters/06-chemical-equilibrium.html`

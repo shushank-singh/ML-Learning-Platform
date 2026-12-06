@@ -34,11 +34,11 @@
 
     <main class="chem-main">
       <div class="chem-hero">
-        <span class="chem-pill">⚗️ Physical / Inorganic Bridge • Chapter 03</span>
+        <span class="chem-pill">⚗️ Physical &amp; Inorganic Bridge • Chapter 03</span>
         <h1>Chapter 3: Chemical Bonding &amp; Molecular Structure</h1>
-        <p>The single highest-weightage chapter in JEE Chemistry! Master VSEPR shapes, hybridisation, Bent's rule, Molecular Orbital Theory, Fajan's rules, dipole moment, hydrogen bonding, and back-bonding.</p>
+        <p>The single highest-weightage chapter in IIT-JEE Chemistry! Master Lewis structures, Born-Haber lattice energy, Fajan's polarization rules, VBT &amp; hybridisation, VSEPR shapes, Bent's rule, Drago's rule, Molecular Orbital Theory (MOT), dipole moment, hydrogen bonding, and back-bonding.</p>
         <div class="chem-pill-row">
-          <span class="chem-pill chem-pill-green">JEE Weightage: 8–10% (2–3 Qs every paper!)</span>
+          <span class="chem-pill chem-pill-green">JEE Weightage: 8–10% (2–3 Qs every paper)</span>
           <span class="chem-pill chem-pill-amber">Difficulty: Moderate → High</span>
           <span class="chem-pill">Prerequisites: Atomic Structure (Ch 02)</span>
         </div>
@@ -48,106 +48,182 @@
       <section class="chem-section">
         <h2 id="sec-overview">🎯 1. Chapter Overview &amp; Study Roadmap</h2>
         <p>
-          If Atomic Structure taught us how one atom is built, Chemical Bonding explains how atoms hold hands to build molecules, crystals, DNA, and everything around us. Atoms bond for one simple reason: <strong>to lower their potential energy and become stable</strong>.
+          Think of two lone hikers shivering on a freezing mountain. When they stand far apart, both lose heat quickly. When they huddle together at just the right distance, both feel warm and stable. Too close, however, and they bump elbows uncomfortably! Atoms behave the exact same way: when two atoms approach each other, attractive forces (nucleus-electron) compete with repulsive forces (nucleus-nucleus and electron-electron). At a magic distance called the <strong>bond length</strong>, potential energy hits a minimum, and a stable chemical bond is born.
         </p>
         <p>
-          In JEE, Chemical Bonding is the undisputed king of Inorganic &amp; Physical Chemistry. Almost every Coordination Compound, p-Block oxoacid, and Organic stereochemistry question relies on hybridisation, VSEPR geometry, dipole moment, or hydrogen bonding.
+          Chemical Bonding is the true backbone of both Inorganic and Organic Chemistry. Without knowing hybridisation, you cannot understand alkenes or alkynes. Without VSEPR, you cannot draw $\ce{XeF4}$ or $\ce{SF4}$. Without Hydrogen Bonding, you cannot explain why DNA stays coiled or why ice floats on water. Master every concept here, and you unlock 8 to 12 direct marks in JEE plus dozens of indirect marks across Chapters 13–33!
         </p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Roadmap Step</th><th>Core Skill</th><th>JEE Main Focus</th><th>JEE Advanced Focus</th></tr></thead>
+            <tbody>
+              <tr><td>1. Ionic &amp; Octet</td><td>Lewis dot, Formal charge, Lattice energy</td><td>$\text{FC} = V - L - B/2$, Born-Haber</td><td>Solubility trends ($\Delta H_{\text{hyd}}$ vs $U$)</td></tr>
+              <tr><td>2. Fajan's Rules</td><td>Covalent character in ionic salts</td><td>Melting point &amp; colour trends ($\ce{AgF \to AgI}$)</td><td>Pseudo-noble gas cations ($\ce{Cu+, Ag+}$)</td></tr>
+              <tr><td>3. VBT &amp; Hybridisation</td><td>$\sigma, \pi$ bonds, Steric Number shortcut</td><td>Hybridisation of $\ce{I3-, XeF4, SF4}$</td><td>Bent's rule ($\ce{PCl3F2}$) &amp; Drago's rule</td></tr>
+              <tr><td>4. VSEPR &amp; Angles</td><td>3D shape &amp; lone-pair compression</td><td>Bond angle orders ($\ce{CH4, NH3, H2O}$)</td><td>Planarity &amp; $90^\circ$ angle counting</td></tr>
+              <tr><td>5. MOT</td><td>$s$-$p$ mixing, Bond Order, Magnetism</td><td>$\ce{O2, O2+, O2-, N2}$ bond lengths</td><td>$\ce{C2}$ ($\pi$-only!), $\ce{CO}$ vs $\ce{CO+}$</td></tr>
+              <tr><td>6. Dipole &amp; Resonance</td><td>Vector addition of $\vec{\mu}$, % ionic</td><td>$\mu(\ce{NH3}) &gt; \mu(\ce{NF3})$, ortho/meta/para</td><td>$\ce{CO}$ small $\mu$, bond order averages</td></tr>
+              <tr><td>7. Weak Forces &amp; Special</td><td>H-bonding, Back-bonding, $\ce{B2H6}$</td><td>Steam volatility, $\ce{H2O &gt; HF &gt; NH3}$</td><td>$\ce{BF3 &lt; BCl3 &lt; BBr3}$, $\ce{N(SiH3)3}$ planar</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!-- SECTION 2 -->
       <section class="chem-section">
-        <h2 id="sec-concept-map">🧠 2. Concept Map (Types of Bonding &amp; Theories)</h2>
+        <h2 id="sec-concept-map">🧠 2. Concept Map (Visual Flowchart)</h2>
         <div class="chem-svg-wrap">
-          <svg viewBox="0 0 880 320" width="880" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chemical Bonding Concept Map">
-            <rect x="8" y="8" width="864" height="304" rx="14" fill="#0f172a" />
-            <rect x="330" y="25" width="220" height="58" rx="12" fill="#0ea5e9" />
-            <text x="440" y="59" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">CHEMICAL BONDING</text>
+          <svg viewBox="0 0 880 390" width="880" height="390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chemical Bonding Concept Map">
+            <defs>
+              <marker id="chem-arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+              </marker>
+            </defs>
+            <rect x="8" y="8" width="864" height="374" rx="14" fill="#0f172a" />
+            <rect x="315" y="25" width="250" height="62" rx="12" fill="#0ea5e9" stroke="#7dd3fc" stroke-width="2" />
+            <text x="440" y="54" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">CHEMICAL BONDING</text>
+            <text x="440" y="74" text-anchor="middle" fill="#e0f2fe" font-size="12">Lower Energy → Higher Stability</text>
 
-            <rect x="40" y="130" width="180" height="150" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
-            <text x="130" y="158" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">Ionic Bond</text>
-            <text x="130" y="182" text-anchor="middle" fill="#cbd5e1" font-size="12">• Lattice Energy (U)</text>
-            <text x="130" y="204" text-anchor="middle" fill="#cbd5e1" font-size="12">• Born-Haber Cycle</text>
-            <text x="130" y="226" text-anchor="middle" fill="#cbd5e1" font-size="12">• Fajan's Rules</text>
-            <text x="130" y="248" text-anchor="middle" fill="#cbd5e1" font-size="12">• Hydration Energy</text>
+            <rect x="30" y="130" width="210" height="225" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="135" y="158" text-anchor="middle" fill="#6ee7b7" font-size="14" font-weight="700">Ionic &amp; Polarization</text>
+            <text x="135" y="188" text-anchor="middle" fill="#cbd5e1" font-size="12">• Octet &amp; Formal Charge</text>
+            <text x="135" y="214" text-anchor="middle" fill="#cbd5e1" font-size="12">• Lattice Energy U ∝ q₁q₂/r</text>
+            <text x="135" y="240" text-anchor="middle" fill="#cbd5e1" font-size="12">• Born-Haber Cycle</text>
+            <text x="135" y="266" text-anchor="middle" fill="#cbd5e1" font-size="12">• Fajan's Rules (ϕ = q/r)</text>
+            <text x="135" y="292" text-anchor="middle" fill="#cbd5e1" font-size="12">• Hydration vs Lattice</text>
+            <text x="135" y="318" text-anchor="middle" fill="#cbd5e1" font-size="12">• Pseudo-noble gas (18e⁻)</text>
+            <line x1="340" y1="87" x2="180" y2="128" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr3)" />
 
-            <rect x="255" y="130" width="370" height="150" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <rect x="265" y="130" width="350" height="225" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
             <text x="440" y="158" text-anchor="middle" fill="#d8b4fe" font-size="14" font-weight="700">Covalent Bond Theories</text>
-            <text x="440" y="182" text-anchor="middle" fill="#cbd5e1" font-size="12">• VSEPR (Shape &amp; Bond Angles) + Bent's Rule</text>
-            <text x="440" y="204" text-anchor="middle" fill="#cbd5e1" font-size="12">• VBT &amp; Hybridisation (sp, sp², sp³, sp³d, sp³d²)</text>
-            <text x="440" y="226" text-anchor="middle" fill="#cbd5e1" font-size="12">• MOT (Bond Order, O₂ Paramagnetism, s-p mixing)</text>
-            <text x="440" y="248" text-anchor="middle" fill="#cbd5e1" font-size="12">• Back Bonding &amp; 3c-2e⁻ Banana Bonds</text>
+            <text x="440" y="188" text-anchor="middle" fill="#cbd5e1" font-size="12">• VBT: σ (head-on) &amp; π (sideways) overlap</text>
+            <text x="440" y="214" text-anchor="middle" fill="#cbd5e1" font-size="12">• Hybridisation: SN = ½(V + M - C + A)</text>
+            <text x="440" y="240" text-anchor="middle" fill="#cbd5e1" font-size="12">• VSEPR: LP-LP &gt; LP-BP &gt; BP-BP</text>
+            <text x="440" y="266" text-anchor="middle" fill="#cbd5e1" font-size="12">• Bent's Rule &amp; Drago's Rule</text>
+            <text x="440" y="292" text-anchor="middle" fill="#cbd5e1" font-size="12">• MOT: BO = ½(Nb - Na), s-p mixing</text>
+            <text x="440" y="318" text-anchor="middle" fill="#cbd5e1" font-size="12">• Back-Bonding &amp; 3c-2e⁻ Banana Bonds</text>
+            <line x1="440" y1="87" x2="440" y2="128" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr3)" />
 
-            <rect x="660" y="130" width="180" height="150" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
-            <text x="750" y="158" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">Weak Forces</text>
-            <text x="750" y="182" text-anchor="middle" fill="#cbd5e1" font-size="12">• Dipole Moment (μ)</text>
-            <text x="750" y="204" text-anchor="middle" fill="#cbd5e1" font-size="12">• H-Bonding (Inter/Intra)</text>
-            <text x="750" y="226" text-anchor="middle" fill="#cbd5e1" font-size="12">• Keesom, Debye</text>
-            <text x="750" y="248" text-anchor="middle" fill="#cbd5e1" font-size="12">• London Dispersion</text>
+            <rect x="640" y="130" width="210" height="225" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+            <text x="745" y="158" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700">Polarity &amp; Weak Forces</text>
+            <text x="745" y="188" text-anchor="middle" fill="#cbd5e1" font-size="12">• Dipole Moment μ = q × d</text>
+            <text x="745" y="214" text-anchor="middle" fill="#cbd5e1" font-size="12">• % Ionic = μ_obs / μ_theo</text>
+            <text x="745" y="240" text-anchor="middle" fill="#cbd5e1" font-size="12">• Intermolecular H-Bond</text>
+            <text x="745" y="266" text-anchor="middle" fill="#cbd5e1" font-size="12">• Intramolecular H-Bond</text>
+            <text x="745" y="292" text-anchor="middle" fill="#cbd5e1" font-size="12">• Keesom, Debye Forces</text>
+            <text x="745" y="318" text-anchor="middle" fill="#cbd5e1" font-size="12">• London Dispersion Forces</text>
+            <line x1="540" y1="87" x2="700" y2="128" stroke="#38bdf8" stroke-width="2" marker-end="url(#chem-arr3)" />
           </svg>
-          <div class="chem-svg-caption">Figure 3.1: Complete roadmap of Chemical Bonding theories.</div>
+          <div class="chem-svg-caption">Figure 3.1: Complete Chemical Bonding Architecture connecting Ionic, Covalent, and Weak Intermolecular Interactions.</div>
         </div>
       </section>
 
-      <!-- SECTION 3: THEORY -->
+      <!-- SECTION 3 -->
       <section class="chem-section">
         <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
 
-        <!-- SUBTOPIC 1 -->
+        <!-- SUBTOPIC 3.1 -->
         <div class="chem-subtopic">
-          <h3 id="subtopic-1">3.1 Octet Rule, Formal Charge &amp; Ionic Lattice Energy</h3>
+          <h3 id="subtopic-1">3.1 Octet Rule, Formal Charge &amp; Ionic Lattice Energy (Born-Haber Cycle)</h3>
           <p>
-            Main-group atoms try to achieve 8 valence electrons (Octet) either by transferring electrons (<strong>Ionic</strong>) or sharing electrons (<strong>Covalent</strong>). When drawing Lewis structures, <strong>Formal Charge</strong> tells you which resonance structure is most stable (the one with minimum formal charge and negative charge on the more electronegative atom).
+            Atoms of main-group elements try to reach a noble gas valence shell of $8$ electrons (or $2$ electrons for $\ce{H, Li, Be}$). They do this either by <strong>completely transferring electrons</strong> (forming positive cations and negative anions held by electrostatic attraction — an <strong>Ionic Bond</strong>) or by <strong>sharing electron pairs</strong> (a <strong>Covalent Bond</strong>).
+          </p>
+          <p>
+            When drawing Lewis structures for polyatomic ions like $\ce{SO4^2-}$ or $\ce{O3}$, you often get multiple valid diagrams. How do you pick the best one? Use <strong>Formal Charge</strong>! Think of Formal Charge as a "fairness score" for each atom: the structure where every atom has a formal charge closest to zero (and any negative charge sits on the most electronegative atom) is the most stable contributor.
           </p>
 
           <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 Formal Charge &amp; Lattice Energy</div>
-            <p>$$\text{Formal Charge (FC)} = V - L - \frac{B}{2}$$
-            where $V =$ valence $e^-$ of free atom, $L =$ lone pair $e^-$, $B =$ bonding $e^-$.</p>
-            <p><strong>Lattice Energy ($U$):</strong> Energy released when $1\text{ mol}$ of ionic crystal forms from gaseous ions:
-            $$U \propto \frac{|z_+ z_-|}{r_+ + r_-}$$
-            Solubility rule: An ionic solid dissolves in water if $\text{Hydration Energy } (\Delta H_{\text{hyd}}) > \text{Lattice Energy } (U)$.</p>
+            <div class="chem-box-title">📐 Formal Charge, Lattice Energy &amp; Born-Haber Cycle</div>
+            <p><strong>1. Formal Charge (FC):</strong>
+            $$\text{FC} = V - L - \frac{B}{2}$$
+            where $V =$ valence electrons in free neutral atom, $L =$ non-bonding (lone pair) electrons, $B =$ total bonding electrons ($2 \times$ number of bonds).</p>
+            <p><strong>2. Lattice Energy ($U$):</strong> The energy <em>released</em> when $1\text{ mol}$ of an ionic solid forms from its isolated gaseous ions ($\ce{Na+(g) + Cl-(g) -> NaCl(s)}$). By Coulomb's law:
+            $$U \propto \frac{|z_+ \cdot z_-|}{r_+ + r_-}$$
+            Higher ionic charges ($z_+, z_-$) and smaller inter-ionic distance ($r_+ + r_-$) give a much larger Lattice Energy.</p>
+            <p><strong>3. Born-Haber Cycle (Hess's Law for Ionic Crystals):</strong> For $\ce{Na(s) + \frac{1}{2}Cl2(g) -> NaCl(s)}$ ($\Delta H_f$):
+            $$\Delta H_f = \Delta H_{\text{sub}}(\ce{Na}) + \text{IE}_1(\ce{Na}) + \frac{1}{2}\text{BDE}(\ce{Cl2}) + \Delta_{eg}H(\ce{Cl}) - U$$
+            (Wait: watch the sign! Here $U$ is taken as positive magnitude released, so we subtract $U$; if $U$ is defined as energy required to break the lattice, we subtract it with its negative sign of formation).</p>
+          </div>
+
+          <div class="chem-box chem-box-warning">
+            <div class="chem-box-title">⚠️ Octet Rule Exceptions &amp; Solubility Trap</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Hypovalent (Incomplete Octet, $&lt;8e^-$):</strong> $\ce{BeCl2}$ ($4e^-$), $\ce{BF3}$ ($6e^-$), $\ce{AlCl3}$ ($6e^-$). They act as Lewis acids!</li>
+              <li><strong>Hypervalent (Expanded Octet, $&gt;8e^-$):</strong> Only Period 3+ elements (having vacant $d$-orbitals) can expand: $\ce{PCl5}$ ($10e^-$), $\ce{SF6}$ ($12e^-$), $\ce{IF7}$ ($14e^-$). Period 2 elements ($\ce{C, N, O, F}$) NEVER exceed $8$ valence electrons!</li>
+              <li><strong>Odd-Electron Molecules:</strong> $\ce{NO}$ ($11e^-$), $\ce{NO2}$ ($17e^-$), $\ce{ClO2}$ ($19e^-$) — all paramagnetic!</li>
+              <li><strong>Solubility Rule:</strong> An ionic crystal dissolves in water when Hydration Enthalpy beats Lattice Enthalpy ($\Delta H_{\text{hyd}} &gt; U$).</li>
+            </ul>
           </div>
 
           <h4>✍️ Solved Examples — Subtopic 3.1</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Calculate the formal charge on the central oxygen atom in ozone ($\ce{O3}$): $\ce{O_a = O_b - O_c}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Central $\ce{O_b}$ has $V=6$, $L=2$ (1 lone pair), $B=6$ (3 bonds). $\text{FC} = 6 - 2 - 6/2 = \mathbf{+1}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $\ce{NaCl, MgO, CaO, AlN}$ in increasing order of Lattice Energy.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Charge product $|z_+ z_-|$: $\ce{NaCl}(1) < \ce{CaO}(4) < \ce{MgO}(4, \text{smaller } r) < \ce{AlN}(9)$. Order: $\mathbf{\ce{NaCl < CaO < MgO < AlN}}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which of the following violates the octet rule? (a) $\ce{BF3}$ (b) $\ce{SF6}$ (c) $\ce{NO}$ (d) All of these.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>(d) All of these:</strong> $\ce{BF3}$ (incomplete, $6e^-$), $\ce{SF6}$ (expanded, $12e^-$), $\ce{NO}$ (odd electron, $11e^-$).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Explain why $\ce{MgSO4}$ is soluble in water while $\ce{BaSO4}$ is insoluble.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{SO4^2-}$ is a very large anion, so $r_+ + r_-$ barely changes from $\ce{Mg^2+}$ to $\ce{Ba^2+}$ (lattice energy stays nearly constant). However, $\ce{Mg^2+}$ is much smaller than $\ce{Ba^2+}$, so its hydration energy is vastly higher ($\Delta H_{\text{hyd}} \propto 1/r_+$) and overcomes lattice energy!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Calculate the formal charge on each oxygen atom in ozone ($\ce{O3}$): $\ce{O_a = O_b - O_c}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>For $\ce{O_a}$ (double bonded, 2 LPs): $\text{FC} = 6 - 4 - \frac{4}{2} = \mathbf{0}$.<br/>For central $\ce{O_b}$ (3 bonds, 1 LP): $\text{FC} = 6 - 2 - \frac{6}{2} = \mathbf{+1}$.<br/>For $\ce{O_c}$ (1 single bond, 3 LPs): $\text{FC} = 6 - 6 - \frac{2}{2} = \mathbf{-1}$.<br/>Sum $= 0 + 1 - 1 = 0$ (neutral molecule).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $\ce{NaF, MgO, CaO, AlN}$ in increasing order of Lattice Energy.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Charge product $|z_+ z_-|$ dominates: $\ce{NaF}$ ($1 \times 1 = 1$), $\ce{CaO}$ ($2 \times 2 = 4$), $\ce{MgO}$ ($2 \times 2 = 4$), $\ce{AlN}$ ($3 \times 3 = 9$). Since $\ce{Mg^2+}$ is smaller than $\ce{Ca^2+}$, $U(\ce{MgO}) &gt; U(\ce{CaO})$. Order: $\mathbf{\ce{NaF &lt; CaO &lt; MgO &lt; AlN}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Find the average formal charge on each oxygen atom and the average $\ce{P-O}$ bond order in $\ce{PO4^3-}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In $\ce{PO4^3-}$, one $\ce{P=O}$ double bond and three $\ce{P-O-}$ single bonds resonate across all 4 oxygens.<br/>Average FC on each O $= \dfrac{-3}{4} = \mathbf{-0.75}$.<br/>Total $\ce{P-O}$ bonds $= 2 + 1 + 1 + 1 = 5$ across $4$ positions $\implies$ Average Bond Order $= \dfrac{5}{4} = \mathbf{1.25}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Explain why $\ce{MgSO4}$ is readily soluble in water while $\ce{BaSO4}$ is almost completely insoluble.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Because $\ce{SO4^2-}$ is a giant anion ($r_- \gg r_+$), the sum $(r_+ + r_-)$ barely changes from $\ce{Mg^2+}$ to $\ce{Ba^2+}$. Hence lattice energy $U \propto \frac{1}{r_+ + r_-}$ remains nearly constant! However, hydration enthalpy $\Delta H_{\text{hyd}} \propto \frac{1}{r_+} + \frac{1}{r_-}$ depends sharply on $r_+$. Tiny $\ce{Mg^2+}$ has huge hydration energy ($\Delta H_{\text{hyd}} &gt; U$, soluble), while large $\ce{Ba^2+}$ has low hydration energy ($\Delta H_{\text{hyd}} &lt; U$, insoluble).</p></div></details></div>
         </div>
 
-        <!-- SUBTOPIC 2 -->
+        <!-- SUBTOPIC 3.2 -->
         <div class="chem-subtopic">
-          <h3 id="subtopic-2">3.2 VBT, Hybridisation &amp; Steric Number Formula</h3>
+          <h3 id="subtopic-2">3.2 Fajan's Rules (Covalent Character in Ionic Compounds)</h3>
           <p>
-            A covalent bond forms by overlapping half-filled atomic orbitals. Head-on overlap makes a strong <strong>$\sigma$ bond</strong>; sideways overlap makes a weaker <strong>$\pi$ bond</strong>. To make identical bonds at neat angles (like $109.5^\circ$ in $\ce{CH4}$), the central atom mixes its $s, p, d$ orbitals into identical <strong>Hybrid Orbitals</strong>!
+            No bond in the universe is $100\%$ ionic! Imagine a tiny, hyper-positive cation sitting next to a giant, fluffy anion. The cation pulls the anion's outer electron cloud toward itself, distorting the sphere into an egg shape. This sharing of the distorted electron cloud introduces <strong>covalent character</strong> into an ionic bond!
+          </p>
+          <div class="chem-box chem-box-tip">
+            <div class="chem-box-title">💡 Fajan's 4 Rules (More Polarization $\implies$ More Covalent Character)</div>
+            <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Small Cation, High Positive Charge:</strong> High ionic potential $\phi = \frac{\text{charge}}{\text{radius}}$ gives stronger polarizing power ($\ce{LiCl &gt; NaCl}$; $\ce{AlCl3 &gt; MgCl2 &gt; NaCl}$).</li>
+              <li><strong>Large Anion, High Negative Charge:</strong> Outer electrons are loosely held and easily distorted ($\ce{LiI &gt; LiBr &gt; LiCl &gt; LiF}$).</li>
+              <li><strong>Pseudo-Noble Gas Configuration ($18e^-$ shell, $ns^2 np^6 nd^{10}$):</strong> Cations like $\ce{Cu+, Ag+, Au+, Zn^2+, Cd^2+, Hg^2+}$ have poor shielding by $d$-electrons, so their $Z_{\text{eff}}$ is much higher than $8e^-$ noble-gas cations ($\ce{Na+, K+, Ca^2+}$) of the same size! Thus $\ce{CuCl}$ is covalent while $\ce{NaCl}$ is ionic.</li>
+              <li><strong>Physical Consequences:</strong> Higher covalent character $\implies$ <strong>lower melting point</strong>, <strong>lower solubility in water</strong> (higher in organic solvents), and <strong>deeper colour</strong> ($\ce{AgF}$ white/soluble $\to \ce{AgCl}$ white $\to \ce{AgBr}$ pale yellow $\to \ce{AgI}$ bright yellow/insoluble).</li>
+            </ol>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Arrange $\ce{LiF, LiCl, LiBr, LiI}$ in increasing order of covalent character.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Same cation ($\ce{Li+}$); larger anion is more polarizable: $\mathbf{\ce{LiF &lt; LiCl &lt; LiBr &lt; LiI}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{SnCl4}$ a liquid at room temperature (m.p. $-33^\circ\text{C}$) while $\ce{SnCl2}$ is a solid (m.p. $246^\circ\text{C}$)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Sn^4+}$ has higher positive charge and smaller radius than $\ce{Sn^2+}$. By Fajan's rules, $\ce{Sn^4+}$ strongly polarizes $\ce{Cl-}$, making $\ce{SnCl4}$ predominantly covalent (weak intermolecular forces, low m.p.), whereas $\ce{SnCl2}$ is predominantly ionic.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which has a higher melting point: $\ce{CuCl}$ or $\ce{NaCl}$? Explain.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{Cu+}$ ($[\ce{Ar}]3d^{10}$, $18e^-$ pseudo-noble gas) has much higher polarizing power than $\ce{Na+}$ ($[\ce{Ne}]$, $8e^-$) due to poor $3d$ shielding. Hence $\ce{CuCl}$ is more covalent and has a much lower m.p. ($426^\circ\text{C}$) than $\ce{NaCl}$ ($801^\circ\text{C}$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Arrange $\ce{BeCO3, MgCO3, CaCO3, BaCO3}$ in increasing order of thermal stability.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Smaller $\ce{Be^2+}$ strongly polarizes the large $\ce{CO3^2-}$ ion, pulling an $\ce{O^2-}$ toward itself and weakening the $\ce{C-O}$ bond so $\ce{CO2}$ escapes easily! Larger $\ce{Ba^2+}$ polarizes least. Thermal stability: $\mathbf{\ce{BeCO3 &lt; MgCO3 &lt; CaCO3 &lt; BaCO3}}$.</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 3.3 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Valence Bond Theory (VBT), Hybridisation &amp; Steric Number Shortcut</h3>
+          <p>
+            In Valence Bond Theory, a covalent bond forms when two half-filled atomic orbitals with opposite spins overlap. <strong>Head-on (axial)</strong> overlap forms a strong <strong>$\sigma$-bond</strong> ($s\text{–}s, s\text{–}p, p_z\text{–}p_z$), while <strong>sideways (lateral)</strong> overlap forms a weaker <strong>$\pi$-bond</strong> ($p_x\text{–}p_x, p_y\text{–}p_y, p\pi\text{–}d\pi$). Note that a single bond $= 1\sigma$, double bond $= 1\sigma + 1\pi$, triple bond $= 1\sigma + 2\pi$.
+          </p>
+          <p>
+            <strong>Why Hybridisation?</strong> Carbon's ground state has only $2$ unpaired electrons ($2s^2 2p^2$), yet it forms $4$ identical bonds in $\ce{CH4}$ at $109.5^\circ$! To achieve this, Carbon excites one $2s$ electron to $2p_z$ and blends one $s$ + three $p$ orbitals into $4$ identical $sp^3$ hybrid orbitals.
           </p>
 
           <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 Super-Fast Steric Number (SN) Formula</div>
+            <div class="chem-box-title">📐 5-Second Steric Number (SN) Shortcut</div>
             <p>$$\text{SN} = \frac{1}{2}\left(V + M - C + A\right)$$
-            where $V =$ valence $e^-$ of central atom, $M =$ number of monovalent atoms ($\ce{H, F, Cl, Br, I}$), $C =$ positive charge, $A =$ negative charge.<br/>
-            <strong>Shortcut:</strong> $\text{SN} = \text{Bond Pairs } (\sigma) + \text{Lone Pairs}$.</p>
+            where $V =$ valence $e^-$ of central atom, $M =$ number of monovalent atoms ($\ce{H, F, Cl, Br, I}$ — ignore divalent $\ce{O, S}$!), $C =$ positive charge, $A =$ negative charge.<br/>
+            <strong>Lone Pairs (LP):</strong> $\text{LP} = \text{SN} - (\text{Total surrounding atoms})$.</p>
           </div>
 
           <div class="chem-table-wrap">
             <table class="chem-table">
-              <thead><tr><th>SN</th><th>Hybridisation</th><th>0 Lone Pairs (Geometry)</th><th>1 LP</th><th>2 LP</th><th>3 LP</th></tr></thead>
+              <thead><tr><th>SN</th><th>Hybridisation</th><th>Orbitals Mixed</th><th>LP = 0 (Ideal Geometry)</th><th>LP = 1</th><th>LP = 2</th><th>LP = 3</th></tr></thead>
               <tbody>
-                <tr><td>2</td><td>$sp$</td><td>Linear ($180^\circ$, $\ce{BeCl2}$)</td><td>—</td><td>—</td><td>—</td></tr>
-                <tr><td>3</td><td>$sp^2$</td><td>Trigonal Planar ($120^\circ$, $\ce{BF3}$)</td><td>Bent ($\ce{SO2}$)</td><td>—</td><td>—</td></tr>
-                <tr><td>4</td><td>$sp^3$</td><td>Tetrahedral ($109.5^\circ$, $\ce{CH4}$)</td><td>Trigonal Pyramidal ($\ce{NH3}$)</td><td>Bent ($\ce{H2O}$)</td><td>—</td></tr>
-                <tr><td>5</td><td>$sp^3d$</td><td>Trigonal Bipyramidal ($\ce{PCl5}$)</td><td>See-saw ($\ce{SF4}$)</td><td>T-shaped ($\ce{ClF3}$)</td><td>Linear ($\ce{XeF2, I3-}$)</td></tr>
-                <tr><td>6</td><td>$sp^3d^2$</td><td>Octahedral ($\ce{SF6}$)</td><td>Square Pyramidal ($\ce{BrF5}$)</td><td>Square Planar ($\ce{XeF4}$)</td><td>—</td></tr>
-                <tr><td>7</td><td>$sp^3d^3$</td><td>Pentagonal Bipyramidal ($\ce{IF7}$)</td><td>Distorted Octahedral ($\ce{XeF6}$)</td><td>Pentagonal Planar ($\ce{XeF5-}$)</td><td>—</td></tr>
+                <tr><td>2</td><td>$sp$</td><td>$s + p_z$</td><td>Linear ($180^\circ$, $\ce{BeCl2, CO2}$)</td><td>—</td><td>—</td><td>—</td></tr>
+                <tr><td>3</td><td>$sp^2$</td><td>$s + p_x + p_y$</td><td>Trigonal Planar ($120^\circ$, $\ce{BF3}$)</td><td>Bent ($\ce{SO2, SnCl2}$)</td><td>—</td><td>—</td></tr>
+                <tr><td>4</td><td>$sp^3$</td><td>$s + p_x + p_y + p_z$</td><td>Tetrahedral ($109.5^\circ$, $\ce{CH4}$)</td><td>Trig. Pyramidal ($\ce{NH3}$)</td><td>Bent ($104.5^\circ$, $\ce{H2O}$)</td><td>—</td></tr>
+                <tr><td>5</td><td>$sp^3d$</td><td>$s + 3p + d_{z^2}$</td><td>Trig. Bipyramidal ($\ce{PCl5}$)</td><td>See-saw ($\ce{SF4}$)</td><td>T-shaped ($\ce{ClF3}$)</td><td>Linear ($\ce{XeF2, I3-}$)</td></tr>
+                <tr><td>6</td><td>$sp^3d^2$</td><td>$s + 3p + d_{z^2} + d_{x^2-y^2}$</td><td>Octahedral ($90^\circ$, $\ce{SF6}$)</td><td>Sq. Pyramidal ($\ce{BrF5}$)</td><td>Square Planar ($\ce{XeF4}$)</td><td>—</td></tr>
+                <tr><td>7</td><td>$sp^3d^3$</td><td>$s + 3p + 3d$</td><td>Pent. Bipyramidal ($\ce{IF7}$)</td><td>Distorted Octahedral ($\ce{XeF6}$)</td><td>Pent. Planar ($\ce{XeF5-}$)</td><td>—</td></tr>
               </tbody>
             </table>
           </div>
 
-          <!-- Interactive Sim 1: VSEPR & Hybridisation Explorer -->
+          <!-- Sim 1: VSEPR Explorer -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">🔷 Interactive Sim 1: VSEPR Geometry &amp; Lone Pair Explorer</span>
+              <span class="chem-sim-title">🔷 Interactive Sim 1: VSEPR Geometry &amp; Lone-Pair Explorer</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim31-toggle" type="button">⏸ Pause</button>
+                <button class="chem-btn chem-btn-sm" id="sim31-reset" type="button">↺ Reset</button>
+              </div>
             </div>
             <div class="chem-sim-canvas-wrap"><canvas id="chem-sim31-canvas" height="220"></canvas></div>
             <div class="chem-sim-controls">
@@ -158,91 +234,111 @@
                 <input id="sim31-lp" type="range" min="0" max="3" step="1" value="1" />
               </label>
             </div>
-            <div class="chem-sim-readout" id="sim31-readout">Hybridisation: sp³ | Shape: Trigonal Pyramidal (e.g., NH₃) | Bond Angle ≈ 107°</div>
+            <div class="chem-sim-readout" id="sim31-readout">Hybridisation: sp³ | Shape: Trigonal Pyramidal (NH₃) | Angle ≈ 107°</div>
+            <div class="chem-sim-fallback">📱 Adjust SN (2–6) and Lone Pairs (0–3) to visualize every VSEPR shape.</div>
           </div>
 
-          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Find the hybridisation and shape of $\ce{XeF4}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\text{SN} = \frac{1}{2}(8 + 4) = 6 \implies sp^3d^2$. $\text{BP} = 4$, $\text{LP} = 2$. Shape: <strong>Square Planar</strong>.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Find the hybridisation of $\ce{I3-}$ and $\ce{I3+}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{I3-}$: $\text{SN} = \frac{1}{2}(7 + 2 + 1) = 5 \implies sp^3d$, 3 LP, <strong>Linear</strong>. $\ce{I3+}$: $\text{SN} = \frac{1}{2}(7 + 2 - 1) = 4 \implies sp^3$, 2 LP, <strong>Bent</strong>.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.7</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many $\sigma$ and $\pi$ bonds are present in tetracyanoethylene $\ce{(CN)2C=C(CN)2}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Each $-\ce{C#N}$ has $1\sigma + 2\pi$ (4 of them $= 4\sigma + 8\pi$). Central $\ce{C=C}$ has $1\sigma + 1\pi$, plus $4$ $\ce{C-C}$ $\sigma$ bonds. Total $= \mathbf{9\sigma\text{ and }9\pi}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.8</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>In $\ce{PCl5}$, why are axial bonds longer than equatorial bonds?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Axial bond pairs face $3$ bond-pair repulsions at $90^\circ$, whereas equatorial bond pairs face only $2$ at $90^\circ$. Greater repulsion pushes axial $\ce{Cl}$ atoms slightly further away. (Also by Bent's rule, axial bonds have less $s$-character and more $p_z/d_{z^2}$ character).</p></div></details></div>
+          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Determine the hybridisation and shape of $\ce{XeF4}$ and $\ce{SF4}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{XeF4}$: $\text{SN} = \frac{1}{2}(8 + 4) = 6 \implies sp^3d^2$, $\text{LP} = 6 - 4 = 2 \implies$ <strong>Square Planar</strong>.<br/>$\ce{SF4}$: $\text{SN} = \frac{1}{2}(6 + 4) = 5 \implies sp^3d$, $\text{LP} = 5 - 4 = 1 \implies$ <strong>See-Saw</strong>.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Find the hybridisation of $\ce{I3-}$ and $\ce{I3+}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Treat one $\ce{I}$ as central atom and the other two as monovalent!<br/>$\ce{I3-}$: $\text{SN} = \frac{1}{2}(7 + 2 + 1) = 5 \implies sp^3d$, $3\text{ LP} \implies$ <strong>Linear</strong>.<br/>$\ce{I3+}$: $\text{SN} = \frac{1}{2}(7 + 2 - 1) = 4 \implies sp^3$, $2\text{ LP} \implies$ <strong>Bent</strong>.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Count total $\sigma$ and $\pi$ bonds in tetracyanoethylene $\ce{(CN)2C=C(CN)2}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$4\ -\ce{C#N}$ groups $= 4\sigma + 8\pi$. Plus $4\ \ce{C-C}$ single bonds $= 4\sigma$. Plus central $\ce{C=C}$ $= 1\sigma + 1\pi$. Total $= \mathbf{9\sigma\text{ and }9\pi}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>What is the hybridisation of $\ce{N}$ in $\ce{N2O5}$ and $\ce{P}$ in solid $\ce{PCl5}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In $\ce{N2O5}$ ($\ce{O2N-O-NO2}$), each $\ce{N}$ is $sp^2$.<br/>Solid $\ce{PCl5}$ exists as ionic $[\ce{PCl4}]+[\ce{PCl6}]-$: $[\ce{PCl4}]+$ is tetrahedral ($sp^3$) and $[\ce{PCl6}]-$ is octahedral ($sp^3d^2$)! Solid $\ce{PBr5}$ is $[\ce{PBr4}]+\ce{Br}-$, and solid $\ce{N2O5}$ is $[\ce{NO2}]+[\ce{NO3}]-$ ($sp$ and $sp^2$).</p></div></details></div>
         </div>
 
-        <!-- SUBTOPIC 3 -->
+        <!-- SUBTOPIC 3.4 -->
         <div class="chem-subtopic">
-          <h3 id="subtopic-3">3.3 VSEPR Repulsion Order, Bond Angles &amp; Bent's Rule</h3>
+          <h3 id="subtopic-4">3.4 VSEPR Angle Comparisons, Bent's Rule &amp; Drago's Rule</h3>
           <p>
-            Electron pairs repel each other in the order: <strong>$\text{LP–LP} > \text{LP–BP} > \text{BP–BP}$</strong>. That is why $\ce{CH4}$ ($109.5^\circ$) shrinks to $\ce{NH3}$ ($107^\circ$) and $\ce{H2O}$ ($104.5^\circ$).
+            Think of electron pairs around a central atom like balloons tied together. A <strong>lone pair</strong> is like a fat, squishy balloon held by only ONE nucleus, so it takes up way more angular space than a <strong>bond pair</strong> stretched tightly between TWO nuclei! This gives the repulsion order: <strong>$\text{LP–LP} &gt; \text{LP–BP} &gt; \text{BP–BP}$</strong>.
           </p>
           <div class="chem-box chem-box-tip">
-            <div class="chem-box-title">💡 Bent's Rule (JEE Advanced Gold!)</div>
-            <p style="margin:0;">More electronegative substituents prefer hybrid orbitals with <strong>less $s$-character</strong> (more $p$-character), while lone pairs and electropositive groups prefer orbitals with <strong>more $s$-character</strong>. Example: In $\ce{PCl3F2}$, the two highly electronegative $\ce{F}$ atoms MUST go to the axial positions (which have $0\%$ $s$-character in $sp^3d$!).</p>
-          </div>
-          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.9</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Arrange $\ce{CH4, NH3, H2O}$ in decreasing order of bond angle.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{CH4}(109.5^\circ) > \ce{NH3}(107^\circ) > \ce{H2O}(104.5^\circ)$ due to increasing lone pairs.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.10</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $\ce{NO2+, NO2, NO2-}$ in decreasing order of $\ce{O-N-O}$ bond angle.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{NO2+}$ ($sp$, $180^\circ$) $> \ce{NO2}$ ($sp^2$ with 1 odd $e^-$, $134^\circ$) $> \ce{NO2-}$ ($sp^2$ with 1 lone pair, $115^\circ$).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.11</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is the bond angle of $\ce{PH3}$ ($93.6^\circ$) much smaller than $\ce{NH3}$ ($107^\circ$)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>According to <strong>Drago's Rule</strong>, heavy central atoms from Period 3+ ($\ce{P, As, S, Se}$) bonded to atoms of low electronegativity ($\ce{H}$) undergo negligible hybridisation — bonding occurs via nearly pure $p$-orbitals ($90^\circ$).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.12</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Compare the $\ce{H-C-H}$ bond angle in $\ce{CH4}$ vs $\ce{CH2F2}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>By Bent's rule, $\ce{C-F}$ bonds take more $p$-character, leaving more $s$-character for $\ce{C-H}$ bonds. Thus $\angle \ce{H-C-H}$ in $\ce{CH2F2}$ ($111.9^\circ$) $>$ $\angle \ce{H-C-H}$ in $\ce{CH4}$ ($109.5^\circ$).</p></div></details></div>
-        </div>
-
-        <!-- SUBTOPIC 4 -->
-        <div class="chem-subtopic">
-          <h3 id="subtopic-4">3.4 Molecular Orbital Theory (MOT)</h3>
-          <p>
-            VBT could not explain why $\ce{O2}$ is paramagnetic (attracted to a magnet!). MOT solves this by combining atomic orbitals of two atoms into <strong>Molecular Orbitals</strong> spread over the entire molecule: Bonding MOs ($\sigma, \pi$, lower energy) and Antibonding MOs ($\sigma^*, \pi^*$, higher energy).
-          </p>
-
-          <div class="chem-box chem-box-formula">
-            <div class="chem-box-title">📐 MOT Energy Orders &amp; Bond Order</div>
-            <p><strong>1. Total $e^- \le 14$ ($\ce{B2, C2, N2}$, $s$-$p$ mixing):</strong>
-            $$\sigma 1s < \sigma^* 1s < \sigma 2s < \sigma^* 2s < (\pi 2p_x = \pi 2p_y) < \sigma 2p_z < (\pi^* 2p_x = \pi^* 2p_y) < \sigma^* 2p_z$$</p>
-            <p><strong>2. Total $e^- > 14$ ($\ce{O2, F2, Ne2}$, no $s$-$p$ mixing):</strong>
-            $$\sigma 1s < \sigma^* 1s < \sigma 2s < \sigma^* 2s < \sigma 2p_z < (\pi 2p_x = \pi 2p_y) < (\pi^* 2p_x = \pi^* 2p_y) < \sigma^* 2p_z$$</p>
-            <p><strong>Bond Order (BO):</strong> $\text{BO} = \frac{N_b - N_a}{2}$. Higher BO $\implies$ shorter &amp; stronger bond.</p>
-          </div>
-
-          <!-- Interactive Sim 2: MOT Calculator -->
-          <div class="chem-sim-card">
-            <div class="chem-sim-header">
-              <span class="chem-sim-title">🧬 Interactive Sim 2: MOT Bond Order &amp; Magnetism Explorer</span>
-            </div>
-            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim32-canvas" height="210"></canvas></div>
-            <div class="chem-sim-controls">
-              <label class="chem-sim-control">Total Electrons ($2$ to $20$): <span id="sim32-e-val">16</span> ($\ce{O2}$)
-                <input id="sim32-e" type="range" min="2" max="20" step="1" value="16" />
-              </label>
-            </div>
-            <div class="chem-sim-readout" id="sim32-readout">Species: O₂ (16 e⁻) | BO = 2.0 | Paramagnetic (2 unpaired e⁻ in π*)</div>
+            <div class="chem-box-title">💡 4 Golden Rules for Comparing Bond Angles</div>
+            <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Check Hybridisation First:</strong> $sp (180^\circ) &gt; sp^2 (120^\circ) &gt; sp^3 (109.5^\circ)$.</li>
+              <li><strong>Same Hybridisation, Different Lone Pairs:</strong> More LPs $\implies$ smaller angle ($\ce{CH4}: 109.5^\circ &gt; \ce{NH3}: 107^\circ &gt; \ce{H2O}: 104.5^\circ$).</li>
+              <li><strong>Same Hybridisation, Same LPs (Electronegativity Effect):</strong>
+                <ul>
+                  <li>Higher EN of <em>central</em> atom pulls BP closer $\implies$ more BP-BP repulsion $\implies$ <strong>larger</strong> angle ($\ce{NH3} &gt; \ce{PH3} &gt; \ce{AsH3}$; $\ce{H2O} &gt; \ce{H2S} &gt; \ce{H2Se}$).</li>
+                  <li>Higher EN of <em>terminal</em> atom pulls BP away $\implies$ less BP-BP repulsion $\implies$ <strong>smaller</strong> angle ($\ce{NH3} (107^\circ) &gt; \ce{NF3} (102.5^\circ)$; $\ce{PI3} (102^\circ) &gt; \ce{PBr3} &gt; \ce{PCl3} &gt; \ce{PF3} (97.8^\circ)$).</li>
+                </ul>
+              </li>
+              <li><strong>Bent's Rule &amp; Drago's Rule:</strong>
+                <ul>
+                  <li><em>Bent's Rule:</em> More EN substituents take orbitals with <em>less $s$-character</em> (axial positions in $sp^3d$!).</li>
+                  <li><em>Drago's Rule:</em> Period 3+ central atoms ($\ce{P, As, S, Se}$) bonded to low-EN atoms ($\ce{H}$, $\text{EN} \le 2.5$) with at least 1 LP show almost NO hybridisation — they use pure $p$-orbitals, giving angles near $90^\circ\text{–}94^\circ$ ($\ce{PH3}=93.6^\circ, \ce{H2S}=92.1^\circ$).</li>
+                </ul>
+              </li>
+            </ol>
           </div>
 
           <h4>✍️ Solved Examples — Subtopic 3.4</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.13</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Find the bond order and magnetic nature of $\ce{O2+}$ and $\ce{O2-}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{O2+}$ ($15e^-$): $\text{BO} = 2.5$, paramagnetic ($1$ unpaired $e^-$). $\ce{O2-}$ ($17e^-$): $\text{BO} = 1.5$, paramagnetic ($1$ unpaired $e^-$).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.14</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{C2}$ ($12e^-$) diamagnetic, and how many $\sigma$ and $\pi$ bonds does it have?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Because of $s$-$p$ mixing, $\pi 2p_x = \pi 2p_y$ are lower than $\sigma 2p_z$. All 4 valence $p$-electrons fill $\pi 2p_x^2 \pi 2p_y^2$! Thus $\ce{C2}$ is diamagnetic and has <strong>two $\pi$ bonds and zero $\sigma$ bond</strong>!</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.15</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $\ce{N2, N2+, N2-, N2^2-}$ in decreasing order of bond stability (bond dissociation energy).</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>BO: $\ce{N2}(3.0) > \ce{N2+}(2.5) = \ce{N2-}(2.5) > \ce{N2^2-}(2.0)$. Between $\ce{N2+}$ and $\ce{N2-}$, $\ce{N2+}$ has fewer antibonding $e^-$, so it is slightly stronger: $\mathbf{\ce{N2 > N2+ > N2- > N2^2-}}$. </p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.16</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Compare the bond length of $\ce{CO}$ vs $\ce{CO+}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In $\ce{CO}$ ($14e^-$), the HOMO has slight antibonding character (mostly $\sigma^*$ on C). Removing 1 $e^-$ to form $\ce{CO+}$ increases BO from $3.0$ to $\approx 3.5$, making $\ce{CO+}$ <strong>shorter</strong> than $\ce{CO}$!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.13</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Arrange $\ce{NO2+, NO2, NO2-}$ in decreasing order of $\ce{O-N-O}$ bond angle.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{NO2+}$ ($sp$, $180^\circ$) $&gt;$ $\ce{NO2}$ ($sp^2$ with 1 odd $e^-$, $134^\circ$) $&gt;$ $\ce{NO2-}$ ($sp^2$ with 1 full LP, $115^\circ$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.14</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Compare the bond angles of $\ce{OF2}, \ce{H2O}, \ce{Cl2O}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>All have $sp^3$ O with 2 LPs. High EN of $\ce{F}$ shrinks $\ce{OF2}$ to $103^\circ$. In $\ce{Cl2O}$, bulky $\ce{Cl}$ atoms experience steric repulsion + $p\pi\text{–}d\pi$ back-bonding, opening $\angle\ce{Cl-O-Cl}$ to $111^\circ$! Order: $\mathbf{\ce{OF2}(103^\circ) &lt; \ce{H2O}(104.5^\circ) &lt; \ce{Cl2O}(111^\circ)}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.15</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\angle \ce{F-P-F}$ in $\ce{PF3Cl2}$ equal to $180^\circ$ (for two F atoms) while $\angle \ce{Cl-P-Cl}$ is $\sim 120^\circ$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>By Bent's rule, more electronegative $\ce{F}$ atoms occupy the axial positions ($0\%$ $s$-character) of the $sp^3d$ trigonal bipyramid, making the axial $\ce{F-P-F}$ angle $180^\circ$, while $\ce{Cl}$ atoms sit in the equatorial plane ($120^\circ$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.16</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Compare the $\ce{H-C-H}$ bond angle in $\ce{CH4}$ vs $\ce{CH2F2}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>By Bent's rule, $\ce{C-F}$ bonds pull more $p$-character, pushing extra $s$-character into the $\ce{C-H}$ bonds. Higher $s$-character widens the angle: $\angle \ce{H-C-H}$ in $\ce{CH2F2}$ ($111.9^\circ$) $&gt;$ $\ce{CH4}$ ($109.5^\circ$).</p></div></details></div>
         </div>
 
-        <!-- SUBTOPIC 5 -->
+        <!-- SUBTOPIC 3.5 -->
         <div class="chem-subtopic">
-          <h3 id="subtopic-5">3.5 Fajan's Rules &amp; Dipole Moment</h3>
+          <h3 id="subtopic-5">3.5 Molecular Orbital Theory (MOT)</h3>
           <p>
-            No bond is $100\%$ ionic or $100\%$ covalent. In an ionic crystal, a small, highly charged cation pulls and distorts the electron cloud of a big, squishy anion — creating <strong>covalent character</strong> (<strong>Fajan's Rules</strong>). Meanwhile, <strong>Dipole Moment ($\vec{\mu} = q \cdot \vec{d}$)</strong> is a vector sum that tells us if a molecule is polar!
+            VBT predicted $\ce{O2}$ ($16\ e^-$) should be diamagnetic because all electrons look paired in its Lewis structure ($\ce{O=O}$). Yet liquid $\ce{O2}$ sticks between the poles of a magnet! Molecular Orbital Theory (MOT) solves this by combining atomic orbitals linearly (LCAO) into molecule-wide <strong>Bonding MOs ($\sigma, \pi$, lower energy)</strong> and <strong>Antibonding MOs ($\sigma^*, \pi^*$, higher energy)</strong>.
           </p>
 
-          <div class="chem-box chem-box-tip">
-            <div class="chem-box-title">💡 Fajan's Rules (Higher Polarization $\implies$ More Covalent Character)</div>
-            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Small cation, High charge</strong> (high Ionic Potential $\phi = q/r$) $\implies$ high polarizing power ($\ce{LiCl > NaCl}$, $\ce{AlCl3 > MgCl2 > NaCl}$).</li>
-              <li><strong>Large anion, High charge</strong> $\implies$ high polarizability ($\ce{LiI > LiBr > LiCl > LiF}$).</li>
-              <li><strong>Pseudo-noble gas configuration ($18e^-$ shell like $\ce{Cu+, Ag+, Zn^2+}$)</strong> polarizes much more strongly than $8e^-$ noble gas cations of similar size ($\ce{CuCl}$ is covalent, $\ce{NaCl}$ is ionic!).</li>
-              <li><strong>Consequences:</strong> Higher covalent character $\implies$ lower melting point, lower solubility in water, deeper colour ($\ce{AgF}$ white $\to \ce{AgCl}$ white $\to \ce{AgBr}$ pale yellow $\to \ce{AgI}$ yellow).</li>
-            </ul>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 MOT Energy Orders, $s$-$p$ Mixing &amp; Bond Order</div>
+            <p><strong>Case 1: Total $e^- \le 14$ ($\ce{H2}$ to $\ce{N2}$, $s$-$p$ mixing pushes $\sigma 2p_z$ UP):</strong>
+            $$\sigma 1s &lt; \sigma^* 1s &lt; \sigma 2s &lt; \sigma^* 2s &lt; (\pi 2p_x = \pi 2p_y) &lt; \sigma 2p_z &lt; (\pi^* 2p_x = \pi^* 2p_y) &lt; \sigma^* 2p_z$$</p>
+            <p><strong>Case 2: Total $e^- &gt; 14$ ($\ce{O2, F2, Ne2}$, NO $s$-$p$ mixing):</strong>
+            $$\sigma 1s &lt; \sigma^* 1s &lt; \sigma 2s &lt; \sigma^* 2s &lt; \sigma 2p_z &lt; (\pi 2p_x = \pi 2p_y) &lt; (\pi^* 2p_x = \pi^* 2p_y) &lt; \sigma^* 2p_z$$</p>
+            <p><strong>Bond Order (BO):</strong> $\text{BO} = \dfrac{N_b - N_a}{2}$. Higher BO $\implies$ higher bond dissociation energy, shorter bond length. If $\text{BO} \le 0$, the molecule does NOT exist ($\ce{He2, Be2, Ne2}$).</p>
           </div>
 
-          <!-- Interactive Sim 3: Dipole Moment -->
+          <!-- Sim 2: MOT -->
           <div class="chem-sim-card">
             <div class="chem-sim-header">
-              <span class="chem-sim-title">🧭 Interactive Sim 3: Vector Addition of Dipole Moment ($\mu_{\text{net}} = \sqrt{\mu_1^2 + \mu_2^2 + 2\mu_1\mu_2\cos\theta}$)</span>
+              <span class="chem-sim-title">🧬 Interactive Sim 2: MOT Bond Order &amp; Magnetism ($2$ to $20\ e^-$)</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim32-reset" type="button">↺ Reset (O₂)</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim32-canvas" height="200"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Total Electrons: <span id="sim32-e-val">16</span>
+                <input id="sim32-e" type="range" min="2" max="20" step="1" value="16" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim32-readout">Total e⁻ = 16 (O₂) | Nb = 10, Na = 6 | BO = 2.0 | Paramagnetic (2 unpaired)</div>
+            <div class="chem-sim-fallback">📱 Slide electron count from 2 to 20 to compare B₂, C₂, N₂, O₂, and F₂.</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.5</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.17</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Calculate the bond order and magnetic character of $\ce{O2+}$ and $\ce{O2-}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{O2+}$ ($15e^-$): $\text{BO} = \frac{10-5}{2} = \mathbf{2.5}$, Paramagnetic ($1$ unpaired $e^-$).<br/>$\ce{O2-}$ ($17e^-$): $\text{BO} = \frac{10-7}{2} = \mathbf{1.5}$, Paramagnetic ($1$ unpaired $e^-$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.18</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\ce{C2}$ ($12e^-$) diamagnetic and how many $\sigma$ and $\pi$ bonds does it contain?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Due to $s$-$p$ mixing, $\pi 2p_x = \pi 2p_y$ sit below $\sigma 2p_z$. The 4 valence $p$-electrons fill $\pi 2p_x^2 \pi 2p_y^2$ completely. Hence $\ce{C2}$ is <strong>diamagnetic</strong> and its double bond consists of <strong>2 $\pi$-bonds and 0 $\sigma$-bonds</strong>!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.19</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Arrange $\ce{N2, N2+, N2-, N2^2-}$ in decreasing order of bond stability.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>BO: $\ce{N2}(3.0) &gt; \ce{N2+}(2.5) = \ce{N2-}(2.5) &gt; \ce{N2^2-}(2.0)$. Between $\ce{N2+}$ and $\ce{N2-}$, $\ce{N2+}$ has fewer antibonding electrons ($N_a=4$ vs $5$), so $\mathbf{\ce{N2 &gt; N2+ &gt; N2- &gt; N2^2-}}$. </p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.20</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which of $\ce{O2 -> O2+}$ and $\ce{N2 -> N2+}$ causes an increase in bond order?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In $\ce{O2 -> O2+}$, the electron is removed from antibonding $\pi^* 2p$, so BO <em>increases</em> from $2.0$ to $2.5$! In $\ce{N2 -> N2+}$, the electron is removed from bonding $\sigma 2p_z$, so BO <em>decreases</em> from $3.0$ to $2.5$.</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 3.6 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-6">3.6 Dipole Moment ($\vec{\mu}$) &amp; Molecular Polarity</h3>
+          <p>
+            A bond between two different atoms acts like a tiny tug-of-war where the more electronegative atom pulls electron density toward itself, creating a bond dipole vector $\vec{\mu} = q \times d$ (pointing from $\delta^+$ to $\delta^-$). Even if a molecule has polar bonds, if all bond vectors pull symmetrically in opposite directions (like $\ce{CO2, BF3, CCl4, SF6, XeF4}$), the net dipole moment is <strong>zero (non-polar)</strong>!
+          </p>
+          <div class="chem-box chem-box-formula">
+            <div class="chem-box-title">📐 Dipole Moment Formulas</div>
+            <p>$\mu = q \times d$ ($1\text{ Debye (D)} = 3.336 \times 10^{-30}\text{ C m} = 10^{-18}\text{ esu}\cdot\text{cm}$; $e = 4.8 \times 10^{-10}\text{ esu}$).<br/>
+            <strong>Resultant of two equal dipoles at angle $\theta$:</strong> $\mu_{\text{net}} = 2\mu_0 \cos(\theta/2)$.<br/>
+            <strong>$\%$ Ionic Character:</strong> $\dfrac{\mu_{\text{observed}}}{\mu_{100\%\text{ ionic}}} \times 100$.</p>
+          </div>
+
+          <!-- Sim 3: Dipole Moment -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🧭 Interactive Sim 3: Vector Addition of Bond Dipoles</span>
+              <div class="chem-sim-btns" style="margin:0;">
+                <button class="chem-btn chem-btn-sm" id="sim33-reset" type="button">↺ Reset</button>
+              </div>
             </div>
             <div class="chem-sim-canvas-wrap"><canvas id="chem-sim33-canvas" height="190"></canvas></div>
             <div class="chem-sim-controls">
@@ -251,37 +347,72 @@
               </label>
             </div>
             <div class="chem-sim-readout" id="sim33-readout">θ = 104.5° | Net Dipole μ_net = 1.22 μ₀ (Polar!)</div>
-          </div>
-
-          <h4>✍️ Solved Examples — Subtopic 3.5</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.17</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Why is $\mu(\ce{CO2}) = 0$ while $\mu(\ce{SO2}) \neq 0$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{CO2}$ is linear ($180^\circ$), so two equal bond dipoles cancel. $\ce{SO2}$ is bent ($119.5^\circ$), so dipoles add up to give $\mu \neq 0$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.18</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\mu(\ce{NH3}) = 1.47\text{ D}$ much larger than $\mu(\ce{NF3}) = 0.24\text{ D}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In $\ce{NH3}$, the lone pair dipole and three $\ce{N-H}$ bond dipoles point in the <strong>same</strong> direction (upward). In $\ce{NF3}$, $\ce{F}$ is more electronegative than $\ce{N}$, so $\ce{N-F}$ dipoles point downward and oppose the lone pair dipole!</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.19</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Calculate the % ionic character of $\ce{HCl}$ if its observed dipole moment is $1.03\text{ D}$ and bond length is $1.27\text{ \AA}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\mu_{100\%\text{ ionic}} = (4.8 \times 10^{-10}\text{ esu}) \times (1.27 \times 10^{-8}\text{ cm}) = 6.096\text{ D}$. $\%\text{ ionic} = \frac{1.03}{6.096} \times 100 = \mathbf{16.9\%}$.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.20</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which has a lower melting point: $\ce{SnCl2}$ or $\ce{SnCl4}$? Why?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{SnCl4}$ has $\ce{Sn^4+}$ (much higher charge &amp; smaller size than $\ce{Sn^2+}$), so by Fajan's rules $\ce{SnCl4}$ is covalent (liquid at room temp, low m.p.), whereas $\ce{SnCl2}$ is an ionic solid!</p></div></details></div>
-        </div>
-
-        <!-- SUBTOPIC 6 -->
-        <div class="chem-subtopic">
-          <h3 id="subtopic-6">3.6 Hydrogen Bonding, Back Bonding &amp; Banana Bonds</h3>
-          <p>
-            When hydrogen is bonded to strongly electronegative $\ce{F, O, or N}$, it carries a strong $\delta^+$ charge and attracts a lone pair on a neighbouring $\ce{F, O, or N}$ — forming a <strong>Hydrogen Bond</strong>! Meanwhile, electron-deficient molecules like $\ce{BF3}$ stabilize themselves by internal <strong>Back Bonding</strong>, and $\ce{B2H6}$ forms famous 3-centre 2-electron <strong>Banana Bonds</strong>.
-          </p>
-
-          <div class="chem-box chem-box-reaction">
-            <div class="chem-box-title">🧪 Key Effects of H-Bonding &amp; Back Bonding</div>
-            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Boiling point order:</strong> $\ce{H2O > HF > NH3}$ (even though $\ce{HF}$ has stronger single H-bond, $\ce{H2O}$ forms $4$ H-bonds per molecule in a 3D network!).</li>
-              <li><strong>Ortho vs Para-nitrophenol:</strong> $o$-nitrophenol has <em>intramolecular</em> H-bonding (steam volatile, lower b.p.); $p$-nitrophenol has <em>intermolecular</em> H-bonding (higher b.p.).</li>
-              <li><strong>Lewis Acid Strength of Boron Trihalides:</strong> $\ce{BF3 < BCl3 < BBr3 < BI3}$! Why? $\ce{BF3}$ has the strongest $2p\pi-2p\pi$ back bonding from $\ce{F}$ to $\ce{B}$, satisfying boron's octet!</li>
-              <li><strong>Trisilylamine $\ce{N(SiH3)3}$ vs $\ce{N(CH3)3}$:</strong> $\ce{N(CH3)3}$ is pyramidal ($sp^3$), but $\ce{N(SiH3)3}$ is <strong>planar ($sp^2$)</strong> due to $2p\pi-3d\pi$ back bonding from $\ce{N}$ lone pair into empty $3d$ of $\ce{Si}$!</li>
-            </ul>
+            <div class="chem-sim-fallback">📱 Slide θ to 180° to watch two equal bond dipoles cancel to zero.</div>
           </div>
 
           <h4>✍️ Solved Examples — Subtopic 3.6</h4>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.21</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Why does ice float on water?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Ice forms an open cage-like tetrahedral H-bonded crystal with empty spaces, making its density ($0.917\text{ g/cm}^3$) lower than liquid water ($1.0\text{ g/cm}^3$).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.22</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why does $\ce{KHF2}$ exist while $\ce{KHCl2}$ does not?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{F-}$ forms a very strong H-bond with $\ce{HF}$ to give the stable linear $[\ce{F-H\cdots F}]^-$ ion. $\ce{Cl}$ is too large and less electronegative to form such a strong H-bond.</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.23</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many 2c-2e and 3c-2e bonds are present in diborane ($\ce{B2H6}$)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$4$ terminal $\ce{B-H}$ bonds ($2\text{c}-2e^-$) and $2$ bridging $\ce{B-H-B}$ banana bonds ($3\text{c}-2e^-$).</p></div></details></div>
-          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.24</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Arrange $\ce{H2O, H2S, H2Se, H2Te}$ in increasing order of boiling point.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Without H-bonding, b.p. increases with molar mass (London forces): $\ce{H2S < H2Se < H2Te}$. $\ce{H2O}$ jumps to the very top due to H-bonding! Order: $\mathbf{\ce{H2S < H2Se < H2Te < H2O}}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.21</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which of $\ce{BF3, NH3, NF3, CCl4}$ has zero dipole moment?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{BF3}$ (symmetric trigonal planar) and $\ce{CCl4}$ (symmetric tetrahedral) have $\mu = 0$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.22</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why is $\mu(\ce{NH3}) = 1.47\text{ D}$ much higher than $\mu(\ce{NF3}) = 0.24\text{ D}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In $\ce{NH3}$, the lone pair dipole and the three $\ce{N-H}$ bond dipoles point upward in the <strong>same direction</strong> and add up. In $\ce{NF3}$, $\ce{F}$ is more electronegative than $\ce{N}$, so the three $\ce{N-F}$ dipoles point downward and oppose the upward lone pair dipole!</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.23</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Calculate % ionic character of $\ce{HCl}$ if $\mu_{\text{obs}} = 1.03\text{ D}$ and bond length $d = 1.27\text{ \AA}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\mu_{100\%\text{ ionic}} = 4.8 \times 1.27 = 6.096\text{ D}$. $\%$ ionic $= \frac{1.03}{6.096} \times 100 = \mathbf{16.9\%}$.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.24</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Arrange $o$-, $m$-, and $p$-dichlorobenzene in decreasing order of dipole moment.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Angles between $\ce{C-Cl}$ vectors are $60^\circ, 120^\circ, 180^\circ$. Since $\cos(30^\circ) &gt; \cos(60^\circ) &gt; \cos(90^\circ)=0$, order is: <strong>ortho ($2.5\text{ D}$) &gt; meta ($1.7\text{ D}$) &gt; para ($0\text{ D}$)</strong>.</p></div></details></div>
+        </div>
+
+        <!-- SUBTOPIC 3.7 -->
+        <div class="chem-subtopic">
+          <h3 id="subtopic-7">3.7 Hydrogen Bonding, Back-Bonding &amp; Banana Bonds</h3>
+          <p>
+            When $\ce{H}$ is covalently attached to tiny, super-electronegative $\ce{F, O, or N}$, its lone electron is pulled away so strongly that the exposed proton attracts a lone pair on a nearby $\ce{F, O, or N}$ atom — forming a <strong>Hydrogen Bond</strong> ($\sim 10\text{–}40\text{ kJ/mol}$).
+          </p>
+          <div class="chem-box chem-box-reaction">
+            <div class="chem-box-title">🧪 Key Effects of H-Bonding &amp; Back-Bonding</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Boiling Point Anomalies:</strong> $\ce{H2O &gt; HF &gt; NH3}$ (even though $\ce{F-H\cdots F}$ is stronger per bond, each $\ce{H2O}$ forms $4$ H-bonds in a 3D network!). Also $\ce{H2O &gt; H2Te &gt; H2Se &gt; H2S}$ and $\ce{HF &gt; HI &gt; HBr &gt; HCl}$.</li>
+              <li><strong>Inter vs Intramolecular H-Bonding:</strong> $p$-nitrophenol has <em>intermolecular</em> H-bonding (higher b.p., less volatile), while $o$-nitrophenol has <em>intramolecular</em> H-bonding (chelation $\to$ lower b.p., steam volatile!).</li>
+              <li><strong>Back-Bonding ($p\pi\text{–}p\pi$ / $p\pi\text{–}d\pi$):</strong> Boron trihalides Lewis acidity: $\ce{BF3 &lt; BCl3 &lt; BBr3 &lt; BI3}$ ($\ce{BF3}$ has strongest $2p\pi\text{–}2p\pi$ back-bonding!). Trisilylamine $\ce{N(SiH3)3}$ is <strong>planar ($sp^2$)</strong> due to $2p\pi\text{–}3d\pi$ back-bonding into empty $3d$ of $\ce{Si}$, unlike pyramidal $\ce{N(CH3)3}$!</li>
+            </ul>
+          </div>
+
+          <!-- Sim 4 & 5 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">⚡ Interactive Sim 4: Fajan's Polarization &amp; Covalent Character</span>
+              <div class="chem-sim-btns" style="margin:0;"><button class="chem-btn chem-btn-sm" id="sim34-reset" type="button">↺ Reset</button></div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim34-canvas" height="170"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Cation Charge ($q_+$): <span id="sim34-q-val">2</span>
+                <input id="sim34-q" type="range" min="1" max="4" step="1" value="2" />
+              </label>
+              <label class="chem-sim-control">Anion Radius ($r_-$): <span id="sim34-r-val">180</span> pm
+                <input id="sim34-r" type="range" min="130" max="220" step="10" value="180" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim34-readout">Polarization Index: Moderate → Mixed Ionic/Covalent</div>
+          </div>
+
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🧊 Interactive Sim 5: Hydride Boiling Points (H-Bonding Jump!)</span>
+              <div class="chem-sim-btns" style="margin:0;"><button class="chem-btn chem-btn-sm" id="sim35-reset" type="button">↺ Reset</button></div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim35-canvas" height="180"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Group:
+                <select id="sim35-grp" class="chem-btn">
+                  <option value="16" selected>Group 16 (H₂O, H₂S, H₂Se, H₂Te)</option>
+                  <option value="17">Group 17 (HF, HCl, HBr, HI)</option>
+                  <option value="15">Group 15 (NH₃, PH₃, AsH₃, SbH₃)</option>
+                </select>
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim35-readout">Group 16 BP: H₂O (373 K) &gt; H₂Te (271 K) &gt; H₂Se (232 K) &gt; H₂S (213 K)</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.7</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.25</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Why is ice less dense than liquid water?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Each $\ce{H2O}$ in ice forms 4 tetrahedral H-bonds, creating an open cage-like crystal with empty hexagonal voids, so volume expands and density drops ($0.917\text{ g/cm}^3$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.26</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Why does $\ce{KHF2}$ exist while $\ce{KHCl2}$ does not?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Strong symmetrical H-bonding forms $[\ce{F\cdots H\cdots F}]-$; $\ce{Cl}$ cannot form strong enough H-bonds.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.27</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many 2c–2e and 3c–2e bonds exist in $\ce{B2H6}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$4$ terminal $\ce{B-H}$ ($2\text{c–}2e^-$) bonds and $2$ bridging $\ce{B-H-B}$ ($3\text{c–}2e^-$) banana bonds.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 3.28</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Compare the $\ce{C-N-C}$ vs $\ce{Si-N-Si}$ bond angle in $\ce{N(CH3)3}$ vs $\ce{N(SiH3)3}$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$\ce{N(CH3)3}$ is $sp^3$ pyramidal ($\sim 108^\circ$). In $\ce{N(SiH3)3}$, the $\ce{N}$ lone pair delocalizes into vacant $3d$ orbitals of $\ce{Si}$ ($p\pi\text{–}d\pi$ back-bonding), making $\ce{N}$ $sp^2$ <strong>planar</strong> with $\angle \ce{Si-N-Si} = \mathbf{120^\circ}$!</p></div></details></div>
         </div>
       </section>
 
@@ -289,71 +420,87 @@
       <section class="chem-section">
         <h2 id="sec-jee-special">🔥 5. JEE Special: Traps &amp; 10 Must-Remember Results</h2>
         <div class="chem-box chem-box-warning">
-          <div class="chem-box-title">⚠️ Top 5 JEE Traps in Chemical Bonding</div>
+          <div class="chem-box-title">⚠️ Top 5 JEE Traps</div>
           <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
-            <li><strong>$\ce{XeF6}$ shape:</strong> $\text{SN} = 7$ ($6$ BP + $1$ LP), so it is <em>Distorted Octahedral</em> (capped octahedron), NOT pentagonal bipyramidal.</li>
-            <li><strong>$\ce{B2}$ and $\ce{C2}$ MOT:</strong> $\ce{B2}$ ($10e^-$) is paramagnetic ($\pi 2p_x^1 \pi 2p_y^1$); $\ce{C2}$ ($12e^-$) is diamagnetic with two $\pi$ bonds!</li>
-            <li><strong>Isoelectronic species:</strong> $\ce{CO, N2, CN-, NO+}$ all have $14e^-$ and $\text{BO} = 3$.</li>
-            <li><strong>Bond angle of $\ce{NO2+}$ vs $\ce{NO2}$ vs $\ce{NO2-}$:</strong> $180^\circ > 134^\circ > 115^\circ$.</li>
-            <li><strong>$\ce{H3PO3}$ is dibasic, $\ce{H3PO2}$ is monobasic, $\ce{H3BO3}$ is a monobasic Lewis acid</strong> (accepts $\ce{OH-}$!).</li>
+            <li><strong>$\ce{XeF6}$ Shape:</strong> $\text{SN}=7$ ($6$ BP + $1$ LP) $\to$ <em>Distorted Octahedral</em>, NOT pentagonal bipyramidal!</li>
+            <li><strong>$\ce{BrF5}$ $90^\circ$ Angles:</strong> LP-BP repulsion compresses all $\ce{F-Br-F}$ angles to $84.8^\circ \implies$ <strong>ZERO $90^\circ$ angles</strong>!</li>
+            <li><strong>$\ce{C2}$ &amp; $\ce{B2}$ MOT:</strong> $\ce{B2}$ is paramagnetic; $\ce{C2}$ is diamagnetic with $2\ \pi$ bonds and $0\ \sigma$ bonds!</li>
+            <li><strong>$\ce{NH3}$ vs $\ce{NF3}$ Dipole:</strong> $\mu(\ce{NH3}) &gt; \mu(\ce{NF3})$.</li>
+            <li><strong>$\ce{SbH3}$ BP Trap:</strong> In Group 15, $\ce{SbH3}$ ($256\text{ K}$) actually has a HIGHER boiling point than $\ce{NH3}$ ($239.7\text{ K}$) because $\ce{SbH3}$ has very high molar mass! ($\ce{SbH3 &gt; NH3 &gt; AsH3 &gt; PH3}$).</li>
+          </ol>
+        </div>
+        <div class="chem-box chem-box-tip">
+          <div class="chem-box-title">🏆 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$\text{FC} = V - L - B/2$; $\text{SN} = \frac{1}{2}(V + M - C + A)$.</li>
+            <li>$\text{BO} = \frac{1}{2}(N_b - N_a)$; $14e^- \to 3.0$, $\pm 1e^- \to -0.5$.</li>
+            <li>$\ce{O2+ &gt; O2 &gt; O2- &gt; O2^2-}$ (Stability &amp; BO).</li>
+            <li>$\ce{N2 &gt; N2+ &gt; N2- &gt; N2^2-}$ (Stability).</li>
+            <li>$\ce{BF3 &lt; BCl3 &lt; BBr3 &lt; BI3}$ (Lewis acidity).</li>
+            <li>$\ce{N(SiH3)3}$ is planar ($sp^2$); $\ce{N(CH3)3}$ is pyramidal ($sp^3$).</li>
+            <li>$\ce{H2O &gt; H2Te &gt; H2Se &gt; H2S}$ (BP); $\ce{HF &gt; HI &gt; HBr &gt; HCl}$ (BP).</li>
+            <li>$\ce{NO2+(180^\circ) &gt; NO2(134^\circ) &gt; NO2-(115^\circ)}$.</li>
+            <li>$\ce{BeCO3 &lt; MgCO3 &lt; CaCO3 &lt; BaCO3}$ (Thermal stability).</li>
+            <li>Solid $\ce{PCl5} = [\ce{PCl4}]+[\ce{PCl6}]-$ ($sp^3, sp^3d^2$).</li>
           </ol>
         </div>
       </section>
 
-      <!-- SECTION 6: PRACTICE ARENA (26 QUESTIONS) -->
+      <!-- SECTION 6: 26 PRACTICE QUESTIONS -->
       <section class="chem-section">
-        <h2 id="sec-practice">📝 6. Practice Arena (26 JEE-Level Questions)</h2>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1 (Single)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>The hybridisation and shape of $\ce{SF4}$ are: (a) $sp^3$, tetrahedral (b) $sp^3d$, see-saw (c) $sp^3d^2$, square planar (d) $sp^3d$, T-shaped.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (b) $sp^3d$, see-saw</strong> ($\text{SN}=5$, 1 LP).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q2 (Single)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which molecule has zero dipole moment? (a) $\ce{NH3}$ (b) $\ce{CHCl3}$ (c) $\ce{BF3}$ (d) $\ce{H2O}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $\ce{BF3}$</strong> (symmetric trigonal planar).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q3 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which species is paramagnetic according to MOT? (a) $\ce{N2}$ (b) $\ce{C2}$ (c) $\ce{B2}$ (d) $\ce{F2}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $\ce{B2}$</strong> ($\pi 2p_x^1 \pi 2p_y^1$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q4 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Increasing order of covalent character is: (a) $\ce{NaCl < MgCl2 < AlCl3}$ (b) $\ce{AlCl3 < MgCl2 < NaCl}$ (c) $\ce{MgCl2 < NaCl < AlCl3}$ (d) $\ce{NaCl < AlCl3 < MgCl2}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a)</strong> (Fajan's rule: higher cation charge $\implies$ higher covalent character).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q5 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The shape of $\ce{ClF3}$ is: (a) Trigonal planar (b) Pyramidal (c) T-shaped (d) Linear.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) T-shaped</strong> ($sp^3d$, 2 LP).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q6 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which has the highest boiling point? (a) $\ce{HF}$ (b) $\ce{HCl}$ (c) $\ce{HBr}$ (d) $\ce{HI}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $\ce{HF}$</strong> (strong H-bonding).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q7 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The hybridisation of central atom in $\ce{ICl4-}$ is: (a) $sp^3$ (b) $sp^3d$ (c) $sp^3d^2$ (d) $dsp^2$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $sp^3d^2$</strong> ($\text{SN} = \frac{1}{2}(7+4+1) = 6$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q8 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which of the following pairs are isostructural? (a) $\ce{XeF2, CO2}$ (b) $\ce{SF4, CH4}$ (c) $\ce{NH3, BF3}$ (d) $\ce{SO2, BeCl2}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a) $\ce{XeF2, CO2}$</strong> (both linear!).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q9 (Single)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>In $\ce{PCl_x F_{5-x}}$, the number of axial $\ce{F}$ atoms when $x = 3$ ($\ce{PCl3F2}$) is: (a) $0$ (b) $1$ (c) $2$ (d) $3$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (c) $2$</strong> (Bent's rule: both $\ce{F}$ atoms occupy axial positions).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q10 (Single)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>The $\ce{O-O}$ bond length order is: (a) $\ce{O2+ < O2 < O2- < O2^2-}$ (b) $\ce{O2^2- < O2- < O2 < O2+}$ (c) $\ce{O2 < O2+ < O2- < O2^2-}$ (d) $\ce{O2+ < O2- < O2 < O2^2-}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a)</strong> (BO: $2.5 > 2.0 > 1.5 > 1.0 \implies$ inverse bond length order).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q11 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which species have planar geometry? (a) $\ce{XeF4}$ (b) $\ce{N(SiH3)3}$ (c) $\ce{BF3}$ (d) $\ce{PCl3}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a), (b), (c)</strong>.</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q12 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Which of the following have bond order $3$? (a) $\ce{N2}$ (b) $\ce{CO}$ (c) $\ce{NO+}$ (d) $\ce{CN-}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a), (b), (c), (d)</strong> (all $14e^-$ isoelectronic!).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q13 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Intramolecular H-bonding is present in: (a) $o$-nitrophenol (b) salicylaldehyde (c) chloral hydrate (d) $p$-nitrophenol.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: (a), (b), (c)</strong>.</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q14 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many lone pairs are present on the central $\ce{Xe}$ atom in $\ce{XeF2}$?</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 3</strong>.</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q15 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many $90^\circ$ $\ce{F-Br-F}$ bond angles are present in $\ce{BrF5}$?</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 0</strong> (LP-BP repulsion pushes equatorial $\ce{F}$ slightly up, making all angles $< 90^\circ$, around $84.8^\circ$!).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q16 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>The number of $\pi$ bonds in $\ce{CaC2}$ (carbide ion $\ce{C2^2-}$) is:</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 2</strong> ($\ce{[:C#C:]^2-}$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q17 (Numerical)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Calculate the bond order of $\ce{He2+}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 0.5</strong> ($\sigma 1s^2 \sigma^* 1s^1 \implies (2-1)/2 = 0.5$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q18 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Total number of lone pairs in $\ce{SF4}$ (including terminal $\ce{F}$ atoms) is:</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 13</strong> ($1$ on $\ce{S}$ + $4 \times 3 = 12$ on $\ce{F}$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q19 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Number of $p\pi-d\pi$ bonds in $\ce{SO4^2-}$ ion is:</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 2</strong> ($\ce{S}$ is $sp^3$, so both $\pi$ bonds use $d$-orbitals of $\ce{S}$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q20 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Dipole moment of $\ce{AB}$ is $1.5\text{ D}$ and bond length is $1.0\text{ \AA}$. Find % ionic character.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 31.25%</strong> ($1.5 / 4.8 \times 100 = 31.25\%$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q21 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>A:</strong> $\ce{BeCl2}$ is linear in vapour phase. <strong>R:</strong> $\ce{Be}$ undergoes $sp$ hybridisation in $\ce{BeCl2}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: Both A and R are true, and R explains A.</strong></div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q22 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>A:</strong> $\ce{BF3}$ is a stronger Lewis acid than $\ce{BCl3}$. <strong>R:</strong> $\ce{F}$ is more electronegative than $\ce{Cl}$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: A is false, R is true.</strong> ($\ce{BCl3}$ is stronger due to weaker back-bonding).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q23 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p><strong>A:</strong> $\ce{N2}$ has higher bond energy than $\ce{O2}$. <strong>R:</strong> $\ce{N2}$ has bond order $3$ while $\ce{O2}$ has bond order $2$.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: Both A and R are true, and R explains A.</strong></div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q24 (Matrix Matching)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Match: (A) $\ce{XeF4}$ (B) $\ce{SF4}$ (C) $\ce{ClF3}$ (D) $\ce{I3-}$ with (p) Linear (q) T-shaped (r) See-saw (s) Square planar.</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: A→s, B→r, C→q, D→p.</strong></div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q25 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>How many of the following are planar: $\ce{XeF4, BF3, NH3, SF4, ICl4-, CO3^2-}$?</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 4</strong> ($\ce{XeF4, BF3, ICl4-, CO3^2-}$).</div></details></div>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q26 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Number of antibonding electrons in $\ce{O2}$ molecule is:</p><details class="chem-details"><summary>Answer &amp; Hint</summary><div class="chem-details-body"><strong>Answer: 6</strong> ($\sigma^* 1s^2, \sigma^* 2s^2, \pi^* 2p_x^1, \pi^* 2p_y^1$).</div></details></div>
+        <h2 id="sec-practice">📝 6. Practice Arena (26 JEE Questions)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1 (Single)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Hybridisation and shape of $\ce{SF4}$: (a) $sp^3$, tetrahedral (b) $sp^3d$, see-saw (c) $sp^3d^2$, square planar (d) $sp^3d$, T-shaped.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(b)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q2 (Single)</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Zero dipole moment: (a) $\ce{NH3}$ (b) $\ce{CHCl3}$ (c) $\ce{BF3}$ (d) $\ce{H2O}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(c)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q3 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Paramagnetic species in MOT: (a) $\ce{N2}$ (b) $\ce{C2}$ (c) $\ce{B2}$ (d) $\ce{F2}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(c)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q4 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Increasing covalent character: (a) $\ce{NaCl &lt; MgCl2 &lt; AlCl3}$ (b) $\ce{AlCl3 &lt; MgCl2 &lt; NaCl}$ (c) $\ce{MgCl2 &lt; NaCl &lt; AlCl3}$ (d) $\ce{NaCl &lt; AlCl3 &lt; MgCl2}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q5 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Shape of $\ce{ClF3}$: (a) Trigonal planar (b) Pyramidal (c) T-shaped (d) Linear.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(c)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q6 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Highest boiling point: (a) $\ce{HF}$ (b) $\ce{HCl}$ (c) $\ce{HBr}$ (d) $\ce{HI}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q7 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Hybridisation of $\ce{I}$ in $\ce{ICl4-}$: (a) $sp^3$ (b) $sp^3d$ (c) $sp^3d^2$ (d) $dsp^2$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(c)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q8 (Single)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Isostructural pair: (a) $\ce{XeF2, CO2}$ (b) $\ce{SF4, CH4}$ (c) $\ce{NH3, BF3}$ (d) $\ce{SO2, BeCl2}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q9 (Single)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Number of axial $\ce{F}$ atoms in $\ce{PCl3F2}$: (a) $0$ (b) $1$ (c) $2$ (d) $3$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(c) $2$</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q10 (Single)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>$\ce{O-O}$ bond length order: (a) $\ce{O2+ &lt; O2 &lt; O2- &lt; O2^2-}$ (b) $\ce{O2^2- &lt; O2- &lt; O2 &lt; O2+}$ (c) $\ce{O2 &lt; O2+ &lt; O2- &lt; O2^2-}$ (d) $\ce{O2+ &lt; O2- &lt; O2 &lt; O2^2-}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a)</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q11 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Planar species: (a) $\ce{XeF4}$ (b) $\ce{N(SiH3)3}$ (c) $\ce{BF3}$ (d) $\ce{PCl3}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a), (b), (c)</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q12 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Bond order $= 3$: (a) $\ce{N2}$ (b) $\ce{CO}$ (c) $\ce{NO+}$ (d) $\ce{CN-}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a), (b), (c), (d)</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q13 (Multiple)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Intramolecular H-bonding: (a) $o$-nitrophenol (b) salicylaldehyde (c) chloral hydrate (d) $p$-nitrophenol.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>(a), (b), (c)</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q14 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Lone pairs on central $\ce{Xe}$ in $\ce{XeF2}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>3</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q15 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Number of $90^\circ$ $\ce{F-Br-F}$ angles in $\ce{BrF5}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>0</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q16 (Integer)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Number of $\pi$ bonds in $\ce{C2^2-}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>2</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q17 (Numerical)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Bond order of $\ce{He2+}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>0.5</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q18 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Total lone pairs in $\ce{SF4}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>13</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q19 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Number of $p\pi\text{–}d\pi$ bonds in $\ce{SO4^2-}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>2</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q20 (Numerical)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>% ionic character if $\mu_{\text{obs}} = 1.5\text{ D}$ and $d = 1.0\text{ \AA}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>31.25%</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q21 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>A:</strong> $\ce{BeCl2}$ is linear in vapour phase. <strong>R:</strong> $\ce{Be}$ is $sp$ hybridized.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>Both A and R are true, and R explains A.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q22 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p><strong>A:</strong> $\ce{BF3}$ is a stronger Lewis acid than $\ce{BCl3}$. <strong>R:</strong> $\ce{F}$ is more electronegative than $\ce{Cl}$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>A is false, R is true.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q23 (Assertion–Reason)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p><strong>A:</strong> $\ce{N2}$ has higher bond energy than $\ce{O2}$. <strong>R:</strong> $\ce{N2}$ has $\text{BO}=3$ while $\ce{O2}$ has $\text{BO}=2$.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>Both A and R are true, and R explains A.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q24 (Matrix Matching)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Match (A: $\ce{XeF4}$, B: $\ce{SF4}$, C: $\ce{ClF3}$, D: $\ce{I3-}$) with (p) Linear, (q) T-shaped, (r) See-saw, (s) Square planar.</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>A→s, B→r, C→q, D→p.</strong></div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q25 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>How many are planar: $\ce{XeF4, BF3, NH3, SF4, ICl4-, CO3^2-}$?</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>4</strong>.</div></details></div>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q26 (Integer)</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>Antibonding electrons in $\ce{O2}$:</p><details class="chem-details"><summary>Answer</summary><div class="chem-details-body"><strong>6</strong>.</div></details></div>
       </section>
 
-      <!-- SECTION 7: QUICK REVISION -->
+      <!-- SECTION 7 -->
       <section class="chem-section">
         <h2 id="sec-revision">⚡ 7. One-Page Quick Revision Sheet</h2>
         <div class="chem-revision-sheet">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;font-size:0.88rem;">
-            <div><strong>SN &amp; Shapes:</strong><br/>$\text{SN} = \frac{1}{2}(V+M-C+A)$<br/>2: $sp$ Linear | 3: $sp^2$ Trig. Planar<br/>4: $sp^3$ Tetrahedral | 5: $sp^3d$ TBP<br/>6: $sp^3d^2$ Octahedral | 7: $sp^3d^3$ PBP</div>
-            <div><strong>MOT:</strong><br/>$\le 14e^-$: $\pi 2p$ before $\sigma 2p_z$<br/>$> 14e^-$: $\sigma 2p_z$ before $\pi 2p$<br/>$\text{BO} = (N_b - N_a)/2$</div>
-            <div><strong>Fajan &amp; H-Bond:</strong><br/>Small cation + large anion = Covalent<br/>$\ce{BF3 < BCl3 < BBr3 < BI3}$ (Lewis acid)<br/>$\ce{H2O > HF > NH3}$ (b.p.)</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;font-size:0.88rem;">
+            <div><strong>SN &amp; Shapes:</strong><br/>$\text{SN} = \frac{1}{2}(V+M-C+A)$<br/>2:$sp$, 3:$sp^2$, 4:$sp^3$, 5:$sp^3d$, 6:$sp^3d^2$</div>
+            <div><strong>MOT:</strong><br/>$\le 14e^-$: $\pi 2p &lt; \sigma 2p_z$<br/>$&gt; 14e^-$: $\sigma 2p_z &lt; \pi 2p$<br/>$\text{BO} = (N_b - N_a)/2$</div>
+            <div><strong>Fajan &amp; H-Bond:</strong><br/>Small cation + big anion = Covalent<br/>$\ce{BF3 &lt; BCl3 &lt; BBr3 &lt; BI3}$<br/>$\ce{H2O &gt; HF &gt; NH3}$ (BP)</div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 8: LINKS -->
+      <!-- SECTION 8 -->
       <section class="chem-section">
         <h2 id="sec-links">🔗 8. Connections to Other Chapters &amp; Advanced Extensions</h2>
         <ul>
-          <li><strong>Coordination Compounds (Ch 18):</strong> Uses $dsp^2$ (square planar) and $d^2sp^3$ (inner orbital octahedral) hybridisations.</li>
-          <li><strong>GOC (Ch 22):</strong> Uses $sp^3, sp^2, sp$ carbon electronegativity, resonance, and dipole moment to explain organic acidity/basicity.</li>
-          <li><strong>p-Block (Ch 15–16):</strong> Back bonding, $\ce{B2H6}$, $\ce{Xe}$ fluorides, and oxoacid structures all come directly from here.</li>
+          <li><strong>p-Block (Ch 15–16):</strong> Structures of $\ce{B2H6}$, borazine, $\ce{Xe}$ fluorides, and oxoacids.</li>
+          <li><strong>Coordination Compounds (Ch 18):</strong> $dsp^2$ and $d^2sp^3$ hybridisations.</li>
+          <li><strong>GOC (Ch 22):</strong> Carbon $sp^3, sp^2, sp$ hybridisation, resonance, and dipole moments.</li>
+          <li><strong>Advanced Extension — Heteronuclear MOT ($\ce{CO, NO}$):</strong> In $\ce{CO}$, the HOMO has slight antibonding character, so $\ce{CO+}$ ($\text{BO}=3.5$) is shorter and stronger than $\ce{CO}$ ($\text{BO}=3.0$)!</li>
         </ul>
       </section>
 
-      <!-- SECTION 9: NAV -->
+      <!-- SECTION 9 -->
       <nav class="chem-chapter-nav" aria-label="Chapter Navigation">
         <a class="chem-nav-card" href="./02-atomic-structure.html"><span class="chem-nav-label">← Previous Chapter</span><strong>02. Atomic Structure</strong></a>
         <a class="chem-nav-card" href="./04-states-of-matter.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>04. States of Matter</strong></a>
@@ -364,61 +511,49 @@
   <script src="../chemistry-script.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // Sim 3.1: VSEPR Explorer
+      // Sim 3.1: VSEPR
       var s31sn = document.getElementById("sim31-sn"), s31lp = document.getElementById("sim31-lp");
       var shapes = {
-        "2,0": ["sp", "Linear (BeCl₂)", "180°"],
-        "3,0": ["sp²", "Trigonal Planar (BF₃)", "120°"],
-        "3,1": ["sp²", "Bent / V-shape (SO₂)", "<120°"],
-        "4,0": ["sp³", "Tetrahedral (CH₄)", "109.5°"],
-        "4,1": ["sp³", "Trigonal Pyramidal (NH₃)", "107°"],
-        "4,2": ["sp³", "Bent (H₂O)", "104.5°"],
-        "5,0": ["sp³d", "Trigonal Bipyramidal (PCl₅)", "90°, 120°"],
-        "5,1": ["sp³d", "See-saw (SF₄)", "<90°, <120°"],
-        "5,2": ["sp³d", "T-shaped (ClF₃)", "<90°"],
-        "5,3": ["sp³d", "Linear (XeF₂)", "180°"],
-        "6,0": ["sp³d²", "Octahedral (SF₆)", "90°"],
-        "6,1": ["sp³d²", "Square Pyramidal (BrF₅)", "<90°"],
-        "6,2": ["sp³d²", "Square Planar (XeF₄)", "90°"]
+        "2,0":["sp","Linear (BeCl₂)","180°"], "3,0":["sp²","Trigonal Planar (BF₃)","120°"], "3,1":["sp²","Bent (SO₂)","<120°"],
+        "4,0":["sp³","Tetrahedral (CH₄)","109.5°"], "4,1":["sp³","Trig. Pyramidal (NH₃)","107°"], "4,2":["sp³","Bent (H₂O)","104.5°"],
+        "5,0":["sp³d","Trig. Bipyramidal (PCl₅)","90°, 120°"], "5,1":["sp³d","See-saw (SF₄)","<90°, <120°"], "5,2":["sp³d","T-shaped (ClF₃)","<90°"], "5,3":["sp³d","Linear (XeF₂)","180°"],
+        "6,0":["sp³d²","Octahedral (SF₆)","90°"], "6,1":["sp³d²","Sq. Pyramidal (BrF₅)","<90°"], "6,2":["sp³d²","Square Planar (XeF₄)","90°"]
       };
       var sim31 = window.chemApp.createSim({
-        canvasId: "chem-sim31-canvas", height: 220, autoStart: false,
-        draw: function (ctx, w, h) {
+        canvasId: "chem-sim31-canvas", height: 220,
+        draw: function (ctx, w, h, t) {
           var sn = parseInt(s31sn.value, 10), lp = parseInt(s31lp.value, 10);
-          var maxLp = Math.max(0, sn - 2);
-          if (lp > maxLp) { lp = maxLp; s31lp.value = lp; }
-          var bp = sn - lp;
-          var info = shapes[sn + "," + lp] || ["sp³d²", "Custom", "90°"];
+          var maxLp = Math.max(0, sn - 2); if (lp > maxLp) { lp = maxLp; s31lp.value = lp; }
+          var bp = sn - lp, info = shapes[sn + "," + lp] || ["sp³d²", "Custom", "90°"];
           document.getElementById("sim31-sn-val").textContent = sn;
           document.getElementById("sim31-lp-val").textContent = lp;
           document.getElementById("sim31-readout").textContent = "Hybridisation: " + info[0] + " | Shape: " + info[1] + " | Angle: " + info[2];
-
           ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
-          var cx = w / 2, cy = h / 2, R = 68;
-          ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fillStyle = "#0ea5e9"; ctx.fill();
-          ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.fillText("A", cx - 4, cy + 4);
+          var cx = w / 2, cy = h / 2, R = 68, wob = Math.sin(t * 2) * 0.05;
           for (var i = 0; i < sn; i++) {
-            var ang = (i * 2 * Math.PI) / sn - Math.PI / 2;
+            var ang = (i * 2 * Math.PI) / sn - Math.PI / 2 + wob;
             var px = cx + R * Math.cos(ang), py = cy + R * Math.sin(ang);
             ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py);
             ctx.strokeStyle = i < bp ? "#94a3b8" : "#f59e0b"; ctx.lineWidth = i < bp ? 3 : 1.5; ctx.stroke();
-            ctx.beginPath(); ctx.arc(px, py, i < bp ? 11 : 8, 0, Math.PI * 2);
+            ctx.beginPath(); ctx.arc(px, py, i < bp ? 12 : 9, 0, Math.PI * 2);
             ctx.fillStyle = i < bp ? "#10b981" : "#f59e0b"; ctx.fill();
             ctx.fillStyle = "#0f172a"; ctx.font = "bold 10px sans-serif";
             ctx.fillText(i < bp ? "B" : "LP", px - 6, py + 3);
           }
+          ctx.beginPath(); ctx.arc(cx, cy, 18, 0, Math.PI * 2); ctx.fillStyle = "#0ea5e9"; ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.font = "bold 12px sans-serif"; ctx.fillText("A", cx - 4, cy + 4);
         }
       });
       [s31sn, s31lp].forEach(function (el) { el.addEventListener("input", function () { sim31.redraw(); }); });
+      document.getElementById("sim31-toggle").addEventListener("click", function () { sim31.toggle(this); });
+      document.getElementById("sim31-reset").addEventListener("click", function () { s31sn.value = 4; s31lp.value = 1; sim31.reset(); });
 
       // Sim 3.2: MOT
       var s32e = document.getElementById("sim32-e");
       var sim32 = window.chemApp.createSim({
-        canvasId: "chem-sim32-canvas", height: 210, autoStart: false,
+        canvasId: "chem-sim32-canvas", height: 200, autoStart: false,
         draw: function (ctx, w, h) {
-          var e = parseInt(s32e.value, 10);
-          var caps = [2,2,2,2,4,2,4,2];
-          var isBond = [true,false,true,false,true,true,false,false];
+          var e = parseInt(s32e.value, 10), caps = [2,2,2,2,4,2,4,2], isBond = [true,false,true,false,true,true,false,false];
           var rem = e, nb = 0, na = 0, unp = 0;
           for (var i = 0; i < caps.length; i++) {
             var put = Math.min(rem, caps[i]); rem -= put;
@@ -430,28 +565,24 @@
           var bo = (nb - na) / 2;
           document.getElementById("sim32-e-val").textContent = e;
           document.getElementById("sim32-readout").textContent = "Total e⁻ = " + e + " | Nb = " + nb + ", Na = " + na + " | BO = " + bo.toFixed(1) + " | " + (unp > 0 ? "Paramagnetic (" + unp + " unpaired)" : "Diamagnetic");
-
           ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
           ctx.fillStyle = "#34d399"; ctx.fillRect(60, 140 - bo * 35, 90, bo * 35);
-          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif";
-          ctx.fillText("Bond Order = " + bo.toFixed(1), 50, 175);
+          ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif"; ctx.fillText("BO = " + bo.toFixed(1), 65, 170);
           ctx.fillStyle = unp > 0 ? "#f59e0b" : "#38bdf8";
-          ctx.fillText(unp > 0 ? "Paramagnetic (" + unp + " unpaired e⁻)" : "Diamagnetic (0 unpaired e⁻)", 210, 105);
+          ctx.fillText(unp > 0 ? "Paramagnetic (" + unp + " unpaired e⁻)" : "Diamagnetic (0 unpaired e⁻)", 210, 100);
         }
       });
       s32e.addEventListener("input", function () { sim32.redraw(); });
+      document.getElementById("sim32-reset").addEventListener("click", function () { s32e.value = 16; sim32.redraw(); });
 
-      // Sim 3.3: Dipole Moment
+      // Sim 3.3: Dipole
       var s33th = document.getElementById("sim33-th");
       var sim33 = window.chemApp.createSim({
         canvasId: "chem-sim33-canvas", height: 190, autoStart: false,
         draw: function (ctx, w, h) {
-          var th = parseFloat(s33th.value);
-          var rad = (th * Math.PI) / 180;
-          var net = Math.sqrt(2 + 2 * Math.cos(rad));
+          var th = parseFloat(s33th.value), rad = (th * Math.PI) / 180, net = Math.sqrt(2 + 2 * Math.cos(rad));
           document.getElementById("sim33-th-val").textContent = th.toFixed(1);
           document.getElementById("sim33-readout").textContent = "θ = " + th.toFixed(1) + "° | Net Dipole μ_net = " + net.toFixed(2) + " μ₀ " + (net < 0.05 ? "(Non-Polar!)" : "(Polar)");
-
           ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
           var cx = w / 2, cy = h / 2 + 20, L = 65;
           var a1 = -Math.PI / 2 - rad / 2, a2 = -Math.PI / 2 + rad / 2;
@@ -463,6 +594,53 @@
         }
       });
       s33th.addEventListener("input", function () { sim33.redraw(); });
+      document.getElementById("sim33-reset").addEventListener("click", function () { s33th.value = 104.5; sim33.redraw(); });
+
+      // Sim 3.4: Fajan
+      var s34q = document.getElementById("sim34-q"), s34r = document.getElementById("sim34-r");
+      var sim34 = window.chemApp.createSim({
+        canvasId: "chem-sim34-canvas", height: 170, autoStart: false,
+        draw: function (ctx, w, h) {
+          var q = parseInt(s34q.value, 10), r = parseInt(s34r.value, 10);
+          var pol = (q * r) / 180;
+          document.getElementById("sim34-q-val").textContent = q;
+          document.getElementById("sim34-r-val").textContent = r;
+          document.getElementById("sim34-readout").textContent = "Charge +" + q + ", Anion r = " + r + " pm → " + (pol > 2.4 ? "Strong Polarization (Predominantly Covalent!)" : (pol > 1.3 ? "Moderate Polarization" : "Low Polarization (Ionic)"));
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.beginPath(); ctx.arc(170, 85, 22 - q * 2, 0, Math.PI * 2); ctx.fillStyle = "#38bdf8"; ctx.fill();
+          ctx.save(); ctx.translate(310, 85); ctx.scale(1 + pol * 0.14, 1 - pol * 0.05);
+          ctx.beginPath(); ctx.arc(0, 0, r * 0.25, 0, Math.PI * 2); ctx.fillStyle = "rgba(16,185,129,0.5)"; ctx.strokeStyle = "#34d399"; ctx.lineWidth = 2; ctx.fill(); ctx.stroke();
+          ctx.restore();
+        }
+      });
+      [s34q, s34r].forEach(function (el) { el.addEventListener("input", function () { sim34.redraw(); }); });
+      document.getElementById("sim34-reset").addEventListener("click", function () { s34q.value = 2; s34r.value = 180; sim34.redraw(); });
+
+      // Sim 3.5: Hydride BPs
+      var s35 = document.getElementById("sim35-grp");
+      var BPD = {
+        "16": { names:["H₂O","H₂S","H₂Se","H₂Te"], vals:[373,213,232,271], msg:"Group 16 BP: H₂O (373 K) > H₂Te (271 K) > H₂Se (232 K) > H₂S (213 K)" },
+        "17": { names:["HF","HCl","HBr","HI"], vals:[293,188,206,238], msg:"Group 17 BP: HF (293 K) > HI (238 K) > HBr (206 K) > HCl (188 K)" },
+        "15": { names:["NH₃","PH₃","AsH₃","SbH₃"], vals:[240,185,211,256], msg:"Group 15 BP: SbH₃ (256 K) > NH₃ (240 K) > AsH₃ (211 K) > PH₃ (185 K)" }
+      };
+      var sim35 = window.chemApp.createSim({
+        canvasId: "chem-sim35-canvas", height: 180, autoStart: false,
+        draw: function (ctx, w, h) {
+          var d = BPD[s35.value];
+          document.getElementById("sim35-readout").textContent = d.msg;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          d.vals.forEach(function (v, i) {
+            var bx = 80 + i * 140, bh = (v / 400) * 115;
+            ctx.fillStyle = i === 0 ? "#38bdf8" : "#10b981";
+            ctx.fillRect(bx, 145 - bh, 60, bh);
+            ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px sans-serif";
+            ctx.fillText(d.names[i], bx + 14, 164);
+            ctx.fillText(v + "K", bx + 14, 138 - bh);
+          });
+        }
+      });
+      s35.addEventListener("change", function () { sim35.redraw(); });
+      document.getElementById("sim35-reset").addEventListener("click", function () { s35.value = "16"; sim35.redraw(); });
     });
   </script>
 </body>
