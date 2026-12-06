@@ -42,7 +42,7 @@
 - [x] 24. Hydrocarbons — `chapters/24-hydrocarbons.html`
 - [x] 25. Aromatic Hydrocarbons & EAS — `chapters/25-aromatic-hydrocarbons.html`
 - [x] 26. Haloalkanes & Haloarenes — `chapters/26-haloalkanes-haloarenes.html`
-- [ ] 27. Alcohols, Phenols, Ethers — `chapters/27-alcohols-phenols-ethers.html`
+- [x] 27. Alcohols, Phenols, Ethers — `chapters/27-alcohols-phenols-ethers.html`
 - [ ] 28. Aldehydes, Ketones, Carboxylic Acids — `chapters/28-aldehydes-ketones-acids.html`
 - [ ] 29. Amines & Diazonium Salts — `chapters/29-amines-diazonium.html`
 - [ ] 30. Biomolecules & Polymers — `chapters/30-biomolecules-polymers.html`
