@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 23: Stereochemistry — IIT-JEE Chemistry</title>
+  <link rel="stylesheet" href="../chemistry-style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="chem-topbar">
+    <div class="chem-topbar-left">
+      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 23</span><span>IIT-JEE Notes</span></a>
+      <span class="chem-topbar-title">Stereochemistry (Geometrical, Conformational &amp; Optical)</span>
+    </div>
+    <div class="chem-topbar-actions">
+      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
+      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
+      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
+      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="23" type="button">☐ Mark Complete</button>
+      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+    </div>
+  </header>
+
+  <div class="chem-layout">
+    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+
+    <main class="chem-main">
+      <div class="chem-hero">
+        <span class="chem-pill">🧬 Organic Chemistry • Chapter 23</span>
+        <h1>Chapter 23: Stereochemistry</h1>
+        <p>Master 3D Organic Chemistry: Cis/Trans &amp; E/Z isomerism, Newman projections of butane &amp; ethylene glycol, Cyclohexane chair stability, Chirality (POS/COS), CIP R/S rules on Wedge-Dash &amp; Fischer projections, Enantiomers, Diastereomers &amp; Meso compounds.</p>
+        <div class="chem-pill-row">
+          <span class="chem-pill chem-pill-green">JEE Weightage: 5–7% (1–2 Qs in Main &amp; Adv)</span>
+          <span class="chem-pill chem-pill-amber">Difficulty: Moderate → High</span>
+          <span class="chem-pill">Prerequisites: GOC (Ch 22)</span>
+        </div>
+      </div>
+
+      <section class="chem-section">
+        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
+        <p>Hold your left hand and right hand side by side. They have the exact same fingers in the exact same order, yet your left hand will NEVER fit into a right-handed glove! Molecules can be "left-handed" or "right-handed" too (<strong>Chirality</strong>). Stereoisomers have the same connectivity but different 3D spatial arrangement.</p>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-concept-map">🧠 2. Concept Map</h2>
+        <div class="chem-svg-wrap">
+          <svg viewBox="0 0 860 240" width="860" height="240" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="844" height="224" rx="14" fill="#0f172a" />
+            <rect x="30" y="30" width="245" height="180" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="152" y="58" text-anchor="middle" fill="#7dd3fc" font-size="13.5" font-weight="700">Geometrical (GI)</text>
+            <text x="152" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Restricted rotation (C=C, ring)</text>
+            <text x="152" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• cis/trans &amp; CIP E/Z</text>
+            <text x="152" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Allenes (even π → GI; odd → OI)</text>
+            <text x="152" y="166" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Cycloalkenes (≥8 C for trans!)</text>
+
+            <rect x="307" y="30" width="245" height="180" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+            <text x="430" y="58" text-anchor="middle" fill="#6ee7b7" font-size="13.5" font-weight="700">Conformational</text>
+            <text x="430" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Free σ-bond rotation</text>
+            <text x="430" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Anti &gt; Gauche &gt; Eclipsed</text>
+            <text x="430" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Gauche H-bond (Ethylene glycol)</text>
+            <text x="430" y="166" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Chair &gt; Twist-Boat &gt; Boat</text>
+
+            <rect x="585" y="30" width="245" height="180" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2" />
+            <text x="707" y="58" text-anchor="middle" fill="#d8b4fe" font-size="13.5" font-weight="700">Optical (OI)</text>
+            <text x="707" y="88" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• No POS, No COS → Chiral</text>
+            <text x="707" y="114" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• R / S (CIP Rules)</text>
+            <text x="707" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Enantiomers vs Diastereomers</text>
+            <text x="707" y="166" text-anchor="middle" fill="#cbd5e1" font-size="11.5">• Meso (Chiral C + POS → Opt. Inact.)</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-theory">📖 3. Topic-Wise Theory &amp; Solved Examples</h2>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-1">3.1 Geometrical Isomerism (GI) &amp; CIP E/Z System</h3>
+          <p>Condition for GI across $\ce{C=C}$: Both carbons must have <strong>two different groups</strong> ($a \neq b$ and $c \neq d$).<br/>
+          <strong>CIP Rules:</strong> Higher atomic number gets priority 1 ($-\ce{I} &gt; -\ce{Br} &gt; -\ce{Cl} &gt; -\ce{S} &gt; -\ce{F} &gt; -\ce{O} &gt; -\ce{N} &gt; -\ce{C} &gt; -\ce{D} &gt; -\ce{H}$). Multiple bonds count as repeated atoms ($\ce{-CH=O} \equiv \ce{-CH(O)(O)}$).<br/>
+          If priority-1 groups are on the <strong>same</strong> side $\implies$ <strong>Z (Zusammen)</strong>; on <strong>opposite</strong> sides $\implies$ <strong>E (Entgegen)</strong>.</p>
+          <h4>✍️ Solved Examples — Subtopic 3.1</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 23.1</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>Which of propene, but-1-ene, and but-2-ene shows GI?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>Only <strong>but-2-ene</strong> ($\ce{CH3-CH=CH-CH3}$).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 23.2</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>How many geometrical isomers exist for $\ce{CH3-CH=CH-CH=CH-C2H5}$ (unsymmetrical, $n=2$)?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$2^n = 2^2 = \mathbf{4}$.</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-2">3.2 Conformational Analysis (Butane &amp; Cyclohexane)</h3>
+          <ul>
+            <li><strong>Butane ($\ce{C2-C3}$ rotation):</strong> Stability order: <strong>Anti ($180^\circ$) &gt; Gauche ($60^\circ$) &gt; Partially Eclipsed ($120^\circ$) &gt; Fully Eclipsed ($0^\circ$)</strong>.</li>
+            <li><strong>Gauche Exception:</strong> In ethylene glycol ($\ce{HO-CH2-CH2-OH}$) and 2-fluoroethanol, <strong>Gauche is MORE stable than Anti</strong> due to intramolecular H-bonding!</li>
+            <li><strong>Cyclohexane:</strong> <strong>Chair &gt; Twist-Boat &gt; Boat &gt; Half-Chair</strong>. Bulky groups (like $-t\text{-Bu}$) ALWAYS prefer the <strong>equatorial</strong> position to avoid 1,3-diaxial steric clashes!</li>
+          </ul>
+
+          <!-- Sim 23.1 -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header"><span class="chem-sim-title">🔄 Interactive Sim 1: n-Butane Newman Projection Energy vs Dihedral Angle ($\theta$)</span></div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem-sim231-canvas" height="190"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Dihedral Angle ($\theta$): <span id="sim231-th-val">180</span>°
+                <input id="sim231-th" type="range" min="0" max="360" step="15" value="180" />
+              </label>
+            </div>
+            <div class="chem-sim-readout" id="sim231-readout">θ = 180° → Anti Conformer (Minimum Energy = 0 kJ/mol, Most Stable!)</div>
+          </div>
+
+          <h4>✍️ Solved Examples — Subtopic 3.2</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 23.3</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Which conformer of $\ce{HO-CH2-CH2-OH}$ is most stable?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>Gauche</strong> (stabilized by intramolecular $\ce{O-H\cdots O}$ H-bond).</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 23.4</strong><span class="chem-q-badge chem-q-adv">JEE Advanced</span></div><p>In <em>cis</em>-1,3-cyclohexanediol, why do both $-\ce{OH}$ groups prefer axial positions in dilute $\ce{CCl4}$?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>In the diaxial chair, the two 1,3-$-\ce{OH}$ groups form a strong intramolecular H-bond!</p></div></details></div>
+        </div>
+
+        <div class="chem-subtopic">
+          <h3 id="subtopic-3">3.3 Chirality, R/S Configuration &amp; Meso Compounds</h3>
+          <div class="chem-box chem-box-tip">
+            <div class="chem-box-title">💡 Foolproof R/S Rules (Wedge–Dash &amp; Fischer)</div>
+            <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li>Assign CIP priorities $1 &gt; 2 &gt; 3 &gt; 4$.</li>
+              <li><strong>Wedge–Dash:</strong> Trace $1 \to 2 \to 3$. If group $4$ is on <strong>dash (away)</strong>: Clockwise = $R$, Anticlockwise = $S$. If group $4$ is on <strong>wedge (towards you)</strong>: <em>Reverse your answer!</em></li>
+              <li><strong>Fischer Projection:</strong> If group $4$ is on <strong>vertical</strong> line: Clockwise = $R$, Anticlockwise = $S$. If group $4$ is on <strong>horizontal</strong> line: <em>Reverse your answer!</em></li>
+              <li><strong>Enantiomers:</strong> Non-superimposable mirror images (all chiral centres inverted: $(R,R) \leftrightarrow (S,S)$).</li>
+              <li><strong>Diastereomers:</strong> Stereoisomers that are NOT mirror images ($(R,R)$ vs $(R,S)$). Different m.p., b.p., solubility!</li>
+              <li><strong>Meso Compound:</strong> Has $\ge 2$ chiral centres yet is <strong>optically inactive</strong> due to a Plane of Symmetry (POS) or Centre of Symmetry (COS) — internal compensation!</li>
+            </ol>
+          </div>
+          <h4>✍️ Solved Examples — Subtopic 3.3</h4>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 23.5</strong><span class="chem-q-badge chem-q-easy">Easy</span></div><p>How many stereoisomers does tartaric acid ($\ce{HOOC-CH(OH)-CH(OH)-COOH}$) have?</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p><strong>3</strong>: $(2R,3R)$ and $(2S,3S)$ enantiomeric pair + $(2R,3S)$ <strong>meso</strong> form.</p></div></details></div>
+          <div class="chem-question-card"><div class="chem-q-header"><strong>Example 23.6</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>A solution of $2\text{ g}$ chiral compound in $10\text{ mL}$ water in a $2\text{ dm}$ polarimeter tube rotates plane-polarized light by $+12^\circ$. Find $[\alpha]$.</p><details class="chem-details"><summary>Show Solution</summary><div class="chem-details-body"><p>$[\alpha] = \frac{\alpha}{l \times c} = \frac{+12}{2 \times (2/10)} = \mathbf{+30^\circ}$.</p></div></details></div>
+        </div>
+      </section>
+
+      <section class="chem-section">
+        <h2 id="sec-practice">📝 6. Practice Arena (25+ Quick JEE Drill)</h2>
+        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q8</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Can a meso compound be separated into $(+)$ and $(-)$ forms? Q2: Which allene is optically active: $\ce{abC=C=Cab}$ or $\ce{a2C=C=Cab}$? Q3: Optical rotation of a 50:50 racemic mixture? Q4: Why is <em>cis</em>-but-2-ene higher boiling than <em>trans</em>? Q5: Which is higher melting: <em>cis</em>- or <em>trans</em>-but-2-ene?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1:No (achiral!) | Q2:$\ce{abC=C=Cab}$ (chiral axis, no POS!) | Q3:$0^\circ$ (external compensation) | Q4:Higher dipole moment | Q5:<em>trans</em> (better crystal packing!).</div></details></div>
+      </section>
+
+      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">CIP: $Z$ (same side), $E$ (opposite) | Fischer $4$-horizontal $\to$ flip $R/S$ | Butane: Anti &gt; Gauche &gt; Eclipsed | Cyclohexane: Chair &gt; Twist-boat &gt; Boat | Meso = chiral centres + POS/COS $\to$ optically inactive.</p></div></section>
+      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections to Other Chapters</h2><ul><li><strong>Haloalkanes (Ch 26):</strong> $\text{S}_\text{N}2$ gives $100\%$ Walden inversion; $\text{S}_\text{N}1$ gives racemization; E2 requires <em>anti-periplanar</em> geometry!</li><li><strong>Biomolecules (Ch 30):</strong> D/L sugars, epimers ($\alpha/\beta$-D-glucose), and L-amino acids!</li></ul></section>
+
+      <nav class="chem-chapter-nav">
+        <a class="chem-nav-card" href="./22-goc.html"><span class="chem-nav-label">← Previous Chapter</span><strong>22. GOC</strong></a>
+        <a class="chem-nav-card" href="./24-hydrocarbons.html" style="text-align:right;"><span class="chem-nav-label">Next Chapter →</span><strong>24. Hydrocarbons</strong></a>
+      </nav>
+    </main>
+  </div>
+  <script src="../chemistry-script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var s231 = document.getElementById("sim231-th");
+      var sim231 = window.chemApp.createSim({
+        canvasId: "chem-sim231-canvas", height: 190, autoStart: false,
+        draw: function (ctx, w, h) {
+          var th = parseInt(s231.value, 10), rad = (th * Math.PI) / 180;
+          var e = 9.5 * (1 + Math.cos(3 * rad)) * 0.5 + 9.5 * (1 + Math.cos(rad)) * 0.5;
+          var lbl = (th === 180) ? "Anti (0 kJ/mol, Most Stable)" : (th === 60 || th === 300) ? "Gauche (~3.8 kJ/mol)" : (th === 0 || th === 360) ? "Fully Eclipsed (~19 kJ/mol, Highest!)" : "Intermediate";
+          document.getElementById("sim231-th-val").textContent = th;
+          document.getElementById("sim231-readout").textContent = "θ = " + th + "° → " + lbl;
+          ctx.fillStyle = "#0b1120"; ctx.fillRect(0, 0, w, h);
+          ctx.beginPath();
+          for (var d = 0; d <= 360; d += 4) {
+            var r = (d * Math.PI) / 180, en = 9.5 * (1 + Math.cos(3 * r)) * 0.5 + 9.5 * (1 + Math.cos(r)) * 0.5;
+            var x = 40 + (d / 360) * (w - 80), y = 160 - en * 6.5;
+            if (d === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.stroke();
+          var cx = 40 + (th / 360) * (w - 80), cy = 160 - e * 6.5;
+          ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fillStyle = "#f59e0b"; ctx.fill();
+        }
+      });
+      s231.addEventListener("input", function () { sim231.redraw(); });
+    });
+  </script>
+</body>
+</html>
