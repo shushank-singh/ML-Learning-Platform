@@ -3,105 +3,374 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 14: Hydrogen &amp; s-Block Elements — IIT-JEE Chemistry</title>
-  <link rel="stylesheet" href="../chemistry-style.css" />
+  <title>Chapter 14: Hydrogen &amp; s-Block Elements | IIT-JEE Chemistry</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
 </head>
-<body>
+<body class="chem-body">
   <header class="chem-topbar">
     <div class="chem-topbar-left">
-      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 14</span><span>IIT-JEE Notes</span></a>
-      <span class="chem-topbar-title">Hydrogen &amp; s-Block Elements</span>
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 14</span>
+        <span>Hydrogen &amp; s-Block</span>
+      </a>
+      <span class="chem-topbar-title">Hydrides, Hard Water, H₂O₂, Alkali &amp; Alkaline Earth Metals</span>
     </div>
     <div class="chem-topbar-actions">
-      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
-      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
-      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
-      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="14" type="button">☐ Mark Complete</button>
-      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="14-hydrogen-s-block" type="button">☐ Mark Complete</button>
       <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
     </div>
   </header>
 
   <div class="chem-layout">
-    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 14 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Hydrogen: Isotopes, Prep &amp; Hydrides</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Hard Water, Heavy Water &amp; $\ce{H2O2}$</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Group 1 (Alkali Metals) Trends &amp; Liquid $\ce{NH3}$</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Group 1 Compounds ($\ce{NaOH, Na2CO3, NaHCO3}$)</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 Group 2 (Alkaline Earth) Trends &amp; Solubility</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Group 2 Compounds (Plaster of Paris, Cement, $\ce{BeCl2}$)</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
 
     <main class="chem-main">
-      <div class="chem-hero">
-        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 14</span>
+      <section class="chem-hero">
+        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 14 of 33</span>
         <h1>Chapter 14: Hydrogen &amp; s-Block Elements</h1>
-        <p>Isotopes of H, Hydrides, Hard/Soft Water, $\ce{H2O2}$ Open-Book Structure, Alkali &amp; Alkaline Earth Metals, Liquid $\ce{NH3}$ Solutions, Flame Colours, Solvay Process &amp; Plaster of Paris.</p>
-        <div class="chem-pill-row">
-          <span class="chem-pill chem-pill-green">JEE Weightage: 3–5% (1–2 Qs in JEE Main)</span>
-          <span class="chem-pill chem-pill-amber">Difficulty: Easy (Pure NCERT Facts &amp; Trends)</span>
-        </div>
-      </div>
-
-      <section class="chem-section">
-        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
-        <p>Hydrogen and s-Block are pure NCERT goldmines! Every year JEE asks about: $\ce{Li}$ being the strongest reducing agent in water (hydration energy!), blue colour of alkali metals in liquid $\ce{NH3}$ (solvated electrons!), flame colours, why $\ce{K2CO3}$ cannot be made by Solvay process ($\ce{KHCO3}$ is too soluble!), and thermal stability of carbonates ($\ce{BeCO3 < MgCO3 < CaCO3 < SrCO3 < BaCO3}$).</p>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          100% NCERT line-by-line coverage! Master Hydrides, Water hardness, $\ce{H2O2}$ open-book structure, Flame colours, Liquid $\ce{NH3}$ solvated electrons, Solvay process, $\ce{BeCl2}$ dimer/polymer, and Hydroxide/Sulphate/Carbonate solubility &amp; thermal stability!
+        </p>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-theory">📖 2. Core NCERT Theory, Trends &amp; Reactions</h2>
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Hydrogen and s-Block are pure NCERT goldmines. Every single question comes straight from NCERT facts—especially flame colours, hydration vs lattice energy trends, Solvay process, and $\ce{H2O2}$ reactions!</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1–2 questions (4–8 marks)</td><td>1 question (4 marks)</td></tr>
+              <tr><td><strong>Difficulty</strong></td><td>Easy (NCERT memory + trends)</td><td>Moderate (Solubility/Thermal stability reasons)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-1">2.1 Hydrogen, Hydrides, Water Hardness &amp; $\ce{H2O2}$</h3>
-          <div class="chem-box chem-box-definition">
-            <div class="chem-box-title">📘 Key Hydrogen Facts</div>
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hydrogen and s-Block Concept Map">
+            <defs><marker id="chem-arr-14" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#34d399" /></marker></defs>
+            <rect width="860" height="320" rx="14" fill="#0f172a" />
+            <rect x="305" y="125" width="250" height="68" rx="14" fill="#10b981" />
+            <text x="430" y="155" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">HYDROGEN &amp; s-BLOCK</text>
+            <text x="430" y="177" text-anchor="middle" fill="#d1fae5" font-size="12">H₂, H₂O₂, Group 1 &amp; Group 2</text>
+
+            <rect x="40" y="25" width="220" height="66" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="150" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Hydrogen &amp; Hydrides</text>
+            <text x="150" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">Ionic • Covalent • Interstitial</text>
+            <line x1="260" y1="70" x2="320" y2="130" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-14)" />
+
+            <rect x="600" y="25" width="220" height="66" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="710" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Water &amp; H₂O₂</text>
+            <text x="710" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">Hardness • Calgon • Open-book</text>
+            <line x1="600" y1="70" x2="540" y2="130" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-14)" />
+
+            <rect x="40" y="230" width="220" height="66" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="150" y="258" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Group 1 (Alkali)</text>
+            <text x="150" y="280" text-anchor="middle" fill="#cbd5e1" font-size="12">Flame • Liq NH₃ • Solvay</text>
+            <line x1="335" y1="193" x2="225" y2="230" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-14)" />
+
+            <rect x="600" y="230" width="220" height="66" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="710" y="258" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Group 2 (Alkaline Earth)</text>
+            <text x="710" y="280" text-anchor="middle" fill="#cbd5e1" font-size="12">Solubility • PoP • BeCl₂</text>
+            <line x1="525" y1="193" x2="635" y2="230" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-14)" />
+          </svg>
+          <div class="chem-diagram-caption">Figure 14.1: Hydrogen &amp; s-Block Master Map</div>
+        </div>
+      </section>
+
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Hydrogen: Isotopes, Preparation &amp; Hydrides</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Isotopes &amp; Hydride Types</div>
             <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Isotopes:</strong> Protium ($\ce{^1_1H}$), Deuterium ($\ce{^2_1H}$), Tritium ($\ce{^3_1H}$, radioactive $\beta^-$ emitter, $t_{1/2} = 12.33\text{ yr}$).</li>
-              <li><strong>Hydrides:</strong> Ionic/Saline ($\ce{NaH, CaH2}$), Covalent/Molecular ($\ce{B2H6}$ electron-deficient, $\ce{CH4}$ electron-precise, $\ce{NH3, H2O}$ electron-rich), Metallic/Interstitial (non-stoichiometric, e.g. $\ce{LaH_{2.87}}$).</li>
-              <li><strong>Hardness of Water:</strong> Temporary ($\ce{Ca(HCO3)2, Mg(HCO3)2}$ — removed by boiling or Clark's method with $\ce{Ca(OH)2}$); Permanent ($\ce{CaCl2, MgSO4}$ — removed by $\ce{Na2CO3}$, Calgon $\ce{Na6P6O18}$, Zeolite $\ce{NaAlSiO4}$).</li>
-              <li><strong>$\ce{H2O2}$ Structure:</strong> Non-planar open-book! Dihedral angle $= 111.5^\circ$ (gas) and $90.2^\circ$ (solid). Stored in wax-lined glass/plastic bottles with urea stabilizer.</li>
+              <li><strong>Isotopes:</strong> Protium ($^1_1\text{H}$), Deuterium ($^2_1\text{H}$), Tritium ($^3_1\text{H}$, radioactive $\beta^-$ emitter, $t_{1/2}=12.33\text{ yr}$).</li>
+              <li><strong>Syngas ($\ce{CO + H2}$):</strong> From coal/hydrocarbons + steam ($\text{Coal gasification}$). Boosted via <strong>Water-gas shift reaction:</strong> $\ce{CO(g) + H2O(g) ->[\text{FeCrO4}] CO2(g) + H2(g)}$.</li>
+              <li><strong>3 Types of Hydrides:</strong>
+                <ol>
+                  <li><em>Ionic/Saline:</em> $s$-block ($\ce{NaH, CaH2}$). Note $\ce{BeH2, MgH2}$ are polymeric covalent!</li>
+                  <li><em>Covalent/Molecular:</em> $p$-block: Electron-deficient ($\ce{B2H6}$), Electron-precise ($\ce{CH4}$), Electron-rich ($\ce{NH3, H2O, HF}$).</li>
+                  <li><em>Metallic/Interstitial:</em> $d$- &amp; $f$-block (non-stoichiometric, e.g. $\ce{LaH_{2.87}}$). Groups 7, 8, 9 do NOT form hydrides (<strong>Hydride Gap</strong>)!</li>
+                </ol>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-2">2.2 Group 1 (Alkali Metals) &amp; Group 2 (Alkaline Earth Metals)</h3>
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Hard Water, Heavy Water ($\ce{D2O}$) &amp; $\ce{H2O2}$</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Hardness Removal &amp; $\ce{H2O2}$ Structure</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Temporary Hardness</strong> ($\ce{Ca(HCO3)2, Mg(HCO3)2}$): Removed by <strong>Boiling</strong> or <strong>Clark's method</strong> ($\ce{Ca(OH)2}$).</li>
+              <li><strong>Permanent Hardness</strong> ($\ce{Cl-, SO4^{2-}}$ of $\ce{Ca^{2+}, Mg^{2+}}$): Removed by <strong>Washing Soda ($\ce{Na2CO3}$)</strong>, <strong>Calgon</strong> ($\ce{Na6P6O18}$), or <strong>Ion-exchange resins</strong>.</li>
+              <li><strong>$\ce{H2O2}$ Structure:</strong> Non-planar <strong>open-book</strong> structure! Dihedral angle $= 111.5^\circ$ (gas) and $90.2^\circ$ (solid). Stored in wax-lined plastic bottles with urea stabilizer.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Group 1 (Alkali Metals): Trends, Flame Colours &amp; Liquid $\ce{NH3}$</h3>
           <div class="chem-table-wrap">
             <table class="chem-table">
-              <thead><tr><th>Property</th><th>Group 1 Trend &amp; Exception</th><th>Group 2 Trend &amp; Exception</th></tr></thead>
+              <thead><tr><th>Metal</th><th>Flame Colour</th><th>Main Oxide on Burning in Air</th><th>Hydrated Radius &amp; Mobility</th></tr></thead>
               <tbody>
-                <tr><td><strong>Hydrated Radius &amp; Mobility</strong></td><td>Hydrated size: $\ce{Li+ > Na+ > K+ > Rb+ > Cs+}$<br/>Ionic mobility: $\ce{Li+ < Na+ < K+ < Rb+ < Cs+}$</td><td>$\ce{Be^2+ > Mg^2+ > Ca^2+ > Sr^2+ > Ba^2+}$</td></tr>
-                <tr><td><strong>Reducing Power in Water</strong></td><td>$\ce{Li}$ is STRONGEST ($E^\circ = -3.04\text{ V}$) due to huge $\Delta H_{\text{hyd}}$!</td><td>$\ce{Ba > Sr > Ca > Mg > Be}$</td></tr>
-                <tr><td><strong>Density</strong></td><td>$\ce{Li < K < Na < Rb < Cs}$ (Potassium lighter than Sodium!)</td><td>$\ce{Ca < Mg < Be < Sr < Ba}$</td></tr>
-                <tr><td><strong>Flame Colour</strong></td><td>$\ce{Li}$ (Crimson red), $\ce{Na}$ (Yellow), $\ce{K}$ (Violet), $\ce{Rb}$ (Red violet), $\ce{Cs}$ (Blue)</td><td>$\ce{Be, Mg}$ (No colour!), $\ce{Ca}$ (Brick red), $\ce{Sr}$ (Crimson), $\ce{Ba}$ (Apple green)</td></tr>
-                <tr><td><strong>Reaction with $\ce{O2}$</strong></td><td>$\ce{Li -> Li2O}$ (oxide); $\ce{Na -> Na2O2}$ (peroxide); $\ce{K, Rb, Cs -> MO2}$ (superoxide, paramagnetic!)</td><td>$\ce{Be, Mg, Ca -> MO}$; $\ce{Sr, Ba -> MO2}$ (peroxide)</td></tr>
+                <tr><td><strong>$\ce{Li}$</strong></td><td>Crimson Red</td><td>$\ce{Li2O}$ (Normal oxide) + $\ce{Li3N}$!</td><td>Largest hydrated ion, <strong>lowest</strong> ionic mobility</td></tr>
+                <tr><td><strong>$\ce{Na}$</strong></td><td>Golden Yellow</td><td>$\ce{Na2O2}$ (Peroxide)</td><td>Smaller than $\ce{Li+(aq)}$</td></tr>
+                <tr><td><strong>$\ce{K}$</strong></td><td>Violet / Lilac</td><td>$\ce{KO2}$ (Superoxide, paramagnetic!)</td><td>Higher mobility</td></tr>
+                <tr><td><strong>$\ce{Rb, Cs}$</strong></td><td>Red-violet / Blue</td><td>$\ce{RbO2, CsO2}$ (Superoxides)</td><td>$\ce{Cs+(aq)}$ has <strong>highest</strong> mobility!</td></tr>
               </tbody>
             </table>
           </div>
+          <div class="chem-reaction-box chem-box">
+            <div class="chem-box-title">🧪 Alkali Metals in Liquid $\ce{NH3}$</div>
+            <p style="margin:0;">$$\ce{M + (x+y)NH3 -> [M(NH3)_x]+ + [e(NH3)_y]-}$$
+            Dilute solution is <strong>deep blue, paramagnetic, conducting</strong> (due to ammoniated electrons!). Above $3\text{ M}$ concentration, it turns <strong>bronze and diamagnetic</strong>!</p>
+          </div>
 
-          <div class="chem-box chem-box-reaction">
-            <div class="chem-box-title">🧪 Important NCERT Reactions &amp; Compounds</div>
+          <!-- Sim 1: Flame Test & Mobility -->
+          <div class="chem-sim-card">
+            <div class="chem-sim-header">
+              <span class="chem-sim-title">🔥 Interactive Sim 1: s-Block Flame Test Explorer</span>
+              <div style="display:flex;gap:0.4rem;">
+                <button id="chem14-sim1-play" class="chem-btn" type="button">⏸ Pause</button>
+                <button id="chem14-sim1-reset" class="chem-btn" type="button">↺ Reset</button>
+              </div>
+            </div>
+            <div class="chem-sim-canvas-wrap"><canvas id="chem14-sim1-canvas" class="chem-sim-canvas" width="760" height="190"></canvas></div>
+            <div class="chem-sim-controls">
+              <label class="chem-sim-control">Element:
+                <select id="chem14-sim1-el" class="chem-btn">
+                  <option value="Li">Li (Crimson Red - 670 nm)</option>
+                  <option value="Na" selected>Na (Golden Yellow - 589 nm)</option>
+                  <option value="K">K (Violet - 766 nm)</option>
+                  <option value="Ca">Ca (Brick Red - 622 nm)</option>
+                  <option value="Sr">Sr (Crimson - 650 nm)</option>
+                  <option value="Ba">Ba (Apple Green - 524 nm)</option>
+                </select>
+              </label>
+            </div>
+            <div id="chem14-sim1-readout" class="chem-sim-readout">Na: Golden Yellow (589 nm) | Note: Be and Mg give NO flame colour (high IE!)</div>
+            <div class="chem-sim-fallback">📱 Select any Group 1 or Group 2 metal to see its characteristic flame colour.</div>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Group 1 Compounds ($\ce{Na2CO3, NaHCO3, NaOH}$)</h3>
+          <p><strong>Solvay (Ammonia-Soda) Process:</strong> $\ce{NH3 + H2O + CO2 -> NH4HCO3}$, then $\ce{NH4HCO3 + NaCl -> NaHCO3 \downarrow + NH4Cl}$, then $2\ce{NaHCO3} \xrightarrow{\Delta} \ce{Na2CO3 + H2O + CO2}$.<br/>
+          <em>Why can't $\ce{K2CO3}$ be made by Solvay?</em> Because $\ce{KHCO3}$ is too soluble in water to precipitate!</p>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 Group 2 (Alkaline Earth Metals) &amp; Solubility / Thermal Stability Trends</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Crucial Group 2 Trends (High-Yield!)</div>
             <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Alkali Metals in Liquid $\ce{NH3}$:</strong> $\ce{M + (x+y)NH3 -> [M(NH3)_x]+ + [e(NH3)_y]-}$ (deep blue, paramagnetic, conducting). On standing or concentrated ($>3\text{ M}$), turns bronze &amp; diamagnetic.</li>
-              <li><strong>Thermal Stability of Carbonates/Nitrates:</strong> Increases down the group ($\ce{BeCO3 < MgCO3 < CaCO3 < SrCO3 < BaCO3}$). $\ce{Li2CO3 -> Li2O + CO2}$ (unlike $\ce{Na2CO3}$!). $\ce{LiNO3 -> Li2O + NO2 + O2}$ (like $\ce{Mg(NO3)2}$), whereas $\ce{NaNO3 -> NaNO2 + \frac{1}{2}O2}$.</li>
-              <li><strong>Solubility Trends:</strong> $\ce{M(OH)2}$ and $\ce{MF2}$ increase down Group 2; $\ce{MSO4}$ and $\ce{MCO3}$ decrease down Group 2 ($\ce{BeSO4 > MgSO4 > CaSO4 > SrSO4 > BaSO4}$).</li>
-              <li><strong>Plaster of Paris:</strong> $\ce{CaSO4 \cdot 2H2O}$ (Gypsum) $\xrightarrow{393\text{ K}} \ce{CaSO4 \cdot \frac{1}{2}H2O}$ (POP) $+ \frac{3}{2}\ce{H2O}$. Above $393\text{ K}$ $\to$ dead burnt plaster ($\ce{CaSO4}$).</li>
+              <li><strong>Hydroxides $\ce{M(OH)2}$ Solubility &amp; Basicity:</strong> <strong>Increases</strong> down the group ($\ce{Be(OH)2 &lt; Mg(OH)2 &lt; Ca(OH)2 &lt; Sr(OH)2 &lt; Ba(OH)2}$). $\ce{Be(OH)2}$ is amphoteric!</li>
+              <li><strong>Sulphates $\ce{MSO4}$ &amp; Carbonates $\ce{MCO3}$ Solubility:</strong> <strong>Decreases</strong> down the group ($\ce{BeSO4 &gt; MgSO4 &gt; CaSO4 &gt; SrSO4 &gt; BaSO4}$ — hydration energy drops faster than lattice energy!).</li>
+              <li><strong>Thermal Stability of Carbonates ($\ce{MCO3}$):</strong> <strong>Increases</strong> down the group ($\ce{BeCO3 &lt; MgCO3 &lt; CaCO3 &lt; SrCO3 &lt; BaCO3}$ — larger cation polarizes $\ce{CO3^{2-}}$ less!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Group 2 Compounds (Plaster of Paris, Cement, $\ce{BeCl2}$)</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Key NCERT Compounds</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Plaster of Paris (PoP):</strong> $\ce{CaSO4.\frac{1}{2}H2O}$ (from Gypsum $\ce{CaSO4.2H2O}$ at $393\text{ K}$). Above $393\text{ K}$ gives dead-burnt plaster ($\ce{CaSO4}$).</li>
+              <li><strong>$\ce{BeCl2}$ Structure:</strong> Polymeric chain in solid state ($sp^3$), dimer ($\ce{Be2Cl4}$) in vapour, linear monomer ($sp$) above $1200\text{ K}$.</li>
+              <li><strong>Portland Cement:</strong> $\ce{CaO}(50\text{–}60\%)$, $\ce{SiO2}(20\text{–}25\%)$, $\ce{Al2O3}(5\text{–}10\%)$. Gypsum ($2\text{–}3\%$) is added to <strong>slow down setting time</strong>!</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-practice">📝 6. Practice Drill</h2>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q4</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Why does $\ce{KO2}$ have magnetic behaviour? Q2: Why can't $\ce{K2CO3}$ be made by Solvay process? Q3: Which Group 2 metals give no flame colour? Q4: Product of $\ce{Be2C + H2O}$ vs $\ce{CaC2 + H2O}$?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1: Superoxide $\ce{O2-}$ has 1 unpaired $e^-$ (paramagnetic, yellow/orange) | Q2: $\ce{KHCO3}$ is too soluble to precipitate | Q3: $\ce{Be}$ and $\ce{Mg}$ (high IE) | Q4: $\ce{Be2C -> CH4}$, $\ce{CaC2 -> C2H2}$!</div></details></div>
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Hydrogen &amp; Hydrides</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Which groups in the periodic table form the "Hydride Gap"?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Groups 7, 8, and 9.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>Classify $\ce{NaH, B2H6, NH3, TiH_{1.7}}$ into hydride types.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{NaH}$: Ionic; $\ce{B2H6}$: Electron-deficient covalent; $\ce{NH3}$: Electron-rich covalent; $\ce{TiH_{1.7}}$: Interstitial/Metallic.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>What is the role of $\ce{FeCrO4}$ catalyst in water-gas shift reaction?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Converts $\ce{CO + H2O -> CO2 + H2}$ at $673\text{ K}$ to boost $\ce{H2}$ yield.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>Why does $\ce{H2O}$ have higher boiling point than $\ce{HF}$ even though $\ce{F}$ is more electronegative?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Each $\ce{H2O}$ molecule forms 4 H-bonds (2 donors + 2 lone-pair acceptors) in a 3D network, whereas $\ce{HF}$ forms only zig-zag chains.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Water &amp; $\ce{H2O2}$</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>What is Calgon's chemical formula?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Sodium hexametaphosphate, $\ce{Na6P6O18}$ ($\ce{Na2[Na4(PO3)6]}$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>How does $\ce{H2O2}$ act as a reducing agent toward $\ce{MnO4-}$ in acidic medium?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{2MnO4- + 6H+ + 5H2O2 -> 2Mn^{2+} + 8H2O + 5O2}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>How is $\ce{H2O2}$ manufactured industrially?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>By auto-oxidation of $2$-ethylanthraquinol.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>Why is temporary hardness removed by Clark's method ($\ce{Ca(OH)2}$)?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Ca(HCO3)2 + Ca(OH)2 -> 2CaCO3 \downarrow + 2H2O}$ (precipitates insoluble $\ce{CaCO3}$).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Group 1 Trends</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>Why is $\ce{Li}$ the strongest reducing agent in aqueous solution ($E^\circ = -3.04\text{ V}$) despite having highest IE?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Tiny $\ce{Li+}$ has extraordinarily high hydration enthalpy ($\Delta_{\text{hyd}}H$), which overcompensates its high IE.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>What is the magnetic nature and oxidation state of O in $\ce{KO2}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Superoxide $\ce{O2-}$ has 1 unpaired $e^-$ (paramagnetic, yellow-orange) and OS of O $= -1/2$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>Arrange $\ce{Li+, Na+, K+, Rb+, Cs+}$ in increasing order of ionic conductivity in water.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Li+ &lt; Na+ &lt; K+ &lt; Rb+ &lt; Cs+}$ ($\ce{Li+(aq)}$ is bulkiest due to hydration).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>Why does $\ce{LiCl}$ dissolve in pyridine/acetone while $\ce{NaCl}$ does not?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>By Fajan's rules, tiny $\ce{Li+}$ polarizes $\ce{Cl-}$, giving $\ce{LiCl}$ significant covalent character.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Group 1 Compounds</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>Which alkali metal carbonate decomposes on gentle heating?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Li2CO3 ->[\Delta] Li2O + CO2}$ (all other $\ce{M2CO3}$ are thermally stable).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>What is baking soda and washing soda?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Baking soda: $\ce{NaHCO3}$; Washing soda: $\ce{Na2CO3.10H2O}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>Write the products of heating $\ce{LiNO3}$ vs $\ce{NaNO3}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{4LiNO3 ->[\Delta] 2Li2O + 4NO2 + O2}$, whereas $\ce{2NaNO3 ->[\Delta] 2NaNO2 + O2}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>Which alkali metal halide has the highest melting point: $\ce{NaF, NaCl, NaBr, NaI}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{NaF}$ (smallest anion $\implies$ highest lattice energy).</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: Group 2 Trends</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Why do $\ce{Be}$ and $\ce{Mg}$ not impart colour to a Bunsen flame?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Their valence electrons are too tightly bound (high IE) to be excited by a Bunsen flame.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>Arrange $\ce{BeSO4, MgSO4, CaSO4, BaSO4}$ in decreasing order of solubility in water.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{BeSO4 &gt; MgSO4 &gt; CaSO4 &gt; BaSO4}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>Arrange $\ce{Be(OH)2, Mg(OH)2, Ca(OH)2, Ba(OH)2}$ in increasing order of basicity.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Be(OH)2 &lt; Mg(OH)2 &lt; Ca(OH)2 &lt; Ba(OH)2}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>Why does $\ce{BeCO3}$ decompose readily unless kept in a $\ce{CO2}$ atmosphere?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Tiny $\ce{Be^{2+}}$ strongly polarizes the large $\ce{CO3^{2-}}$ ion, weakening the $\ce{C-O}$ bond.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Group 2 Compounds</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>What is "Milk of Magnesia" and its use?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Aqueous suspension of $\ce{Mg(OH)2}$, used as an antacid.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>What is the hybridization of $\ce{Be}$ in solid $\ce{BeCl2}$ vs vapour $\ce{BeCl2}$ monomer?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$sp^3$ in solid polymer; $sp$ in high-temperature monomer.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>What is the biological role of $\ce{Mg^{2+}}$ and $\ce{Ca^{2+}}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Mg^{2+}}$ is in chlorophyll and ATP enzymes; $\ce{Ca^{2+}}$ is in bones, teeth, and blood clotting.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>What is the formula of bleaching powder and its active oxidizing species?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Ca(OCl)2.CaCl2.Ca(OH)2.2H2O}$ (simplified: $\ce{CaOCl2}$); active species is hypochlorite $\ce{OCl-}$.</p></div></div>
       </section>
 
-      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">$\ce{Li}$ strongest reducing agent in water | Density: $\ce{Li < K < Na}$ | $\ce{Be, Mg}$ no flame test | $\ce{CaOCl2}$ = bleaching powder | $\ce{CaSO4 \cdot \frac{1}{2}H2O}$ = POP.</p></div></section>
-      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections</h2><ul><li><strong>p-Block (Ch 15):</strong> $\ce{BeCl2}$ polymeric structure &amp; $\ce{B-Si}$ diagonal similarity.</li></ul></section>
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>Solvay Process Trap:</strong> Cannot make $\ce{K2CO3}$ because $\ce{KHCO3}$ is too soluble!</li>
+            <li><strong>$\ce{Be}$ &amp; $\ce{Mg}$ Flame Trap:</strong> Give NO colour in Bunsen flame!</li>
+            <li><strong>Hydrated vs Anhydrous Mobility:</strong> $\ce{Li+(aq)}$ is the SLOWEST ion in water, while $\ce{Cs+(aq)}$ is the FASTEST!</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>Hydride gap: Groups 7, 8, 9.</li>
+            <li>$\ce{H2O2}$ = open-book ($111.5^\circ$ gas, $90.2^\circ$ solid).</li>
+            <li>Calgon = $\ce{Na6P6O18}$.</li>
+            <li>Alkali metals in liq $\ce{NH3}$ = blue, paramagnetic.</li>
+            <li>$\ce{Li -> Li2O}$, $\ce{Na -> Na2O2}$, $\ce{K/Rb/Cs -> MO2}$.</li>
+            <li>$\ce{Li+}$ = strongest reducing agent in water.</li>
+            <li>$\ce{M(OH)2}$ solubility $\uparrow$ down Group 2.</li>
+            <li>$\ce{MSO4}$ &amp; $\ce{MCO3}$ solubility $\downarrow$ down Group 2.</li>
+            <li>PoP = $\ce{CaSO4.\frac{1}{2}H2O}$ ($393\text{ K}$).</li>
+            <li>Gypsum slows down setting of cement.</li>
+          </ol>
+        </div>
+      </section>
 
-      <nav class="chem-chapter-nav">
-        <a class="chem-nav-card" href="./13-periodic-table.html"><span class="chem-nav-label">← Previous</span><strong>13. Periodic Table</strong></a>
-        <a class="chem-nav-card" href="./15-p-block-13-14.html" style="text-align:right;"><span class="chem-nav-label">Next →</span><strong>15. p-Block (Group 13, 14)</strong></a>
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Radioactive isotope of hydrogen is:<br/>(A) Protium &nbsp; (B) Deuterium &nbsp; (C) Tritium &nbsp; (D) None</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>Which metal gives golden yellow flame?<br/>(A) $\ce{Li}$ &nbsp; (B) $\ce{Na}$ &nbsp; (C) $\ce{K}$ &nbsp; (D) $\ce{Ba}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>Which alkaline earth sulphate is least soluble in water?<br/>(A) $\ce{BeSO4}$ &nbsp; (B) $\ce{MgSO4}$ &nbsp; (C) $\ce{CaSO4}$ &nbsp; (D) $\ce{BaSO4}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Which hydroxide is amphoteric?<br/>(A) $\ce{Be(OH)2}$ &nbsp; (B) $\ce{Mg(OH)2}$ &nbsp; (C) $\ce{Ca(OH)2}$ &nbsp; (D) $\ce{Ba(OH)2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>Formula of Plaster of Paris is:<br/>(A) $\ce{CaSO4.2H2O}$ &nbsp; (B) $\ce{CaSO4.\frac{1}{2}H2O}$ &nbsp; (C) $\ce{CaSO4}$ &nbsp; (D) $\ce{CaO}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>Which oxide is paramagnetic?<br/>(A) $\ce{Na2O}$ &nbsp; (B) $\ce{Na2O2}$ &nbsp; (C) $\ce{KO2}$ &nbsp; (D) $\ce{Li2O}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Temporary hardness of water is caused by:<br/>(A) $\ce{CaCl2}$ &nbsp; (B) $\ce{MgSO4}$ &nbsp; (C) $\ce{Ca(HCO3)2}$ &nbsp; (D) $\ce{NaCl}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>Which alkali metal forms a nitride directly with $\ce{N2}$?<br/>(A) $\ce{Li}$ &nbsp; (B) $\ce{Na}$ &nbsp; (C) $\ce{K}$ &nbsp; (D) $\ce{Cs}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong> ($\ce{Li3N}$).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>Solvay process cannot manufacture:<br/>(A) $\ce{Na2CO3}$ &nbsp; (B) $\ce{NaHCO3}$ &nbsp; (C) $\ce{K2CO3}$ &nbsp; (D) None</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Which metal imparts apple green flame colour?<br/>(A) $\ce{Ca}$ &nbsp; (B) $\ce{Sr}$ &nbsp; (C) $\ce{Ba}$ &nbsp; (D) $\ce{Mg}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which metals give NO flame colour?<br/>(A) $\ce{Be}$ &nbsp; (B) $\ce{Mg}$ &nbsp; (C) $\ce{Ca}$ &nbsp; (D) $\ce{Sr}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Dilute solution of $\ce{Na}$ in liquid $\ce{NH3}$ is:<br/>(A) Deep blue &nbsp; (B) Paramagnetic &nbsp; (C) Conducting &nbsp; (D) Reducing</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Which form polymeric covalent hydrides?<br/>(A) $\ce{BeH2}$ &nbsp; (B) $\ce{MgH2}$ &nbsp; (C) $\ce{NaH}$ &nbsp; (D) $\ce{KH}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>Which remove permanent hardness of water?<br/>(A) Calgon &nbsp; (B) Washing soda &nbsp; (C) Ion-exchange resin &nbsp; (D) Boiling</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>Which carbonates decompose on Bunsen heating?<br/>(A) $\ce{Li2CO3}$ &nbsp; (B) $\ce{MgCO3}$ &nbsp; (C) $\ce{CaCO3}$ &nbsp; (D) $\ce{Na2CO3}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>Number of neutrons in Tritium ($^3_1\text{H}$) is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>2</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>Number of water molecules in 1 formula unit of Gypsum is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>2</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Numerical</span><p>Oxidation state of oxygen in $\ce{KO2}$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>-0.5</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>How many groups belong to the Hydride Gap?</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>3</strong> (7, 8, 9).</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>Number of $\ce{P}$ atoms in one formula unit of Calgon ($\ce{Na6P6O18}$) is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>6</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Integer</span><p>Coordination number of $\ce{Be}$ in solid $\ce{BeCl2}$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>Number of $\ce{O-O}$ bonds in $\ce{H2O2}$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>1</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match (P: $\ce{Li}$, Q: $\ce{Na}$, R: $\ce{K}$, S: $\ce{Ba}$) with flame: (1) Golden yellow, (2) Crimson red, (3) Violet, (4) Apple green.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→2, Q→1, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match (P: $\ce{Na2CO3.10H2O}$, Q: $\ce{NaHCO3}$, R: $\ce{CaOCl2}$, S: $\ce{CaSO4.\frac{1}{2}H2O}$) with: (1) Baking soda, (2) Washing soda, (3) PoP, (4) Bleaching powder.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→2, Q→1, R→4, S→3.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> $\ce{BeSO4}$ is soluble in water while $\ce{BaSO4}$ is insoluble. <strong>R:</strong> Hydration enthalpy of $\ce{Be^{2+}}$ is much larger than its lattice enthalpy.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> $\ce{Li}$ is the strongest reducing agent in aqueous solution. <strong>R:</strong> $\ce{Li+}$ has the highest hydration enthalpy among alkali metal ions.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>Hydrogen &amp; $\ce{H2O2}$</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>Hydride gap: 7, 8, 9</li><li>$\ce{H2O2}$: open-book ($111.5^\circ$ gas)</li><li>Hardness: Clark/Calgon/Soda</li></ul></div>
+          <div class="chem-revision-card"><h4>Group 1</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{Li}$(Red), $\ce{Na}$(Yellow), $\ce{K}$(Violet)</li><li>Liq $\ce{NH3}$: blue, paramagnetic</li><li>$\ce{Li+}$: max hydration, min mobility</li></ul></div>
+          <div class="chem-revision-card"><h4>Group 2</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{M(OH)2}$ solub $\uparrow$; $\ce{MSO4}$ solub $\downarrow$</li><li>$\ce{Be, Mg}$: NO flame colour</li></ul></div>
+          <div class="chem-revision-card"><h4>Compounds</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>PoP: $\ce{CaSO4.\frac{1}{2}H2O}$</li><li>Solvay: $\ce{Na2CO3}$ (not $\ce{K2CO3}$)</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./13-periodic-table.html">Chapter 13: Periodic Table</a> — Diagonal $\ce{Li-Mg}$ and $\ce{Be-Al}$ relationships.</li>
+          <li><a href="./15-p-block-13-14.html">Chapter 15: p-Block (Group 13 &amp; 14)</a> — Continues main-group chemistry!</li>
+          <li><strong>Advanced Extension — Crown Ethers &amp; Cryptands:</strong> Selective complexation of $\ce{Li+, Na+, K+}$ by 12-crown-4, 15-crown-5, and 18-crown-6 based on cavity size matching.</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./13-periodic-table.html">← Previous: Chapter 13 — Periodic Table</a>
+        <a class="chem-btn chem-btn-primary" href="./15-p-block-13-14.html">Next: Chapter 15 — p-Block (13–14) →</a>
       </nav>
     </main>
   </div>
+
   <script src="../chemistry-script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var FLAME = {
+        Li: { col: '#ef4444', txt: 'Crimson Red (670 nm)' },
+        Na: { col: '#facc15', txt: 'Golden Yellow (589 nm)' },
+        K:  { col: '#c084fc', txt: 'Violet / Lilac (766 nm)' },
+        Ca: { col: '#f97316', txt: 'Brick Red (622 nm)' },
+        Sr: { col: '#e11d48', txt: 'Crimson (650 nm)' },
+        Ba: { col: '#4ade80', txt: 'Apple Green (524 nm)' }
+      };
+      var el1 = document.getElementById('chem14-sim1-el'), r1 = document.getElementById('chem14-sim1-readout');
+      var sim1 = window.chemApp.createSimLoop('chem14-sim1-canvas', function (ctx, w, h, t) {
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+        var f = FLAME[el1.value];
+        // Burner
+        ctx.fillStyle = '#475569'; ctx.fillRect(160, 145, 40, 35);
+        // Flame
+        var flick = Math.sin(t * 8) * 5;
+        ctx.fillStyle = f.col;
+        ctx.beginPath(); ctx.moveTo(162, 145); ctx.quadraticCurveTo(180 + flick, 25, 198, 145); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.fillText(el1.value + ' Flame: ' + f.txt, 280, 95);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '13px Inter, sans-serif';
+        ctx.fillText('Note: Be and Mg give NO colour in Bunsen flame!', 280, 128);
+      });
+      el1.addEventListener('change', function () {
+        r1.textContent = el1.value + ': ' + FLAME[el1.value].txt + ' | Note: Be and Mg give NO flame colour (high IE!)';
+        if (sim1) sim1.redraw();
+      });
+      document.getElementById('chem14-sim1-play').addEventListener('click', function () { this.textContent = sim1.toggle() ? '⏸ Pause' : '▶ Play'; });
+      document.getElementById('chem14-sim1-reset').addEventListener('click', function () { el1.value = 'Na'; el1.dispatchEvent(new Event('change')); sim1.reset(); });
+    })();
+  </script>
 </body>
 </html>

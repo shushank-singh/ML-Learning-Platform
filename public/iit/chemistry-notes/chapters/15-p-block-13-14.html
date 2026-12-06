@@ -3,94 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chapter 15: p-Block (Group 13 &amp; 14) — IIT-JEE Chemistry</title>
-  <link rel="stylesheet" href="../chemistry-style.css" />
+  <title>Chapter 15: p-Block (Group 13 &amp; 14) | IIT-JEE Chemistry</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../chemistry-style.css" />
 </head>
-<body>
+<body class="chem-body">
   <header class="chem-topbar">
     <div class="chem-topbar-left">
-      <a class="chem-brand-link" href="../index.html"><span class="chem-brand-badge">CHEM • 15</span><span>IIT-JEE Notes</span></a>
-      <span class="chem-topbar-title">p-Block Elements (Group 13 &amp; 14)</span>
+      <button id="chem-menu-toggle" class="chem-btn chem-menu-btn" type="button">☰ TOC</button>
+      <a class="chem-brand-link" href="../index.html">
+        <span class="chem-brand-badge">CHEM • CH 15</span>
+        <span>p-Block (13 &amp; 14)</span>
+      </a>
+      <span class="chem-topbar-title">Boron Family, Diborane, Borax, Carbon, Silicones &amp; Silicates</span>
     </div>
     <div class="chem-topbar-actions">
-      <a class="chem-btn" href="../index.html">📚 All Chapters</a>
-      <button id="chem-expand-all" class="chem-btn chem-no-print" type="button">▼ Expand Solutions</button>
-      <button id="chem-collapse-all" class="chem-btn chem-no-print" type="button">▲ Collapse</button>
-      <button id="chem-mark-done-btn" class="chem-btn" data-chapter-id="15" type="button">☐ Mark Complete</button>
-      <button class="chem-btn chem-no-print" onclick="window.print()" type="button">🖨️ Print A4</button>
+      <button id="chem-mark-complete" class="chem-btn" data-chem-chapter="15-p-block-13-14" type="button">☐ Mark Complete</button>
       <button id="chem-theme-toggle" class="chem-btn" type="button">🌙 Dark</button>
+      <a class="chem-btn" href="../index.html">🏠 Index</a>
     </div>
   </header>
 
   <div class="chem-layout">
-    <aside class="chem-sidebar chem-no-print"><div class="chem-sidebar-heading">Chapter Contents</div><ul id="chem-toc-list" class="chem-toc-list"></ul></aside>
+    <aside id="chem-sidebar" class="chem-sidebar">
+      <h2 class="chem-sidebar-heading">Chapter 15 Contents</h2>
+      <ul class="chem-toc-list">
+        <li><a class="chem-toc-link" href="#overview">1. 🎯 Chapter Overview</a></li>
+        <li><a class="chem-toc-link" href="#concept-map">2. 🧠 Concept Map</a></li>
+        <li><a class="chem-toc-link" href="#theory">3. 📖 Topic-wise Theory</a></li>
+        <li><a class="chem-toc-link" href="#sub-1">3.1 Group 13 Trends, Inert Pair &amp; $\ce{BF3}$ Back-Bonding</a></li>
+        <li><a class="chem-toc-link" href="#sub-2">3.2 Borax, Boric Acid &amp; Inorganic Benzene</a></li>
+        <li><a class="chem-toc-link" href="#sub-3">3.3 Diborane ($\ce{B2H6}$) 3c–2e Banana Bonds</a></li>
+        <li><a class="chem-toc-link" href="#sub-4">3.4 Group 14 Trends &amp; Allotropes of Carbon</a></li>
+        <li><a class="chem-toc-link" href="#sub-5">3.5 $\ce{CO, CO2}$ &amp; Hydrolysis of $\ce{SiCl4}$ vs $\ce{CCl4}$</a></li>
+        <li><a class="chem-toc-link" href="#sub-6">3.6 Silicones, Silicates &amp; Zeolites</a></li>
+        <li><a class="chem-toc-link" href="#solved-examples">4. ✍️ Solved Examples (24)</a></li>
+        <li><a class="chem-toc-link" href="#jee-special">5. 🔥 JEE Special &amp; Traps</a></li>
+        <li><a class="chem-toc-link" href="#practice">6. 📝 Practice Questions (26)</a></li>
+        <li><a class="chem-toc-link" href="#revision-sheet">7. ⚡ Quick Revision Sheet</a></li>
+        <li><a class="chem-toc-link" href="#links">8. 🔗 Links &amp; Extensions</a></li>
+      </ul>
+    </aside>
 
     <main class="chem-main">
-      <div class="chem-hero">
-        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 15</span>
-        <h1>Chapter 15: p-Block (Group 13 &amp; 14)</h1>
-        <p>Inert Pair Effect ($\ce{Tl+ > Tl^3+}$, $\ce{Pb^2+ > Pb^4+}$), Borax Bead Test, Orthoboric Acid ($\ce{H3BO3}$), Diborane ($\ce{B2H6}$) &amp; Borazine, Carbon Allotropes, $\ce{CO/CO2}$, Silicates &amp; Silicones.</p>
-        <div class="chem-pill-row">
-          <span class="chem-pill chem-pill-green">JEE Weightage: 3–5% (1–2 Qs)</span>
-          <span class="chem-pill chem-pill-amber">Difficulty: Moderate</span>
-        </div>
-      </div>
-
-      <section class="chem-section">
-        <h2 id="sec-overview">🎯 1. Chapter Overview</h2>
-        <p>In Group 13 ($\ce{B, Al, Ga, In, Tl}$) and Group 14 ($\ce{C, Si, Ge, Sn, Pb}$), the star concept is the <strong>Inert Pair Effect</strong>: as you go down the group, poor shielding by $d$ and $f$ electrons pulls the $ns^2$ pair tight to the nucleus, making the lower oxidation state ($+1$ in Gr 13, $+2$ in Gr 14) more stable!</p>
+      <section class="chem-hero">
+        <span class="chem-pill">🧪 Inorganic Chemistry • Chapter 15 of 33</span>
+        <h1>Chapter 15: p-Block Elements (Group 13 &amp; Group 14)</h1>
+        <p style="color:#cbd5e1;margin:0.4rem 0 0;">
+          Master every NCERT reaction and structure: $\ce{BX3}$ Lewis acidity ($\ce{BI3 &gt; BBr3 &gt; BCl3 &gt; BF3}$), Borax bead test, $\ce{H3BO3}$ monobasic nature, Diborane ($\ce{B2H6}$) banana bonds, Borazine, Fullerenes, Silicones, and Silicate types!
+        </p>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-theory">📖 2. Group 13 &amp; Group 14 NCERT Essentials</h2>
+      <section id="overview" class="chem-section">
+        <h2 class="chem-section-title">1. 🎯 Chapter Overview</h2>
+        <p>Group 13 (Boron family) and Group 14 (Carbon family) introduce two of JEE's favourite structural concepts: <strong>$p\pi\text{–}p\pi$ back-bonding</strong> (in $\ce{BF3}$ and $\ce{B(OH)3}$) and <strong>3-centre 2-electron (3c–2e) banana bonds</strong> (in $\ce{B2H6}$).</p>
+        <div class="chem-table-wrap">
+          <table class="chem-table">
+            <thead><tr><th>Parameter</th><th>JEE Main</th><th>JEE Advanced</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weightage</strong></td><td>1–2 questions (4–8 marks)</td><td>1–2 questions (4–8 marks)</td></tr>
+              <tr><td><strong>High-Yield Topics</strong></td><td colspan="2">$\ce{BX3}$ Lewis acidity, $\ce{B2H6}$ reactions with $\ce{NH3}$, Borax/Boric acid, $\ce{SiCl4}$ hydrolysis, Silicate oxygen-sharing formula.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-1">2.1 Group 13: Boron Family, Borax, Boric Acid &amp; Diborane</h3>
-          <div class="chem-box chem-box-reaction">
-            <div class="chem-box-title">🧪 Key Group 13 Facts &amp; Reactions</div>
+      <section id="concept-map" class="chem-section">
+        <h2 class="chem-section-title">2. 🧠 Concept Map</h2>
+        <div class="chem-diagram-card">
+          <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Group 13 and 14 Concept Map">
+            <defs><marker id="chem-arr-15" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#34d399" /></marker></defs>
+            <rect width="860" height="320" rx="14" fill="#0f172a" />
+            <rect x="305" y="125" width="250" height="68" rx="14" fill="#10b981" />
+            <text x="430" y="155" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">GROUPS 13 &amp; 14</text>
+            <text x="430" y="177" text-anchor="middle" fill="#d1fae5" font-size="12">Boron &amp; Carbon Families</text>
+
+            <rect x="40" y="25" width="220" height="66" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="150" y="53" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Group 13 &amp; Back-Bonding</text>
+            <text x="150" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">BI₃ &gt; BBr₃ &gt; BCl₃ &gt; BF₃</text>
+            <line x1="260" y1="70" x2="320" y2="130" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-15)" />
+
+            <rect x="600" y="25" width="220" height="66" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2" />
+            <text x="710" y="53" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">B₂H₆, Borax &amp; H₃BO₃</text>
+            <text x="710" y="75" text-anchor="middle" fill="#cbd5e1" font-size="12">3c–2e Bonds • Borazine</text>
+            <line x1="600" y1="70" x2="540" y2="130" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-15)" />
+
+            <rect x="40" y="230" width="220" height="66" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="150" y="258" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="700">Carbon Allotropes</text>
+            <text x="150" y="280" text-anchor="middle" fill="#cbd5e1" font-size="12">Diamond • Graphite • C₆₀</text>
+            <line x1="335" y1="193" x2="225" y2="230" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-15)" />
+
+            <rect x="600" y="230" width="220" height="66" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="2" />
+            <text x="710" y="258" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="700">Silicones &amp; Silicates</text>
+            <text x="710" y="280" text-anchor="middle" fill="#cbd5e1" font-size="12">SiO₄⁴⁻ Tetrahedra • R₂SiO</text>
+            <line x1="525" y1="193" x2="635" y2="230" stroke="#34d399" stroke-width="2" marker-end="url(#chem-arr-15)" />
+          </svg>
+          <div class="chem-diagram-caption">Figure 15.1: Group 13 &amp; 14 Master Map</div>
+        </div>
+      </section>
+
+      <section id="theory" class="chem-section">
+        <h2 class="chem-section-title">3. 📖 Topic-wise Theory</h2>
+
+        <div id="sub-1" class="chem-subtopic">
+          <h3>3.1 Group 13 Trends, Inert Pair Effect &amp; $\ce{BX3}$ Lewis Acidity</h3>
+          <div class="chem-warn-box chem-box">
+            <div class="chem-box-title">⚠️ Group 13 Exceptions</div>
             <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Stability of $+1$ state:</strong> $\ce{Al+ < Ga+ < In+ < Tl+}$ ($\ce{Tl^3+}$ is a strong oxidizing agent!).</li>
-              <li><strong>Borax ($\ce{Na2B4O7 \cdot 10H2O}$):</strong> Actual structure is $\ce{Na2[B4O5(OH)4] \cdot 8H2O}$ (two $sp^2$ and two $sp^3$ Boron atoms!). Aqueous solution is alkaline.</li>
-              <li><strong>Orthoboric Acid ($\ce{H3BO3}$):</strong> Weak <strong>monobasic Lewis acid</strong> (accepts $\ce{OH-}$ from water: $\ce{B(OH)3 + 2H2O -> [B(OH)4]- + H3O+}$). Has 2D H-bonded layered structure (slippery!).</li>
-              <li><strong>Diborane ($\ce{B2H6}$):</strong> $4$ terminal $\ce{B-H}$ ($2\text{c}-2e^-$) + $2$ bridging $\ce{B-H-B}$ ($3\text{c}-2e^-$ banana bonds). With $\ce{NH3}$ at high $T$ gives <strong>Borazine ($\ce{B3N3H6}$)</strong>, "Inorganic Benzene" ($6\pi$ electrons, planar!).</li>
-              <li><strong>$\ce{AlCl3}$:</strong> Exists as dimer $\ce{Al2Cl6}$ ($3\text{c}-4e^-$ chlorobridges) in vapour phase.</li>
+              <li><strong>Atomic Radius:</strong> $\ce{B &lt; Ga &lt; Al &lt; In &lt; Tl}$ ($\ce{Ga}$ is smaller than $\ce{Al}$!).</li>
+              <li><strong>$\text{IE}_1$:</strong> $\ce{B &gt; Tl &gt; Ga &gt; Al &gt; In}$.</li>
+              <li><strong>Inert Pair Effect:</strong> Stability of $+1$ OS increases down the group: $\ce{Al+ &lt; Ga+ &lt; In+ &lt; Tl+}$. Thus $\ce{TlCl3}$ is a strong oxidizing agent ($\ce{Tl^{3+} -> Tl+}$)!</li>
+              <li><strong>Lewis Acidity of $\ce{BX3}$:</strong> $\ce{BF3 &lt; BCl3 &lt; BBr3 &lt; BI3}$! Why is $\ce{BF3}$ the <em>weakest</em>? Because $2p\pi\text{–}2p\pi$ back-donation from $\ce{F}$ into Boron's vacant $2p$ orbital is strongest!</li>
             </ul>
           </div>
         </div>
 
-        <div class="chem-subtopic">
-          <h3 id="subtopic-2">2.2 Group 14: Carbon Family, Allotropes, Silicates &amp; Silicones</h3>
-          <div class="chem-box chem-box-definition">
-            <div class="chem-box-title">📘 Key Group 14 Facts</div>
+        <div id="sub-2" class="chem-subtopic">
+          <h3>3.2 Borax, Boric Acid &amp; Inorganic Benzene (Borazine)</h3>
+          <div class="chem-reaction-box chem-box">
+            <div class="chem-box-title">🧪 Key Boron Compounds</div>
             <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
-              <li><strong>Inert Pair:</strong> $\ce{Pb^2+}$ is more stable than $\ce{Pb^4+}$ ($\ce{PbO2}$ is a strong oxidizing agent), whereas $\ce{Sn^2+}$ is a strong reducing agent!</li>
-              <li><strong>Hydrolysis of Tetrahalides:</strong> $\ce{CCl4}$ does NOT hydrolyse (no $d$-orbitals on $\ce{C}$), whereas $\ce{SiCl4 + 4H2O -> Si(OH)4 + 4HCl}$.</li>
-              <li><strong>Allotropes of Carbon:</strong> Diamond ($sp^3$, 3D, insulator, hardest); Graphite ($sp^2$, 2D hexagonal layers, conductor, thermodynamically most stable); $\ce{C60}$ Buckminsterfullerene ($sp^2$, 20 hexagons + 12 pentagons, football!).</li>
-              <li><strong>Silicates (Basic unit $\ce{SiO4^{4-}}$, $sp^3$):</strong> Orthosilicates ($0$ shared $\ce{O}$), Pyrosilicates ($\ce{Si2O7^{6-}}$, $1$ shared $\ce{O}$), Chain/Ring ($\ce{(SiO3^{2-})_n}$, $2$ shared $\ce{O}$), Sheet ($\ce{(Si2O5^{2-})_n}$, $3$ shared $\ce{O}$), 3D ($\ce{SiO2}$, $4$ shared $\ce{O}$).</li>
-              <li><strong>Silicones:</strong> Polymeric organosilicon compounds with $(\ce{-R2SiO-})_n$ repeating unit, made by hydrolysis of $\ce{R2SiCl2}$. Water-repellent, thermally stable! ($\ce{RSiCl3}$ gives cross-linked 3D silicone; $\ce{R3SiCl}$ acts as chain-stopper!).</li>
+              <li><strong>Borax ($\ce{Na2B4O7.10H2O}$):</strong> Actual structure is $\ce{Na2[B4O5(OH)4].8H2O}$ (two $sp^2$ and two $sp^3$ Boron atoms!). Aqueous solution is alkaline. Heating gives transparent glass bead ($\ce{NaBO2 + B2O3}$).</li>
+              <li><strong>Boric Acid ($\ce{H3BO3}$):</strong> Weak <strong>monobasic Lewis acid</strong> (NOT proton donor!): $\ce{B(OH)3 + 2H2O -> [B(OH)4]- + H3O+}$. Has a layered H-bonded sheet structure (slippery!).</li>
+              <li><strong>Borazine ($\ce{B3N3H6}$):</strong> Called "Inorganic Benzene", prepared from $\ce{3B2H6 + 6NH3 ->[\Delta] 2B3N3H6 + 12H2}$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-3" class="chem-subtopic">
+          <h3>3.3 Diborane ($\ce{B2H6}$) &amp; 3-Centre 2-Electron (3c–2e) Bonds</h3>
+          <div class="chem-diagram-card">
+            <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diborane Banana Bond Structure">
+              <rect width="760" height="200" rx="12" fill="#0f172a" />
+              <text x="380" y="28" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Diborane (B₂H₆): 4 Terminal (2c–2e) + 2 Bridging Banana (3c–2e) Bonds</text>
+              <circle cx="280" cy="105" r="20" fill="#38bdf8" /><text x="280" y="110" text-anchor="middle" fill="#fff" font-weight="700">B</text>
+              <circle cx="480" cy="105" r="20" fill="#38bdf8" /><text x="480" y="110" text-anchor="middle" fill="#fff" font-weight="700">B</text>
+              <!-- Bridging H -->
+              <circle cx="380" cy="58" r="14" fill="#fbbf24" /><text x="380" y="63" text-anchor="middle" fill="#000" font-size="12" font-weight="700">H_b</text>
+              <circle cx="380" cy="152" r="14" fill="#fbbf24" /><text x="380" y="157" text-anchor="middle" fill="#000" font-size="12" font-weight="700">H_b</text>
+              <path d="M298,92 Q380,40 462,92" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,3" />
+              <path d="M298,118 Q380,170 462,118" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,3" />
+              <!-- Terminal H -->
+              <line x1="262" y1="95" x2="205" y2="62" stroke="#34d399" stroke-width="2.5" />
+              <line x1="262" y1="115" x2="205" y2="148" stroke="#34d399" stroke-width="2.5" />
+              <line x1="498" y1="95" x2="555" y2="62" stroke="#34d399" stroke-width="2.5" />
+              <line x1="498" y1="115" x2="555" y2="148" stroke="#34d399" stroke-width="2.5" />
+              <circle cx="195" cy="56" r="12" fill="#34d399" /><text x="195" y="60" text-anchor="middle" fill="#000" font-size="11" font-weight="700">H</text>
+              <circle cx="195" cy="154" r="12" fill="#34d399" /><text x="195" y="158" text-anchor="middle" fill="#000" font-size="11" font-weight="700">H</text>
+              <circle cx="565" cy="56" r="12" fill="#34d399" /><text x="565" y="60" text-anchor="middle" fill="#000" font-size="11" font-weight="700">H</text>
+              <circle cx="565" cy="154" r="12" fill="#34d399" /><text x="565" y="158" text-anchor="middle" fill="#000" font-size="11" font-weight="700">H</text>
+            </svg>
+            <div class="chem-diagram-caption">Figure 15.2: Diborane ($sp^3$ Boron; 6 atoms coplanar, 2 bridging H perpendicular)</div>
+          </div>
+        </div>
+
+        <div id="sub-4" class="chem-subtopic">
+          <h3>3.4 Group 14 Trends &amp; Allotropes of Carbon</h3>
+          <div class="chem-def-box chem-box">
+            <div class="chem-box-title">📘 Diamond, Graphite &amp; Buckminsterfullerene ($\ce{C60}$)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Diamond:</strong> $sp^3$, 3D network, hardest, insulator.</li>
+              <li><strong>Graphite:</strong> $sp^2$, hexagonal layers with van der Waals forces, conductor, thermodynamically most stable ($\Delta_f H^\circ = 0$).</li>
+              <li><strong>$\ce{C60}$ Fullerene:</strong> $sp^2$, soccer-ball with <strong>20 six-membered rings and 12 five-membered rings</strong> (no dangling bonds!).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="sub-5" class="chem-subtopic">
+          <h3>3.5 $\ce{CO, CO2}$ &amp; Hydrolysis of $\ce{CCl4}$ vs $\ce{SiCl4}$</h3>
+          <p><strong>$\ce{CCl4}$ does NOT hydrolyze</strong> in water because Carbon lacks vacant $d$-orbitals! <strong>$\ce{SiCl4}$ hydrolyzes violently</strong> ($\ce{SiCl4 + 4H2O -> Si(OH)4 + 4HCl}$) using vacant $3d$ orbitals on $\ce{Si}$.</p>
+        </div>
+
+        <div id="sub-6" class="chem-subtopic">
+          <h3>3.6 Silicones &amp; Silicates</h3>
+          <div class="chem-formula-box chem-box">
+            <div class="chem-box-title">📐 Silicate Classification (Basic Unit = $\ce{SiO4^{4-}}$)</div>
+            <ul style="margin:0.3rem 0 0;padding-left:1.25rem;">
+              <li><strong>Orthosilicates:</strong> $0$ shared O ($\ce{SiO4^{4-}}$, e.g. Zircon $\ce{ZrSiO4}$).</li>
+              <li><strong>Pyrosilicates:</strong> $1$ shared O ($\ce{Si2O7^{6-}}$, e.g. Thortveitite).</li>
+              <li><strong>Chain / Cyclic Silicates:</strong> $2$ shared O ($(\ce{SiO3^{2-}})_n$, e.g. Beryl $\ce{Be3Al2Si6O18}$).</li>
+              <li><strong>Sheet Silicates:</strong> $3$ shared O ($(\ce{Si2O5^{2-}})_n$, e.g. Talc, Mica).</li>
+              <li><strong>3D Silicates:</strong> $4$ shared O ($\ce{SiO2}$, Quartz, Feldspar, Zeolites).</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="chem-section">
-        <h2 id="sec-practice">📝 6. Practice Drill</h2>
-        <div class="chem-question-card"><div class="chem-q-header"><strong>Q1–Q4</strong><span class="chem-q-badge chem-q-main">JEE Main</span></div><p>Q1: Why is $\ce{CO2}$ a gas while $\ce{SiO2}$ is a high-melting solid? Q2: Hybridisation of $\ce{B}$ in $\ce{H3BO3}$ vs $[\ce{B(OH)4}]-$? Q3: Which chloride is used as a chain-stopper in silicone synthesis? Q4: Number of pentagons and hexagons in $\ce{C60}$?</p><details class="chem-details"><summary>Answers</summary><div class="chem-details-body">Q1: $\ce{C}$ forms $p\pi-p\pi$ double bonds ($\ce{O=C=O}$ discrete), $\ce{Si}$ forms 3D $\ce{Si-O-Si}$ single-bond network | Q2: $sp^2 \to sp^3$ | Q3: $\ce{R3SiCl}$ | Q4: 12 pentagons, 20 hexagons.</div></details></div>
+      <section id="solved-examples" class="chem-section">
+        <h2 class="chem-section-title">4. ✍️ Solved Examples (4 per Subtopic = 24)</h2>
+        <h3 style="color:var(--chem-purple);">Subtopic 3.1: Group 13 &amp; $\ce{BX3}$</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 1 (Easy)</div><p>Arrange $\ce{BF3, BCl3, BBr3, BI3}$ in increasing order of Lewis acid strength.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{BF3 &lt; BCl3 &lt; BBr3 &lt; BI3}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 2 (JEE Main)</div><p>Why does $\ce{AlCl3}$ exist as a dimer $\ce{Al2Cl6}$ while $\ce{BCl3}$ is a monomer?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Small $\ce{B}$ cannot accommodate 4 large $\ce{Cl}$ atoms around it; larger $\ce{Al}$ forms $\ce{Al2Cl6}$ via $\ce{Cl -> Al}$ coordinate bonds.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 3 (JEE Main)</div><p>Which is more stable: $\ce{TlCl}$ or $\ce{TlCl3}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{TlCl}$ ($+1$ OS) due to Inert Pair Effect.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 4 (JEE Advanced)</div><p>Why does $\ce{Al}$ become passive when dipped in conc. $\ce{HNO3}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Conc. $\ce{HNO3}$ forms a thin, protective, non-porous $\ce{Al2O3}$ layer on the surface.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.2: Borax &amp; Boric Acid</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 5 (Easy)</div><p>What is the basicity of orthoboric acid ($\ce{H3BO3}$)?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>1 (monobasic Lewis acid).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 6 (JEE Main)</div><p>How many $sp^2$ and $sp^3$ Boron atoms are in Borax ($\ce{Na2[B4O5(OH)4].8H2O}$)?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>2 $sp^2$ and 2 $sp^3$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 7 (JEE Main)</div><p>What happens when $\ce{H3BO3}$ is heated strongly to red heat?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{H3BO3 ->[373K] HBO2 ->[red heat] B2O3}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 8 (JEE Advanced)</div><p>Why is $\ce{H3BO3}$ titrated with $\ce{NaOH}$ only in the presence of glycerol or mannitol?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Polyols (cis-diols) form a stable chelate complex with $[\ce{B(OH)4}]-$, shifting equilibrium forward and making $\ce{H3BO3}$ act as a strong enough acid for phenolphthalein!</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.3: Diborane</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 9 (Easy)</div><p>How many 2c–2e and 3c–2e bonds are in $\ce{B2H6}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>4 (2c–2e) terminal bonds and 2 (3c–2e) bridging banana bonds.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 10 (JEE Main)</div><p>Give the products of $\ce{B2H6}$ with excess $\ce{NH3}$ at (a) low $T$ and (b) high $T$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>(a) Low $T$: $[\ce{BH2(NH3)2}]+[\ce{BH4}]-$ (unsymmetrical cleavage); (b) High $T$: $\ce{B3N3H6}$ (Borazine) or $(\ce{BN})_x$ at very high $T$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 11 (JEE Main)</div><p>What is the maximum number of atoms in one plane in $\ce{B2H6}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>6 (2 Boron + 4 terminal H atoms).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 12 (JEE Advanced)</div><p>Why does $\ce{B2H6}$ give symmetrical cleavage with $\ce{N(CH3)3}$ ($\to 2\ce{BH3.N(CH3)3}$) but unsymmetrical with $\ce{NH3}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Bulky $\ce{N(CH3)3}$ cannot fit two ligands onto one Boron due to steric hindrance, forcing symmetrical cleavage.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.4: Group 14 &amp; Allotropes</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 13 (Easy)</div><p>How many 5-membered and 6-membered rings are in $\ce{C60}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>12 pentagons and 20 hexagons.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 14 (JEE Main)</div><p>Arrange $\ce{C, Si, Ge, Sn, Pb}$ in order of catenation tendency.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{C \gg Si &gt; Ge \approx Sn \gg Pb}$ ($\ce{Pb}$ shows no catenation).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 15 (JEE Main)</div><p>Which is a stronger oxidizing agent: $\ce{PbO2}$ or $\ce{SnO2}$?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{PbO2}$ (due to Inert Pair Effect, $\ce{Pb^{4+} -> Pb^{2+}}$ readily).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 16 (JEE Advanced)</div><p>Why is $\ce{PbI4}$ unstable / does not exist?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Pb^{4+}}$ is a strong oxidant and $\ce{I-}$ is a strong reductant, so $\ce{Pb^{4+}}$ oxidizes $\ce{I-}$ to $\ce{I2}$ and reduces to $\ce{PbI2}$!</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.5: $\ce{CO, CO2}$ &amp; Hydrolysis</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 17 (Easy)</div><p>Why is $\ce{CO2}$ a gas while $\ce{SiO2}$ is a high-melting solid?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{C}$ forms strong $p\pi\text{–}p\pi$ double bonds ($\ce{O=C=O}$ discrete molecules), while $\ce{Si}$ cannot form stable $3p\pi\text{–}2p\pi$ bonds and forms a 3D $\ce{Si-O-Si}$ network.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 18 (JEE Main)</div><p>What are Producer Gas and Water Gas?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Producer gas: $\ce{CO + N2}$; Water gas (Syngas): $\ce{CO + H2}$.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 19 (JEE Main)</div><p>Why does $\ce{SiF4}$ react with $\ce{HF}$ to give $\ce{H2SiF6}$ while $\ce{CF4}$ does not?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{Si}$ has vacant $3d$ orbitals to expand its coordination number to 6 ($\ce{SiF6^{2-}}$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 20 (JEE Advanced)</div><p>Write the hydrolysis reaction of $\ce{SiCl4}$.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{SiCl4 + 4H2O -> Si(OH)4 + 4HCl}$.</p></div></div>
+
+        <h3 style="color:var(--chem-purple);">Subtopic 3.6: Silicones &amp; Silicates</h3>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 21 (Easy)</div><p>What is the repeating unit of linear silicones?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$-(\ce{R2SiO})-$ (from hydrolysis of $\ce{R2SiCl2}$).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 22 (JEE Main)</div><p>Which chlorosilane acts as a chain-stopper in silicone polymerization?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>$\ce{R3SiCl}$ (monofunctional, stops chain growth).</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 23 (JEE Main)</div><p>How many oxygen atoms are shared per $\ce{SiO4^{4-}}$ tetrahedron in sheet silicates?</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>3 oxygen atoms.</p></div></div>
+        <div class="chem-example-box chem-box"><div class="chem-box-title">Example 24 (JEE Advanced)</div><p>Find the formula of the cyclic silicate anion with 3 $\ce{SiO4}$ units.</p><button class="chem-collapsible-btn" type="button">Show Solution</button><div class="chem-collapsible-body"><p>Each unit shares 2 oxygens $\implies (\ce{SiO3^{2-}})_3 = \ce{Si3O9^{6-}}$.</p></div></div>
       </section>
 
-      <section class="chem-section"><h2 id="sec-revision">⚡ 7. Quick Revision Sheet</h2><div class="chem-revision-sheet"><p style="font-size:0.9rem;margin:0;">Inert pair: $\ce{Tl+ > Tl^3+}$, $\ce{Pb^2+ > Pb^4+}$ | Borax: $2\, sp^2 + 2\, sp^3$ B | $\ce{B2H6}$: two $3\text{c}-2e^-$ | $\ce{CCl4}$ no hydrolysis | $\ce{R3SiCl}$ chain-stopper.</p></div></section>
-      <section class="chem-section"><h2 id="sec-links">🔗 8. Connections</h2><ul><li><strong>p-Block (Ch 16):</strong> Continues $p$-block trends to Groups 15, 16, 17, 18.</li></ul></section>
+      <section id="jee-special" class="chem-section">
+        <h2 class="chem-section-title">5. 🔥 JEE Special: Traps &amp; 10 Must-Remember Results</h2>
+        <div class="chem-warn-box chem-box">
+          <div class="chem-box-title">🚨 Top Examiner Traps</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li><strong>$\ce{H3BO3}$ Basicity Trap:</strong> $\ce{H3BO3}$ is MONOBASIC (not tribasic!) because it accepts $1\ \ce{OH-}$ from water!</li>
+            <li><strong>$\ce{BF3}$ vs $\ce{BI3}$ Trap:</strong> $\ce{BF3}$ is the WEAKEST Lewis acid among $\ce{BX3}$ due to $2p\pi\text{–}2p\pi$ back-bonding!</li>
+            <li><strong>Dry Ice Trap:</strong> Dry ice is solid $\ce{CO2}$ (molecular solid, sublimes at $-78^\circ\text{C}$).</li>
+          </ol>
+        </div>
+        <div class="chem-formula-box chem-box">
+          <div class="chem-box-title">⭐ 10 Must-Remember Results</div>
+          <ol style="margin:0.3rem 0 0;padding-left:1.25rem;">
+            <li>$\ce{BI3 &gt; BBr3 &gt; BCl3 &gt; BF3}$ (Lewis acidity).</li>
+            <li>Borax: $\ce{Na2[B4O5(OH)4].8H2O}$ ($2\ sp^2 + 2\ sp^3$).</li>
+            <li>$\ce{H3BO3}$ = monobasic Lewis acid.</li>
+            <li>$\ce{B2H6}$ = $4$ (2c–2e) + $2$ (3c–2e) bonds.</li>
+            <li>Borazine = $\ce{B3N3H6}$ (Inorganic benzene).</li>
+            <li>$\ce{C60}$ = 20 hexagons + 12 pentagons.</li>
+            <li>$\ce{CCl4}$ no hydrolysis; $\ce{SiCl4}$ hydrolyzes.</li>
+            <li>$\ce{PbI4}$ does not exist.</li>
+            <li>$\ce{R2SiCl2} \to$ linear silicone; $\ce{R3SiCl} \to$ chain stopper.</li>
+            <li>Silicate shared O: Ortho(0), Pyro(1), Chain/Ring(2), Sheet(3), 3D(4).</li>
+          </ol>
+        </div>
+      </section>
 
-      <nav class="chem-chapter-nav">
-        <a class="chem-nav-card" href="./14-hydrogen-s-block.html"><span class="chem-nav-label">← Previous</span><strong>14. Hydrogen &amp; s-Block</strong></a>
-        <a class="chem-nav-card" href="./16-p-block-15-18.html" style="text-align:right;"><span class="chem-nav-label">Next →</span><strong>16. p-Block (Group 15–18)</strong></a>
+      <section id="practice" class="chem-section">
+        <h2 class="chem-section-title">6. 📝 Practice Questions (26 JEE Questions)</h2>
+        <div class="chem-q-card"><span class="chem-q-meta">Q1 • Single Correct</span><p>Strongest Lewis acid among boron trihalides is:<br/>(A) $\ce{BF3}$ &nbsp; (B) $\ce{BCl3}$ &nbsp; (C) $\ce{BBr3}$ &nbsp; (D) $\ce{BI3}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q2 • Single Correct</span><p>Basicity of $\ce{H3BO3}$ is:<br/>(A) $1$ &nbsp; (B) $2$ &nbsp; (C) $3$ &nbsp; (D) $0$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q3 • Single Correct</span><p>Number of 3c–2e bonds in $\ce{B2H6}$ is:<br/>(A) $2$ &nbsp; (B) $4$ &nbsp; (C) $6$ &nbsp; (D) $1$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q4 • Single Correct</span><p>Inorganic benzene is:<br/>(A) $\ce{B2H6}$ &nbsp; (B) $\ce{B3N3H6}$ &nbsp; (C) $\ce{BN}$ &nbsp; (D) $\ce{B4C}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q5 • Single Correct</span><p>Which halide does NOT hydrolyze?<br/>(A) $\ce{SiCl4}$ &nbsp; (B) $\ce{CCl4}$ &nbsp; (C) $\ce{BCl3}$ &nbsp; (D) $\ce{PCl3}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q6 • Single Correct</span><p>Thermodynamically most stable allotrope of Carbon is:<br/>(A) Diamond &nbsp; (B) Graphite &nbsp; (C) $\ce{C60}$ &nbsp; (D) Coke</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q7 • Single Correct</span><p>Which is used as a chain stopper in silicone synthesis?<br/>(A) $\ce{RSiCl3}$ &nbsp; (B) $\ce{R2SiCl2}$ &nbsp; (C) $\ce{R3SiCl}$ &nbsp; (D) $\ce{SiCl4}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q8 • Single Correct</span><p>Pyrosilicate ion formula is:<br/>(A) $\ce{SiO4^{4-}}$ &nbsp; (B) $\ce{Si2O7^{6-}}$ &nbsp; (C) $\ce{SiO3^{2-}}$ &nbsp; (D) $\ce{Si2O5^{2-}}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q9 • Single Correct</span><p>Dry ice is:<br/>(A) Solid $\ce{SO2}$ &nbsp; (B) Solid $\ce{CO2}$ &nbsp; (C) Solid $\ce{NH3}$ &nbsp; (D) Ice at $-50^\circ\text{C}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(B)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q10 • Single Correct</span><p>Which compound does NOT exist?<br/>(A) $\ce{PbCl2}$ &nbsp; (B) $\ce{PbF4}$ &nbsp; (C) $\ce{PbI4}$ &nbsp; (D) $\ce{SnCl4}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q11 • Multiple Correct</span><p>Which are true for $\ce{B2H6}$?<br/>(A) Boron is $sp^3$ &nbsp; (B) Has 2 banana bonds &nbsp; (C) Electron-deficient &nbsp; (D) 6 atoms are coplanar</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q12 • Multiple Correct</span><p>Which are true for Graphite?<br/>(A) $sp^2$ carbon &nbsp; (B) Good conductor &nbsp; (C) Layered structure &nbsp; (D) Lubricant</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q13 • Multiple Correct</span><p>Which are amphoteric?<br/>(A) $\ce{Al2O3}$ &nbsp; (B) $\ce{Ga2O3}$ &nbsp; (C) $\ce{PbO}$ &nbsp; (D) $\ce{SnO2}$</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q14 • Multiple Correct</span><p>Which are true for Borax?<br/>(A) Aqueous solution is basic &nbsp; (B) Has 2 $sp^2$ and 2 $sp^3$ B &nbsp; (C) Gives borax bead test &nbsp; (D) Contains 8 $\ce{H2O}$ of crystallization</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C), (D)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q15 • Multiple Correct</span><p>Which are 3D silicates?<br/>(A) Quartz &nbsp; (B) Feldspar &nbsp; (C) Zeolites &nbsp; (D) Mica</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>(A), (B), (C)</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q16 • Integer</span><p>Number of 5-membered rings in $\ce{C60}$ fullerene is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>12</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q17 • Integer</span><p>Number of 6-membered rings in $\ce{C60}$ fullerene is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>20</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q18 • Integer</span><p>Number of $sp^3$ hybridized Boron atoms in $\ce{Na2[B4O5(OH)4]}$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>2</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q19 • Integer</span><p>Number of bridging $\ce{Cl}$ atoms in $\ce{Al2Cl6}$ dimer is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>2</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q20 • Integer</span><p>Number of $\pi$-bonds in Borazine ($\ce{B3N3H6}$) is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>3</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q21 • Integer</span><p>Number of oxygen atoms shared per $\ce{SiO4^{4-}}$ in quartz is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q22 • Integer</span><p>Covalency of Boron in $[\ce{BF4}]-$ is:</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>4</strong>.</p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q23 • Matrix Matching</span><p>Match (P: Diamond, Q: Graphite, R: $\ce{C60}$, S: $\ce{CO2}$) with: (1) $sp$, (2) $sp^3$, (3) $sp^2$ layered, (4) $sp^2$ cage.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→2, Q→3, R→4, S→1.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q24 • Matrix Matching</span><p>Match (P: Ortho, Q: Pyro, R: Sheet, S: 3D) silicate with shared O: (1) $0$, (2) $1$, (3) $3$, (4) $4$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>P→1, Q→2, R→3, S→4.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q25 • Assertion–Reason</span><p><strong>A:</strong> $\ce{BF3}$ is a weaker Lewis acid than $\ce{BCl3}$. <strong>R:</strong> $2p\pi\text{–}2p\pi$ back-bonding is stronger in $\ce{BF3}$ than $2p\pi\text{–}3p\pi$ in $\ce{BCl3}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+        <div class="chem-q-card"><span class="chem-q-meta">Q26 • Assertion–Reason</span><p><strong>A:</strong> $\ce{CCl4}$ is inert to water. <strong>R:</strong> Carbon lacks vacant $d$-orbitals to accept lone pairs from $\ce{H2O}$.</p><button class="chem-collapsible-btn" type="button">Show Answer</button><div class="chem-collapsible-body"><p><strong>Both A and R are true, and R is the correct explanation of A.</strong></p></div></div>
+      </section>
+
+      <section id="revision-sheet" class="chem-section">
+        <h2 class="chem-section-title">7. ⚡ One-Page Quick Revision Sheet</h2>
+        <div class="chem-revision-grid">
+          <div class="chem-revision-card"><h4>Group 13</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{BI3 &gt; BBr3 &gt; BCl3 &gt; BF3}$</li><li>$\ce{Tl+}$ &gt; $\ce{Tl^{3+}}$ (Inert pair)</li></ul></div>
+          <div class="chem-revision-card"><h4>Boron Compounds</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{H3BO3}$: monobasic Lewis acid</li><li>$\ce{B2H6}$: 4(2c-2e) + 2(3c-2e)</li></ul></div>
+          <div class="chem-revision-card"><h4>Group 14</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{C60}$: 20 hex + 12 pent</li><li>$\ce{CCl4}$ no hyd.; $\ce{SiCl4}$ hyd.</li></ul></div>
+          <div class="chem-revision-card"><h4>Silicates</h4><ul style="margin:0;padding-left:1.1rem;font-size:0.88rem;"><li>$\ce{SiO4^{4-}}$ ($0\to 4$ shared O)</li><li>Silicones: $-(\ce{R2SiO})-$</li></ul></div>
+        </div>
+      </section>
+
+      <section id="links" class="chem-section">
+        <h2 class="chem-section-title">8. 🔗 Links to Other Chapters &amp; Advanced Extensions</h2>
+        <ul>
+          <li><a href="./03-chemical-bonding.html">Chapter 3: Chemical Bonding</a> — Back-bonding &amp; 3c–2e bonding.</li>
+          <li><a href="./16-p-block-15-18.html">Chapter 16: p-Block (Group 15–18)</a> — Continues $p$-block chemistry!</li>
+          <li><strong>Advanced Extension — Wade's Rules for Boranes:</strong> $\ce{B_nH_{n+4}}$ = <em>nido</em>-borane ($\ce{B2H6}$ is $\ce{B_2H_{2+4}}$); $\ce{B_nH_{n+6}}$ = <em>arachno</em>-borane.</li>
+        </ul>
+      </section>
+
+      <nav class="chem-nav-footer">
+        <a class="chem-btn" href="./14-hydrogen-s-block.html">← Previous: Chapter 14 — Hydrogen &amp; s-Block</a>
+        <a class="chem-btn chem-btn-primary" href="./16-p-block-15-18.html">Next: Chapter 16 — p-Block (15–18) →</a>
       </nav>
     </main>
   </div>
+
   <script src="../chemistry-script.js"></script>
 </body>
 </html>
