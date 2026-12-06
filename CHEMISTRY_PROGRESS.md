@@ -48,4 +48,4 @@
 - [x] 30. Biomolecules & Polymers — `chapters/30-biomolecules-polymers.html`
 - [x] 31. Chemistry in Everyday Life — `chapters/31-chemistry-everyday-life.html`
 - [x] 32. Named Reactions & Conversions — `chapters/32-named-reactions.html`
-- [ ] 33. Organic Practical & Purification — `chapters/33-organic-practical.html`
+- [x] 33. Organic Practical & Purification — `chapters/33-organic-practical.html`
