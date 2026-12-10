@@ -30,6 +30,8 @@ import {
   CheckCircle2,
   ShieldCheck,
   RefreshCw,
+  Star,
+  Pin,
 } from 'lucide-react';
 import { IIT_CURRICULUM_STATS } from '@/data/iit';
 import { getPYQCatalogStats } from '@/data/pyq';
@@ -53,7 +55,6 @@ const EXPLORE_CARDS = [
     href: '/iit/syllabus',
     icon: Atom,
     iconBg: 'bg-[#4F8CFF]/15 text-[#4F8CFF] border-[#4F8CFF]/30',
-    emoji: '🚀',
   },
   {
     title: 'Mock Hub',
@@ -61,7 +62,6 @@ const EXPLORE_CARDS = [
     href: '/iit/mock-tests',
     icon: Trophy,
     iconBg: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
-    emoji: '🎯',
   },
   {
     title: 'Notes',
@@ -69,7 +69,6 @@ const EXPLORE_CARDS = [
     href: '/iit/notes',
     icon: FileText,
     iconBg: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/30',
-    emoji: '📝',
   },
   {
     title: 'Mind Maps',
@@ -77,7 +76,6 @@ const EXPLORE_CARDS = [
     href: '/iit/mind-maps',
     icon: Network,
     iconBg: 'bg-pink-500/15 text-pink-400 border-pink-500/30',
-    emoji: '🧠',
   },
   {
     title: 'DPP',
@@ -85,7 +83,6 @@ const EXPLORE_CARDS = [
     href: '/iit/dpp',
     icon: Zap,
     iconBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-    emoji: '⚡',
   },
   {
     title: 'PYQ',
@@ -93,7 +90,6 @@ const EXPLORE_CARDS = [
     href: '/pyq',
     icon: Target,
     iconBg: 'bg-orange-500/15 text-orange-400 border-orange-500/30',
-    emoji: '🎯',
   },
   {
     title: 'Books',
@@ -101,7 +97,6 @@ const EXPLORE_CARDS = [
     href: '/iit/books',
     icon: BookOpen,
     iconBg: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
-    emoji: '📚',
   },
   {
     title: 'Coaching Material',
@@ -109,7 +104,6 @@ const EXPLORE_CARDS = [
     href: '/iit/coaching',
     icon: GraduationCap,
     iconBg: 'bg-violet-500/15 text-[#A66BFF] border-[#A66BFF]/30',
-    emoji: '🎓',
   },
 ];
 
@@ -126,7 +120,7 @@ const WHY_FEATURES = [
   },
   {
     title: 'Fast & Distraction-Free',
-    desc: 'Clean cosmic dark UI, KaTeX math clarity, and keyboard search help students focus on concepts instead of clutter.',
+    desc: 'Distraction-free light & dark interface, KaTeX math clarity, and keyboard search help students focus on concepts instead of clutter.',
     icon: Zap,
   },
   {
@@ -257,10 +251,12 @@ export const IITDashboardHome: React.FC = () => {
       <section className="space-y-5">
         <div className="text-center space-y-1.5">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-[#10121F] border border-slate-200 dark:border-white/10 text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-[#9AA6BF]">
-            ⭐ Featured By Admin
+            <Star className="w-3.5 h-3.5 text-amber-500" />
+            <span>Featured By Admin</span>
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F5F7FF]">
-            📌 Pinned Resources
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F5F7FF] flex items-center justify-center gap-2">
+            <Pin className="w-5 h-5 text-[#4F8CFF]" />
+            <span>Pinned Resources</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-[#9AA6BF]">
             Hand-picked highlights for your JEE preparation.
@@ -342,7 +338,6 @@ export const IITDashboardHome: React.FC = () => {
                       </div>
                       <div className="min-w-0">
                         <div className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF] flex items-center gap-1.5">
-                          <span aria-hidden="true">{card.emoji}</span>
                           <span className="truncate">{card.title}</span>
                         </div>
                         <p className="text-[11px] text-slate-500 dark:text-[#9AA6BF] truncate">

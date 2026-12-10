@@ -20,6 +20,9 @@ import {
   X,
   ExternalLink,
   SlidersHorizontal,
+  Rocket,
+  BarChart2,
+  Sparkles,
 } from 'lucide-react';
 import { UserMenu } from '@/components/auth/UserMenu';
 import { AuthGuard } from '@/components/auth/AuthGuard';
@@ -93,7 +96,10 @@ export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       {announcement.isActive && (
         <div className="w-full bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 border-b border-hairline px-4 py-1.5 text-center text-[11px] sm:text-xs font-medium">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-            <span>🚀 {announcement.message}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Rocket className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span>{announcement.message}</span>
+            </span>
             {announcement.linkUrl && announcement.linkLabel && (
               announcement.linkUrl.startsWith('http') ? (
                 <a
@@ -243,30 +249,34 @@ export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children })
               <Link
                 href="/iit/formulas"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#9AA6BF]"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#9AA6BF] hover:bg-slate-100 dark:hover:bg-[#171A2A]"
               >
-                ⚡ Formula Vault
+                <Zap className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span>Formula Vault</span>
               </Link>
               <Link
                 href="/iit/analytics"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#9AA6BF]"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#9AA6BF] hover:bg-slate-100 dark:hover:bg-[#171A2A]"
               >
-                📊 Student Analytics
+                <BarChart2 className="w-3.5 h-3.5 text-sky-500 shrink-0" />
+                <span>Student Analytics</span>
               </Link>
               <Link
                 href="/iit/ai-tutor"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#9AA6BF]"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#9AA6BF] hover:bg-slate-100 dark:hover:bg-[#171A2A]"
               >
-                🤖 IIT AI Tutor
+                <Sparkles className="w-3.5 h-3.5 text-pink-500 shrink-0" />
+                <span>IIT AI Tutor</span>
               </Link>
               <Link
                 href="/iit/admin"
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#9AA6BF]"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-[#9AA6BF] hover:bg-slate-100 dark:hover:bg-[#171A2A]"
               >
-                ⚙️ Admin CMS
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#A66BFF] shrink-0" />
+                <span>Admin CMS</span>
               </Link>
             </div>
           </nav>

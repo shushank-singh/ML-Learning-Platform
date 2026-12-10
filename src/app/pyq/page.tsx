@@ -11,6 +11,10 @@ import {
   AlertOctagon,
   Upload,
   Search,
+  FileText,
+  ClipboardList,
+  Pin,
+  Trophy,
 } from 'lucide-react';
 import { IIT_CHAPTERS } from '@/data/iit';
 import {
@@ -142,7 +146,7 @@ export default function PYQPortalHomePage() {
           {/* Section 1: JEE Main — Single Paper (2002 - 2018) */}
           <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 sm:p-6 space-y-4">
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF] flex items-center gap-2">
-              <span aria-hidden="true">📄</span>
+              <FileText className="w-4 h-4 text-[#4F8CFF] shrink-0" />
               <span>JEE Main — Single Paper (AIEEE / Offline 2002–2018)</span>
             </h2>
 
@@ -163,7 +167,7 @@ export default function PYQPortalHomePage() {
           <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF] flex items-center gap-2">
-                <span aria-hidden="true">📋</span>
+                <ClipboardList className="w-4 h-4 text-[#4F8CFF] shrink-0" />
                 <span>JEE Main — Shift-wise (2019 onwards)</span>
               </h2>
               <Link href="/pyq/jee-main" className="text-xs font-bold text-[#4F8CFF] hover:underline">
@@ -185,7 +189,10 @@ export default function PYQPortalHomePage() {
                       href={`/pyq/jee-main/${yr}`}
                       className="flex items-center justify-between text-xs font-extrabold text-slate-900 dark:text-[#F5F7FF] hover:text-[#4F8CFF]"
                     >
-                      <span>📌 {yr}</span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <Pin className="w-3.5 h-3.5 text-[#4F8CFF] shrink-0" />
+                        <span>{yr}</span>
+                      </span>
                       <span className="text-[10px] font-mono text-slate-400">{yrPapers.length} shifts</span>
                     </Link>
 
@@ -222,7 +229,7 @@ export default function PYQPortalHomePage() {
           <section className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF] flex items-center gap-2">
-                <span aria-hidden="true">🏆</span>
+                <Trophy className="w-4 h-4 text-[#A66BFF] shrink-0" />
                 <span>JEE Advanced — Paper 1 &amp; Paper 2 ({JEE_ADVANCED_PAPERS.length} Papers)</span>
               </h2>
               <Link href="/pyq/jee-advanced" className="text-xs font-bold text-[#A66BFF] hover:underline">
