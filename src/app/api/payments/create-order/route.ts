@@ -22,11 +22,16 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Owner bypass verification: Owner never pays
-    if (userCtx.role === 'owner' || userCtx.email === process.env.AZURLEARN_OWNER_EMAIL || userCtx.userId === process.env.AZURLEARN_OWNER_ID) {
+    // 2. Owner/Admin bypass verification: Owner & Admin never pay
+    if (
+      userCtx.role === 'owner' ||
+      userCtx.role === 'admin' ||
+      userCtx.email === process.env.AZURLEARN_OWNER_EMAIL ||
+      userCtx.userId === process.env.AZURLEARN_OWNER_ID
+    ) {
       return NextResponse.json(
         {
-          error: 'Your account is identified as the Platform Owner with full, unrestricted access to all curriculum tracks.',
+          error: 'Your account is identified as Platform Admin/Owner with full, unrestricted access to all curriculum tracks.',
           isOwner: true,
         },
         { status: 400 }
@@ -44,7 +49,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const rawTrackId = body.trackId || (body.productId ? body.productId.replace(/_(lifetime|monthly)$/, '') : '');
+    const rawTrackId = body.trackId || (body.productId ? body.productId.replace(/_(lifetime|monthly|quarterly|yearly)$/, '') : '');
     const canonicalTrack = normalizeTrackId(rawTrackId);
     const productId = body.productId || (canonicalTrack === 'all' || body.planId === 'all_access' ? 'all_courses_lifetime' : `${canonicalTrack}_lifetime`);
 

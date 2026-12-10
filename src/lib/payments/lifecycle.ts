@@ -13,6 +13,7 @@ import { getSupabaseAdminClient } from '@/lib/supabase/admin';
 import { CANONICAL_TRACK_IDS, CanonicalTrackId, normalizeTrackId } from '@/lib/entitlements/config';
 import { TrackBillingType } from '@/lib/entitlements/types';
 import { invalidateUserEntitlementCache } from '@/lib/entitlements/server';
+import { getTrackProduct } from '@/lib/payments/products';
 
 export interface SettlementResult {
   success: boolean;
@@ -273,7 +274,60 @@ export async function settleOneTimeOrder(params: {
     }
   }
 
-  // 3. Grant Lifetime Entitlement
+  // 3. Grant Entitlement (Time-limited pass vs Lifetime)
+  const product = getTrackProduct(productId);
+  const durationDays = product?.durationDays ?? null;
+
+  if (durationDays && durationDays > 0) {
+    let baseTime = Date.now();
+    if (admin) {
+      try {
+        const { data: existingGrant } = await admin
+          .from('track_entitlements')
+          .select('valid_until, status')
+          .eq('user_id', userId)
+          .eq('track_id', canonicalTrack)
+          .eq('source_type', 'monthly_subscription')
+          .maybeSingle();
+
+        if (existingGrant?.status === 'active' && existingGrant.valid_until) {
+          const existingEnd = new Date(existingGrant.valid_until).getTime();
+          if (existingEnd > baseTime) {
+            baseTime = existingEnd;
+          }
+        }
+      } catch (err) {
+        console.warn('[Lifecycle] Warning checking existing track pass:', err);
+      }
+    }
+
+    const validUntil = new Date(baseTime + durationDays * 24 * 60 * 60 * 1000).toISOString();
+    const granted = await grantTrackEntitlement({
+      userId,
+      trackId: canonicalTrack,
+      sourceType: 'monthly_subscription',
+      orderId,
+      validUntil,
+    });
+
+    if (!granted) {
+      return {
+        success: false,
+        error: 'Failed to record time-limited pass entitlement.',
+      };
+    }
+
+    invalidateUserEntitlementCache(userId);
+
+    return {
+      success: true,
+      trackId: canonicalTrack,
+      accessType: 'monthly_subscription',
+      orderId,
+      paymentId,
+    };
+  }
+
   const isAllAccess = canonicalTrack === 'all' || productId.includes('all');
 
   if (isAllAccess) {

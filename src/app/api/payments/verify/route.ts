@@ -150,9 +150,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: 'Payment verified and lifetime track entitlement successfully activated!',
+        message:
+          settlement.accessType === 'monthly_subscription'
+            ? 'Payment verified and pass entitlement successfully activated!'
+            : 'Payment verified and lifetime track entitlement successfully activated!',
         trackId: targetTrackId,
-        accessType: 'lifetime',
+        accessType: settlement.accessType || 'lifetime',
         orderId: razorpay_order_id,
         paymentId: razorpay_payment_id,
       },

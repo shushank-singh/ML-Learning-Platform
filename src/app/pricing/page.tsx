@@ -78,8 +78,11 @@ export default function PricingPage() {
     });
   };
 
-  // Launch One-Time Lifetime Checkout
-  const handlePurchaseLifetime = async (trackId: CanonicalTrackId | 'all' = 'all') => {
+  // Launch One-Time Checkout (Lifetime or Time-Limited Academy Pass)
+  const handlePurchaseLifetime = async (
+    trackId: CanonicalTrackId | 'doctor' | 'iit' | 'all' = 'all',
+    customProductId?: string
+  ) => {
     if (!user) {
       window.location.href = '/login?redirectTo=/pricing';
       return;
@@ -94,7 +97,9 @@ export default function PricingPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           trackId,
-          productId: trackId === 'all' ? 'all_courses_lifetime' : `${trackId}_lifetime`,
+          productId:
+            customProductId ||
+            (trackId === 'all' ? 'all_courses_lifetime' : `${trackId}_lifetime`),
         }),
       });
 
@@ -655,6 +660,120 @@ export default function PricingPage() {
           </div>
         </div>
 
+      </div>
+
+      {/* ========================================================= */}
+      {/* DOCTOR (MEDVERSE 3D) & IIT JEE ACADEMY PASSES             */}
+      {/* ========================================================= */}
+      <div className="space-y-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <div>
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+            Doctor (MedVerse 3D) &amp; IIT JEE Master Passes
+          </h2>
+          <p className="text-xs text-slate-500 mt-1">
+            Dedicated Razorpay passes for Medical (MBBS) and IIT JEE + PYQ Portal preparation. Admins &amp; Owners have full unrestricted access.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Doctor (MedVerse 3D) Card */}
+          <div className="rounded-3xl border border-teal-200 dark:border-teal-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-5 shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[11px] font-bold text-teal-700 dark:text-teal-300">
+                  MedVerse 3D · MBBS Academy
+                </span>
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white mt-2">
+                  Doctor Preparation Pass
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  3D Anatomy Atlas, Animation Studio, MBBS Curriculum, Medical AI Tutor, Clinical Cases &amp; Quizzes.
+                </p>
+              </div>
+              {canAccessTrack('doctor') && (
+                <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                  {isOwner ? 'Admin Access' : 'Active'}
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button
+                type="button"
+                disabled={isOwner || checkoutState === 'creating' || checkoutState === 'verifying'}
+                onClick={() => handlePurchaseLifetime('doctor', 'doctor_monthly')}
+                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600 text-left transition-all space-y-1 disabled:opacity-60"
+              >
+                <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">1 Month Pass</div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white">₹79</div>
+                <div className="text-[11px] font-semibold text-teal-600 dark:text-teal-400">Pay via Razorpay →</div>
+              </button>
+
+              <button
+                type="button"
+                disabled={isOwner || checkoutState === 'creating' || checkoutState === 'verifying'}
+                onClick={() => handlePurchaseLifetime('doctor', 'doctor_yearly')}
+                className="p-4 rounded-2xl border-2 border-teal-500/60 bg-teal-50/40 dark:bg-teal-950/30 hover:bg-teal-50 dark:hover:bg-teal-950/50 text-left transition-all space-y-1 disabled:opacity-60"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-teal-700 dark:text-teal-300">1 Year Pass</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-600 text-white">Best Value</span>
+                </div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white">₹399</div>
+                <div className="text-[11px] font-semibold text-teal-600 dark:text-teal-400">Pay via Razorpay →</div>
+              </button>
+            </div>
+          </div>
+
+          {/* IIT JEE Card */}
+          <div className="rounded-3xl border border-indigo-200 dark:border-indigo-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-5 shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                  JEE MASTER · IIT JEE &amp; PYQ
+                </span>
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white mt-2">
+                  IIT JEE Preparation Pass
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                  JEE Hub, Mock Tests, Notes, Mind Maps, DPPs, PYQ Portal (Main &amp; Advanced) &amp; IIT AI Tutor.
+                </p>
+              </div>
+              {canAccessTrack('iit') && (
+                <span className="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
+                  {isOwner ? 'Admin Access' : 'Active'}
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button
+                type="button"
+                disabled={isOwner || checkoutState === 'creating' || checkoutState === 'verifying'}
+                onClick={() => handlePurchaseLifetime('iit', 'iit_monthly')}
+                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 text-left transition-all space-y-1 disabled:opacity-60"
+              >
+                <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">1 Month Pass</div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white">₹29</div>
+                <div className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Pay via Razorpay →</div>
+              </button>
+
+              <button
+                type="button"
+                disabled={isOwner || checkoutState === 'creating' || checkoutState === 'verifying'}
+                onClick={() => handlePurchaseLifetime('iit', 'iit_quarterly')}
+                className="p-4 rounded-2xl border-2 border-indigo-500/60 bg-indigo-50/40 dark:bg-indigo-950/30 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-left transition-all space-y-1 disabled:opacity-60"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">3 Months Pass</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">Popular</span>
+                </div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white">₹79</div>
+                <div className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Pay via Razorpay →</div>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* ========================================================= */}

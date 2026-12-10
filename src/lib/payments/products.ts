@@ -17,14 +17,15 @@ import { CANONICAL_TRACK_IDS, CanonicalTrackId, normalizeTrackId } from '@/lib/e
 import { TrackBillingType } from '@/lib/entitlements/types';
 
 export interface TrackProduct {
-  id: string; // e.g. "all_courses_lifetime", "all_courses_monthly", "ml_lifetime"
-  trackId: CanonicalTrackId | 'all';
+  id: string; // e.g. "all_courses_lifetime", "all_courses_monthly", "doctor_monthly", "iit_quarterly"
+  trackId: CanonicalTrackId | 'doctor' | 'iit' | 'all';
   trackTitle: string;
   billingType: TrackBillingType;
   amountPaise: number | null; // null if unapproved/unconfigured
   currency: 'INR';
   displayPrice: string;
-  billingPeriod: 'lifetime' | 'monthly';
+  billingPeriod: 'lifetime' | 'monthly' | 'quarterly' | 'yearly';
+  durationDays?: number | null; // null/undefined = lifetime or recurring subscription
   isActive: boolean;
   razorpayPlanId: string | null; // Required for monthly subscriptions
   description: string;
@@ -211,6 +212,96 @@ export function buildProductCatalog(): Record<string, TrackProduct> {
   };
   catalog['all_courses_monthly'] = allMonthlyProduct;
   catalog['all_monthly'] = allMonthlyProduct;
+
+  // -------------------------------------------------------------
+  // DOCTOR (MEDVERSE 3D · MBBS) PASSES
+  // -------------------------------------------------------------
+  const doctorMonthlyPaise = process.env.PLANS_DOCTOR_MONTHLY_PAISE
+    ? parseInt(process.env.PLANS_DOCTOR_MONTHLY_PAISE, 10)
+    : 7900; // ₹79 for 1 Month
+
+  catalog['doctor_monthly'] = {
+    id: 'doctor_monthly',
+    trackId: 'doctor',
+    trackTitle: 'Doctor (MedVerse 3D) — 1 Month Pass',
+    billingType: 'one_time',
+    amountPaise: doctorMonthlyPaise,
+    currency: 'INR',
+    displayPrice: `₹${(doctorMonthlyPaise / 100).toLocaleString('en-IN')}`,
+    billingPeriod: 'monthly',
+    durationDays: 30,
+    isActive: true,
+    razorpayPlanId: null,
+    description:
+      'Full 30-day access to 3D Anatomy Atlas, Animation Studio, MBBS Curriculum, Medical AI Tutor, Clinical Cases, and Quizzes.',
+    requiresOwnerApproval: false,
+  };
+
+  const doctorYearlyPaise = process.env.PLANS_DOCTOR_YEARLY_PAISE
+    ? parseInt(process.env.PLANS_DOCTOR_YEARLY_PAISE, 10)
+    : 39900; // ₹399 for 1 Year
+
+  catalog['doctor_yearly'] = {
+    id: 'doctor_yearly',
+    trackId: 'doctor',
+    trackTitle: 'Doctor (MedVerse 3D) — 1 Year Pass',
+    billingType: 'one_time',
+    amountPaise: doctorYearlyPaise,
+    currency: 'INR',
+    displayPrice: `₹${(doctorYearlyPaise / 100).toLocaleString('en-IN')}`,
+    billingPeriod: 'yearly',
+    durationDays: 365,
+    isActive: true,
+    razorpayPlanId: null,
+    description:
+      'Full 1-year (365 days) access to 3D Anatomy Atlas, Animation Studio, MBBS Curriculum, Medical AI Tutor, Clinical Cases, and Quizzes.',
+    requiresOwnerApproval: false,
+  };
+
+  // -------------------------------------------------------------
+  // IIT JEE (JEE MASTER & PYQ PORTAL) PASSES
+  // -------------------------------------------------------------
+  const iitMonthlyPaise = process.env.PLANS_IIT_MONTHLY_PAISE
+    ? parseInt(process.env.PLANS_IIT_MONTHLY_PAISE, 10)
+    : 2900; // ₹29 for 1 Month
+
+  catalog['iit_monthly'] = {
+    id: 'iit_monthly',
+    trackId: 'iit',
+    trackTitle: 'IIT JEE Master & PYQ — 1 Month Pass',
+    billingType: 'one_time',
+    amountPaise: iitMonthlyPaise,
+    currency: 'INR',
+    displayPrice: `₹${(iitMonthlyPaise / 100).toLocaleString('en-IN')}`,
+    billingPeriod: 'monthly',
+    durationDays: 30,
+    isActive: true,
+    razorpayPlanId: null,
+    description:
+      'Full 30-day access to JEE Hub, Mock Tests, Notes, Mind Maps, DPPs, PYQ Portal (Main & Advanced), Books, and IIT AI Tutor.',
+    requiresOwnerApproval: false,
+  };
+
+  const iitQuarterlyPaise = process.env.PLANS_IIT_QUARTERLY_PAISE
+    ? parseInt(process.env.PLANS_IIT_QUARTERLY_PAISE, 10)
+    : 7900; // ₹79 for 3 Months
+
+  catalog['iit_quarterly'] = {
+    id: 'iit_quarterly',
+    trackId: 'iit',
+    trackTitle: 'IIT JEE Master & PYQ — 3 Months Pass',
+    billingType: 'one_time',
+    amountPaise: iitQuarterlyPaise,
+    currency: 'INR',
+    displayPrice: `₹${(iitQuarterlyPaise / 100).toLocaleString('en-IN')}`,
+    billingPeriod: 'quarterly',
+    durationDays: 90,
+    isActive: true,
+    razorpayPlanId: null,
+    description:
+      'Full 3-month (90 days) access to JEE Hub, Mock Tests, Notes, Mind Maps, DPPs, PYQ Portal (Main & Advanced), Books, and IIT AI Tutor.',
+    requiresOwnerApproval: false,
+  };
 
   return catalog;
 }
