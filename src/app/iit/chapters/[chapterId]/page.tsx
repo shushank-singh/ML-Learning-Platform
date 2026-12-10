@@ -102,6 +102,38 @@ const PHYSICS_CHAPTER_NOTES_MAP: Record<string, string> = {
   'phy-experimental-skills': '30-experimental-physics.html',
 };
 
+const CHEMISTRY_CHAPTER_NOTES_MAP: Record<string, string> = {
+  'chem-basic-concepts': '01-some-basic-concepts.html',
+  'chem-atomic-structure': '02-atomic-structure.html',
+  'chem-chemical-bonding': '03-chemical-bonding.html',
+  'chem-states-of-matter': '04-states-of-matter.html',
+  'chem-thermodynamics': '05-chemical-thermodynamics.html',
+  'chem-equilibrium': '06-chemical-equilibrium.html',
+  'chem-redox': '08-redox-electrochemistry.html',
+  'chem-electrochemistry': '08-redox-electrochemistry.html',
+  'chem-kinetics': '09-chemical-kinetics.html',
+  'chem-solutions': '10-solutions-colligative.html',
+  'chem-solid-state': '11-solid-state.html',
+  'chem-surface-chemistry': '12-surface-chemistry.html',
+  'chem-periodicity': '13-periodic-table.html',
+  'chem-hydrogen-s-block': '14-hydrogen-s-block.html',
+  'chem-p-block-11': '15-p-block-13-14.html',
+  'chem-p-block-12': '16-p-block-15-18.html',
+  'chem-d-f-block': '17-d-f-block.html',
+  'chem-coordination': '18-coordination-compounds.html',
+  'chem-metallurgy': '19-metallurgy.html',
+  'chem-practical-chemistry': '20-qualitative-salt-analysis.html',
+  'chem-environmental': '21-environmental-chemistry.html',
+  'chem-goc': '22-goc.html',
+  'chem-hydrocarbons': '24-hydrocarbons.html',
+  'chem-haloalkanes': '26-haloalkanes-haloarenes.html',
+  'chem-alcohols-phenols-ethers': '27-alcohols-phenols-ethers.html',
+  'chem-carbonyls': '28-aldehydes-ketones-acids.html',
+  'chem-amines': '29-amines-diazonium.html',
+  'chem-biomolecules': '30-biomolecules-polymers.html',
+  'chem-polymers-everyday': '31-chemistry-everyday-life.html',
+};
+
 export default function IITChapterWorkspacePage() {
   const params = useParams<{ chapterId: string }>();
   const chapterId = params?.chapterId || '';
@@ -135,6 +167,24 @@ export default function IITChapterWorkspacePage() {
   const [mindMap, setMindMap] = useState<JEEMindMap | undefined>(undefined);
   const [notesViewMode, setNotesViewMode] = useState<'full' | 'topics'>('full');
   const physicsNotesFile = chapter?.subject === 'physics' ? PHYSICS_CHAPTER_NOTES_MAP[chapter.id] : undefined;
+  const chemistryNotesFile = chapter?.subject === 'chemistry' ? CHEMISTRY_CHAPTER_NOTES_MAP[chapter.id] : undefined;
+  const fullNotesSrc = physicsNotesFile
+    ? `/iit/physics-notes/chapters/${physicsNotesFile}`
+    : chemistryNotesFile
+      ? `/iit/chemistry-notes/chapters/${chemistryNotesFile}`
+      : undefined;
+  const fullNotesIndexHref =
+    chapter?.subject === 'physics'
+      ? '/iit/physics-notes/index.html'
+      : chapter?.subject === 'chemistry'
+        ? '/iit/chemistry-notes/index.html'
+        : undefined;
+  const fullNotesIndexLabel =
+    chapter?.subject === 'physics'
+      ? 'All 30 Physics Notes'
+      : chapter?.subject === 'chemistry'
+        ? 'All 33 Chemistry Notes'
+        : undefined;
 
   useEffect(() => {
     if (!chapter) return;
@@ -347,7 +397,7 @@ export default function IITChapterWorkspacePage() {
       )}
 
       {/* TAB 2: COMPLETE NOTES */}
-      {activeTab === 'notes' && physicsNotesFile && notesViewMode === 'full' && (
+      {activeTab === 'notes' && fullNotesSrc && notesViewMode === 'full' && (
         <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#171A2A]">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-[#F5F7FF]">
@@ -364,8 +414,19 @@ export default function IITChapterWorkspacePage() {
                   Topic Summary Cards ({lessons.length})
                 </button>
               )}
+              {fullNotesIndexHref && fullNotesIndexLabel && (
+                <a
+                  href={fullNotesIndexHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] text-xs font-semibold text-slate-700 dark:text-[#9AA6BF] hover:border-[#4F8CFF]"
+                >
+                  <span>{fullNotesIndexLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
               <a
-                href={`/iit/physics-notes/chapters/${physicsNotesFile}`}
+                href={fullNotesSrc}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] text-white text-xs font-bold"
@@ -376,25 +437,38 @@ export default function IITChapterWorkspacePage() {
             </div>
           </div>
           <iframe
-            src={`/iit/physics-notes/chapters/${physicsNotesFile}`}
+            src={fullNotesSrc}
             title={`${chapter.title} Complete Notes`}
             className="w-full h-[82vh] min-h-[680px] border-0 bg-white dark:bg-[#070910]"
           />
         </div>
       )}
 
-      {activeTab === 'notes' && activeLesson && (!physicsNotesFile || notesViewMode === 'topics') && (
+      {activeTab === 'notes' && activeLesson && (!fullNotesSrc || notesViewMode === 'topics') && (
         <div className="space-y-4">
-          {physicsNotesFile && (
-            <div className="flex items-center justify-between rounded-2xl border border-[#4F8CFF]/30 bg-[#4F8CFF]/10 px-4 py-2.5 text-xs">
+          {fullNotesSrc && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#4F8CFF]/30 bg-[#4F8CFF]/10 px-4 py-2.5 text-xs">
               <span className="font-semibold text-[#4F8CFF]">Viewing Topic Summary Cards</span>
-              <button
-                type="button"
-                onClick={() => setNotesViewMode('full')}
-                className="px-3 py-1 rounded-lg bg-[#4F8CFF] text-white font-bold"
-              >
-                ← Back to Full Chapter Notes &amp; Simulations
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {fullNotesIndexHref && fullNotesIndexLabel && (
+                  <a
+                    href={fullNotesIndexHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-lg border border-[#4F8CFF]/40 text-[#4F8CFF] font-bold hover:bg-[#4F8CFF]/10"
+                  >
+                    <span>{fullNotesIndexLabel}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setNotesViewMode('full')}
+                  className="px-3 py-1 rounded-lg bg-[#4F8CFF] text-white font-bold"
+                >
+                  ← Back to Full Chapter Notes &amp; Simulations
+                </button>
+              </div>
             </div>
           )}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

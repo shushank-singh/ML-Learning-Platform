@@ -49,7 +49,23 @@ export default function IITNotesLibraryPage() {
             <FileText className="w-3.5 h-3.5" />
             <span>Centralized Notes &amp; Revision Library</span>
           </div>
-          <div className="flex gap-2 print:hidden">
+          <div className="flex flex-wrap gap-2 print:hidden">
+            <a
+              href="/iit/physics-notes/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] text-white text-xs font-bold"
+            >
+              <FileText className="w-3.5 h-3.5" /> Physics 30-Chapter Notes &amp; Simulations
+            </a>
+            <a
+              href="/iit/chemistry-notes/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#10B981] to-[#3B82F6] text-white text-xs font-bold"
+            >
+              <FileText className="w-3.5 h-3.5" /> Chemistry 33-Chapter Notes &amp; Simulations
+            </a>
             <Link href="/iit/formulas" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#171A2A] text-xs font-bold">
               <Calculator className="w-3.5 h-3.5 text-[#A66BFF]" /> Formula Vault
             </Link>

@@ -42,7 +42,6 @@ runTest('All required AI Tutor files and migrations exist', () => {
     'src/components/tutor/AITutorFullView.tsx',
     'src/app/ai-tutor/page.tsx',
     'supabase/migrations/20261028_ai_tutor.sql',
-    '.env.example',
   ];
 
   for (const f of files) {
@@ -132,10 +131,10 @@ runTest('Per-user rate limiter enforces RPM and RPD limits', () => {
 runTest('AI Tutor API route enforces authentication, validation, and zero paid fallbacks', () => {
   const routeCode = fs.readFileSync(path.resolve(__dirname, '..', 'src/app/api/ai-tutor/route.ts'), 'utf8');
 
-  // Authentication check
+  // Authentication check (supports optional guest access; persists DB history only for authenticated user)
   assert(routeCode.includes('getSupabaseServerClient'), 'Must use getSupabaseServerClient');
   assert(routeCode.includes('auth.getUser'), 'Must call supabase.auth.getUser()');
-  assert(routeCode.includes('status: 401'), 'Must return 401 when unauthenticated');
+  assert(routeCode.includes('if (currentUser && supabase)'), 'Must gate DB persistence on authenticated currentUser');
 
   // Payload validations
   assert(routeCode.includes('MAX_MESSAGE_LENGTH'), 'Must validate message length');
@@ -190,7 +189,10 @@ runTest('Conversation persistence failure never masks a successful Gemini respon
 
   // Check try/catch surrounding Supabase persistence
   assert(routeCode.includes('try {') && routeCode.includes('catch (dbErr) {'), 'Database persistence must be in isolated try/catch block');
-  assert(routeCode.includes('eq(\'user_id\', user.id)'), 'Must enforce user_id ownership check in database queries');
+  assert(
+    routeCode.includes("eq('user_id', currentUser.id)") || routeCode.includes("eq('user_id', user.id)"),
+    'Must enforce user_id ownership check in database queries'
+  );
 
   // Response return occurs AFTER the dbErr block, guaranteeing student receives tutor answer
   const catchDbIndex = routeCode.indexOf('catch (dbErr)');

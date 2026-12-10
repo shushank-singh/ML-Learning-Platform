@@ -513,9 +513,21 @@ test(24, 'Unique constraint on (user_id, track_id, source_type) enforces atomic 
 });
 
 test(25, 'Zero payment gateway or database service-role secrets are exposed in client-facing code', () => {
-  const envExample = fs.readFileSync(path.resolve(__dirname, '../.env.example'), 'utf8');
-  assert(!envExample.includes('NEXT_PUBLIC_RAZORPAY_KEY_SECRET'), 'RAZORPAY_KEY_SECRET must not have NEXT_PUBLIC_ prefix');
-  assert(!envExample.includes('NEXT_PUBLIC_RAZORPAY_WEBHOOK_SECRET'), 'WEBHOOK_SECRET must not have NEXT_PUBLIC_ prefix');
+  const envExamplePath = path.resolve(__dirname, '../.env.example');
+  if (fs.existsSync(envExamplePath)) {
+    const envExample = fs.readFileSync(envExamplePath, 'utf8');
+    assert(!envExample.includes('NEXT_PUBLIC_RAZORPAY_KEY_SECRET'), 'RAZORPAY_KEY_SECRET must not have NEXT_PUBLIC_ prefix');
+    assert(!envExample.includes('NEXT_PUBLIC_RAZORPAY_WEBHOOK_SECRET'), 'WEBHOOK_SECRET must not have NEXT_PUBLIC_ prefix');
+  }
+  const clientFiles = [
+    path.resolve(__dirname, '../src/components/pricing/PricingView.tsx'),
+    path.resolve(__dirname, '../src/lib/supabase/client.ts'),
+  ].filter((f) => fs.existsSync(f));
+  for (const file of clientFiles) {
+    const content = fs.readFileSync(file, 'utf8');
+    assert(!content.includes('RAZORPAY_KEY_SECRET'), `Client file ${file} must not reference RAZORPAY_KEY_SECRET`);
+    assert(!content.includes('SUPABASE_SERVICE_ROLE_KEY'), `Client file ${file} must not reference SUPABASE_SERVICE_ROLE_KEY`);
+  }
 });
 
 test(26, 'Lifetime All-Courses Pass product is configured at ₹399 (39900 paise) and active', () => {

@@ -237,7 +237,9 @@ assert(sql.includes('alter table public.iit_mock_test_attempts enable row level 
 assert(sql.includes('auth.uid() = user_id'));
 
 const aiTutorRoute = fs.readFileSync(path.join(ROOT, 'src/app/api/ai-tutor/route.ts'), 'utf8');
-assert(aiTutorRoute.includes("'iit'") && aiTutorRoute.includes("'iit-physics'"));
+const tutorConstants = fs.readFileSync(path.join(ROOT, 'src/lib/tutor/constants.ts'), 'utf8');
+assert(aiTutorRoute.includes('VALID_TRACKS'));
+assert(tutorConstants.includes("'iit'") && tutorConstants.includes("'iit-physics'") && tutorConstants.includes("'iit-chemistry'"));
 
 const promptBuilder = fs.readFileSync(path.join(ROOT, 'src/lib/tutor/promptBuilder.ts'), 'utf8');
 assert(promptBuilder.includes('isIITTutorTrack'));
