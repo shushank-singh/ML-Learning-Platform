@@ -15,8 +15,8 @@ export const FinalCTASection: React.FC = () => {
     <Reveal>
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 p-5 sm:p-8 lg:p-12 text-white shadow-apple-lg border border-indigo-500/20">
         {/* Background ambient lighting */}
-        <div className="absolute top-0 right-0 -translate-y-12 translate-x-12 w-80 h-80 bg-white/[0.08] rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-80 h-80 bg-cyan-400/[0.12] rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute top-0 right-0 -translate-y-12 w-80 h-80 bg-white/[0.08] rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 translate-y-12 w-80 h-80 bg-cyan-400/[0.12] rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10 max-w-3xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-white text-xs font-semibold">

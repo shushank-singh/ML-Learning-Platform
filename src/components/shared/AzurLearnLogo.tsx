@@ -113,7 +113,7 @@ export const AzurLearnLogo: React.FC<AzurLearnLogoProps> = ({
             </span>
           </div>
           {showSubtitle && (
-            <span className={`${subtitleSizes[size]} font-semibold text-slate-500 dark:text-slate-400 tracking-wide mt-0.5 hidden sm:block whitespace-nowrap`}>
+            <span className={`${subtitleSizes[size]} font-semibold text-slate-500 dark:text-slate-400 tracking-wide mt-0.5 hidden lg:block whitespace-nowrap`}>
               {subtitle}
             </span>
           )}

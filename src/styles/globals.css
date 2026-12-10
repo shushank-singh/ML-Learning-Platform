@@ -167,6 +167,7 @@
 body {
   color: var(--foreground);
   background: var(--background);
+  overflow-x: clip;
   font-feature-settings: "rlig" 1, "calt" 1, "cv02" 1, "cv03" 1, "cv04" 1;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;

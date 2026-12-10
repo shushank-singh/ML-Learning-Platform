@@ -42,8 +42,8 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
   return (
     <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl surface-gradient-soft shadow-apple-lg p-5 sm:p-8 lg:p-12">
       {/* Ambient background glows */}
-      <div className="hidden sm:block absolute -top-32 -left-32 w-80 sm:w-96 h-80 sm:h-96 bg-indigo-500/[0.07] dark:bg-indigo-600/[0.12] rounded-full blur-2xl pointer-events-none" />
-      <div className="hidden sm:block absolute -bottom-32 -right-32 w-80 sm:w-96 h-80 sm:h-96 bg-violet-500/[0.06] dark:bg-cyan-600/[0.1] rounded-full blur-2xl pointer-events-none" />
+      <div className="hidden sm:block absolute -top-32 left-0 w-80 sm:w-96 h-80 sm:h-96 bg-indigo-500/[0.07] dark:bg-indigo-600/[0.12] rounded-full blur-2xl pointer-events-none" />
+      <div className="hidden sm:block absolute -bottom-32 right-0 w-80 sm:w-96 h-80 sm:h-96 bg-violet-500/[0.06] dark:bg-cyan-600/[0.1] rounded-full blur-2xl pointer-events-none" />
 
       {/* Subtle background grid pattern */}
       <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06] pointer-events-none bg-[radial-gradient(#4f46e5_1px,transparent_1px)] [background-size:20px_20px]" />

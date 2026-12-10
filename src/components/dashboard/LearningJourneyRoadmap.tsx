@@ -233,7 +233,7 @@ export const LearningJourneyRoadmap: React.FC = () => {
   return (
     <section id="learning-journey" className="space-y-8 scroll-mt-24">
       {/* Section Header */}
-      <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-subtle border border-hairline text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
             <Compass className="w-3.5 h-3.5" />
@@ -248,7 +248,7 @@ export const LearningJourneyRoadmap: React.FC = () => {
         </div>
 
         {/* Category Filters */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-subtle border border-hairline overflow-x-auto shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-surface-subtle border border-hairline max-w-full">
           <button
             onClick={() => setActiveCategory('ai-ml')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${

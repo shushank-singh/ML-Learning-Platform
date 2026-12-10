@@ -161,12 +161,12 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 sm:gap-3">
-            {/* Left: AzurLearn Brand Logo + Compact Route Switcher */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+          <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 sm:gap-3 min-w-0">
+            {/* Left: AzurLearn Brand Logo + Single Tab Switcher */}
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <Link
                 href="/"
-                className="flex items-center group focus:outline-none"
+                className="flex items-center group focus:outline-none shrink-0"
                 aria-label="AzurLearn Home"
               >
                 <AzurLearnLogo
@@ -185,158 +185,223 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
 
               {!isAuthPage && (
                 <div
-                  className="hidden sm:inline-flex items-center p-0.5 rounded-xl bg-surface-subtle border border-hairline"
+                  className="hidden md:inline-flex items-center p-0.5 rounded-xl bg-surface-subtle border border-hairline shrink-0"
                   role="group"
                   aria-label="Academy route switcher"
                 >
                   <Link
                     href="/"
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                    className={`inline-flex items-center gap-1 px-2 lg:px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all whitespace-nowrap ${
                       isOverviewPage
                         ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                     }`}
                   >
-                    <Layers className="w-3 h-3" />
-                    <span>Overview</span>
+                    <Layers className="w-3 h-3 shrink-0" />
+                    <span className="lg:hidden">Hub</span>
+                    <span className="hidden lg:inline">Overview</span>
                   </Link>
                   <Link
                     href="/engineering"
                     onClick={() => setDivision('engineering')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                    className={`inline-flex items-center gap-1 px-2 lg:px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all whitespace-nowrap ${
                       !isOverviewPage && division === 'engineering'
                         ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                     }`}
                   >
-                    <Cpu className="w-3 h-3" />
-                    <span>Engineering Platform</span>
+                    <Cpu className="w-3 h-3 shrink-0" />
+                    <span className="lg:hidden">Eng</span>
+                    <span className="hidden lg:inline">Engineering</span>
                   </Link>
                   <Link
                     href="/doctor"
                     onClick={() => setDivision('doctor')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                    className={`inline-flex items-center gap-1 px-2 lg:px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all whitespace-nowrap ${
                       !isOverviewPage && division === 'doctor'
                         ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                     }`}
                   >
-                    <Stethoscope className="w-3 h-3" />
+                    <Stethoscope className="w-3 h-3 shrink-0" />
                     <span>Doctor</span>
                   </Link>
                   <Link
                     href="/iit"
                     onClick={() => setDivision('iit')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
+                    className={`inline-flex items-center gap-1 px-2 lg:px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all whitespace-nowrap ${
                       !isOverviewPage && division === 'iit'
                         ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-xs'
                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                     }`}
                   >
-                    <GraduationCap className="w-3 h-3" />
-                    <span>IIT JEE</span>
+                    <GraduationCap className="w-3 h-3 shrink-0" />
+                    <span className="lg:hidden">IIT</span>
+                    <span className="hidden lg:inline">IIT JEE</span>
                   </Link>
                 </div>
               )}
             </div>
 
-            {/* Desktop Navigation Links */}
+            {/* Desktop Navigation Links (xl: 1280px+ only, secondary items in More dropdown) */}
             {!isAuthPage && isOverviewPage && (
-              <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+              <nav className="hidden xl:flex items-center gap-1 min-w-0">
                 <a
                   href="#platform-tools"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-cyan-500" />
-                  <span>Implemented Features</span>
+                  <Sliders className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
+                  <span>Features</span>
                 </a>
-                <Link
-                  href="/engineering"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-indigo-50/70 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <Cpu className="w-3.5 h-3.5 text-indigo-500" />
-                  <span>Engineering Platform</span>
-                </Link>
-                <Link
-                  href="/doctor"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <Stethoscope className="w-3.5 h-3.5 text-teal-500" />
-                  <span>Doctor Platform</span>
-                </Link>
-                <Link
-                  href="/iit"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 rounded-lg hover:bg-amber-50/70 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <GraduationCap className="w-3.5 h-3.5 text-amber-500" />
-                  <span>IIT JEE Prep</span>
-                </Link>
-                <Link
-                  href="/ai-tutor"
-                  prefetch={false}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-pink-600 dark:hover:text-pink-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-pink-500" />
-                  <span>AI Tutor</span>
-                </Link>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => toggleDropdown('more')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                      activeDropdown === 'more'
+                        ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    <span>More</span>
+                    <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${activeDropdown === 'more' ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {activeDropdown === 'more' && (
+                    <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg p-2 z-50 space-y-1">
+                      <Link
+                        href="/ai-tutor"
+                        prefetch={false}
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <Sparkles className="w-4 h-4 text-pink-500 shrink-0" />
+                        <span>AI Tutor &amp; Mentorship</span>
+                      </Link>
+                      <Link
+                        href="/engineering#learning-journey"
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <Compass className="w-4 h-4 text-violet-500 shrink-0" />
+                        <span>Learning Journey Roadmap</span>
+                      </Link>
+                      <Link
+                        href="/daily-review"
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <Flame className="w-4 h-4 text-amber-500 shrink-0" />
+                        <span>Daily Flashcard Review</span>
+                      </Link>
+                      <Link
+                        href="/certificates"
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <Award className="w-4 h-4 text-emerald-500 shrink-0" />
+                        <span>Certificates</span>
+                      </Link>
+                      <Link
+                        href="/pricing"
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <Layers className="w-4 h-4 text-indigo-500 shrink-0" />
+                        <span>Pricing &amp; Plans</span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </nav>
             )}
 
             {!isAuthPage && !isOverviewPage && division === 'doctor' && (
-              <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+              <nav className="hidden xl:flex items-center gap-1 min-w-0">
                 <Link
                   href="/doctor/anatomy"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
                 >
-                  <Stethoscope className="w-3.5 h-3.5 text-teal-500" />
+                  <Stethoscope className="w-3.5 h-3.5 text-teal-500 shrink-0" />
                   <span>3D Anatomy</span>
                 </Link>
                 <Link
-                  href="/doctor/animations"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <HeartPulse className="w-3.5 h-3.5 text-cyan-500" />
-                  <span>Animations</span>
-                </Link>
-                <Link
                   href="/doctor/curriculum"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors whitespace-nowrap"
                 >
-                  <BookOpen className="w-3.5 h-3.5 text-emerald-500" />
+                  <BookOpen className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                   <span>MBBS Syllabus</span>
                 </Link>
-                <Link
-                  href="/doctor/cases"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <ClipboardCheck className="w-3.5 h-3.5 text-violet-500" />
-                  <span>Clinical Cases</span>
-                </Link>
-                <Link
-                  href="/doctor/quizzes"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 rounded-lg hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <CheckSquare className="w-3.5 h-3.5 text-teal-500" />
-                  <span>Quizzes</span>
-                </Link>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => toggleDropdown('more')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                      activeDropdown === 'more'
+                        ? 'text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-teal-950/40'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-teal-600 dark:hover:text-teal-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                    }`}
+                  >
+                    <span>More</span>
+                    <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${activeDropdown === 'more' ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {activeDropdown === 'more' && (
+                    <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg p-2 z-50 space-y-1">
+                      <Link
+                        href="/doctor/animations"
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <HeartPulse className="w-4 h-4 text-cyan-500 shrink-0" />
+                        <span>Animation Studio</span>
+                      </Link>
+                      <Link
+                        href="/doctor/cases"
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <ClipboardCheck className="w-4 h-4 text-violet-500 shrink-0" />
+                        <span>Clinical Cases</span>
+                      </Link>
+                      <Link
+                        href="/doctor/quizzes"
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <CheckSquare className="w-4 h-4 text-teal-500 shrink-0" />
+                        <span>Quizzes &amp; SM-2</span>
+                      </Link>
+                      <Link
+                        href="/doctor/ai-tutor"
+                        onClick={() => setActiveDropdown(null)}
+                        className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-teal-50/70 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        <Sparkles className="w-4 h-4 text-rose-500 shrink-0" />
+                        <span>Medical AI Tutor</span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </nav>
             )}
 
             {!isAuthPage && !isOverviewPage && division === 'engineering' && (
-              <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+              <nav className="hidden xl:flex items-center gap-1 min-w-0">
                 {/* 1. AI & ML Tracks Dropdown */}
                 <div className="relative">
                   <button
                     onClick={() => toggleDropdown('aiml')}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                       activeDropdown === 'aiml' || pathname.startsWith('/curriculum')
                         ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40'
                         : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
-                    <Brain className="w-3.5 h-3.5 text-indigo-500" />
-                    <span>AI & ML Tracks</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === 'aiml' ? 'rotate-180' : ''}`} />
+                    <Brain className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
+                    <span className="2xl:hidden">AI &amp; ML</span>
+                    <span className="hidden 2xl:inline">AI &amp; ML Tracks</span>
+                    <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${activeDropdown === 'aiml' ? 'rotate-180' : ''}`} />
                   </button>
 
                   {activeDropdown === 'aiml' && (
@@ -391,15 +456,16 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
                 <div className="relative">
                   <button
                     onClick={() => toggleDropdown('cs')}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                       activeDropdown === 'cs' || pathname.startsWith('/dsa') || pathname.startsWith('/python') || pathname.startsWith('/java')
                         ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40'
                         : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
-                    <Code2 className="w-3.5 h-3.5 text-emerald-500" />
-                    <span>Programming &amp; CS</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === 'cs' ? 'rotate-180' : ''}`} />
+                    <Code2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                    <span className="2xl:hidden">Code &amp; CS</span>
+                    <span className="hidden 2xl:inline">Programming &amp; CS</span>
+                    <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${activeDropdown === 'cs' ? 'rotate-180' : ''}`} />
                   </button>
 
                   {activeDropdown === 'cs' && (
@@ -443,35 +509,56 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
                   )}
                 </div>
 
-                {/* 3. Practice & Projects Dropdown */}
+                {/* 3. More Dropdown (Practice, Tools, Roadmap, AI Tutor) */}
                 <div className="relative">
                   <button
-                    onClick={() => toggleDropdown('practice')}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                      activeDropdown === 'practice' ||
+                    type="button"
+                    onClick={() => toggleDropdown('more')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                      activeDropdown === 'more' ||
                       pathname.startsWith('/playground') ||
                       pathname.startsWith('/code-lab') ||
                       pathname.startsWith('/projects') ||
                       pathname.startsWith('/quizzes') ||
                       pathname.startsWith('/revision-notes') ||
-                      pathname.startsWith('/formulas')
+                      pathname.startsWith('/formulas') ||
+                      pathname.startsWith('/ai-tutor')
                         ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40'
                         : 'text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
-                    <Sliders className="w-3.5 h-3.5 text-cyan-500" />
-                    <span>Practice &amp; Tools</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${activeDropdown === 'practice' ? 'rotate-180' : ''}`} />
+                    <Sliders className="w-3.5 h-3.5 text-cyan-500 shrink-0" />
+                    <span>More</span>
+                    <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${activeDropdown === 'more' ? 'rotate-180' : ''}`} />
                   </button>
 
-                  {activeDropdown === 'practice' && (
-                    <div className="absolute left-0 mt-2 w-80 sm:w-96 rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg p-2.5 z-50">
-                      <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  {activeDropdown === 'more' && (
+                    <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg p-2.5 z-50">
+                      <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                          Practice Hub &amp; Blueprints
+                          Practice, Roadmap &amp; AI Tutor
                         </span>
                       </div>
-                      <div className="max-h-[380px] overflow-y-auto py-1 space-y-0.5">
+                      <div className="py-1.5 grid grid-cols-2 gap-1 border-b border-slate-100 dark:border-slate-800 mb-1">
+                        <Link
+                          href="/engineering#learning-journey"
+                          onClick={() => setActiveDropdown(null)}
+                          className="flex items-center gap-2 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                        >
+                          <Compass className="w-4 h-4 text-violet-500 shrink-0" />
+                          <span>Roadmap</span>
+                        </Link>
+                        <Link
+                          href="/ai-tutor"
+                          prefetch={false}
+                          onClick={() => setActiveDropdown(null)}
+                          className="flex items-center gap-2 p-2 rounded-xl hover:bg-pink-50/70 dark:hover:bg-slate-800 transition-colors text-xs font-semibold text-slate-700 dark:text-slate-200"
+                        >
+                          <Sparkles className="w-4 h-4 text-pink-500 shrink-0" />
+                          <span>AI Tutor</span>
+                        </Link>
+                      </div>
+                      <div className="max-h-[340px] overflow-y-auto py-1 space-y-0.5">
                         {PRACTICE_AND_TOOLS.map((item) => {
                           const Icon = item.icon;
                           return (
@@ -499,54 +586,32 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
                     </div>
                   )}
                 </div>
-
-                {/* 4. Learning Journey Roadmap Link */}
-                <Link
-                  href="/engineering#learning-journey"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <Compass className="w-3.5 h-3.5 text-violet-500" />
-                  <span>Roadmap</span>
-                </Link>
-
-                {/* 5. AI Tutor Direct Link */}
-                <Link
-                  href="/ai-tutor"
-                  prefetch={false}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                    pathname.startsWith('/ai-tutor')
-                      ? 'text-pink-600 dark:text-pink-400 bg-pink-50 dark:bg-pink-950/40'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-pink-600 dark:hover:text-pink-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-pink-500" />
-                  <span>AI Tutor</span>
-                </Link>
               </nav>
             )}
 
             {/* Right: Actions, Search, Theme, Auth */}
-            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-              {/* Global Search Button */}
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 min-w-0">
+              {/* Desktop Global Search Button (xl+ only) */}
               {!isAuthPage && (
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="hidden md:flex items-center gap-2 px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400 bg-surface-subtle hover:bg-surface-muted border border-hairline hover:border-hairline-strong rounded-xl transition-colors shadow-apple-xs"
+                  className="hidden xl:flex items-center gap-2 px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400 bg-surface-subtle hover:bg-surface-muted border border-hairline hover:border-hairline-strong rounded-xl transition-colors shadow-apple-xs whitespace-nowrap"
                   aria-label="Search lessons and topics"
                 >
-                  <Search className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="font-medium">Search curriculum...</span>
-                  <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-400">
+                  <Search className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <span className="2xl:hidden font-medium">Search...</span>
+                  <span className="hidden 2xl:inline font-medium">Search curriculum...</span>
+                  <kbd className="hidden 2xl:inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded text-slate-400">
                     Ctrl+K
                   </kbd>
                 </button>
               )}
 
-              {/* Mobile search icon button */}
+              {/* Compact search icon button (below xl) */}
               {!isAuthPage && (
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="md:hidden w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors shrink-0"
+                  className="xl:hidden w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors shrink-0"
                   aria-label="Search"
                 >
                   <Search className="w-4 h-4" />
@@ -555,19 +620,19 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
 
               {/* Logged-in Streak and Minutes indicator */}
               {user && (
-                <div className="hidden sm:flex items-center gap-2">
+                <div className="hidden sm:flex items-center gap-1.5 shrink-0">
                   <div
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-700 dark:text-amber-400 text-xs font-semibold"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 text-amber-700 dark:text-amber-400 text-xs font-semibold whitespace-nowrap"
                     title="Daily Learning Streak"
                   >
-                    <Flame className="w-3.5 h-3.5 fill-current text-amber-500" />
+                    <Flame className="w-3.5 h-3.5 fill-current text-amber-500 shrink-0" />
                     <span>{progress?.streak?.currentStreak || 1}d</span>
                   </div>
                   <div
-                    className="hidden lg:flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium"
+                    className="hidden 2xl:flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium whitespace-nowrap"
                     title="Total Study Minutes"
                   >
-                    <Clock className="w-3 h-3 text-slate-400" />
+                    <Clock className="w-3 h-3 text-slate-400 shrink-0" />
                     <span>{progress?.totalMinutesLearned || 45}m</span>
                   </div>
                 </div>
@@ -583,11 +648,11 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
                 </div>
               )}
 
-              {/* Mobile Menu Hamburger */}
+              {/* Mobile / Tablet Menu Hamburger (below xl 1280px) */}
               {!isAuthPage && (
                 <button
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
-                  className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
+                  className="xl:hidden w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-xl text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0"
                   aria-label="Toggle navigation menu"
                   aria-expanded={mobileMenuOpen}
                 >
@@ -598,9 +663,9 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
           </div>
         </div>
 
-        {/* Responsive Mobile Navigation Drawer */}
+        {/* Responsive Mobile / Tablet Navigation Drawer (below xl 1280px) */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-hairline bg-surface-base transition-colors shadow-apple-lg">
+          <div className="xl:hidden border-t border-hairline bg-surface-base transition-colors shadow-apple-lg">
             <div className="px-4 pt-4 pb-6 space-y-4 max-h-[85vh] overflow-y-auto">
               {/* Mobile Academy Route Switcher */}
               <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
