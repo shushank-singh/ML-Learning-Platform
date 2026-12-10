@@ -59,7 +59,11 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/dsa') ||
     pathname.startsWith('/python') ||
     pathname.startsWith('/java') ||
-    pathname.startsWith('/formulas');
+    pathname.startsWith('/formulas') ||
+    pathname.startsWith('/doctor/') ||
+    pathname.startsWith('/iit/') ||
+    pathname === '/pyq' ||
+    pathname.startsWith('/pyq/');
 
   // Public pages (e.g. /, /pricing, /plans) need no auth round-trip in middleware
   if (!isAuthRoute && !isProtectedRoute) {

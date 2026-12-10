@@ -4,6 +4,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { LandingLayout } from './LandingLayout';
+import { AuthGuard } from '@/components/auth/AuthGuard';
 
 const MLLayout = dynamic(() => import('./MLLayout').then((m) => m.MLLayout), { ssr: true });
 const DSALayout = dynamic(() => import('./DSALayout').then((m) => m.DSALayout), { ssr: true });
@@ -31,7 +32,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
   // Clean Embed Mode for MedVerse iframe embedding (`/doctor/embed`)
   if (pathname === '/doctor/embed') {
-    return <main className="min-h-screen w-full bg-slate-950">{children}</main>;
+    return (
+      <main className="min-h-screen w-full bg-slate-950">
+        <AuthGuard>{children}</AuthGuard>
+      </main>
+    );
   }
 
   // 1. Public Standalone Pages (Home, Engineering/Doctor Dashboards, Pricing, Plans, Certificate Verification, Auth): Standalone layout without sidebar or AuthGuard

@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { UserMenu } from '@/components/auth/UserMenu';
+import { AuthGuard } from '@/components/auth/AuthGuard';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
 import { AzurLearnLogo } from '@/components/shared/AzurLearnLogo';
 import { MBBS_CURRICULUM_STATS, MBBS_TOPICS_CATALOG } from '@/data/medverse';
@@ -199,7 +200,9 @@ export const MedVerseLayout: React.FC<{ children: React.ReactNode }> = ({ childr
       </aside>
 
       {/* Main Content */}
-      <main className="lg:pl-64 min-h-[calc(100vh-3.5rem)]">{children}</main>
+      <main className="lg:pl-64 min-h-[calc(100vh-3.5rem)]">
+        <AuthGuard>{children}</AuthGuard>
+      </main>
     </div>
   );
 };
