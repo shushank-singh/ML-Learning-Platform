@@ -77,7 +77,7 @@ export const FlashcardSM2Panel: React.FC<FlashcardSM2PanelProps> = ({ cards }) =
             Scheduled interval: {cardReview.intervalDays}d (Ease {cardReview.easeFactor})
           </span>
           <span className="font-mono">
-            Next due: {new Date(cardReview.nextReviewAt).toLocaleDateString()}
+            Next due: {new Date(cardReview.nextReviewAt).toLocaleDateString('en-US')}
           </span>
         </div>
       )}

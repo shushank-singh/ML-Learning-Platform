@@ -88,9 +88,19 @@ export const MedicalAITutorView: React.FC = () => {
       role: 'model',
       content:
         `Welcome to your **Personal Medical AI Tutor** 🩺✨\n\nAsk any MBBS doubt across **1st Year Pre-clinical**, **2nd Year Para-clinical**, **3rd Year ENT/Eye/PSM/FMT**, or **Final Year Clinical Subjects**.\n\nI can break down mechanisms step-by-step, draw clear comparison tables, share memory aids 💡, or quiz you OSCE-style! *(Educational study aid only — not real clinical medical advice.)*`,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: '',
     },
   ]);
+
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === 'welcome' && !m.timestamp
+          ? { ...m, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
+          : m
+      )
+    );
+  }, []);
   const [input, setInput] = useState('');
   const [caseContext, setCaseContext] = useState('');
   const [showCaseBox, setShowCaseBox] = useState(false);

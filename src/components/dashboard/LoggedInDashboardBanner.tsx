@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   Sparkles,
@@ -64,6 +64,18 @@ export const LoggedInDashboardBanner: React.FC<LoggedInDashboardBannerProps> = (
 }) => {
   const { user, profile, isEmailVerified } = useAuth();
   const [selectedTrackTab, setSelectedTrackTab] = useState<'all' | 'in-progress'>('all');
+  const [timeGreeting, setTimeGreeting] = useState<string>('Welcome back');
+
+  useEffect(() => {
+    const currentHour = new Date().getHours();
+    setTimeGreeting(
+      currentHour < 12
+        ? 'Good morning'
+        : currentHour < 18
+        ? 'Good afternoon'
+        : 'Good evening'
+    );
+  }, []);
 
   if (!user) {
     return null;
@@ -76,15 +88,6 @@ export const LoggedInDashboardBanner: React.FC<LoggedInDashboardBannerProps> = (
     user.email?.split('@')[0] ||
     'Learner';
   const initial = displayName.charAt(0).toUpperCase();
-
-  // Dynamic time-of-day greeting
-  const currentHour = new Date().getHours();
-  const timeGreeting =
-    currentHour < 12
-      ? 'Good morning'
-      : currentHour < 18
-      ? 'Good afternoon'
-      : 'Good evening';
 
   // Helper to compute stats for each track using lightweight metadata
   const getTrackStats = (lessonIds: readonly string[]) => {

@@ -61,9 +61,19 @@ export const AITutorFullView: React.FC = () => {
       id: 'welcome',
       role: 'model',
       content: `Welcome to the **Complete AI & ML Academy Tutor**! 🎓\n\nI am configured under the **Google Gemini Developer API Free Tier** with zero paid fallbacks.\n\nSelect a learning track or ask any question about Complete AI & ML math, Deep Learning, Data Structures & Algorithms, Python, or Java.`,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: '',
     },
   ]);
+
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === 'welcome' && !m.timestamp
+          ? { ...m, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
+          : m
+      )
+    );
+  }, []);
   const [input, setInput] = useState<string>('');
   const [codeSnippet, setCodeSnippet] = useState<string>('');
   const [showCodeInput, setShowCodeInput] = useState<boolean>(false);

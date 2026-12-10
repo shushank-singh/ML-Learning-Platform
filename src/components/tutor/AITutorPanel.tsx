@@ -60,9 +60,19 @@ export const AITutorPanel: React.FC<AITutorPanelProps> = ({
       id: 'welcome',
       role: 'model',
       content: `Hello! I'm your **Complete AI & ML Academy Tutor** powered by the Gemini Developer Free Tier. 🎓\n\nI can help you understand mathematics, walk through algorithms, debug code, or test your comprehension on **${lessonTitle || 'this lesson'}**.\n\nWhat would you like to explore?`,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: '',
     },
   ]);
+
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === 'welcome' && !m.timestamp
+          ? { ...m, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
+          : m
+      )
+    );
+  }, []);
   const [input, setInput] = useState<string>('');
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [attachCode, setAttachCode] = useState<boolean>(Boolean(codeSnippet && codeSnippet.trim().length > 0));

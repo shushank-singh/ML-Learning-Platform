@@ -85,9 +85,19 @@ export const IITAITutorView: React.FC = () => {
       role: 'model',
       content:
         'Welcome to your **IIT JEE AI Mentor**!\n\nAsk any concept doubt, derivation, reaction mechanism, or multi-concept problem across **Physics**, **Chemistry**, and **Mathematics** (Class 11 & 12).\n\nAll equations render in crisp LaTeX (`$...$` / `$$...$$`). Paste a tricky PYQ or ask for a Socratic hint!',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: '',
     },
   ]);
+
+  useEffect(() => {
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === 'welcome' && !m.timestamp
+          ? { ...m, timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) }
+          : m
+      )
+    );
+  }, []);
   const [input, setInput] = useState('');
   const [problemContext, setProblemContext] = useState('');
   const [showProblemBox, setShowProblemBox] = useState(false);

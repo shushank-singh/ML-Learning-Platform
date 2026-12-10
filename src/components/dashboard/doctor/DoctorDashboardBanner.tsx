@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Stethoscope,
   BookOpen,
@@ -19,6 +19,18 @@ import { MBBS_SUBJECTS } from '@/data/doctorDashboardConfig';
 
 export const DoctorDashboardBanner: React.FC = () => {
   const { user, profile, isEmailVerified } = useAuth();
+  const [timeGreeting, setTimeGreeting] = useState<string>('Welcome back');
+
+  useEffect(() => {
+    const currentHour = new Date().getHours();
+    setTimeGreeting(
+      currentHour < 12
+        ? 'Good morning'
+        : currentHour < 18
+        ? 'Good afternoon'
+        : 'Good evening'
+    );
+  }, []);
 
   if (!user) {
     return null;
@@ -31,14 +43,6 @@ export const DoctorDashboardBanner: React.FC = () => {
     user.email?.split('@')[0] ||
     'Doctor';
   const initial = displayName.charAt(0).toUpperCase();
-
-  const currentHour = new Date().getHours();
-  const timeGreeting =
-    currentHour < 12
-      ? 'Good morning'
-      : currentHour < 18
-      ? 'Good afternoon'
-      : 'Good evening';
 
   const totalPlannedTopics = MBBS_SUBJECTS.reduce((acc, s) => acc + s.topicsCount, 0);
 

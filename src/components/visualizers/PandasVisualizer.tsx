@@ -178,7 +178,7 @@ export const PandasVisualizer: React.FC = () => {
                         <td className="p-2 text-slate-500">{row.id}</td>
                         <td className="p-2">{row.name}</td>
                         <td className="p-2 text-emerald-300 font-bold">{row.dept}</td>
-                        <td className="p-2 text-cyan-300 font-bold">${row.salary.toLocaleString()}</td>
+                        <td className="p-2 text-cyan-300 font-bold">${row.salary.toLocaleString('en-US')}</td>
                         <td className="p-2 text-slate-400">{row.rating}</td>
                       </tr>
                     ))}
@@ -383,7 +383,7 @@ export const PandasVisualizer: React.FC = () => {
                               : 'text-slate-300'
                           }`}
                         >
-                          ${row.salary.toLocaleString()}
+                          ${row.salary.toLocaleString('en-US')}
                         </td>
                         <td className="p-2 text-slate-400">{row.rating}</td>
                       </tr>
@@ -403,7 +403,7 @@ export const PandasVisualizer: React.FC = () => {
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-mono text-emerald-400 font-bold">
-                  df[df[&apos;Salary&apos;] &gt;= {salaryThreshold.toLocaleString()}]
+                  df[df[&apos;Salary&apos;] &gt;= {salaryThreshold.toLocaleString('en-US')}]
                 </span>
                 <span className="text-slate-400">
                   Active Filter: {filteredData.length} of {dataset.length} Rows Pass
@@ -454,7 +454,7 @@ export const PandasVisualizer: React.FC = () => {
                         <td className="p-2">{row.id}</td>
                         <td className="p-2">{row.name}</td>
                         <td className="p-2">{row.dept}</td>
-                        <td className="p-2 font-bold">${row.salary.toLocaleString()}</td>
+                        <td className="p-2 font-bold">${row.salary.toLocaleString('en-US')}</td>
                         <td className="p-2">
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-bold ${
