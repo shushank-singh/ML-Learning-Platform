@@ -21,6 +21,7 @@ import {
   MBBS_CURRICULUM_STATS,
 } from '@/data/medverse';
 import { ContentStatus, MBBSPhaseId } from '@/types/medverse';
+import { Reveal, SectionTransition } from '@/components/motion';
 
 const STATUS_STYLE: Record<ContentStatus, { label: string; cls: string }> = {
   published: {
@@ -66,9 +67,9 @@ export default function MedVerseCurriculumPage() {
   }, [phaseFilter, statusFilter, query]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <SectionTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-gradient-to-br from-white via-slate-50 to-teal-50/40 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 p-6 sm:p-8 space-y-4 shadow-xs">
+      <Reveal className="rounded-3xl border border-hairline surface-gradient-soft p-6 sm:p-8 space-y-4 shadow-apple-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-semibold">
             <BookOpen className="w-3.5 h-3.5" />
@@ -94,7 +95,7 @@ export default function MedVerseCurriculumPage() {
           </div>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="type-h1 text-foreground">
           Phase → Subject → Module → Topic Architecture
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
@@ -140,7 +141,7 @@ export default function MedVerseCurriculumPage() {
             <option value="planned">Planned ({MBBS_CURRICULUM_STATS.plannedTopicsCount})</option>
           </select>
         </div>
-      </div>
+      </Reveal>
 
       {/* Phase Overview & Subjects */}
       <div className="space-y-6">
@@ -284,6 +285,6 @@ export default function MedVerseCurriculumPage() {
           );
         })}
       </div>
-    </div>
+    </SectionTransition>
   );
 }

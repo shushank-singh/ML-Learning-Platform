@@ -18,6 +18,7 @@ import {
   ANATOMY_ASSETS,
 } from '@/data/medverse';
 import { QuizEnginePanel } from '@/components/medverse/QuizEnginePanel';
+import { Reveal, SectionTransition } from '@/components/motion';
 
 export default function MedVerseClinicalCasesPage() {
   return (
@@ -37,9 +38,9 @@ function MedVerseClinicalCasesInner() {
   const asset = activeCase.assetId ? ANATOMY_ASSETS[activeCase.assetId] : null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <SectionTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Header & Educational Disclaimer */}
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-5 sm:p-6 space-y-4 shadow-xs">
+      <Reveal className="rounded-3xl border border-hairline bg-surface-base p-5 sm:p-6 space-y-4 shadow-apple-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
             <ClipboardCheck className="w-4 h-4" />
@@ -50,7 +51,7 @@ function MedVerseClinicalCasesInner() {
           </span>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="type-h1 text-foreground">
           Bedside Reasoning Linked to 3D Anatomy &amp; Physiology
         </h1>
 
@@ -76,7 +77,7 @@ function MedVerseClinicalCasesInner() {
             </button>
           ))}
         </div>
-      </div>
+      </Reveal>
 
       {/* Case Content */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -203,6 +204,6 @@ function MedVerseClinicalCasesInner() {
           </div>
         </aside>
       </div>
-    </div>
+    </SectionTransition>
   );
 }

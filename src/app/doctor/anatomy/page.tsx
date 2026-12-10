@@ -75,16 +75,16 @@ function AnatomyAtlasInner() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
       {/* Header & Asset Selector */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-4 sm:p-5 shadow-xs">
+      <div className="flex flex-col gap-4 rounded-2xl border border-hairline bg-surface-base p-4 sm:p-5 shadow-apple-sm">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
             <Box className="w-4 h-4" />
             <span>Interactive 3D Anatomy Workstation ({glbAssets.length} BodyParts3D Organs)</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="type-h2 text-foreground">
             MedVerse 3D Anatomical Atlas
           </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400 type-body">
             Explore Heart, Skeleton, Brain, Lungs, Kidneys, Liver, and Eye in WebGL with X-Ray mode, 3D surface pins, drawing annotations, pathology overlays, Latin/FMA terminology, and saved collections.
           </p>
         </div>

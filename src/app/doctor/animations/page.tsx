@@ -46,14 +46,14 @@ function AnimationsStudioInner() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
       {/* Header & Animation Selector */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-4 sm:p-5 space-y-4 shadow-xs">
+      <div className="rounded-2xl border border-hairline bg-surface-base p-4 sm:p-5 space-y-4 shadow-apple-sm">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">
               <PlayCircle className="w-4 h-4" />
               <span>Deterministic Single-Clock Scientific Animation Studio</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h1 className="type-h2 text-foreground">
               Physiological &amp; Molecular Mechanism Animations
             </h1>
           </div>

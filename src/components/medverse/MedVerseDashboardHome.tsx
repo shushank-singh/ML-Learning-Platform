@@ -37,6 +37,16 @@ import {
 } from '@/lib/medverse/progress';
 import { useAuth } from '@/context/AuthContext';
 import { MedVerseUserProgress } from '@/types/medverse';
+import {
+  Reveal,
+  Stagger,
+  StaggerItem,
+  FloatingText,
+  GradientText,
+  SpringButton,
+  HoverCard,
+  SectionTransition,
+} from '@/components/motion';
 
 const AnatomyGLBViewer = dynamic(
   () => import('@/components/medverse/three/AnatomyGLBViewer').then((m) => m.AnatomyGLBViewer),
@@ -109,70 +119,88 @@ export const MedVerseDashboardHome: React.FC = () => {
     null;
 
   return (
-    <div className="space-y-10 sm:space-y-14">
+    <SectionTransition className="space-y-10 sm:space-y-14">
       {/* 1. CINEMATIC MEDVERSE 3D HERO & REAL PROGRESS OVERVIEW */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-teal-50/40 to-cyan-50/50 dark:from-slate-950 dark:via-[#0a1628] dark:to-[#081b26] border border-teal-200/80 dark:border-teal-900/60 p-5 sm:p-8 lg:p-10 text-slate-900 dark:text-slate-100 shadow-xl dark:shadow-2xl">
+      <section className="relative overflow-hidden rounded-3xl surface-gradient-soft p-5 sm:p-8 lg:p-10 text-foreground shadow-apple-lg">
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-700/70 text-teal-700 dark:text-teal-300 text-xs font-semibold">
-              <Stethoscope className="w-3.5 h-3.5" />
-              <span>MedVerse 3D · Interactive MBBS Platform</span>
-              {displayName && (
-                <span className="text-slate-500 dark:text-slate-400">· Dr. {displayName}</span>
-              )}
-            </div>
+          <Stagger immediate staggerDelay={0.07} className="lg:col-span-7 space-y-5">
+            <StaggerItem>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200/80 dark:border-teal-700/70 text-teal-700 dark:text-teal-300 text-xs font-semibold shadow-apple-xs">
+                <Stethoscope className="w-3.5 h-3.5" />
+                <span>MedVerse 3D · Interactive MBBS Platform</span>
+                {displayName && (
+                  <span className="text-slate-500 dark:text-slate-400">· Dr. {displayName}</span>
+                )}
+              </div>
+            </StaggerItem>
 
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.14]">
-              Explore Human Anatomy in{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-cyan-600 to-violet-600 dark:from-teal-300 dark:via-cyan-300 dark:to-violet-300">
-                Real-Time 3D
-              </span>{' '}
-              &amp; Physiological Timelines
-            </h1>
+            <StaggerItem>
+              <h1 className="type-display text-slate-900 dark:text-white">
+                Explore Human Anatomy in{' '}
+                <FloatingText amplitude={7} duration={6.5}>
+                  <GradientText variant="medverse">
+                    Real-Time 3D
+                  </GradientText>
+                </FloatingText>{' '}
+                &amp; Physiological Timelines
+              </h1>
+            </StaggerItem>
 
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-              Built on segmented BodyParts3D GLB assets (Heart, Skeleton, Brain, Lungs, Kidneys, Liver, Eye), deterministic scientific animation timelines, referenced MBBS revision notes, SM-2 flashcards, and synthetic clinical cases.
-            </p>
+            <StaggerItem>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl type-body">
+                Built on segmented BodyParts3D GLB assets (Heart, Skeleton, Brain, Lungs, Kidneys, Liver, Eye), deterministic scientific animation timelines, referenced MBBS revision notes, SM-2 flashcards, and synthetic clinical cases.
+              </p>
+            </StaggerItem>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                href="/doctor/anatomy"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-teal-600/25 transition-colors"
-              >
-                <Box className="w-4 h-4" />
-                <span>Launch 3D Anatomy Atlas</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <StaggerItem>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <SpringButton>
+                  <Link
+                    href="/doctor/anatomy"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow-apple-md transition-colors"
+                  >
+                    <Box className="w-4 h-4" />
+                    <span>Launch 3D Anatomy Atlas</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </SpringButton>
 
-              <Link
-                href="/doctor/animations"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-bold transition-colors"
-              >
-                <PlayCircle className="w-4 h-4" />
-                <span>Animation Studio ({SCIENTIFIC_ANIMATIONS.length})</span>
-              </Link>
+                <SpringButton>
+                  <Link
+                    href="/doctor/animations"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface-base hover:bg-surface-subtle border border-hairline text-teal-700 dark:text-teal-300 text-xs sm:text-sm font-bold shadow-apple-xs transition-colors"
+                  >
+                    <PlayCircle className="w-4 h-4" />
+                    <span>Animation Studio ({SCIENTIFIC_ANIMATIONS.length})</span>
+                  </Link>
+                </SpringButton>
 
-              <Link
-                href="/doctor/curriculum"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/80 dark:bg-slate-950/70 hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold transition-colors"
-              >
-                <BookOpen className="w-4 h-4 text-teal-600 dark:text-teal-400" />
-                <span>MBBS Full Notes (1st–Final Yr)</span>
-              </Link>
+                <SpringButton>
+                  <Link
+                    href="/doctor/curriculum"
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-surface-base hover:bg-surface-subtle border border-hairline text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold shadow-apple-xs transition-colors"
+                  >
+                    <BookOpen className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+                    <span>MBBS Full Notes (1st–Final Yr)</span>
+                  </Link>
+                </SpringButton>
 
-              <Link
-                href="/doctor/ai-tutor"
-                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-violet-600/20 transition-colors"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Personal Medical AI Tutor</span>
-              </Link>
-            </div>
-          </div>
+                <SpringButton>
+                  <Link
+                    href="/doctor/ai-tutor"
+                    className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow-apple-sm transition-colors"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    <span>Personal Medical AI Tutor</span>
+                  </Link>
+                </SpringButton>
+              </div>
+            </StaggerItem>
+          </Stagger>
 
           {/* Right: Real User Progress & Curriculum Truth Metrics */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-            <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-1 shadow-xs">
+            <div className="p-4 rounded-2xl bg-surface-base border border-hairline space-y-1 shadow-apple-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Published Topics Done
               </span>
@@ -184,7 +212,7 @@ export const MedVerseDashboardHome: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-1 shadow-xs">
+            <div className="p-4 rounded-2xl bg-surface-base border border-hairline space-y-1 shadow-apple-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Recorded MCQ Accuracy
               </span>
@@ -199,7 +227,7 @@ export const MedVerseDashboardHome: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-1 shadow-xs">
+            <div className="p-4 rounded-2xl bg-surface-base border border-hairline space-y-1 shadow-apple-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 SM-2 Flashcards Due
               </span>
@@ -211,7 +239,7 @@ export const MedVerseDashboardHome: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 space-y-1 shadow-xs">
+            <div className="p-4 rounded-2xl bg-surface-base border border-hairline space-y-1 shadow-apple-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Logged Study Time
               </span>
@@ -296,13 +324,13 @@ export const MedVerseDashboardHome: React.FC = () => {
       </section>
 
       {/* 3. PUBLISHED INTERACTIVE TOPICS (3D + ANIMATION + NOTES + QUIZ) */}
-      <section className="space-y-4">
+      <Reveal className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
               Synchronized Learning Modules ({publishedTopics.length} Published)
             </span>
-            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="type-h2 text-slate-900 dark:text-white">
               Interactive Topics Ready for Study
             </h2>
           </div>
@@ -315,14 +343,15 @@ export const MedVerseDashboardHome: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <Stagger staggerDelay={0.04} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {publishedTopics.map((topic) => {
             const done = Boolean(progress?.completedTopics?.[topic.id]);
             return (
+              <StaggerItem key={topic.id} className="h-full">
+              <HoverCard className="h-full">
               <Link
-                key={topic.id}
                 href={`/doctor/topics/${topic.id}`}
-                className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between space-y-4 hover:border-teal-500/70 transition-all shadow-xs"
+                className="group h-full rounded-2xl border border-hairline bg-surface-base p-4 flex flex-col justify-between space-y-4 hover:border-teal-500/70 transition-colors shadow-apple-xs hover:shadow-apple-md"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -348,10 +377,12 @@ export const MedVerseDashboardHome: React.FC = () => {
                   </span>
                 </div>
               </Link>
+              </HoverCard>
+              </StaggerItem>
             );
           })}
-        </div>
-      </section>
+        </Stagger>
+      </Reveal>
 
       {/* 4. COMPLETE NMC MBBS SUBJECTS DIRECTORY WITH HONEST STATUS */}
       <section className="space-y-4">
@@ -478,7 +509,7 @@ export const MedVerseDashboardHome: React.FC = () => {
 
         <Link
           href="/doctor/studio"
-          className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-500/60 space-y-2 transition-colors"
+          className="p-5 rounded-2xl border border-hairline bg-surface-base hover:border-amber-500/60 space-y-2 shadow-apple-xs hover:shadow-apple-sm transition-colors"
         >
           <ShieldAlert className="w-5 h-5 text-amber-500" />
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -489,6 +520,6 @@ export const MedVerseDashboardHome: React.FC = () => {
           </p>
         </Link>
       </section>
-    </div>
+    </SectionTransition>
   );
 };
