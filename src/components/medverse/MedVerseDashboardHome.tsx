@@ -19,6 +19,8 @@ import {
   HeartPulse,
   Bone,
   Sparkles,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import {
   MBBS_CURRICULUM_STATS,
@@ -66,6 +68,8 @@ export const MedVerseDashboardHome: React.FC = () => {
   const [progress, setProgress] = useState<MedVerseUserProgress | null>(null);
   const [mount3DPreview, setMount3DPreview] = useState<boolean>(false);
   const [activePhaseTab, setActivePhaseTab] = useState<string>('all');
+  const [showAllTopics, setShowAllTopics] = useState<boolean>(false);
+  const [showAllSubjects, setShowAllSubjects] = useState<boolean>(false);
 
   useEffect(() => {
     const sync = () => setProgress(getMedVerseProgress());
@@ -111,6 +115,16 @@ export const MedVerseDashboardHome: React.FC = () => {
     if (activePhaseTab === 'all') return MBBS_SUBJECTS_CATALOG;
     return MBBS_SUBJECTS_CATALOG.filter((s) => s.phaseId === activePhaseTab);
   }, [activePhaseTab]);
+
+  const displayedTopics = useMemo(
+    () => (showAllTopics ? publishedTopics : publishedTopics.slice(0, 8)),
+    [publishedTopics, showAllTopics]
+  );
+
+  const displayedSubjects = useMemo(
+    () => (showAllSubjects ? visibleSubjects : visibleSubjects.slice(0, 8)),
+    [visibleSubjects, showAllSubjects]
+  );
 
   const displayName =
     profile?.full_name ||
@@ -202,7 +216,7 @@ export const MedVerseDashboardHome: React.FC = () => {
           <div className="lg:col-span-5 grid grid-cols-2 gap-3">
             <div className="p-4 rounded-2xl bg-surface-base border border-hairline space-y-1 shadow-apple-xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Published Topics Done
+                Topics Completed
               </span>
               <div className="text-2xl font-mono font-extrabold text-teal-600 dark:text-teal-300">
                 {completedPublishedCount}/{MBBS_CURRICULUM_STATS.publishedTopicsCount}
@@ -343,11 +357,11 @@ export const MedVerseDashboardHome: React.FC = () => {
           </Link>
         </div>
 
-        <Stagger staggerDelay={0.04} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {publishedTopics.map((topic) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {displayedTopics.map((topic) => {
             const done = Boolean(progress?.completedTopics?.[topic.id]);
             return (
-              <StaggerItem key={topic.id} className="h-full">
+              <div key={topic.id} className="h-full">
               <HoverCard className="h-full">
               <Link
                 href={`/doctor/topics/${topic.id}`}
@@ -378,10 +392,31 @@ export const MedVerseDashboardHome: React.FC = () => {
                 </div>
               </Link>
               </HoverCard>
-              </StaggerItem>
+              </div>
             );
           })}
-        </Stagger>
+        </div>
+
+        {publishedTopics.length > 8 && (
+          <div className="flex justify-center pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAllTopics((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-base hover:bg-surface-subtle border border-hairline hover:border-teal-500/50 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-apple-xs transition-colors"
+            >
+              <span>
+                {showAllTopics
+                  ? 'Show fewer topics'
+                  : `Show all ${publishedTopics.length} topics`}
+              </span>
+              {showAllTopics ? (
+                <ChevronUp className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+              )}
+            </button>
+          </div>
+        )}
       </Reveal>
 
       {/* 4. COMPLETE NMC MBBS SUBJECTS DIRECTORY WITH HONEST STATUS */}
@@ -399,7 +434,10 @@ export const MedVerseDashboardHome: React.FC = () => {
           <div className="flex flex-wrap gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs">
             <button
               type="button"
-              onClick={() => setActivePhaseTab('all')}
+              onClick={() => {
+                setActivePhaseTab('all');
+                setShowAllSubjects(false);
+              }}
               className={`px-3 py-1.5 rounded-lg font-semibold ${
                 activePhaseTab === 'all'
                   ? 'bg-white dark:bg-slate-800 text-teal-600 dark:text-teal-300 shadow-xs'
@@ -412,7 +450,10 @@ export const MedVerseDashboardHome: React.FC = () => {
               <button
                 key={ph.id}
                 type="button"
-                onClick={() => setActivePhaseTab(ph.id)}
+                onClick={() => {
+                  setActivePhaseTab(ph.id);
+                  setShowAllSubjects(false);
+                }}
                 className={`px-3 py-1.5 rounded-lg font-semibold ${
                   activePhaseTab === ph.id
                     ? 'bg-white dark:bg-slate-800 text-teal-600 dark:text-teal-300 shadow-xs'
@@ -426,7 +467,7 @@ export const MedVerseDashboardHome: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {visibleSubjects.map((sub) => {
+          {displayedSubjects.map((sub) => {
             const subTopics = MBBS_TOPICS_CATALOG.filter((t) => t.subjectId === sub.id);
             const subPub = subTopics.filter((t) => t.status === 'published').length;
             return (
@@ -451,6 +492,27 @@ export const MedVerseDashboardHome: React.FC = () => {
             );
           })}
         </div>
+
+        {visibleSubjects.length > 8 && (
+          <div className="flex justify-center pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAllSubjects((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-base hover:bg-surface-subtle border border-hairline hover:border-teal-500/50 text-xs font-bold text-slate-700 dark:text-slate-200 shadow-apple-xs transition-colors"
+            >
+              <span>
+                {showAllSubjects
+                  ? 'Show fewer subjects'
+                  : `Show all ${visibleSubjects.length} subjects`}
+              </span>
+              {showAllSubjects ? (
+                <ChevronUp className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+              )}
+            </button>
+          </div>
+        )}
       </section>
 
       {/* 5. QUICK ACCESS TOOLS: ANIMATIONS, AI TUTOR, CASES, QUIZZES, ADMIN STUDIO */}
