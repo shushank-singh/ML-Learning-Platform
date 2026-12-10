@@ -117,8 +117,8 @@ export const PlatformHomeOverview: React.FC = () => {
       <div id="landing-gsap-scope" className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12 sm:space-y-16">
         {/* 1. HERO: CONCISE IMPLEMENTED PLATFORM OVERVIEW */}
         <section className="relative overflow-hidden rounded-3xl surface-gradient-soft shadow-apple-lg p-6 sm:p-10 lg:p-12">
-          <div data-gsap-scroll-drift className="hidden sm:block absolute -top-32 -left-24 w-96 h-96 bg-indigo-500/[0.06] dark:bg-indigo-500/[0.1] rounded-full blur-2xl pointer-events-none" />
-          <div data-gsap-scroll-drift className="hidden sm:block absolute -bottom-32 -right-24 w-96 h-96 bg-teal-500/[0.06] dark:bg-teal-500/[0.09] rounded-full blur-2xl pointer-events-none" />
+          <div data-gsap-scroll-drift className="hidden sm:block absolute -top-32 left-0 w-96 h-96 bg-indigo-500/[0.06] dark:bg-indigo-500/[0.1] rounded-full blur-2xl pointer-events-none" />
+          <div data-gsap-scroll-drift className="hidden sm:block absolute -bottom-32 right-0 w-96 h-96 bg-teal-500/[0.06] dark:bg-teal-500/[0.09] rounded-full blur-2xl pointer-events-none" />
 
           <Stagger immediate staggerDelay={0.07} className="relative z-10 max-w-4xl space-y-5">
             <StaggerItem>
@@ -234,7 +234,7 @@ export const PlatformHomeOverview: React.FC = () => {
             <StaggerItem>
               <div className="rounded-2xl bg-surface-base border border-hairline p-4 shadow-apple-xs h-full">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
-                  MBBS Coverage Status
+                  MBBS Curriculum
                 </p>
                 <p className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
                   {MBBS_CURRICULUM_STATS.subjectsCount} NMC Subjects
@@ -401,10 +401,10 @@ export const PlatformHomeOverview: React.FC = () => {
         <section id="platform-tools" className="space-y-6 scroll-mt-20">
           <div data-gsap-reveal className="space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-              Implemented Capabilities
+              Platform Highlights
             </span>
             <h2 className="type-h2 text-slate-900 dark:text-white">
-              Key Implemented Features Across All Wings
+              Everything Built for Deep Mastery
             </h2>
           </div>
 
