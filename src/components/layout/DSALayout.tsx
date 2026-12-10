@@ -92,9 +92,12 @@ export const DSALayout: React.FC<{ children: React.ReactNode }> = ({ children })
   const dsaProgress = getDSAProgress(progress);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased font-sans">
+    <div
+      data-wing="ml"
+      className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased font-sans"
+    >
       {/* DSA Environment Navbar */}
-      <header className="sticky top-0 z-30 h-14 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between">
+      <header className="sticky top-0 z-30 h-14 border-b border-hairline bg-surface-base/95 px-4 sm:px-6 flex items-center justify-between shadow-apple-xs">
         <div className="flex items-center gap-3">
           <button
             onClick={() => setSidebarOpen((prev) => !prev)}
@@ -187,14 +190,14 @@ export const DSALayout: React.FC<{ children: React.ReactNode }> = ({ children })
       {/* Mobile Backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/45 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* DSA Environment Sidebar */}
       <aside
-        className={`fixed top-14 bottom-0 left-0 z-40 w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-transform duration-200 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-14 bottom-0 left-0 z-40 w-64 border-r border-hairline bg-surface-base transition-transform duration-200 ease-in-out lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } flex flex-col justify-between overflow-y-auto`}
       >

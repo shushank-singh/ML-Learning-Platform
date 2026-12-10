@@ -142,10 +142,10 @@ export const UserMenu: React.FC<UserMenuProps> = ({ className = '' }) => {
       {/* Account Trigger Button */}
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full border transition-all duration-200 shadow-sm group focus:outline-none focus:ring-2 focus:ring-indigo-500/40 ${
+        className={`flex items-center gap-2 p-1 pl-1.5 pr-2.5 rounded-full border transition-all duration-150 shadow-apple-xs group focus:outline-none focus:ring-2 focus:ring-indigo-500/40 ${
           isOpen
-            ? 'border-indigo-400 dark:border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20'
-            : 'border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 hover:border-slate-300 dark:hover:border-slate-700'
+            ? 'border-indigo-400 dark:border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 ring-2 ring-indigo-500/20'
+            : 'border-hairline bg-surface-base hover:border-hairline-strong'
         }`}
         aria-label="User account menu"
         aria-haspopup="menu"
@@ -187,7 +187,7 @@ export const UserMenu: React.FC<UserMenuProps> = ({ className = '' }) => {
           ref={dropdownRef}
           role="menu"
           aria-orientation="vertical"
-          className="absolute right-0 mt-2 w-[calc(100vw-24px)] max-w-xs sm:w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-indigo-950/15 py-2.5 z-50 text-slate-800 dark:text-slate-200 animate-in fade-in zoom-in-95 duration-150 divide-y divide-slate-100 dark:divide-slate-800/80 focus:outline-none"
+          className="absolute right-0 mt-2 w-[calc(100vw-24px)] max-w-xs sm:w-80 rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg py-2.5 z-50 text-foreground divide-y divide-slate-100 dark:divide-slate-800/80 focus:outline-none"
         >
           {/* Section 1: Authenticated User Header */}
           <div className="px-4 py-3.5 space-y-3">

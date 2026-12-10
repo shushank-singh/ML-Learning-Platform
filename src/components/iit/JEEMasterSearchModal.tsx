@@ -47,29 +47,29 @@ export const JEEMasterSearchModal: React.FC<JEEMasterSearchModalProps> = ({ open
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-16 px-4"
+      className="fixed inset-0 z-50 bg-slate-950/60 flex items-start justify-center pt-16 px-4"
       onClick={onClose}
       role="dialog"
       aria-label="Global JEE MASTER Search"
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-[#4F8CFF]/30 bg-[#10121F] text-[#F5F7FF] shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-2xl border border-hairline bg-surface-elevated text-foreground shadow-apple-lg overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
-          <Search className="w-4 h-4 text-[#4F8CFF] shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-hairline">
+          <Search className="w-4 h-4 text-[var(--wing-accent)] shrink-0" />
           <input
             autoFocus
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search PCM chapters, formulas, PYQs, NCERT/books..."
-            className="flex-1 bg-transparent text-sm text-[#F5F7FF] placeholder-[#9AA6BF] focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-foreground placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-[#9AA6BF] hover:text-white"
+            className="p-1 rounded-lg text-slate-400 hover:text-foreground hover:bg-surface-subtle transition-colors"
             aria-label="Close search"
           >
             <X className="w-4 h-4" />
@@ -79,23 +79,23 @@ export const JEEMasterSearchModal: React.FC<JEEMasterSearchModalProps> = ({ open
         <div className="max-h-[65vh] overflow-y-auto p-4 space-y-5 text-xs">
           {results.chapters.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#9AA6BF] flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-[#4F8CFF]" /> Chapters &amp; Notes
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <BookOpen className="w-3.5 h-3.5 text-[var(--wing-accent)]" /> Chapters &amp; Notes
               </span>
               {results.chapters.map((c) => (
                 <Link
                   key={c.id}
                   href={`/iit/chapters/${c.id}`}
                   onClick={onClose}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-[#171A2A] hover:border-[#4F8CFF]/50 border border-white/5 transition-colors"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-surface-subtle hover:border-[var(--wing-accent-border)] border border-hairline transition-colors"
                 >
                   <div>
-                    <div className="font-bold text-[#F5F7FF]">{c.title}</div>
-                    <div className="text-[11px] text-[#9AA6BF] capitalize">
+                    <div className="font-bold text-foreground">{c.title}</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 capitalize">
                       {c.subject} · Class {c.classLevel}
                     </div>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#9AA6BF]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
                 </Link>
               ))}
             </div>
@@ -103,18 +103,18 @@ export const JEEMasterSearchModal: React.FC<JEEMasterSearchModalProps> = ({ open
 
           {results.formulas.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#9AA6BF] flex items-center gap-1.5">
-                <Calculator className="w-3.5 h-3.5 text-[#A66BFF]" /> Formulas
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <Calculator className="w-3.5 h-3.5 text-[var(--wing-accent-2)]" /> Formulas
               </span>
               {results.formulas.map((f) => (
                 <Link
                   key={f.id}
                   href={`/iit/chapters/${f.chapterId}`}
                   onClick={onClose}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-[#171A2A] border border-white/5"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-surface-subtle hover:border-[var(--wing-accent-border)] border border-hairline transition-colors"
                 >
-                  <span className="font-semibold text-[#F5F7FF]">{f.title}</span>
-                  <span className="text-[10px] font-mono text-[#A66BFF] capitalize">{f.subject}</span>
+                  <span className="font-semibold text-foreground">{f.title}</span>
+                  <span className="text-[10px] font-mono text-[var(--wing-accent)] capitalize">{f.subject}</span>
                 </Link>
               ))}
             </div>
@@ -122,15 +122,15 @@ export const JEEMasterSearchModal: React.FC<JEEMasterSearchModalProps> = ({ open
 
           {results.questions.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#9AA6BF] flex items-center gap-1.5">
-                <HelpCircle className="w-3.5 h-3.5 text-emerald-400" /> Practice &amp; PYQs
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <HelpCircle className="w-3.5 h-3.5 text-emerald-500" /> Practice &amp; PYQs
               </span>
               {results.questions.map((item) => (
                 <Link
                   key={item.id}
                   href={'paperId' in item ? '/pyq' : '/iit/practice'}
                   onClick={onClose}
-                  className="block p-2.5 rounded-xl bg-[#171A2A] border border-white/5 truncate text-[#F5F7FF]"
+                  className="block p-2.5 rounded-xl bg-surface-subtle hover:border-[var(--wing-accent-border)] border border-hairline truncate text-foreground transition-colors"
                 >
                   {item.stem.slice(0, 110)}...
                 </Link>
@@ -140,18 +140,18 @@ export const JEEMasterSearchModal: React.FC<JEEMasterSearchModalProps> = ({ open
 
           {results.materials.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#9AA6BF] flex items-center gap-1.5">
-                <BookMarked className="w-3.5 h-3.5 text-amber-400" /> Books &amp; Coaching Materials
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <BookMarked className="w-3.5 h-3.5 text-amber-500" /> Books &amp; Coaching Materials
               </span>
               {results.materials.map((m) => (
                 <Link
                   key={m.id}
                   href={m.kind === 'book' ? '/iit/books' : '/iit/coaching'}
                   onClick={onClose}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-[#171A2A] border border-white/5"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-surface-subtle hover:border-[var(--wing-accent-border)] border border-hairline transition-colors"
                 >
-                  <span className="font-semibold text-[#F5F7FF]">{m.title}</span>
-                  <span className="text-[10px] text-[#9AA6BF]">{m.authorOrProvider}</span>
+                  <span className="font-semibold text-foreground">{m.title}</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400">{m.authorOrProvider}</span>
                 </Link>
               ))}
             </div>

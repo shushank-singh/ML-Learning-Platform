@@ -214,9 +214,12 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-150">
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/50"
+      onClick={onClose}
+    >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
+        className="w-full max-w-2xl rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Input Bar */}

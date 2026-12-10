@@ -45,10 +45,10 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = '', showLa
   return (
     <button
       onClick={handleToggle}
-      className={`inline-flex items-center gap-2 p-2.5 rounded-xl border transition-all duration-200 shadow-sm ${
+      className={`inline-flex items-center gap-2 p-2.5 rounded-xl border transition-all duration-150 shadow-apple-xs ${
         isDark
-          ? 'bg-slate-900/90 hover:bg-slate-800 border-slate-700/80 text-amber-400 hover:text-amber-300'
-          : 'bg-white hover:bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900'
+          ? 'bg-surface-elevated hover:bg-surface-muted border-hairline text-amber-400 hover:text-amber-300'
+          : 'bg-surface-base hover:bg-surface-subtle border-hairline text-slate-700 hover:text-slate-900'
       } ${className}`}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}

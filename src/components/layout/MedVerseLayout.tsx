@@ -64,9 +64,12 @@ export const MedVerseLayout: React.FC<{ children: React.ReactNode }> = ({ childr
       : 0;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased font-sans transition-colors duration-200">
+    <div
+      data-wing="medverse"
+      className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased font-sans transition-colors duration-200"
+    >
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 h-14 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between transition-colors">
+      <header className="sticky top-0 z-30 h-14 border-b border-hairline bg-surface-base/95 px-4 sm:px-6 flex items-center justify-between shadow-apple-xs transition-colors">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -107,14 +110,14 @@ export const MedVerseLayout: React.FC<{ children: React.ReactNode }> = ({ childr
 
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-slate-950/50 dark:bg-slate-950/70 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/45 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* Left Sidebar */}
       <aside
-        className={`fixed top-14 bottom-0 left-0 z-40 w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 transition-transform duration-200 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-14 bottom-0 left-0 z-40 w-64 border-r border-hairline bg-surface-base transition-transform duration-200 ease-in-out lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } flex flex-col justify-between overflow-y-auto`}
       >

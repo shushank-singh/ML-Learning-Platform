@@ -85,10 +85,13 @@ export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children })
   }, []);
 
   return (
-    <div className="min-h-screen jee-cosmic-bg flex flex-col overflow-x-hidden transition-colors duration-200">
+    <div
+      data-wing="iit"
+      className="min-h-screen jee-cosmic-bg flex flex-col overflow-x-hidden transition-colors duration-200"
+    >
       {/* A. Top Announcement Bar */}
       {announcement.isActive && (
-        <div className="w-full bg-gradient-to-r from-[#4F8CFF]/25 via-[#A66BFF]/25 to-[#4F8CFF]/25 border-b border-white/10 px-4 py-1.5 text-center text-[11px] sm:text-xs font-medium">
+        <div className="w-full bg-gradient-to-r from-amber-500/15 via-orange-500/15 to-amber-500/15 border-b border-hairline px-4 py-1.5 text-center text-[11px] sm:text-xs font-medium">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
             <span>🚀 {announcement.message}</span>
             {announcement.linkUrl && announcement.linkLabel && (
@@ -116,7 +119,7 @@ export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       )}
 
       {/* Global Horizontal Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-[#070910]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-hairline bg-surface-base/95 shadow-apple-xs">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
           {/* Mobile menu + Brand */}
           <div className="flex items-center gap-2 shrink-0">
@@ -197,11 +200,11 @@ export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/70 backdrop-blur-xs xl:hidden"
+          className="fixed inset-0 z-40 bg-slate-950/55 xl:hidden"
           onClick={() => setMobileOpen(false)}
         >
           <nav
-            className="w-72 max-w-[85vw] h-full bg-white dark:bg-[#070910] border-r border-slate-200 dark:border-white/10 p-4 space-y-1.5 overflow-y-auto"
+            className="w-72 max-w-[85vw] h-full bg-surface-base border-r border-hairline p-4 space-y-1.5 overflow-y-auto shadow-apple-lg"
             onClick={(e) => e.stopPropagation()}
             aria-label="Mobile JEE Navigation"
           >
@@ -286,7 +289,7 @@ export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       </main>
 
       {/* H. Global Structured Footer */}
-      <footer className="border-t border-slate-200 dark:border-white/10 bg-white/70 dark:bg-[#070910]/90 mt-14">
+      <footer className="border-t border-hairline bg-surface-base mt-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-8 text-xs">
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center gap-2">

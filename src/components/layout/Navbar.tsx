@@ -154,10 +154,10 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
     <>
       <header
         ref={navRef}
-        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+        className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
           scrolled
-            ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-sm border-b border-slate-200/90 dark:border-slate-800'
-            : 'bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/60'
+            ? 'bg-surface-base/95 shadow-apple-xs border-b border-hairline'
+            : 'bg-surface-base/90 border-b border-hairline'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -185,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
 
               {!isAuthPage && (
                 <div
-                  className="hidden sm:inline-flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700"
+                  className="hidden sm:inline-flex items-center p-0.5 rounded-xl bg-surface-subtle border border-hairline"
                   role="group"
                   aria-label="Academy route switcher"
                 >
@@ -340,7 +340,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
                   </button>
 
                   {activeDropdown === 'aiml' && (
-                    <div className="absolute left-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                    <div className="absolute left-0 mt-2 w-80 sm:w-96 rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg p-2.5 z-50">
                       <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                           8 Curriculum Phases
@@ -403,7 +403,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
                   </button>
 
                   {activeDropdown === 'cs' && (
-                    <div className="absolute left-0 mt-2 w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                    <div className="absolute left-0 mt-2 w-80 rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg p-2.5 z-50">
                       <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                           Core CS Tracks
@@ -465,7 +465,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
                   </button>
 
                   {activeDropdown === 'practice' && (
-                    <div className="absolute left-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                    <div className="absolute left-0 mt-2 w-80 sm:w-96 rounded-2xl bg-surface-elevated border border-hairline shadow-apple-lg p-2.5 z-50">
                       <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                         <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                           Practice Hub &amp; Blueprints
@@ -531,7 +531,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
               {!isAuthPage && (
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="hidden md:flex items-center gap-2 px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-xl transition-all shadow-xs"
+                  className="hidden md:flex items-center gap-2 px-3 py-1.5 text-xs text-slate-500 dark:text-slate-400 bg-surface-subtle hover:bg-surface-muted border border-hairline hover:border-hairline-strong rounded-xl transition-colors shadow-apple-xs"
                   aria-label="Search lessons and topics"
                 >
                   <Search className="w-3.5 h-3.5 text-slate-400" />
@@ -600,7 +600,7 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({ isAuthPage = false })
 
         {/* Responsive Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/98 dark:bg-slate-900/98 backdrop-blur-xl transition-all shadow-xl">
+          <div className="lg:hidden border-t border-hairline bg-surface-base transition-colors shadow-apple-lg">
             <div className="px-4 pt-4 pb-6 space-y-4 max-h-[85vh] overflow-y-auto">
               {/* Mobile Academy Route Switcher */}
               <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">

@@ -23,7 +23,10 @@ export const LandingLayout: React.FC<LandingLayoutProps> = ({ children }) => {
     pathname.startsWith('/auth');
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased font-sans transition-colors duration-200 flex flex-col">
+    <div
+      data-wing="ml"
+      className="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased font-sans transition-colors duration-200 flex flex-col"
+    >
       {/* Primary Navigation Bar (includes UserMenu & ThemeToggle) */}
       <Navbar isAuthPage={isAuthPage} />
 
