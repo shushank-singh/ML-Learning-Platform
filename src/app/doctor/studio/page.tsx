@@ -1,5 +1,7 @@
 'use client';
 
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
+
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -38,6 +40,14 @@ interface StudioAuditResponse {
 }
 
 export default function MedVerseAdminStudioPage() {
+  return (
+    <AcademyPaywallGuard academy="doctor">
+      <MedVerseAdminStudioInner />
+    </AcademyPaywallGuard>
+  );
+}
+
+function MedVerseAdminStudioInner() {
   const { user, isAdmin, isOwner, isLoading } = useAuth();
   const [audit, setAudit] = useState<StudioAuditResponse | null>(null);
   const [loadingAudit, setLoadingAudit] = useState(false);

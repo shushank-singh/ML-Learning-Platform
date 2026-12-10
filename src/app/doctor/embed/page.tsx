@@ -5,6 +5,9 @@ import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { ANATOMY_ASSETS } from '@/data/medverse';
+import { useAuth } from '@/context/AuthContext';
+import { isFreeDoctorAsset } from '@/lib/entitlements/academyFreeTier';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 
 const AnatomyGLBViewer = dynamic(
   () => import('@/components/medverse/three/AnatomyGLBViewer').then((m) => m.AnatomyGLBViewer),
@@ -21,12 +24,18 @@ const AnatomyGLBViewer = dynamic(
 
 function EmbedViewerInner() {
   const params = useSearchParams();
-  const assetParam = params.get('asset') || 'heart-bp3d';
+  const { isOwner, isAdmin, canAccessTrack } = useAuth();
+  const hasFullDoctorAccess = isOwner || isAdmin || canAccessTrack('doctor');
+  const assetParam = params.get('asset') || 'brain-bp3d';
   const structureParam = params.get('structure');
   const xrayParam = params.get('xray') === '1';
 
   const validAsset =
-    ANATOMY_ASSETS[assetParam]?.kind === 'glb_anatomical' ? assetParam : 'heart-bp3d';
+    ANATOMY_ASSETS[assetParam]?.kind === 'glb_anatomical' ? assetParam : 'brain-bp3d';
+
+  if (!hasFullDoctorAccess && !isFreeDoctorAsset(validAsset)) {
+    return <AcademyPaywallGuard academy="doctor">{null}</AcademyPaywallGuard>;
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 p-2 sm:p-4 transition-colors duration-200">

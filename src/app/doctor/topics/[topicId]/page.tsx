@@ -32,6 +32,9 @@ import { NotesRenderer } from '@/components/medverse/NotesRenderer';
 import { QuizEnginePanel } from '@/components/medverse/QuizEnginePanel';
 import { FlashcardSM2Panel } from '@/components/medverse/FlashcardSM2Panel';
 import { DoctorTopicTutorWidget } from '@/components/medverse/DoctorTopicTutorWidget';
+import { useAuth } from '@/context/AuthContext';
+import { isFreeDoctorTopic } from '@/lib/entitlements/academyFreeTier';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 import {
   getMedVerseProgress,
   recordMedVerseStudySession,
@@ -74,6 +77,8 @@ export default function SynchronizedTopicWorkspacePage() {
   const params = useParams<{ topicId: string }>();
   const topicId = params?.topicId || '';
   const topic = getTopicById(topicId);
+  const { isOwner, isAdmin, canAccessTrack } = useAuth();
+  const hasFullDoctorAccess = isOwner || isAdmin || canAccessTrack('doctor');
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('notes');
   const [isCompleted, setIsCompleted] = useState(false);
@@ -103,6 +108,10 @@ export default function SynchronizedTopicWorkspacePage() {
       }
     };
   }, [topic]);
+
+  if (!hasFullDoctorAccess && !isFreeDoctorTopic(topicId)) {
+    return <AcademyPaywallGuard academy="doctor">{null}</AcademyPaywallGuard>;
+  }
 
   if (!topic) {
     return (

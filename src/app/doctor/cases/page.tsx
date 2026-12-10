@@ -1,5 +1,7 @@
 'use client';
 
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
+
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -18,6 +20,14 @@ import {
 import { QuizEnginePanel } from '@/components/medverse/QuizEnginePanel';
 
 export default function MedVerseClinicalCasesPage() {
+  return (
+    <AcademyPaywallGuard academy="doctor">
+      <MedVerseClinicalCasesInner />
+    </AcademyPaywallGuard>
+  );
+}
+
+function MedVerseClinicalCasesInner() {
   const [activeCaseId, setActiveCaseId] = useState(SYNTHETIC_CLINICAL_CASES[0].id);
   const activeCase =
     SYNTHETIC_CLINICAL_CASES.find((c) => c.id === activeCaseId) ||

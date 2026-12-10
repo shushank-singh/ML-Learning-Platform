@@ -8,6 +8,8 @@ import {
 } from '@/lib/tutor/constants';
 import { checkUserRateLimit } from '@/lib/tutor/rateLimiter';
 import { generateCustomChatbotResponse } from '@/lib/tutor/customChatbotClient';
+import { checkTrackAccessServer } from '@/lib/entitlements/server';
+import { FREE_DOCTOR_AI_DAILY_LIMIT } from '@/lib/entitlements/academyFreeTier';
 import { LessonContext, ConversationTurn } from '@/lib/tutor/promptBuilder';
 
 export const dynamic = 'force-dynamic';
@@ -111,18 +113,38 @@ export async function POST(req: NextRequest) {
     }
 
     // 3. Application-Level Rate Limiting (per authenticated user or client IP)
-    const rateLimitKey =
+    const baseKey =
       currentUser?.id ||
       req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
       'guest';
-    const rateLimit = checkUserRateLimit(rateLimitKey);
+
+    const isDoctorTrack =
+      track === 'doctor' ||
+      track === 'medical' ||
+      (typeof moduleId === 'string' && moduleId.startsWith('med'));
+
+    let customDailyLimit: number | undefined;
+    let rateLimitKey = baseKey;
+
+    if (isDoctorTrack) {
+      const doctorAccess = await checkTrackAccessServer('doctor');
+      if (!doctorAccess.allowed) {
+        customDailyLimit = FREE_DOCTOR_AI_DAILY_LIMIT;
+        rateLimitKey = `${baseKey}:doctor-free`;
+      }
+    }
+
+    const rateLimit = checkUserRateLimit(rateLimitKey, customDailyLimit);
     if (!rateLimit.allowed) {
       return NextResponse.json(
         {
           success: false,
+          requiresUpgrade: Boolean(customDailyLimit && rateLimit.reason === 'rpd_exceeded'),
           error:
             rateLimit.reason === 'rpd_exceeded'
-              ? 'You have reached your daily AI Tutor questions allowance. Quotas reset tomorrow.'
+              ? customDailyLimit
+                ? `Free tier is limited to ${FREE_DOCTOR_AI_DAILY_LIMIT} Medical AI Assistant questions per day. Upgrade to Doctor Pass (₹79/mo or ₹399/yr) for unlimited access.`
+                : 'You have reached your daily AI Tutor questions allowance. Quotas reset tomorrow.'
               : TUTOR_MESSAGES.RATE_LIMITED,
           retryAfterSeconds: rateLimit.retryAfterSeconds,
         },

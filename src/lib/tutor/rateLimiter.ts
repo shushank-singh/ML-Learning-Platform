@@ -42,7 +42,14 @@ export interface RateLimitResult {
 /**
  * Checks and records rate limits for an authenticated user.
  */
-export function checkUserRateLimit(userId: string): RateLimitResult {
+export function checkUserRateLimit(
+  userId: string,
+  customDailyLimit?: number
+): RateLimitResult {
+  const dailyLimit =
+    typeof customDailyLimit === 'number' && customDailyLimit > 0
+      ? customDailyLimit
+      : TUTOR_LIMITS.USER_RPD_LIMIT;
   const now = Date.now();
   pruneStaleEntries(now);
 
@@ -68,12 +75,12 @@ export function checkUserRateLimit(userId: string): RateLimitResult {
       reason: 'rpm_exceeded',
       retryAfterSeconds,
       remainingMinute: 0,
-      remainingDaily: Math.max(0, TUTOR_LIMITS.USER_RPD_LIMIT - usage.dailyTimestamps.length),
+      remainingDaily: Math.max(0, dailyLimit - usage.dailyTimestamps.length),
     };
   }
 
   // Check RPD limit
-  if (usage.dailyTimestamps.length >= TUTOR_LIMITS.USER_RPD_LIMIT) {
+  if (usage.dailyTimestamps.length >= dailyLimit) {
     const oldestInDay = usage.dailyTimestamps[0];
     const retryAfterSeconds = Math.max(1, Math.ceil((oldestInDay + 24 * 60 * 60 * 1000 - now) / 1000));
     return {
@@ -92,7 +99,7 @@ export function checkUserRateLimit(userId: string): RateLimitResult {
   return {
     allowed: true,
     remainingMinute: TUTOR_LIMITS.USER_RPM_LIMIT - usage.minuteTimestamps.length,
-    remainingDaily: TUTOR_LIMITS.USER_RPD_LIMIT - usage.dailyTimestamps.length,
+    remainingDaily: Math.max(0, dailyLimit - usage.dailyTimestamps.length),
   };
 }
 

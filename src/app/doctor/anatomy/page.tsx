@@ -13,8 +13,12 @@ import {
   Droplets,
   Eye,
   Loader2,
+  Lock,
 } from 'lucide-react';
 import { ANATOMY_ASSET_LIST, ANATOMY_ASSETS } from '@/data/medverse';
+import { useAuth } from '@/context/AuthContext';
+import { FREE_DOCTOR_ATLAS_ASSET_ID, isFreeDoctorAsset } from '@/lib/entitlements/academyFreeTier';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 
 const AnatomyGLBViewer = dynamic(
   () => import('@/components/medverse/three/AnatomyGLBViewer').then((m) => m.AnatomyGLBViewer),
@@ -41,11 +45,17 @@ const ORGAN_SHORT_LABELS: Record<string, { label: string; icon: React.ElementTyp
 
 function AnatomyAtlasInner() {
   const searchParams = useSearchParams();
-  const initialAsset = searchParams.get('asset') || 'heart-bp3d';
+  const { isOwner, isAdmin, canAccessTrack } = useAuth();
+  const hasFullDoctorAccess = isOwner || isAdmin || canAccessTrack('doctor');
+
+  const initialAsset =
+    searchParams.get('asset') || (hasFullDoctorAccess ? 'heart-bp3d' : FREE_DOCTOR_ATLAS_ASSET_ID);
   const initialStructure = searchParams.get('structure');
 
   const [activeAssetId, setActiveAssetId] = useState<string>(
-    ANATOMY_ASSETS[initialAsset]?.kind === 'glb_anatomical' ? initialAsset : 'heart-bp3d'
+    ANATOMY_ASSETS[initialAsset]?.kind === 'glb_anatomical'
+      ? initialAsset
+      : FREE_DOCTOR_ATLAS_ASSET_ID
   );
   const [focusedStructureId, setFocusedStructureId] = useState<string | null>(initialStructure);
 
@@ -88,6 +98,7 @@ function AnatomyAtlasInner() {
               color: 'text-teal-500 dark:text-teal-300',
             };
             const Icon = meta.icon;
+            const isLocked = !hasFullDoctorAccess && !isFreeDoctorAsset(asset.id);
             return (
               <button
                 key={asset.id}
@@ -104,6 +115,7 @@ function AnatomyAtlasInner() {
               >
                 <Icon className={`w-4 h-4 ${active ? 'text-white' : meta.color}`} />
                 <span>{meta.label}</span>
+                {isLocked && <Lock className="w-3 h-3 opacity-70" />}
               </button>
             );
           })}
@@ -111,17 +123,21 @@ function AnatomyAtlasInner() {
       </div>
 
       {/* Main 3D Viewport */}
-      <AnatomyGLBViewer
-        key={activeAssetId}
-        assetId={activeAssetId}
-        initialSelectedStructureId={focusedStructureId}
-        onRequestAssetSwitch={(nextAsset, focusIds) => {
-          if (ANATOMY_ASSETS[nextAsset]?.kind === 'glb_anatomical') {
-            setActiveAssetId(nextAsset);
-            setFocusedStructureId(focusIds?.[0] || null);
-          }
-        }}
-      />
+      {!hasFullDoctorAccess && !isFreeDoctorAsset(activeAssetId) ? (
+        <AcademyPaywallGuard academy="doctor">{null}</AcademyPaywallGuard>
+      ) : (
+        <AnatomyGLBViewer
+          key={activeAssetId}
+          assetId={activeAssetId}
+          initialSelectedStructureId={focusedStructureId}
+          onRequestAssetSwitch={(nextAsset, focusIds) => {
+            if (ANATOMY_ASSETS[nextAsset]?.kind === 'glb_anatomical') {
+              setActiveAssetId(nextAsset);
+              setFocusedStructureId(focusIds?.[0] || null);
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

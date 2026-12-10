@@ -1,5 +1,7 @@
 'use client';
 
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   CheckSquare,
@@ -25,6 +27,14 @@ import { MedVerseUserProgress } from '@/types/medverse';
 type QuizMode = 'topic' | 'structure-id' | 'timed' | 'incorrect' | 'flashcards';
 
 export default function MedVerseQuizzesPage() {
+  return (
+    <AcademyPaywallGuard academy="doctor">
+      <MedVerseQuizzesInner />
+    </AcademyPaywallGuard>
+  );
+}
+
+function MedVerseQuizzesInner() {
   const [mode, setMode] = useState<QuizMode>('topic');
   const [selectedTopicId, setSelectedTopicId] = useState<string>('all');
   const [progress, setProgress] = useState<MedVerseUserProgress | null>(null);

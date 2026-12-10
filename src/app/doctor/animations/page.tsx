@@ -3,8 +3,11 @@
 import React, { Suspense, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
-import { PlayCircle, Loader2 } from 'lucide-react';
+import { PlayCircle, Loader2, Lock } from 'lucide-react';
 import { SCIENTIFIC_ANIMATIONS, SCIENTIFIC_ANIMATIONS_BY_ID } from '@/data/medverse';
+import { useAuth } from '@/context/AuthContext';
+import { isFreeDoctorAnimation } from '@/lib/entitlements/academyFreeTier';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 
 const AnimationTimelinePlayer = dynamic(
   () =>
@@ -24,6 +27,8 @@ const AnimationTimelinePlayer = dynamic(
 
 function AnimationsStudioInner() {
   const searchParams = useSearchParams();
+  const { isOwner, isAdmin, canAccessTrack } = useAuth();
+  const hasFullDoctorAccess = isOwner || isAdmin || canAccessTrack('doctor');
   const initialId = searchParams.get('anim') || SCIENTIFIC_ANIMATIONS[0].id;
   const [activeAnimId, setActiveAnimId] = useState<string>(
     SCIENTIFIC_ANIMATIONS_BY_ID[initialId] ? initialId : SCIENTIFIC_ANIMATIONS[0].id
@@ -61,6 +66,7 @@ function AnimationsStudioInner() {
         <div className="flex flex-wrap gap-2">
           {SCIENTIFIC_ANIMATIONS.map((anim) => {
             const active = anim.id === activeAnim.id;
+            const isLocked = !hasFullDoctorAccess && !isFreeDoctorAnimation(anim.id);
             return (
               <button
                 key={anim.id}
@@ -72,7 +78,10 @@ function AnimationsStudioInner() {
                     : 'bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-teal-500/50'
                 }`}
               >
-                <span className="block">{anim.title}</span>
+                <span className="flex items-center gap-1.5">
+                  <span>{anim.title}</span>
+                  {isLocked && <Lock className="w-3 h-3 opacity-70 shrink-0" />}
+                </span>
                 <span className="text-[10px] opacity-75">
                   {anim.isSchematic ? '3D Schematic' : 'BodyParts3D GLB'} · {anim.durationSeconds}s
                 </span>
@@ -83,7 +92,11 @@ function AnimationsStudioInner() {
       </div>
 
       {/* Main Timeline Player */}
-      <AnimationTimelinePlayer animation={activeAnim} />
+      {!hasFullDoctorAccess && !isFreeDoctorAnimation(activeAnim.id) ? (
+        <AcademyPaywallGuard academy="doctor">{null}</AcademyPaywallGuard>
+      ) : (
+        <AnimationTimelinePlayer animation={activeAnim} />
+      )}
     </div>
   );
 }
