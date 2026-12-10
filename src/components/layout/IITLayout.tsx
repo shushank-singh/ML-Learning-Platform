@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { UserMenu } from '@/components/auth/UserMenu';
 import { AuthGuard } from '@/components/auth/AuthGuard';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
 import { JEEMasterSearchModal } from '@/components/iit/JEEMasterSearchModal';
 import { getJEEAnnouncement } from '@/lib/iit/jeemasterStore';
@@ -48,6 +49,16 @@ const TOP_NAV_ITEMS = [
 export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname() || '/iit';
   const isPublicIITDashboard = pathname === '/iit';
+  const isFreeTierEligibleRoute =
+    pathname === '/iit/notes' ||
+    pathname === '/iit/mind-maps' ||
+    pathname === '/iit/syllabus' ||
+    pathname === '/iit/about' ||
+    pathname === '/iit/giveaways' ||
+    pathname.startsWith('/iit/chapters/') ||
+    pathname === '/pyq' ||
+    pathname === '/pyq/jee-main' ||
+    pathname.startsWith('/pyq/jee-main/');
   const { user } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -261,7 +272,17 @@ export const IITLayout: React.FC<{ children: React.ReactNode }> = ({ children })
 
       {/* Main Content */}
       <main className="flex-1 w-full">
-        {isPublicIITDashboard ? children : <AuthGuard>{children}</AuthGuard>}
+        {isPublicIITDashboard ? (
+          children
+        ) : (
+          <AuthGuard>
+            {isFreeTierEligibleRoute ? (
+              children
+            ) : (
+              <AcademyPaywallGuard academy="iit">{children}</AcademyPaywallGuard>
+            )}
+          </AuthGuard>
+        )}
       </main>
 
       {/* H. Global Structured Footer */}

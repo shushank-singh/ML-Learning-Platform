@@ -43,6 +43,9 @@ import { IITMarkdownMath } from '@/components/iit/IITMarkdownMath';
 import { MathBlock } from '@/components/math/Math';
 import { IITQuestionCard } from '@/components/iit/IITQuestionCard';
 import { IITTopicTutorWidget } from '@/components/iit/IITTopicTutorWidget';
+import { useAuth } from '@/context/AuthContext';
+import { isFreeIITNoteChapter } from '@/lib/entitlements/academyFreeTier';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 import { IITCallout } from '@/components/iit/visuals/IITCallout';
 import {
   IITScientificDiagram,
@@ -138,6 +141,8 @@ export default function IITChapterWorkspacePage() {
   const params = useParams<{ chapterId: string }>();
   const chapterId = params?.chapterId || '';
   const chapter = getChapterById(chapterId);
+  const { isOwner, isAdmin, canAccessTrack } = useAuth();
+  const hasFullIITAccess = isOwner || isAdmin || canAccessTrack('iit');
 
   const lessons = useMemo(() => (chapter ? getLessonsForChapter(chapter.id) : []), [chapter]);
   const revisionNotes = useMemo(
@@ -209,6 +214,10 @@ export default function IITChapterWorkspacePage() {
       }
     };
   }, [chapter, lessons]);
+
+  if (!hasFullIITAccess && !isFreeIITNoteChapter(chapterId)) {
+    return <AcademyPaywallGuard academy="iit">{null}</AcademyPaywallGuard>;
+  }
 
   if (!chapter) {
     return (

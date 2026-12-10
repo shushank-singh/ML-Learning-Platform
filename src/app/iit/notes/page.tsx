@@ -2,13 +2,18 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { FileText, Search, Bookmark, Calculator, ArrowRight, Printer } from 'lucide-react';
+import { FileText, Search, Bookmark, Calculator, ArrowRight, Printer, Lock } from 'lucide-react';
 import { IIT_CHAPTERS, getRevisionNotesForChapter } from '@/data/iit';
 import { getIITProgress } from '@/lib/iit/progress';
 import { IITMarkdownMath } from '@/components/iit/IITMarkdownMath';
 import { IITClassLevel, IITSubjectId, IITUserProgress } from '@/types/iit';
+import { useAuth } from '@/context/AuthContext';
+import { isFreeIITNoteChapter } from '@/lib/entitlements/academyFreeTier';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 
 export default function IITNotesLibraryPage() {
+  const { isOwner, isAdmin, canAccessTrack } = useAuth();
+  const hasFullIITAccess = isOwner || isAdmin || canAccessTrack('iit');
   const [subject, setSubject] = useState<'all' | IITSubjectId>('all');
   const [classLevel, setClassLevel] = useState<'all' | IITClassLevel>('all');
   const [viewFilter, setViewFilter] = useState<'all' | 'bookmarked' | 'recent'>('all');
@@ -112,26 +117,37 @@ export default function IITNotesLibraryPage() {
           {filtered.length === 0 ? (
             <p className="text-xs text-slate-500 p-4 text-center">No notes match this filter.</p>
           ) : (
-            filtered.map((ch) => (
-              <button
-                key={ch.id}
-                type="button"
-                onClick={() => setSelectedChapterId(ch.id)}
-                className={`w-full text-left p-3 rounded-xl border text-xs flex items-center justify-between gap-2 ${
-                  activeChapter?.id === ch.id
-                    ? 'bg-[#4F8CFF]/15 border-[#4F8CFF] font-bold'
-                    : 'bg-slate-50 dark:bg-[#171A2A] border-slate-200 dark:border-white/5'
-                }`}
-              >
-                <span className="truncate">{ch.title}</span>
-                {progress?.bookmarkedChapterIds?.includes(ch.id) && <Bookmark className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
-              </button>
-            ))
+            filtered.map((ch) => {
+              const isLocked = !hasFullIITAccess && !isFreeIITNoteChapter(ch.id);
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => setSelectedChapterId(ch.id)}
+                  className={`w-full text-left p-3 rounded-xl border text-xs flex items-center justify-between gap-2 ${
+                    activeChapter?.id === ch.id
+                      ? 'bg-[#4F8CFF]/15 border-[#4F8CFF] font-bold'
+                      : 'bg-slate-50 dark:bg-[#171A2A] border-slate-200 dark:border-white/5'
+                  }`}
+                >
+                  <span className="truncate">{ch.title}</span>
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    {progress?.bookmarkedChapterIds?.includes(ch.id) && <Bookmark className="w-3.5 h-3.5 text-amber-400" />}
+                    {isLocked && <Lock className="w-3.5 h-3.5 text-slate-400" />}
+                  </span>
+                </button>
+              );
+            })
           )}
         </div>
 
         {activeChapter && revNotes && (
-          <div className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-6 space-y-5">
+          !hasFullIITAccess && !isFreeIITNoteChapter(activeChapter.id) ? (
+            <div className="lg:col-span-8">
+              <AcademyPaywallGuard academy="iit">{null}</AcademyPaywallGuard>
+            </div>
+          ) : (
+            <div className="lg:col-span-8 rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-white/10 pb-4">
               <div>
                 <span className="text-[10px] font-bold uppercase text-[#4F8CFF]">
@@ -168,6 +184,7 @@ export default function IITNotesLibraryPage() {
               ))}
             </div>
           </div>
+          )
         )}
       </div>
     </div>

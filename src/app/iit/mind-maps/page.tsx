@@ -1,17 +1,22 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { Network } from 'lucide-react';
+import { Network, Lock } from 'lucide-react';
 import { IIT_CHAPTERS } from '@/data/iit';
 import { getJEEMindMaps } from '@/lib/iit/jeemasterStore';
 import { MindMapViewer } from '@/components/iit/visuals/MindMapViewer';
 import { JEEMindMap } from '@/types/jeemaster';
 import { IITSubjectId } from '@/types/iit';
+import { useAuth } from '@/context/AuthContext';
+import { isFreeIITMindMapChapter } from '@/lib/entitlements/academyFreeTier';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 
 export default function IITMindMapsPage() {
+  const { isOwner, isAdmin, canAccessTrack } = useAuth();
+  const hasFullIITAccess = isOwner || isAdmin || canAccessTrack('iit');
   const [mindMaps, setMindMaps] = useState<JEEMindMap[]>([]);
   const [subject, setSubject] = useState<'all' | IITSubjectId>('all');
-  const [selectedChapterId, setSelectedChapterId] = useState<string>('phy-rotational-motion');
+  const [selectedChapterId, setSelectedChapterId] = useState<string>(IIT_CHAPTERS[0]?.id || 'phy-units-measurements');
 
   useEffect(() => {
     const sync = () => setMindMaps(getJEEMindMaps().filter((m) => m.isPublished));
@@ -60,6 +65,7 @@ export default function IITMindMapsPage() {
           <div className="max-h-[500px] overflow-y-auto space-y-1.5">
             {chapters.map((c) => {
               const hasMap = mindMaps.some((m) => m.chapterId === c.id);
+              const isLocked = !hasFullIITAccess && !isFreeIITMindMapChapter(c.id);
               return (
                 <button
                   key={c.id}
@@ -72,8 +78,11 @@ export default function IITMindMapsPage() {
                   }`}
                 >
                   <span className="truncate">{c.title}</span>
-                  <span className={`text-[10px] font-mono shrink-0 ${hasMap ? 'text-emerald-400' : 'text-slate-400'}`}>
-                    {hasMap ? 'Published' : 'Empty'}
+                  <span className="flex items-center gap-1.5 shrink-0">
+                    <span className={`text-[10px] font-mono ${hasMap ? 'text-emerald-400' : 'text-slate-400'}`}>
+                      {hasMap ? 'Published' : 'Empty'}
+                    </span>
+                    {isLocked && <Lock className="w-3 h-3 text-slate-400" />}
                   </span>
                 </button>
               );
@@ -82,7 +91,11 @@ export default function IITMindMapsPage() {
         </div>
 
         <div className="lg:col-span-8">
-          <MindMapViewer mindMap={activeMap} chapterTitle={activeChapter?.title} />
+          {!hasFullIITAccess && !isFreeIITMindMapChapter(selectedChapterId) ? (
+            <AcademyPaywallGuard academy="iit">{null}</AcademyPaywallGuard>
+          ) : (
+            <MindMapViewer mindMap={activeMap} chapterTitle={activeChapter?.title} />
+          )}
         </div>
       </div>
     </div>

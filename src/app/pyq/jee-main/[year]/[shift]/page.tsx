@@ -13,11 +13,16 @@ import { getImportedPYQQuestions } from '@/lib/pyq/storage';
 import { PYQPaperStatusBadge } from '@/components/pyq/PYQPaperStatusBadge';
 import { PYQExamSimulator } from '@/components/pyq/PYQExamSimulator';
 import { PYQQuestion } from '@/types/pyq';
+import { useAuth } from '@/context/AuthContext';
+import { isFreePYQPaper } from '@/lib/entitlements/academyFreeTier';
+import { AcademyPaywallGuard } from '@/components/payments/AcademyPaywallGuard';
 
 export default function PYQJeeMainShiftPage() {
   const params = useParams<{ year: string; shift: string }>();
   const year = Number(params?.year || 2025);
   const shiftSlug = params?.shift || '';
+  const { isOwner, isAdmin, canAccessTrack } = useAuth();
+  const hasFullIITAccess = isOwner || isAdmin || canAccessTrack('iit');
   const [importedQs, setImportedQs] = useState<PYQQuestion[]>([]);
 
   useEffect(() => {
@@ -47,6 +52,10 @@ export default function PYQJeeMainShiftPage() {
         </Link>
       </div>
     );
+  }
+
+  if (!hasFullIITAccess && !isFreePYQPaper(paper.id)) {
+    return <AcademyPaywallGuard academy="iit">{null}</AcademyPaywallGuard>;
   }
 
   return (
