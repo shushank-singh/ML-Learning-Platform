@@ -118,10 +118,10 @@ function IITSyllabusExplorerInner() {
           </Link>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="type-h1 text-foreground">
           Course → Subject → Class → Unit → Chapter → Topic → Lesson
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl type-body">
           Showing {filteredChapters.length} of {IIT_CHAPTERS.length} official chapters across Class 11 &amp; 12 Physics, Chemistry, and Mathematics, with explicit JEE Main vs JEE Advanced syllabus boundaries.
         </p>
 

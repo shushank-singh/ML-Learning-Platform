@@ -48,7 +48,7 @@ export default function IITNotesLibraryPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] p-6 sm:p-8 space-y-4">
+      <div className="rounded-3xl border border-hairline bg-surface-base p-6 sm:p-8 space-y-4 shadow-apple-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4F8CFF]/15 border border-[#4F8CFF]/30 text-[#4F8CFF] text-xs font-bold">
             <FileText className="w-3.5 h-3.5" />

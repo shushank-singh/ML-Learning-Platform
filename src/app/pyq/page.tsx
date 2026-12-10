@@ -24,6 +24,7 @@ import { computePYQAnalytics } from '@/lib/pyq/analytics';
 import { IITTopicTutorWidget } from '@/components/iit/IITTopicTutorWidget';
 import { PYQQuestion } from '@/types/pyq';
 import { IITSubjectId } from '@/types/iit';
+import { Reveal, SectionTransition } from '@/components/motion';
 
 const SINGLE_PAPER_YEARS = Array.from({ length: 17 }, (_, i) => 2002 + i); // 2002..2018
 const SHIFT_WISE_YEARS = [2019, 2020, 2021, 2022, 2023, 2024, 2025];
@@ -67,12 +68,11 @@ export default function PYQPortalHomePage() {
   }, [chapterSubject, chapterQuery]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <SectionTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Header + Mode Switcher */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-[#F5F7FF] flex items-center gap-2.5">
-            <span aria-hidden="true">🎯</span>
+          <h1 className="type-h1 text-slate-900 dark:text-[#F5F7FF] flex items-center gap-2.5">
             <span>Previous Year Questions</span>
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-[#9AA6BF]">
@@ -83,10 +83,10 @@ export default function PYQPortalHomePage() {
             <button
               type="button"
               onClick={() => setViewMode('yearwise')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
                 viewMode === 'yearwise'
-                  ? 'bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] text-white shadow-md'
-                  : 'bg-white dark:bg-[#10121F] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#9AA6BF]'
+                  ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-apple-sm'
+                  : 'bg-surface-base border border-hairline text-slate-700 dark:text-[#9AA6BF]'
               }`}
             >
               <Calendar className="w-3.5 h-3.5" />
@@ -130,12 +130,12 @@ export default function PYQPortalHomePage() {
           </Link>
           <Link
             href="/pyq/admin"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-[#10121F] border border-slate-200 dark:border-white/10 font-semibold hover:border-emerald-400/50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-base border border-hairline font-semibold hover:border-emerald-400/50 shadow-apple-xs"
           >
             <Upload className="w-3.5 h-3.5 text-emerald-400" /> Import
           </Link>
         </div>
-      </div>
+      </Reveal>
 
       {viewMode === 'yearwise' ? (
         <div className="space-y-6">
@@ -314,6 +314,6 @@ export default function PYQPortalHomePage() {
         subject="physics"
         chapterTitle="PYQ Doubt Solver"
       />
-    </div>
+    </SectionTransition>
   );
 }

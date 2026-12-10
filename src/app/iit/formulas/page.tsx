@@ -90,11 +90,11 @@ export default function IITFormulasPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 print:p-2">
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-4 shadow-xs print:border-none print:shadow-none">
+      <div className="rounded-3xl border border-hairline bg-surface-base p-6 sm:p-8 space-y-4 shadow-apple-sm print:border-none print:shadow-none">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/70 border border-amber-200/80 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs font-bold">
             <Calculator className="w-3.5 h-3.5" />
-            <span>⚡ KaTeX Formula Sheets · Physics, Chemistry &amp; Mathematics</span>
+            <span>KaTeX Formula Sheets · Physics, Chemistry &amp; Mathematics</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 print:hidden">

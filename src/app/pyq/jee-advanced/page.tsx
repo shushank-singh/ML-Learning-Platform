@@ -11,6 +11,7 @@ import {
 import { getImportedPYQQuestions } from '@/lib/pyq/storage';
 import { PYQPaperStatusBadge } from '@/components/pyq/PYQPaperStatusBadge';
 import { PYQQuestion } from '@/types/pyq';
+import { Reveal, HoverCard, SectionTransition } from '@/components/motion';
 
 export default function PYQJeeAdvancedIndexPage() {
   const [importedQs, setImportedQs] = useState<PYQQuestion[]>([]);
@@ -29,22 +30,22 @@ export default function PYQJeeAdvancedIndexPage() {
   const partialCount = enriched.filter((p) => p.computedStatus === 'partially_imported').length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-3">
+    <SectionTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <Reveal className="rounded-3xl border border-hairline bg-surface-base p-6 sm:p-8 space-y-3 shadow-apple-sm">
         <Link
           href="/pyq"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-amber-600"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to PYQ Portal
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="type-h1 text-foreground">
           JEE Advanced Historical Archive ({enriched.length} Paper Sets · 2010–2024)
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 type-body">
           Paired Paper 1 &amp; Paper 2 sets preserving year-specific marking schemes. Currently{' '}
           <strong>{completeCount}</strong> complete verified and <strong>{partialCount}</strong> partially imported.
         </p>
-      </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {years.map((yr) => {
@@ -52,10 +53,10 @@ export default function PYQJeeAdvancedIndexPage() {
           const p1 = pair.find((p) => p.paperSlug === 'paper-1');
           const p2 = pair.find((p) => p.paperSlug === 'paper-2');
           return (
+            <HoverCard key={yr}>
             <Link
-              key={yr}
               href={`/pyq/jee-advanced/${yr}`}
-              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 hover:border-indigo-500 transition-colors"
+              className="block rounded-2xl border border-hairline bg-surface-base p-5 space-y-3 hover:border-amber-500/60 shadow-apple-xs hover:shadow-apple-md transition-colors"
             >
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-indigo-600 dark:text-indigo-400">
@@ -78,15 +79,16 @@ export default function PYQJeeAdvancedIndexPage() {
                   </div>
                 )}
               </div>
-              <div className="flex justify-end text-xs font-bold text-indigo-600 dark:text-indigo-400">
+              <div className="flex justify-end text-xs font-bold text-amber-600 dark:text-amber-400">
                 <span className="inline-flex items-center gap-1">
                   Open Paper 1 &amp; 2 <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </Link>
+            </HoverCard>
           );
         })}
       </div>
-    </div>
+    </SectionTransition>
   );
 }

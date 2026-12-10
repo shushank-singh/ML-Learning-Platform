@@ -2,7 +2,16 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import {
+  Reveal,
+  Stagger,
+  StaggerItem,
+  FloatingText,
+  GradientText,
+  SpringButton,
+  HoverCard,
+  SectionTransition,
+} from '@/components/motion';
 import {
   Atom,
   Trophy,
@@ -165,53 +174,64 @@ export const IITDashboardHome: React.FC = () => {
     profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || null;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+    <SectionTransition className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
       {/* B. HERO SECTION */}
-      <motion.section
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="text-center space-y-6 pt-2 pb-6 relative"
-      >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10121F]/90 dark:bg-[#10121F] border border-[#4F8CFF]/30 text-[#4F8CFF] dark:text-[#93B8FF] text-xs font-semibold shadow-sm">
-          <Sparkles className="w-3.5 h-3.5 text-[#A66BFF]" />
-          <span>Your Complete JEE Preparation Hub{displayName ? ` · ${displayName}` : ''}</span>
-        </div>
+      <section className="text-center space-y-6 pt-2 pb-6 relative">
+        <Stagger immediate staggerDelay={0.07} className="space-y-6">
+          <StaggerItem>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/70 text-amber-700 dark:text-amber-300 text-xs font-semibold shadow-apple-xs">
+              <Sparkles className="w-3.5 h-3.5 text-orange-500" />
+              <span>Your Complete JEE Preparation Hub{displayName ? ` · ${displayName}` : ''}</span>
+            </div>
+          </StaggerItem>
 
-        <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-[#F5F7FF] leading-[1.1]">
-          Crack IIT JEE with{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF]">
-            JEE MASTER
-          </span>{' '}
-          <span aria-hidden="true">🚀</span>
-        </h1>
+          <StaggerItem>
+            <h1 className="type-display text-slate-900 dark:text-[#F5F7FF]">
+              Crack IIT JEE with{' '}
+              <FloatingText amplitude={7} duration={6.5}>
+                <GradientText variant="iit">
+                  JEE MASTER
+                </GradientText>
+              </FloatingText>
+            </h1>
+          </StaggerItem>
 
-        <p className="text-sm sm:text-base text-slate-600 dark:text-[#9AA6BF] max-w-2xl mx-auto leading-relaxed">
-          Everything you need — Notes, Mind Maps, DPP, PYQs, Books &amp; Coaching Material.{' '}
-          <strong className="text-slate-900 dark:text-[#F5F7FF]">All free, all in one place.</strong>
-        </p>
+          <StaggerItem>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-[#9AA6BF] max-w-2xl mx-auto type-body">
+              Everything you need — Notes, Mind Maps, DPP, PYQs, Books &amp; Coaching Material.{' '}
+              <strong className="text-slate-900 dark:text-[#F5F7FF]">All structured, all in one place.</strong>
+            </p>
+          </StaggerItem>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
-            href={metrics?.continueChapter ? `/iit/chapters/${metrics.continueChapter.id}` : '/iit/syllabus'}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#4F8CFF] to-[#A66BFF] hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-[#4F8CFF]/25 transition-all"
-          >
-            {metrics?.continueChapter ? <Play className="w-4 h-4" /> : null}
-            <span>{metrics?.continueChapter ? `Resume: ${metrics.continueChapter.title}` : 'Start Learning'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <StaggerItem>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <SpringButton>
+                <Link
+                  href={metrics?.continueChapter ? `/iit/chapters/${metrics.continueChapter.id}` : '/iit/syllabus'}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white text-sm font-bold shadow-apple-md transition-colors"
+                >
+                  {metrics?.continueChapter ? <Play className="w-4 h-4" /> : null}
+                  <span>{metrics?.continueChapter ? `Resume: ${metrics.continueChapter.title}` : 'Start Learning'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </SpringButton>
 
-          <Link
-            href="/pyq"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-[#10121F] border border-slate-200 dark:border-white/15 hover:border-[#A66BFF]/60 text-slate-900 dark:text-[#F5F7FF] text-sm font-bold transition-all"
-          >
-            <span>🎯 Solve PYQs</span>
-          </Link>
-        </div>
+              <SpringButton>
+                <Link
+                  href="/pyq"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface-base border border-hairline hover:border-amber-400/60 text-foreground text-sm font-bold shadow-apple-xs transition-colors"
+                >
+                  <span>Solve PYQs</span>
+                  <ArrowRight className="w-4 h-4 text-amber-500" />
+                </Link>
+              </SpringButton>
+            </div>
+          </StaggerItem>
+        </Stagger>
 
         {/* Real Student Activity Snapshot Strip (if any activity recorded or signed in) */}
         {metrics && (metrics.completedChaptersCount > 0 || metrics.questionsAttempted > 0 || metrics.currentStreakDays > 0) && (
-          <div className="max-w-3xl mx-auto mt-6 rounded-2xl border border-[#4F8CFF]/25 bg-white/85 dark:bg-[#10121F]/90 p-3.5 flex flex-wrap items-center justify-center gap-5 text-xs">
+          <div className="max-w-3xl mx-auto mt-6 rounded-2xl border border-amber-500/25 bg-surface-base p-3.5 shadow-apple-xs flex flex-wrap items-center justify-center gap-5 text-xs">
             <span className="inline-flex items-center gap-1.5 font-bold text-amber-500">
               <Flame className="w-4 h-4" /> {metrics.currentStreakDays}d Streak
             </span>
@@ -226,12 +246,12 @@ export const IITDashboardHome: React.FC = () => {
               </strong>{' '}
               ({metrics.questionsAttempted} attempts)
             </span>
-            <Link href="/iit/analytics" className="font-bold text-[#4F8CFF] hover:underline">
+            <Link href="/iit/analytics" className="font-bold text-amber-600 dark:text-amber-400 hover:underline">
               Full Analytics →
             </Link>
           </div>
         )}
-      </motion.section>
+      </section>
 
       {/* C. PINNED RESOURCES */}
       <section className="space-y-5">
@@ -296,9 +316,9 @@ export const IITDashboardHome: React.FC = () => {
       </section>
 
       {/* D. EXPLORE RESOURCES */}
-      <section className="space-y-5">
+      <Reveal className="space-y-5">
         <div className="text-center space-y-1.5">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-[#F5F7FF]">
+          <h2 className="type-h2 text-slate-900 dark:text-[#F5F7FF]">
             Explore Resources
           </h2>
           <p className="text-xs text-slate-500 dark:text-[#9AA6BF]">
@@ -306,35 +326,38 @@ export const IITDashboardHome: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <Stagger staggerDelay={0.04} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {EXPLORE_CARDS.map((card) => {
             const Icon = card.icon;
             return (
-              <Link
-                key={card.title}
-                href={card.href}
-                className="group rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#10121F] hover:border-[#4F8CFF]/50 p-4 flex items-center justify-between gap-3 transition-all hover:-translate-y-0.5"
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${card.iconBg}`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF] flex items-center gap-1.5">
-                      <span aria-hidden="true">{card.emoji}</span>
-                      <span className="truncate">{card.title}</span>
+              <StaggerItem key={card.title} className="h-full">
+                <HoverCard className="h-full">
+                  <Link
+                    href={card.href}
+                    className="group h-full rounded-2xl border border-hairline bg-surface-base hover:border-amber-400/60 p-4 flex items-center justify-between gap-3 shadow-apple-xs hover:shadow-apple-md transition-colors"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${card.iconBg}`}>
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-extrabold text-slate-900 dark:text-[#F5F7FF] flex items-center gap-1.5">
+                          <span aria-hidden="true">{card.emoji}</span>
+                          <span className="truncate">{card.title}</span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 dark:text-[#9AA6BF] truncate">
+                          {card.desc}
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-[#9AA6BF] truncate">
-                      {card.desc}
-                    </p>
-                  </div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#4F8CFF] shrink-0 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-500 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </HoverCard>
+              </StaggerItem>
             );
           })}
-        </div>
-      </section>
+        </Stagger>
+      </Reveal>
 
       {/* E. VERIFIED PLATFORM STATISTICS */}
       <section aria-label="Verified Platform Statistics" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -457,6 +480,6 @@ export const IITDashboardHome: React.FC = () => {
         subject="physics"
         chapterTitle="JEE MASTER Doubt Solver"
       />
-    </div>
+    </SectionTransition>
   );
 };

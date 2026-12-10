@@ -11,6 +11,7 @@ import {
 import { getImportedPYQQuestions } from '@/lib/pyq/storage';
 import { PYQPaperStatusBadge } from '@/components/pyq/PYQPaperStatusBadge';
 import { PYQCompletenessStatus, PYQQuestion } from '@/types/pyq';
+import { Reveal, HoverCard, SectionTransition } from '@/components/motion';
 
 export default function PYQJeeMainIndexPage() {
   const [selectedYear, setSelectedYear] = useState<'all' | number>('all');
@@ -43,8 +44,8 @@ export default function PYQJeeMainIndexPage() {
   }, [importedQs, query, selectedYear, statusFilter]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-4">
+    <SectionTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <Reveal className="rounded-3xl border border-hairline bg-surface-base p-6 sm:p-8 space-y-4 shadow-apple-sm">
         <Link
           href="/pyq"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-amber-600"
@@ -54,10 +55,10 @@ export default function PYQJeeMainIndexPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            <h1 className="type-h1 text-foreground">
               JEE Main Shift-Wise Paper Archive ({papers.length} Shifts)
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 type-body">
               Historical NTA shifts from 2019–2025 with year-accurate question counts, Section B rules, and marking schemes.
             </p>
           </div>
@@ -112,14 +113,14 @@ export default function PYQJeeMainIndexPage() {
             <option value="awaiting_verification">Awaiting Import / Verification</option>
           </select>
         </div>
-      </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {papers.map((p) => (
+          <HoverCard key={p.id}>
           <Link
-            key={p.id}
             href={`/pyq/jee-main/${p.examYear}/${p.paperSlug}`}
-            className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 hover:border-amber-500 transition-colors flex flex-col justify-between"
+            className="h-full rounded-2xl border border-hairline bg-surface-base p-5 space-y-3 hover:border-amber-500/60 shadow-apple-xs hover:shadow-apple-md transition-colors flex flex-col justify-between"
           >
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
@@ -147,8 +148,9 @@ export default function PYQJeeMainIndexPage() {
               </span>
             </div>
           </Link>
+          </HoverCard>
         ))}
       </div>
-    </div>
+    </SectionTransition>
   );
 }
