@@ -21,6 +21,7 @@ import {
   resetAllProgress,
   getProgress,
 } from '@/lib/storage';
+import { Reveal, SectionTransition } from '@/components/motion';
 
 export default function SettingsPage() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -94,24 +95,24 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="p-4 sm:p-8 max-w-4xl mx-auto space-y-8">
+    <SectionTransition className="p-4 sm:p-8 max-w-4xl mx-auto space-y-8">
       {/* Header */}
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">
+      <Reveal className="space-y-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-subtle border border-hairline text-slate-700 dark:text-slate-300 text-xs font-semibold">
           <Settings className="w-4 h-4" />
           <span>Application Configuration</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+        <h1 className="type-h1 text-foreground">
           Platform Settings
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 type-body">
           Manage appearance, export/import study progress, configure optional backend credentials, and manage the optional AI tutor.
         </p>
-      </div>
+      </Reveal>
 
       <div className="space-y-6">
         {/* Appearance Section */}
-        <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
+        <div className="p-6 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-4">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
             Interface Appearance
           </h2>
@@ -271,7 +272,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Optional Supabase Integration Guide */}
-        <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-3">
+        <div className="p-6 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-3">
           <span className="text-xs font-bold text-slate-500 uppercase tracking-wide block">
             Optional Cloud Database Architecture:
           </span>
@@ -287,6 +288,6 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOi...
           </p>
         </div>
       </div>
-    </div>
+    </SectionTransition>
   );
 }

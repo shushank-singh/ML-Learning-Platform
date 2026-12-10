@@ -113,7 +113,7 @@ export default function ModuleOverviewPage() {
       </div>
 
       {/* Module Hero */}
-      <div className="rounded-3xl bg-gradient-to-br from-indigo-50/90 via-white to-slate-100/90 dark:from-indigo-950/80 dark:via-slate-900 dark:to-slate-950 border border-indigo-200/90 dark:border-indigo-900/40 p-4 sm:p-8 text-slate-900 dark:text-white shadow-sm dark:shadow-xl space-y-6">
+      <div className="rounded-3xl surface-gradient-soft border border-hairline p-4 sm:p-8 text-foreground shadow-apple-md space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-4 max-w-xl">
             <div className="flex items-center gap-2 flex-wrap">
@@ -129,10 +129,10 @@ export default function ModuleOverviewPage() {
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="type-h1 text-foreground">
               Module {mod.number}: {mod.title}
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-indigo-100/80 font-normal leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-normal type-body">
               {mod.description}
             </p>
 
@@ -167,7 +167,7 @@ export default function ModuleOverviewPage() {
           Lessons in this Module ({mod.lessons.length})
         </h2>
 
-        <div className="divide-y divide-slate-100 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
+        <div className="divide-y divide-slate-100 dark:divide-slate-800 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm overflow-hidden">
           {mod.lessons.map((lesson, idx) => {
             const isCompleted = !!progress.completedLessons[lesson.id];
 

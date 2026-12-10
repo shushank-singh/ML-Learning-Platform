@@ -27,6 +27,15 @@ import {
 import { MODULES_CATALOG_JAVA } from '@/data/catalogs/java';
 import { getProgress } from '@/lib/storage';
 import { UserProgressState } from '@/lib/types';
+import {
+  Stagger,
+  StaggerItem,
+  FloatingText,
+  GradientText,
+  SpringButton,
+  HoverCard,
+  SectionTransition,
+} from '@/components/motion';
 
 const JavaVisualizerDispatcher = dynamic(
   () => import('@/components/java/visualizers/JavaVisualizerDispatcher').then((m) => m.JavaVisualizerDispatcher),
@@ -72,42 +81,58 @@ export default function JavaDashboardPage() {
   const percentCompleted = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   return (
-    <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-10">
+    <SectionTransition className="p-4 sm:p-8 max-w-7xl mx-auto space-y-10">
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-950 via-slate-900 to-amber-900 border border-amber-600/40 p-6 sm:p-10 text-white shadow-2xl">
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>Complete Java Mastery Lab — Zero to Enterprise Software Architect</span>
-          </div>
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-950 via-slate-900 to-amber-900 border border-amber-600/35 p-6 sm:p-10 text-white shadow-apple-lg">
+        <Stagger immediate staggerDelay={0.07} className="relative z-10 max-w-3xl space-y-4">
+          <StaggerItem>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <span>Complete Java Mastery Lab — Zero to Enterprise Software Architect</span>
+            </div>
+          </StaggerItem>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Java Mastery Lab
-          </h1>
+          <StaggerItem>
+            <h1 className="type-display text-white">
+              <FloatingText amplitude={6} duration={6.5}>
+                <GradientText variant="iit" className="from-white via-amber-200 to-orange-300 dark:from-white dark:via-amber-200 dark:to-orange-300">
+                  Java Mastery Lab
+                </GradientText>
+              </FloatingText>
+            </h1>
+          </StaggerItem>
 
-          <p className="text-sm sm:text-base text-amber-100/90 leading-relaxed font-light">
-            Master the world&apos;s leading enterprise language through simple explanations, real-life analogies,
-            interactive memory diagrams, call stack animations, and an isolated real OpenJDK execution sandbox.
-            From JVM architecture and OOP to the Collections Framework, DSA, and modern concurrent Streams.
-          </p>
+          <StaggerItem>
+            <p className="text-sm sm:text-base text-amber-100/90 type-body font-normal">
+              Master the world&apos;s leading enterprise language through simple explanations, real-life analogies,
+              interactive memory diagrams, call stack animations, and an isolated real OpenJDK execution sandbox.
+              From JVM architecture and OOP to the Collections Framework, DSA, and modern concurrent Streams.
+            </p>
+          </StaggerItem>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <Link
-              href={`/java/${MODULES_CATALOG_JAVA[0].id}`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shadow-md"
-            >
-              <Terminal className="w-4 h-4 text-slate-950" />
-              <span>Start Module 1: Java Fundamentals</span>
-            </Link>
-            <button
-              onClick={() => setShowVisualizerPreview(!showVisualizerPreview)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-amber-400/30 text-white font-semibold text-xs transition-colors"
-            >
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <span>{showVisualizerPreview ? 'Hide Visualizers' : 'Explore Interactive Visualizers'}</span>
-            </button>
-          </div>
-        </div>
+          <StaggerItem>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <SpringButton>
+                <Link
+                  href={`/java/${MODULES_CATALOG_JAVA[0].id}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition-colors shadow-apple-sm"
+                >
+                  <Terminal className="w-4 h-4 text-slate-950" />
+                  <span>Start Module 1: Java Fundamentals</span>
+                </Link>
+              </SpringButton>
+              <SpringButton>
+                <button
+                  onClick={() => setShowVisualizerPreview(!showVisualizerPreview)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-amber-400/30 text-white font-semibold text-xs transition-colors"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span>{showVisualizerPreview ? 'Hide Visualizers' : 'Explore Interactive Visualizers'}</span>
+                </button>
+              </SpringButton>
+            </div>
+          </StaggerItem>
+        </Stagger>
         <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 pointer-events-none hidden md:block">
           <div className="w-full h-full bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]" />
         </div>
@@ -168,7 +193,7 @@ export default function JavaDashboardPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Stagger staggerDelay={0.04} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {MODULES_CATALOG_JAVA.map((mod) => {
             const Icon = MODULE_ICONS[mod.number] || Terminal;
             const completedInModule = progress
@@ -178,11 +203,12 @@ export default function JavaDashboardPage() {
             const modPercent = Math.round((completedInModule / mod.lessons.length) * 100);
 
             return (
+              <StaggerItem key={mod.id} className="h-full">
+              <HoverCard className="h-full">
               <Link
-                key={mod.id}
                 href={`/java/${mod.id}`}
                 prefetch={false}
-                className="group relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 flex flex-col justify-between hover:border-amber-500/60 hover:shadow-lg transition-all duration-200"
+                className="group relative h-full rounded-2xl border border-hairline bg-surface-base p-6 flex flex-col justify-between shadow-apple-sm hover:border-amber-500/60 hover:shadow-apple-md transition-colors duration-200"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
@@ -229,10 +255,12 @@ export default function JavaDashboardPage() {
                   </div>
                 </div>
               </Link>
+              </HoverCard>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
-    </div>
+    </SectionTransition>
   );
 }

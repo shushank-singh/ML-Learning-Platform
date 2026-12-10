@@ -23,6 +23,7 @@ import {
   CardReviewRecord,
   RecallQuality,
 } from '@/lib/spacedRepetition';
+import { Reveal, SectionTransition } from '@/components/motion';
 
 const SUBJECTS: RevisionSubject[] = ['ml', 'python', 'java', 'dsa'];
 
@@ -106,31 +107,31 @@ export default function DailyReviewPage() {
   const currentRecord = currentCard ? srMap[currentCard.id] : undefined;
 
   return (
-    <div className="p-4 sm:p-8 max-w-4xl mx-auto space-y-8">
+    <SectionTransition className="p-4 sm:p-8 max-w-4xl mx-auto space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/80 text-amber-600 dark:text-amber-400 text-xs font-semibold">
             <Flame className="w-4 h-4" />
             <span>SM-2 Spaced-Repetition Flashcards</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h1 className="type-h1 text-foreground">
             Daily Active Recall Queue
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl type-body">
             Review due high-yield concepts and weak areas in 3 minutes a day. Cards reschedule automatically based on your recall confidence.
           </p>
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono">
-          <span className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          <span className="px-3 py-1.5 rounded-xl bg-surface-base border border-hairline text-slate-700 dark:text-slate-300 shadow-apple-xs">
             Due: <strong>{dueDeck.length}</strong>
           </span>
           <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400">
             Reviewed: <strong>{reviewedToday}</strong>
           </span>
         </div>
-      </div>
+      </Reveal>
 
       {/* Subject Filter Pills */}
       <div className="flex flex-wrap items-center gap-2">
@@ -312,6 +313,6 @@ export default function DailyReviewPage() {
           )}
         </div>
       )}
-    </div>
+    </SectionTransition>
   );
 }

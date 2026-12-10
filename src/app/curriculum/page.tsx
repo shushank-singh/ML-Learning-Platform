@@ -55,6 +55,13 @@ import {
   DeploymentIllustration,
   Phase0Illustration,
 } from '@/components/shared/TrackIllustrations';
+import {
+  Stagger,
+  StaggerItem,
+  FloatingText,
+  GradientText,
+  SectionTransition,
+} from '@/components/motion';
 
 type TrackFilter = 'all' | 'deployment' | 'mlops' | 'agents' | 'rag' | 'genai' | 'transformers' | 'deep-learning' | 'ml-core' | 'numpy' | 'pandas';
 type ViewMode = 'catalog' | 'roadmap';
@@ -285,19 +292,30 @@ export default function CurriculumPage() {
   const trackSections = getFilteredModules();
 
   return (
-    <div className="p-3 sm:p-8 max-w-7xl mx-auto space-y-6 sm:space-y-8">
+    <SectionTransition className="p-3 sm:p-8 max-w-7xl mx-auto space-y-6 sm:space-y-8">
       {/* Header Banner */}
       <div className="space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
-          <GraduationCap className="w-4 h-4" />
-          <span>Category 1 · Artificial Intelligence &amp; Deep Learning</span>
-        </div>
-        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          AzurLearn AI &amp; ML Curriculum
-        </h1>
-        <p className="text-xs sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-          Learn Machine Learning, Deep Learning, Transformers, LLMs, RAG, AI Agents, and MLOps through visual explanations, interactive labs, practical coding, and real-world projects. Every lesson pairs intuitive real-life analogies, step-by-step mathematical derivations, runnable code, expected outputs, common mistakes, practice exercises, and interactive visualizers.
-        </p>
+        <Stagger immediate staggerDelay={0.06} className="space-y-4">
+          <StaggerItem>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-600 dark:text-indigo-400 text-xs font-semibold shadow-apple-xs">
+              <GraduationCap className="w-4 h-4" />
+              <span>Category 1 · Artificial Intelligence &amp; Deep Learning</span>
+            </div>
+          </StaggerItem>
+          <StaggerItem>
+            <h1 className="type-display text-foreground">
+              AzurLearn{' '}
+              <FloatingText amplitude={6} duration={6.5}>
+                <GradientText variant="ml">AI &amp; ML Curriculum</GradientText>
+              </FloatingText>
+            </h1>
+          </StaggerItem>
+          <StaggerItem>
+            <p className="text-xs sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl type-body">
+              Learn Machine Learning, Deep Learning, Transformers, LLMs, RAG, AI Agents, and MLOps through visual explanations, interactive labs, practical coding, and real-world projects. Every lesson pairs intuitive real-life analogies, step-by-step mathematical derivations, runnable code, expected outputs, common mistakes, practice exercises, and interactive visualizers.
+            </p>
+          </StaggerItem>
+        </Stagger>
 
         {/* View Mode Switcher (Roadmap vs Catalog) */}
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
@@ -822,10 +840,10 @@ export default function CurriculumPage() {
                     return (
                       <div
                         key={mod.id}
-                        className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden"
+                        className="rounded-2xl border border-hairline bg-surface-base shadow-apple-sm overflow-hidden"
                       >
                         {/* Module Header Bar */}
-                        <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div className="p-5 sm:p-6 border-b border-hairline bg-surface-subtle/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
                           <div className="flex items-start gap-4">
                             <div className={`w-10 h-10 rounded-xl font-mono font-bold text-sm flex items-center justify-center shrink-0 shadow-sm text-white ${
                               isDL ? 'bg-violet-600' : isNumPy ? 'bg-cyan-600' : isPandas ? 'bg-emerald-600' : 'bg-indigo-600'
@@ -983,6 +1001,6 @@ export default function CurriculumPage() {
           })}
         </div>
       )}
-    </div>
+    </SectionTransition>
   );
 }

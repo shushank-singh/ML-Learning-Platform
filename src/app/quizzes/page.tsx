@@ -184,14 +184,14 @@ export default function QuizzesPage() {
     <div className="p-4 sm:p-8 max-w-5xl mx-auto space-y-8">
       {/* Header */}
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
           <CheckSquare className="w-4 h-4" />
-          <span>Evaluation & Diagnostic Center</span>
+          <span>Evaluation &amp; Diagnostic Center</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+        <h1 className="type-h1 text-foreground">
           Comprehensive AI &amp; ML Assessment
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl type-body">
           Test your mastery across derivations, loss functions, code outputs, and diagnostic tradeoffs. Instant answers, full explanations, and spaced revision tracking.
         </p>
       </div>

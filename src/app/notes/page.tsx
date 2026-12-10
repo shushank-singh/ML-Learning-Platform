@@ -14,6 +14,7 @@ import {
 import { getProgress, saveNote, toggleBookmark } from '@/lib/storage';
 import { UserProgressState } from '@/lib/types';
 import { MODULES_CATALOG } from '@/data/catalogs/ml';
+import { Reveal, SectionTransition } from '@/components/motion';
 
 export default function NotesPage() {
   const [progress, setProgress] = useState<UserProgressState | null>(null);
@@ -59,20 +60,20 @@ export default function NotesPage() {
   };
 
   return (
-    <div className="p-4 sm:p-8 max-w-6xl mx-auto space-y-8">
+    <SectionTransition className="p-4 sm:p-8 max-w-6xl mx-auto space-y-8">
       {/* Header */}
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+      <Reveal className="space-y-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
           <Bookmark className="w-4 h-4" />
           <span>Personal Study Vault</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          Bookmarks & Personal Notes
+        <h1 className="type-h1 text-foreground">
+          Bookmarks &amp; Personal Notes
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl type-body">
           Review your saved lesson bookmarks and personal study notes across all curriculum topics.
         </p>
-      </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Bookmarks Column */}
@@ -156,7 +157,7 @@ export default function NotesPage() {
               {filteredNotes.map((note) => (
                 <div
                   key={note.lessonId}
-                  className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-3"
+                  className="p-5 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-3"
                 >
                   <div className="flex items-center justify-between">
                     <Link
@@ -189,6 +190,6 @@ export default function NotesPage() {
           )}
         </div>
       </div>
-    </div>
+    </SectionTransition>
   );
 }

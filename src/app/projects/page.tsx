@@ -12,30 +12,31 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { REAL_WORLD_PROJECTS } from '@/data/projects/projects';
+import { Reveal, Stagger, StaggerItem, HoverCard, SectionTransition } from '@/components/motion';
 
 export default function ProjectsPage() {
   return (
-    <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-8">
+    <SectionTransition className="p-4 sm:p-8 max-w-7xl mx-auto space-y-8">
       {/* Header */}
-      <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800 text-violet-600 dark:text-violet-400 text-xs font-semibold">
+      <Reveal className="space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 border border-violet-200/80 dark:border-violet-800/80 text-violet-600 dark:text-violet-400 text-xs font-semibold">
           <Briefcase className="w-4 h-4" />
-          <span>🏆 Industry Capstone Portfolio</span>
+          <span>Industry Capstone Portfolio</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          Real-World AI &amp; ML Project Lab 🏆
+        <h1 className="type-h1 text-foreground">
+          Real-World AI &amp; ML Project Lab
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl type-body">
           Step beyond synthetic toy examples. Build 10 production-quality end-to-end applications complete with business objective definitions, exploratory checklists, preprocessing pipelines, error diagnostics, and deployment blueprints.
         </p>
-      </div>
+      </Reveal>
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <Stagger staggerDelay={0.05} className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {REAL_WORLD_PROJECTS.map((proj) => (
-          <div
-            key={proj.id}
-            className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col justify-between space-y-4 hover:border-indigo-500/50 transition-all group"
+          <StaggerItem key={proj.id} className="h-full">
+          <HoverCard
+            className="h-full p-6 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm flex flex-col justify-between space-y-4 hover:border-indigo-500/50 hover:shadow-apple-md transition-colors group"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -84,19 +85,20 @@ export default function ProjectsPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div className="pt-4 border-t border-hairline flex items-center justify-between">
               <span className="text-xs font-mono text-slate-500">{proj.difficulty}</span>
               <Link
                 href={`/projects/${proj.id}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors shadow-apple-xs"
               >
-                <span>🚀 Open Project Workspace</span>
+                <span>Open Project Workspace</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </div>
+          </HoverCard>
+          </StaggerItem>
         ))}
-      </div>
-    </div>
+      </Stagger>
+    </SectionTransition>
   );
 }

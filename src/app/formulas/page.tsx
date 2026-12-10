@@ -52,14 +52,14 @@ export default function FormulasPage() {
     <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-8">
       {/* Header */}
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/80 text-amber-600 dark:text-amber-400 text-xs font-semibold">
           <Calculator className="w-4 h-4" />
-          <span>📐 Interactive Mathematical Reference</span>
+          <span>Interactive Mathematical Reference</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          Mathematical Formula Explorer 📐
+        <h1 className="type-h1 text-foreground">
+          Mathematical Formula Explorer
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl type-body">
           Searchable catalog of core machine learning equations rendered in KaTeX. Every formula includes variable definitions, geometric intuitions, and derivation proofs.
         </p>
 
@@ -72,7 +72,7 @@ export default function FormulasPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search equations (e.g. Normal Equation, Cross-Entropy, Eigendecomposition)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-hairline bg-surface-base text-xs sm:text-sm text-foreground placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
             />
           </div>
 

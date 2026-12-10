@@ -20,6 +20,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { UserProgressState } from '@/lib/types';
 import { MODULES_CATALOG } from '@/data/catalogs/ml';
+import { Reveal, HoverCard, SectionTransition } from '@/components/motion';
 
 interface TrackBucket {
   id: string;
@@ -167,25 +168,25 @@ export default function AnalyticsPage() {
   }, [progress?.weakTopics, progress?.quizScores, allLessons]);
 
   return (
-    <div className="p-4 sm:p-8 max-w-6xl mx-auto space-y-8">
+    <SectionTransition className="p-4 sm:p-8 max-w-6xl mx-auto space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
             <BarChart2 className="w-4 h-4" />
             <span>Diagnostic Insights &amp; Mastery Tracking</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h1 className="type-h1 text-foreground">
             Learning Analytics &amp; Mastery
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl type-body">
             Real-time tracking of your completed lessons, quiz accuracy, study streak, and spaced-revision priorities.
           </p>
         </div>
 
         {/* Cloud Sync Pill */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-600 dark:text-slate-300">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-hairline bg-surface-base text-xs text-slate-600 dark:text-slate-300 shadow-apple-xs">
             <Cloud className={`w-3.5 h-3.5 ${user && lastSynced ? 'text-emerald-500' : 'text-slate-400'}`} />
             <span>
               {user
@@ -206,11 +207,11 @@ export default function AnalyticsPage() {
             </button>
           )}
         </div>
-      </div>
+      </Reveal>
 
       {/* Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-2">
+        <HoverCard className="p-5 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-2">
           <span className="text-xs text-slate-500 font-medium">Daily Streak</span>
           <div className="flex items-baseline gap-2">
             <span className="text-3xl font-extrabold font-mono text-amber-500">
@@ -221,9 +222,9 @@ export default function AnalyticsPage() {
           <span className="text-[11px] text-slate-400 block">
             Longest streak: {progress?.streak?.longestStreak || 1} days
           </span>
-        </div>
+        </HoverCard>
 
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-2">
+        <HoverCard className="p-5 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-2">
           <span className="text-xs text-slate-500 font-medium">Study Time</span>
           <div className="flex items-baseline gap-2">
             <span className="text-3xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400">
@@ -234,9 +235,9 @@ export default function AnalyticsPage() {
           <span className="text-[11px] text-slate-400 block">
             Across interactive labs &amp; code runners
           </span>
-        </div>
+        </HoverCard>
 
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-2">
+        <HoverCard className="p-5 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-2">
           <span className="text-xs text-slate-500 font-medium">Completed Lessons</span>
           <div className="flex items-baseline gap-2">
             <span className="text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400">
@@ -247,9 +248,9 @@ export default function AnalyticsPage() {
           <span className="text-[11px] text-slate-400 block">
             {overallPct}% total syllabus coverage
           </span>
-        </div>
+        </HoverCard>
 
-        <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-2">
+        <HoverCard className="p-5 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-2">
           <span className="text-xs text-slate-500 font-medium">Assessments Taken</span>
           <div className="flex items-baseline gap-2">
             <span className="text-3xl font-extrabold font-mono text-violet-600 dark:text-violet-400">
@@ -260,12 +261,12 @@ export default function AnalyticsPage() {
           <span className="text-[11px] text-slate-400 block">
             {avgQuizPct !== null ? `Average score: ${avgQuizPct}%` : 'Complete a lesson quiz to track accuracy'}
           </span>
-        </div>
+        </HoverCard>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left: Real Mastery Bars */}
-        <div className="lg:col-span-7 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-5">
+        <div className="lg:col-span-7 p-6 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
               <Brain className="w-4 h-4 text-indigo-500" />
@@ -301,7 +302,7 @@ export default function AnalyticsPage() {
 
         {/* Right: Weak-Topic Identification & Spaced Revision */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
+          <div className="p-6 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-slate-100 uppercase tracking-wide">
               <AlertTriangle className="w-4 h-4 text-amber-500" />
               <span>Targeted Spaced Revision</span>
@@ -363,6 +364,6 @@ export default function AnalyticsPage() {
           </div>
         </div>
       </div>
-    </div>
+    </SectionTransition>
   );
 }

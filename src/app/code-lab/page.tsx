@@ -168,14 +168,14 @@ export default function CodeLabPage() {
     <div className="p-4 sm:p-8 max-w-7xl mx-auto space-y-6">
       {/* Header */}
       <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/80 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
           <Terminal className="w-4 h-4" />
           <span>Client-Side Pyodide Python Engine (WASM)</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+        <h1 className="type-h1 text-foreground">
           Python Coding Studio
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl type-body">
           Write, modify, and execute Python code directly inside your browser. Loaded with standard scientific packages including NumPy, SciPy, and Scikit-learn.
         </p>
       </div>
