@@ -129,13 +129,24 @@ export const TRACK_ALIASES: Record<string, CanonicalTrackId> = {
   'p11': 'deployment',
 };
 
+export const ACADEMY_TRACK_ALIASES: Record<string, string> = {
+  'doctor': 'doctor',
+  'medverse': 'doctor',
+  'mbbs': 'doctor',
+  'iit': 'iit',
+  'iit-jee': 'iit',
+  'jee': 'iit',
+  'jeemaster': 'iit',
+  'pyq': 'iit',
+};
+
 /**
  * Normalizes any track alias or raw name to its canonical identifier.
  */
 export function normalizeTrackId(rawTrackId: string): string {
   if (!rawTrackId) return 'unknown';
   const clean = rawTrackId.trim().toLowerCase();
-  return TRACK_ALIASES[clean] || clean;
+  return TRACK_ALIASES[clean] || ACADEMY_TRACK_ALIASES[clean] || clean;
 }
 
 /**

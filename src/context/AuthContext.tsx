@@ -216,25 +216,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Client-Side Entitlement Resolution Helpers (mirroring server policy)
   const canAccessTrackClient = useCallback(
     (trackId: string): boolean => {
-      if (isOwner) return true;
-      if (tier === 'all_access') return true;
+      if (isOwner || isAdmin) return true;
       const cleanTrack = normalizeTrackId(trackId);
-      if (trackGrants[cleanTrack]?.status === 'active') return true;
+      if (tier === 'all_access' && cleanTrack !== 'doctor' && cleanTrack !== 'iit') {
+        return true;
+      }
+      const grant = trackGrants[cleanTrack];
+      if (grant?.status === 'active') {
+        const isNotExpired = !grant.validUntil || new Date(grant.validUntil) > new Date();
+        if (isNotExpired) return true;
+      }
       const partiallyFreeTracks = ['ml', 'numpy', 'pandas', 'python', 'java'];
       return partiallyFreeTracks.includes(cleanTrack);
     },
-    [isOwner, tier, trackGrants]
+    [isOwner, isAdmin, tier, trackGrants]
   );
 
   const canAccessModuleClient = useCallback(
     (moduleId: string): boolean => {
-      if (isOwner) return true;
+      if (isOwner || isAdmin) return true;
       if (tier === 'all_access') return true;
       const track = normalizeTrackId(getTrackFromModuleId(moduleId));
-      if (trackGrants[track]?.status === 'active') return true;
+      const grant = trackGrants[track];
+      if (grant?.status === 'active') {
+        const isNotExpired = !grant.validUntil || new Date(grant.validUntil) > new Date();
+        if (isNotExpired) return true;
+      }
       return isFreeAllowedModule(moduleId);
     },
-    [isOwner, tier, trackGrants]
+    [isOwner, isAdmin, tier, trackGrants]
   );
 
   // --- Auth Actions ---

@@ -72,8 +72,9 @@ export function isOwnerIdentity(params: {
     return true;
   }
 
-  // 3. Check verified database role from public.profiles
-  if (role && role.trim().toLowerCase() === 'owner') {
+  // 3. Check verified database role from public.profiles (owner or admin)
+  const normalizedRole = role ? role.trim().toLowerCase() : '';
+  if (normalizedRole === 'owner' || normalizedRole === 'admin') {
     return true;
   }
 
@@ -143,8 +144,8 @@ export function canAccessTrack(
     };
   }
 
-  // All Access plan grants all tracks
-  if (tier === 'all_access') {
+  // All Access plan grants all Engineering tracks (Doctor & IIT JEE have separate passes)
+  if (tier === 'all_access' && cleanTrack !== 'doctor' && cleanTrack !== 'iit') {
     return {
       allowed: true,
       tier,
