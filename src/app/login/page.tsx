@@ -15,6 +15,7 @@ import {
   AlertCircle,
   CheckCircle2,
 } from 'lucide-react';
+import { SectionTransition, SpringButton } from '@/components/motion';
 
 function LoginForm() {
   const router = useRouter();
@@ -114,19 +115,19 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 py-12">
+    <SectionTransition className="min-h-screen flex items-center justify-center p-4 py-12">
       <div className="max-w-md w-full space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-apple-sm group-hover:scale-105 transition-transform">
               <Brain className="w-5 h-5" />
             </div>
-            <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+            <span className="text-xl font-extrabold tracking-tight text-foreground">
               ML Mastery Lab
             </span>
           </Link>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="type-h2 text-foreground">
             Welcome Back
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -135,7 +136,7 @@ function LoginForm() {
         </div>
 
         {/* Card Container */}
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-5">
+        <div className="rounded-3xl bg-surface-base border border-hairline shadow-apple-lg p-6 sm:p-8 space-y-5">
           {/* Social Sign In */}
           <GoogleButton
             redirectTo={redirectTo}
@@ -245,24 +246,26 @@ function LoginForm() {
             </div>
 
             {/* Submit */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 disabled:opacity-50 text-white font-semibold text-sm transition-all shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/40"
-            >
-              {isSubmitting ? (
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              ) : (
-                <>
-                  <span>Sign In</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
+            <SpringButton className="w-full">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 disabled:opacity-50 text-white font-semibold text-sm transition-colors shadow-apple-md"
+              >
+                {isSubmitting ? (
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ) : (
+                  <>
+                    <span>Sign In</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </SpringButton>
           </form>
 
           {/* Links */}
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-center">
+          <div className="pt-2 border-t border-hairline text-center">
             <p className="text-xs text-slate-500">
               Don&apos;t have an account yet?{' '}
               <Link
@@ -284,7 +287,7 @@ function LoginForm() {
           </Link>
         </div>
       </div>
-    </div>
+    </SectionTransition>
   );
 }
 

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import {
   Check,
   Sparkles,
@@ -22,6 +23,20 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { CANONICAL_TRACK_IDS, CanonicalTrackId, normalizeTrackId } from '@/lib/entitlements/config';
 import { TrackProduct, TRACK_METADATA } from '@/lib/payments/products';
+import {
+  Stagger,
+  StaggerItem,
+  FloatingText,
+  GradientText,
+  SpringButton,
+  HoverCard,
+  SectionTransition,
+} from '@/components/motion';
+
+const GsapScrollEffects = dynamic(
+  () => import('@/components/motion/GsapScrollEffects').then((m) => m.GsapScrollEffects),
+  { ssr: false }
+);
 
 type CheckoutState =
   | 'idle'
@@ -349,20 +364,33 @@ export default function PricingPage() {
   const hasMonthlyAllAccess = tier === 'all_access' && !!validUntil && new Date(validUntil) > new Date();
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-8 max-w-6xl mx-auto space-y-12">
+    <SectionTransition className="min-h-screen py-12 px-4 sm:px-8 max-w-6xl mx-auto space-y-12">
+      <div id="pricing-gsap-scope" className="space-y-12">
+      <GsapScrollEffects scopeSelector="#pricing-gsap-scope" />
       {/* Header */}
-      <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Real-World AI &amp; Machine Learning Academy</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
-          Invest in Your Engineering Career
-        </h1>
-        <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed font-light">
-          Unlock unrestricted access to all 13 curriculum tracks, 131 modules, 417 interactive lessons, visualizers, and the AI Tutor. Choose lifetime ownership or flexible monthly billing.
-        </p>
-      </div>
+      <Stagger immediate staggerDelay={0.07} className="text-center space-y-4 max-w-3xl mx-auto">
+        <StaggerItem>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80 text-xs font-semibold shadow-apple-xs">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Real-World AI &amp; Machine Learning Academy</span>
+          </div>
+        </StaggerItem>
+        <StaggerItem>
+          <h1 className="type-display text-foreground">
+            Invest in Your{' '}
+            <FloatingText amplitude={7} duration={6.5}>
+              <GradientText variant="shared">
+                Engineering Career
+              </GradientText>
+            </FloatingText>
+          </h1>
+        </StaggerItem>
+        <StaggerItem>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 type-body font-normal">
+            Unlock unrestricted access to all 13 curriculum tracks, 131 modules, 417 interactive lessons, visualizers, and the AI Tutor. Choose lifetime ownership or flexible monthly billing.
+          </p>
+        </StaggerItem>
+      </Stagger>
 
       {/* Owner Access Notice Banner */}
       {isOwner && (
@@ -415,10 +443,11 @@ export default function PricingPage() {
       {/* ========================================================= */}
       {/* FEATURED ALL-COURSES PLANS GRID                           */}
       {/* ========================================================= */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+      <Stagger staggerDelay={0.07} className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
         
         {/* CARD 1: Monthly All Courses Plan — ₹99 / month */}
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm hover:shadow-md transition-shadow relative">
+        <StaggerItem className="h-full">
+        <HoverCard className="h-full rounded-3xl border border-hairline bg-surface-base p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-apple-sm hover:shadow-apple-md transition-colors relative">
           <div className="space-y-5">
             <div className="flex items-center justify-between">
               <span className="px-3 py-1 rounded-full bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 text-xs font-bold uppercase tracking-wider">
@@ -493,20 +522,24 @@ export default function PricingPage() {
                 ✓ Active Monthly Subscription
               </button>
             ) : (
-              <button
-                onClick={() => handleSubscribeMonthly('all')}
-                disabled={checkoutState === 'creating' || checkoutState === 'verifying'}
-                className="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow-md hover:shadow-violet-500/25 transition-all flex items-center justify-center gap-2"
-              >
-                <span>Subscribe for ₹99/mo</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <SpringButton className="w-full">
+                <button
+                  onClick={() => handleSubscribeMonthly('all')}
+                  disabled={checkoutState === 'creating' || checkoutState === 'verifying'}
+                  className="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow-apple-sm transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>Subscribe for ₹99/mo</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </SpringButton>
             )}
           </div>
-        </div>
+        </HoverCard>
+        </StaggerItem>
 
         {/* CARD 2: Lifetime All Courses Pass — ₹399 (POPULAR / BEST VALUE) */}
-        <div className="rounded-3xl border-2 border-indigo-600 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-xl relative overflow-hidden transform md:-translate-y-2">
+        <StaggerItem className="h-full">
+        <HoverCard className="h-full rounded-3xl border-2 border-indigo-600 dark:border-indigo-500 bg-surface-base p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-apple-lg ring-1 ring-indigo-500/20 relative overflow-hidden md:-translate-y-2">
           {/* Top Banner Ribbon */}
           <div className="absolute top-0 right-0 bg-gradient-to-l from-indigo-600 to-violet-600 text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-bl-xl shadow-sm flex items-center gap-1">
             <Star className="w-3 h-3 fill-current" />
@@ -584,20 +617,24 @@ export default function PricingPage() {
                 ✓ Owned (Lifetime Access Active)
               </button>
             ) : (
-              <button
-                onClick={() => handlePurchaseLifetime('all')}
-                disabled={checkoutState === 'creating' || checkoutState === 'verifying'}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-bold shadow-lg hover:shadow-indigo-500/25 transition-all flex items-center justify-center gap-2"
-              >
-                <span>Get Lifetime Access — ₹399</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              <SpringButton className="w-full">
+                <button
+                  onClick={() => handlePurchaseLifetime('all')}
+                  disabled={checkoutState === 'creating' || checkoutState === 'verifying'}
+                  className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold shadow-apple-md transition-colors flex items-center justify-center gap-2"
+                >
+                  <span>Get Lifetime Access — ₹399</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </SpringButton>
             )}
           </div>
-        </div>
+        </HoverCard>
+        </StaggerItem>
 
         {/* CARD 3: Free Tier — ₹0 */}
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-sm hover:shadow-md transition-shadow relative">
+        <StaggerItem className="h-full">
+        <HoverCard className="h-full rounded-3xl border border-hairline bg-surface-base p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-apple-sm hover:shadow-apple-md transition-colors relative">
           <div className="space-y-5">
             <div className="flex items-center justify-between">
               <span className="px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
@@ -650,24 +687,27 @@ export default function PricingPage() {
           </div>
 
           <div>
-            <Link
-              href="/curriculum/module-0"
-              className="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all flex items-center justify-center gap-2"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>Explore Free Modules</span>
-            </Link>
+            <SpringButton className="w-full">
+              <Link
+                href="/curriculum/module-0"
+                className="w-full py-3 rounded-xl bg-surface-subtle hover:bg-surface-muted border border-hairline text-foreground text-xs font-bold transition-colors flex items-center justify-center gap-2"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Explore Free Modules</span>
+              </Link>
+            </SpringButton>
           </div>
-        </div>
+        </HoverCard>
+        </StaggerItem>
 
-      </div>
+      </Stagger>
 
       {/* ========================================================= */}
       {/* DOCTOR (MEDVERSE 3D) & IIT JEE ACADEMY PASSES             */}
       {/* ========================================================= */}
-      <div className="space-y-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <div data-gsap-reveal className="space-y-6 pt-6 border-t border-hairline">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+          <h2 className="type-h2 text-foreground">
             Doctor (MedVerse 3D) &amp; IIT JEE Master Passes
           </h2>
           <p className="text-xs text-slate-500 mt-1">
@@ -677,7 +717,7 @@ export default function PricingPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Doctor (MedVerse 3D) Card */}
-          <div className="rounded-3xl border border-teal-200 dark:border-teal-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-5 shadow-sm">
+          <HoverCard className="rounded-3xl border border-teal-200/80 dark:border-teal-800/70 bg-surface-base p-6 sm:p-7 space-y-5 shadow-apple-sm">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-[11px] font-bold text-teal-700 dark:text-teal-300">
@@ -723,13 +763,13 @@ export default function PricingPage() {
                 <div className="text-[11px] font-semibold text-teal-600 dark:text-teal-400">Pay via Razorpay →</div>
               </button>
             </div>
-          </div>
+          </HoverCard>
 
           {/* IIT JEE Card */}
-          <div className="rounded-3xl border border-indigo-200 dark:border-indigo-800/70 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-5 shadow-sm">
+          <HoverCard className="rounded-3xl border border-amber-200/80 dark:border-amber-800/70 bg-surface-base p-6 sm:p-7 space-y-5 shadow-apple-sm">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-[11px] font-bold text-amber-700 dark:text-amber-300">
                   JEE MASTER · IIT JEE &amp; PYQ
                 </span>
                 <h3 className="text-lg font-extrabold text-slate-900 dark:text-white mt-2">
@@ -751,35 +791,35 @@ export default function PricingPage() {
                 type="button"
                 disabled={isOwner || checkoutState === 'creating' || checkoutState === 'verifying'}
                 onClick={() => handlePurchaseLifetime('iit', 'iit_monthly')}
-                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 text-left transition-all space-y-1 disabled:opacity-60"
+                className="p-4 rounded-2xl border border-hairline hover:border-amber-400 dark:hover:border-amber-600 text-left transition-all space-y-1 disabled:opacity-60"
               >
                 <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">1 Month Pass</div>
                 <div className="text-2xl font-black text-slate-900 dark:text-white">₹29</div>
-                <div className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Pay via Razorpay →</div>
+                <div className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">Pay via Razorpay →</div>
               </button>
 
               <button
                 type="button"
                 disabled={isOwner || checkoutState === 'creating' || checkoutState === 'verifying'}
                 onClick={() => handlePurchaseLifetime('iit', 'iit_quarterly')}
-                className="p-4 rounded-2xl border-2 border-indigo-500/60 bg-indigo-50/40 dark:bg-indigo-950/30 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-left transition-all space-y-1 disabled:opacity-60"
+                className="p-4 rounded-2xl border-2 border-amber-500/60 bg-amber-50/40 dark:bg-amber-950/30 hover:bg-amber-50 dark:hover:bg-amber-950/50 text-left transition-all space-y-1 disabled:opacity-60"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-300">3 Months Pass</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-600 text-white">Popular</span>
+                  <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">3 Months Pass</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-600 text-white">Popular</span>
                 </div>
                 <div className="text-2xl font-black text-slate-900 dark:text-white">₹79</div>
-                <div className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Pay via Razorpay →</div>
+                <div className="text-[11px] font-semibold text-amber-600 dark:text-amber-400">Pay via Razorpay →</div>
               </button>
             </div>
-          </div>
+          </HoverCard>
         </div>
       </div>
 
       {/* ========================================================= */}
       {/* CURRICULUM SYLLABUS & TRACK EXPLORER                      */}
       {/* ========================================================= */}
-      <div className="space-y-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <div data-gsap-reveal className="space-y-6 pt-6 border-t border-hairline">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
@@ -831,7 +871,7 @@ export default function PricingPage() {
         </div>
 
         {/* Selected Track Detail Card */}
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-4 shadow-sm">
+        <div className="rounded-3xl border border-hairline bg-surface-base p-6 sm:p-8 space-y-4 shadow-apple-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
@@ -877,6 +917,7 @@ export default function PricingPage() {
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </SectionTransition>
   );
 }

@@ -11,6 +11,7 @@ import {
   AlertCircle,
   CheckCircle2,
 } from 'lucide-react';
+import { SectionTransition, SpringButton } from '@/components/motion';
 
 export default function ForgotPasswordPage() {
   const { resetPasswordForEmail } = useAuth();
@@ -56,18 +57,18 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 py-12">
+    <SectionTransition className="min-h-screen flex items-center justify-center p-4 py-12">
       <div className="max-w-md w-full space-y-6">
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shadow-apple-sm group-hover:scale-105 transition-transform">
               <Brain className="w-5 h-5" />
             </div>
-            <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+            <span className="text-xl font-extrabold tracking-tight text-foreground">
               ML Mastery Lab
             </span>
           </Link>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="type-h2 text-foreground">
             Reset Your Password
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -75,7 +76,7 @@ export default function ForgotPasswordPage() {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-8 space-y-5">
+        <div className="rounded-3xl bg-surface-base border border-hairline shadow-apple-lg p-6 sm:p-8 space-y-5">
           {errorMessage && (
             <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-500 mt-0.5" />
@@ -112,25 +113,27 @@ export default function ForgotPasswordPage() {
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting || cooldown > 0}
-              className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 disabled:opacity-50 text-white font-semibold text-sm transition-all shadow-lg shadow-indigo-600/25"
-            >
-              {isSubmitting ? (
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-              ) : cooldown > 0 ? (
-                <span>Resend in {cooldown}s</span>
-              ) : (
-                <>
-                  <span>Send Recovery Link</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
+            <SpringButton className="w-full">
+              <button
+                type="submit"
+                disabled={isSubmitting || cooldown > 0}
+                className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 disabled:opacity-50 text-white font-semibold text-sm transition-colors shadow-apple-md"
+              >
+                {isSubmitting ? (
+                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ) : cooldown > 0 ? (
+                  <span>Resend in {cooldown}s</span>
+                ) : (
+                  <>
+                    <span>Send Recovery Link</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </SpringButton>
           </form>
 
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-center">
+          <div className="pt-2 border-t border-hairline text-center">
             <Link
               href="/login"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
@@ -141,7 +144,7 @@ export default function ForgotPasswordPage() {
           </div>
         </div>
       </div>
-    </div>
+    </SectionTransition>
   );
 }
 

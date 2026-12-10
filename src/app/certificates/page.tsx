@@ -21,6 +21,15 @@ import {
   IssuedCertificate,
 } from '@/lib/certificates';
 import { useAuth } from '@/context/AuthContext';
+import {
+  Reveal,
+  Stagger,
+  StaggerItem,
+  GradientText,
+  SpringButton,
+  HoverCard,
+  SectionTransition,
+} from '@/components/motion';
 
 export default function CertificatesPage() {
   const { isOwner } = useAuth();
@@ -98,20 +107,21 @@ export default function CertificatesPage() {
   };
 
   return (
-    <div className="p-4 sm:p-8 max-w-6xl mx-auto space-y-8">
+    <SectionTransition className="p-4 sm:p-8 max-w-6xl mx-auto space-y-8">
       {/* Header */}
-      <div className="space-y-2 print:hidden">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+      <Reveal className="space-y-2 print:hidden">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
           <Award className="w-4 h-4" />
           <span>Verifiable Engineering Credentials</span>
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
-          Completion Certificates &amp; Verification
+        <h1 className="type-h1 text-foreground">
+          Completion{' '}
+          <GradientText variant="ml">Certificates &amp; Verification</GradientText>
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl type-body">
           Complete 100% of any curriculum track to earn an official AzurLearn certificate with a unique public verification URL for LinkedIn and resumes.
         </p>
-      </div>
+      </Reveal>
 
       {errorMsg && (
         <div className="p-4 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-xs text-amber-900 dark:text-amber-200 print:hidden">
@@ -157,7 +167,7 @@ export default function CertificatesPage() {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl border-4 border-indigo-600/30 dark:border-indigo-500/40 bg-white dark:bg-slate-900 p-8 sm:p-12 shadow-xl text-center space-y-6">
+          <div className="relative overflow-hidden rounded-3xl border-2 border-indigo-500/35 surface-gradient-soft p-8 sm:p-12 shadow-apple-lg text-center space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-600 text-white text-xs font-bold uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5" />
               <span>AzurLearn Verified Certificate of Mastery</span>
@@ -212,20 +222,20 @@ export default function CertificatesPage() {
 
       {/* Track Eligibility Grid */}
       <div className="space-y-4 print:hidden">
-        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+        <h2 className="text-lg font-bold text-foreground">
           All 13 Curriculum Tracks {loading ? '(Syncing...)' : ''}
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <Stagger staggerDelay={0.04} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {CERTIFICATE_TRACKS.map((track) => {
             const stats = getTrackCertificateStats(track, progress);
             const existingCert = issuedByTrack[track.trackId];
             const canClaim = stats.eligible || isOwner;
 
             return (
-              <div
-                key={track.trackId}
-                className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col justify-between space-y-4"
+              <StaggerItem key={track.trackId} className="h-full">
+              <HoverCard
+                className="h-full p-5 rounded-2xl border border-hairline bg-surface-base shadow-apple-sm hover:shadow-apple-md transition-colors flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -304,17 +314,18 @@ export default function CertificatesPage() {
                           ? `/${track.trackId}`
                           : '/curriculum'
                       }
-                      className="block w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-center text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors"
+                      className="block w-full py-2 rounded-xl bg-surface-subtle hover:bg-surface-muted border border-hairline text-center text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors"
                     >
                       Continue Track ({stats.total - stats.completed} left)
                     </Link>
                   )}
                 </div>
-              </div>
+              </HoverCard>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
-    </div>
+    </SectionTransition>
   );
 }
