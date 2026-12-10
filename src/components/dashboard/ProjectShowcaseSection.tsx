@@ -13,40 +13,43 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { REAL_WORLD_PROJECTS } from '@/data/projects/projects';
+import { Reveal, Stagger, StaggerItem, HoverCard, SpringButton } from '@/components/motion';
 
 export const ProjectShowcaseSection: React.FC = () => {
   return (
     <section id="projects" className="space-y-8 scroll-mt-24">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-400 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-400 text-xs font-semibold">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Portfolio Capstones</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h2 className="type-h2 text-slate-900 dark:text-slate-100">
             Real-World Project Showcase
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl font-normal">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl font-normal type-body">
             Step beyond toy datasets. Build industrial machine learning systems complete with business metrics, exploratory analysis, preprocessing pipelines, error diagnostics, and FastAPI deployment.
           </p>
         </div>
 
-        <Link
-          href="/projects"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-all shadow-xs shrink-0 w-full sm:w-auto min-h-[44px]"
-        >
-          <span>View All Projects</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </Link>
-      </div>
+        <SpringButton className="w-full sm:w-auto shrink-0">
+          <Link
+            href="/projects"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-hairline bg-surface-base hover:bg-surface-subtle text-slate-700 dark:text-slate-300 text-xs font-semibold transition-colors shadow-apple-xs w-full sm:w-auto min-h-[44px]"
+          >
+            <span>View All Projects</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </SpringButton>
+      </Reveal>
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <Stagger staggerDelay={0.06} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {REAL_WORLD_PROJECTS.slice(0, 3).map((proj) => (
-          <div
-            key={proj.id}
-            className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:border-indigo-500/60 dark:hover:border-indigo-500/60 transition-all duration-300 flex flex-col justify-between p-4 sm:p-6 space-y-4 group"
+          <StaggerItem key={proj.id} className="h-full">
+          <HoverCard
+            className="h-full rounded-2xl border border-hairline bg-surface-base shadow-apple-sm hover:shadow-apple-md hover:border-hairline-strong transition-colors duration-200 flex flex-col justify-between p-4 sm:p-6 space-y-4 group"
           >
             <div className="space-y-3">
               {/* Category & Duration */}
@@ -107,9 +110,10 @@ export const ProjectShowcaseSection: React.FC = () => {
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
-          </div>
+          </HoverCard>
+          </StaggerItem>
         ))}
-      </div>
+      </Stagger>
     </section>
   );
 };

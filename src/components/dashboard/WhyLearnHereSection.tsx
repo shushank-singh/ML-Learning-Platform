@@ -14,6 +14,7 @@ import {
   Terminal,
   Calculator,
 } from 'lucide-react';
+import { Reveal, Stagger, StaggerItem, HoverCard } from '@/components/motion';
 
 export const WhyLearnHereSection: React.FC = () => {
   const FEATURES = [
@@ -88,59 +89,58 @@ export const WhyLearnHereSection: React.FC = () => {
   return (
     <section className="space-y-8 scroll-mt-24">
       {/* Section Header */}
-      <div className="space-y-3 text-center max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+      <Reveal className="space-y-3 text-center max-w-3xl mx-auto">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-subtle border border-hairline text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Why Learn Here</span>
         </div>
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+        <h2 className="type-h2 text-slate-900 dark:text-slate-100">
           Designed for Absolute Comprehension
         </h2>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 type-body font-normal">
           We combine mathematical rigor, visual intuition, and live code execution into an integrated learning environment built specifically for AI and Machine Learning engineers.
         </p>
-      </div>
+      </Reveal>
 
       {/* Feature Cards Grid (3 columns desktop, 2 tablet, 1 mobile) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <Stagger staggerDelay={0.05} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {FEATURES.map((feat) => {
           const Icon = feat.icon;
 
           return (
-            <div
-              key={feat.id}
-              className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm hover:shadow-lg hover:border-indigo-500/50 dark:hover:border-indigo-500/50 transition-all duration-200 flex flex-col justify-between space-y-5 group"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-xs">
-                    <Icon className="w-5 h-5" />
+            <StaggerItem key={feat.id} className="h-full">
+              <HoverCard className="h-full rounded-2xl border border-hairline bg-surface-base p-5 sm:p-6 shadow-apple-sm hover:shadow-apple-md hover:border-hairline-strong transition-colors duration-200 flex flex-col justify-between space-y-5 group">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-apple-xs">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-surface-subtle border border-hairline text-slate-600 dark:text-slate-400 uppercase tracking-wide">
+                      {feat.badge}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 uppercase tracking-wide">
-                    {feat.badge}
-                  </span>
+
+                  <h3 className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    {feat.title}
+                  </h3>
+
+                  <p className="text-xs text-slate-600 dark:text-slate-400 type-body">
+                    {feat.description}
+                  </p>
                 </div>
 
-                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                  {feat.title}
-                </h3>
-
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {feat.description}
-                </p>
-              </div>
-
-              <Link
-                href={feat.route}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 pt-2 border-t border-slate-100 dark:border-slate-800 group/link"
-              >
-                <span>{feat.actionLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+                <Link
+                  href={feat.route}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 pt-2 border-t border-hairline group/link"
+                >
+                  <span>{feat.actionLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
+                </Link>
+              </HoverCard>
+            </StaggerItem>
           );
         })}
-      </div>
+      </Stagger>
     </section>
   );
 };

@@ -32,6 +32,7 @@ import {
   PythonIllustration,
   JavaIllustration,
 } from '@/components/shared/TrackIllustrations';
+import { Reveal, HoverCard } from '@/components/motion';
 
 interface LearningTracksShowcaseProps {
   progress: UserProgressState | null;
@@ -390,27 +391,27 @@ export const LearningTracksShowcase: React.FC<LearningTracksShowcaseProps> = Rea
   return (
     <section id="learning-tracks" className="space-y-8 scroll-mt-24">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-400 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-400 text-xs font-semibold">
             <BookOpen className="w-3.5 h-3.5" />
-            <span>🗺️ Visual Learning Track Explorer</span>
+            <span>Visual Learning Track Explorer</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h2 className="type-h2 text-slate-900 dark:text-slate-100">
             Explore All Learning Tracks
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl type-body">
             Machine Learning, Deep Learning, Generative AI, DSA, Python, and Java — discover structured curricula with interactive visualizers, browser coding labs, and real capstone projects.
           </p>
         </div>
 
         {/* Tab switchers */}
-        <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:items-center p-1 rounded-xl bg-surface-subtle border border-hairline">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-2 rounded-lg text-xs font-semibold text-center flex items-center justify-center min-h-[40px] transition-all ${
+            className={`px-3 py-2 rounded-lg text-xs font-semibold text-center flex items-center justify-center min-h-[40px] transition-colors ${
               activeTab === 'all'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                ? 'bg-surface-base text-indigo-600 dark:text-indigo-400 shadow-apple-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
@@ -418,36 +419,36 @@ export const LearningTracksShowcase: React.FC<LearningTracksShowcaseProps> = Rea
           </button>
           <button
             onClick={() => setActiveTab('ai-ml')}
-            className={`px-3 py-2 rounded-lg text-xs font-semibold text-center flex items-center justify-center min-h-[40px] transition-all ${
+            className={`px-3 py-2 rounded-lg text-xs font-semibold text-center flex items-center justify-center min-h-[40px] transition-colors ${
               activeTab === 'ai-ml'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                ? 'bg-surface-base text-indigo-600 dark:text-indigo-400 shadow-apple-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <span>🤖 AI &amp; ML (8)</span>
+            <span>AI &amp; ML (8)</span>
           </button>
           <button
             onClick={() => setActiveTab('programming')}
-            className={`px-3 py-2 rounded-lg text-xs font-semibold text-center flex items-center justify-center min-h-[40px] transition-all ${
+            className={`px-3 py-2 rounded-lg text-xs font-semibold text-center flex items-center justify-center min-h-[40px] transition-colors ${
               activeTab === 'programming'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                ? 'bg-surface-base text-indigo-600 dark:text-indigo-400 shadow-apple-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <span>💻 DSA, Python, Java (3)</span>
+            <span>DSA, Python, Java (3)</span>
           </button>
           <button
             onClick={() => setActiveTab('practice')}
-            className={`px-3 py-2 rounded-lg text-xs font-semibold text-center flex items-center justify-center min-h-[40px] transition-all ${
+            className={`px-3 py-2 rounded-lg text-xs font-semibold text-center flex items-center justify-center min-h-[40px] transition-colors ${
               activeTab === 'practice'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                ? 'bg-surface-base text-indigo-600 dark:text-indigo-400 shadow-apple-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <span>🧪 Practice &amp; Labs</span>
+            <span>Practice &amp; Labs</span>
           </button>
         </div>
-      </div>
+      </Reveal>
 
       {/* Unified Grid of Tracks */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -455,15 +456,15 @@ export const LearningTracksShowcase: React.FC<LearningTracksShowcaseProps> = Rea
           const Icon = track.icon;
 
           return (
-            <div
+            <HoverCard
               key={track.id}
-              className="group relative rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl hover:border-indigo-500/60 dark:hover:border-indigo-500/60 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              className="group relative rounded-2xl border border-hairline bg-surface-base shadow-apple-sm hover:shadow-apple-md hover:border-hairline-strong transition-colors duration-200 flex flex-col justify-between overflow-hidden"
             >
               {/* Visual Header / Illustration Banner */}
-              <div className="h-32 w-full bg-slate-50 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800 flex items-center justify-center p-2 relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300">
+              <div className="h-32 w-full bg-surface-subtle border-b border-hairline flex items-center justify-center p-2 relative overflow-hidden">
                 {track.illustration}
                 {/* Category Badge on illustration */}
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-700 dark:text-slate-300 backdrop-blur-xs">
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-surface-base border border-hairline text-[10px] font-bold text-slate-700 dark:text-slate-300 shadow-apple-xs">
                   {track.badge}
                 </span>
               </div>
@@ -511,13 +512,13 @@ export const LearningTracksShowcase: React.FC<LearningTracksShowcaseProps> = Rea
                 <Link
                   href={track.route}
                   prefetch={false}
-                  className="inline-flex items-center justify-between w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-300 hover:text-white dark:hover:text-white text-xs font-semibold transition-all group/btn"
+                  className="inline-flex items-center justify-between w-full px-3.5 py-2 rounded-xl bg-surface-subtle hover:bg-indigo-600 dark:hover:bg-indigo-600 text-slate-700 dark:text-slate-300 hover:text-white dark:hover:text-white text-xs font-semibold transition-colors group/btn"
                 >
                   <span>Explore Track</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
                 </Link>
               </div>
-            </div>
+            </HoverCard>
           );
         })}
       </div>

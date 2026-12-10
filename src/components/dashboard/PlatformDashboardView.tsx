@@ -84,7 +84,7 @@ export const PlatformDashboardView: React.FC<PlatformDashboardViewProps> = ({
   const overallStats = useMemo(() => getOverallPlatformStats(progress), [progress]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-8 sm:space-y-14 lg:space-y-20">
         {/* Top Dual-Academy Division Switcher (omitted on dedicated standalone wing routes) */}
         {!hideSwitcher && (

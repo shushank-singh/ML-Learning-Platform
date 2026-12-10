@@ -18,6 +18,13 @@ import {
   Code2,
 } from 'lucide-react';
 import { ResumeLessonInfo } from '@/data/learningPlatformConfig';
+import {
+  Stagger,
+  StaggerItem,
+  FloatingText,
+  GradientText,
+  SpringButton,
+} from '@/components/motion';
 
 interface HeroSectionProps {
   totalLessons: number;
@@ -33,81 +40,98 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
   resumeLesson,
 }) => {
   return (
-    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-b from-white via-slate-50/80 to-slate-100/90 dark:from-slate-900 dark:via-slate-900/95 dark:to-slate-950 border border-slate-200/90 dark:border-slate-800 shadow-lg sm:shadow-xl transition-all duration-300 p-4 sm:p-8 lg:p-12">
-      {/* Ambient background glows - optimized for mobile rasterization */}
-      <div className="hidden sm:block absolute -top-32 -left-32 w-80 sm:w-96 h-80 sm:h-96 bg-indigo-500/10 dark:bg-indigo-600/15 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
-      <div className="hidden sm:block absolute -bottom-32 -right-32 w-80 sm:w-96 h-80 sm:h-96 bg-cyan-500/10 dark:bg-cyan-600/15 rounded-full blur-2xl sm:blur-3xl pointer-events-none" />
+    <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl surface-gradient-soft shadow-apple-lg p-5 sm:p-8 lg:p-12">
+      {/* Ambient background glows */}
+      <div className="hidden sm:block absolute -top-32 -left-32 w-80 sm:w-96 h-80 sm:h-96 bg-indigo-500/[0.07] dark:bg-indigo-600/[0.12] rounded-full blur-2xl pointer-events-none" />
+      <div className="hidden sm:block absolute -bottom-32 -right-32 w-80 sm:w-96 h-80 sm:h-96 bg-violet-500/[0.06] dark:bg-cyan-600/[0.1] rounded-full blur-2xl pointer-events-none" />
 
       {/* Subtle background grid pattern */}
-      <div className="absolute inset-0 opacity-[0.035] dark:opacity-[0.07] pointer-events-none bg-[radial-gradient(#4f46e5_1px,transparent_1px)] [background-size:20px_20px]" />
+      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06] pointer-events-none bg-[radial-gradient(#4f46e5_1px,transparent_1px)] [background-size:20px_20px]" />
 
       <div className="relative z-10 lg:grid lg:grid-cols-12 lg:gap-10 xl:gap-12 lg:items-center space-y-8 lg:space-y-0">
         {/* Left Side: Headline, Copy & Actions (col-span-7) */}
-        <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
-          {/* Platform Tag Badge: Compact & single-line on small phones */}
-          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-[11px] sm:text-xs font-semibold shadow-xs max-w-full">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] shrink-0" />
-            <span className="font-bold">AzurLearn</span>
-            <span className="text-indigo-300 dark:text-indigo-600">·</span>
-            <span className="font-medium text-slate-600 dark:text-slate-300 truncate">
-              Foundations to Production
-            </span>
-          </div>
+        <Stagger immediate staggerDelay={0.07} className="lg:col-span-7 space-y-4 sm:space-y-6 text-left">
+          {/* Platform Tag Badge */}
+          <StaggerItem>
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-[11px] sm:text-xs font-semibold shadow-apple-xs max-w-full">
+              <span className="flex h-2 w-2 rounded-full bg-emerald-500 shrink-0" />
+              <span className="font-bold">AzurLearn</span>
+              <span className="text-indigo-300 dark:text-indigo-600">·</span>
+              <span className="font-medium text-slate-600 dark:text-slate-300 truncate">
+                Foundations to Production
+              </span>
+            </div>
+          </StaggerItem>
 
-          {/* Main Heading: Fluid, bold, naturally wrapping without overflowing */}
-          <h1 className="text-[1.85rem] leading-[1.18] sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 sm:leading-[1.12]">
-            Master AI &amp; Machine Learning,{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-500 dark:from-indigo-400 dark:via-cyan-300 dark:to-emerald-300">
-              From Foundations
-            </span>{' '}
-            to Production
-          </h1>
+          {/* Main Heading: Fluid, bold, with floating & gradient accent keywords */}
+          <StaggerItem>
+            <h1 className="type-display text-slate-900 dark:text-slate-100">
+              Master AI &amp; Machine Learning,{' '}
+              <FloatingText amplitude={7} duration={6.5}>
+                <GradientText variant="ml">
+                  From Foundations
+                </GradientText>
+              </FloatingText>{' '}
+              to Production
+            </h1>
+          </StaggerItem>
 
-          {/* Supporting Text: Balanced, concise, highly readable on mobile */}
-          <p className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed font-normal">
-            Learn through visual explanations, interactive labs, practical coding, and real-world projects. Master neural networks, transformers, generative AI, RAG, AI agents, and production deployment from first principles.
-          </p>
+          {/* Supporting Text */}
+          <StaggerItem>
+            <p className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-2xl type-body font-normal">
+              Learn through visual explanations, interactive labs, practical coding, and real-world projects. Master neural networks, transformers, generative AI, RAG, AI agents, and production deployment from first principles.
+            </p>
+          </StaggerItem>
 
-          {/* Primary & Secondary CTAs: Full-width stacked on mobile, row on tablet/desktop */}
-          <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
-            <a
-              href="#learning-tracks"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-all shadow-md shadow-indigo-600/25 hover:shadow-indigo-600/40 min-h-[44px]"
-            >
-              <Compass className="w-4 h-4 shrink-0" />
-              <span>Explore Learning Tracks</span>
-              <ArrowRight className="w-4 h-4 shrink-0" />
-            </a>
+          {/* Primary & Secondary CTAs */}
+          <StaggerItem>
+            <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
+              <SpringButton className="w-full sm:w-auto">
+                <a
+                  href="#learning-tracks"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors shadow-apple-sm min-h-[44px]"
+                >
+                  <Compass className="w-4 h-4 shrink-0" />
+                  <span>Explore Learning Tracks</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </a>
+              </SpringButton>
 
-            {resumeLesson ? (
-              <Link
-                href={resumeLesson.route}
-                prefetch={false}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm transition-all shadow-xs min-h-[44px]"
-              >
-                <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)] shrink-0 mr-1" />
-                <Play className="w-3.5 h-3.5 fill-current text-emerald-500 shrink-0" />
-                <span className="truncate max-w-[180px] sm:max-w-[200px]">
-                  Resume: {resumeLesson.title}
-                </span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 font-mono shrink-0">
-                  {resumeLesson.completionPercentage}%
-                </span>
-              </Link>
-            ) : (
-              <Link
-                href="/curriculum"
-                prefetch={false}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-sm transition-all shadow-xs min-h-[44px]"
-              >
-                <Brain className="w-4 h-4 text-indigo-500 shrink-0" />
-                <span>Start Learning Journey</span>
-              </Link>
-            )}
-          </div>
+              {resumeLesson ? (
+                <SpringButton className="w-full sm:w-auto">
+                  <Link
+                    href={resumeLesson.route}
+                    prefetch={false}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-xl bg-surface-base hover:bg-surface-subtle border border-hairline hover:border-hairline-strong text-foreground font-semibold text-sm transition-colors shadow-apple-xs min-h-[44px]"
+                  >
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mr-1" />
+                    <Play className="w-3.5 h-3.5 fill-current text-emerald-500 shrink-0" />
+                    <span className="truncate max-w-[180px] sm:max-w-[200px]">
+                      Resume: {resumeLesson.title}
+                    </span>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-surface-subtle border border-hairline text-slate-600 dark:text-slate-400 font-mono shrink-0">
+                      {resumeLesson.completionPercentage}%
+                    </span>
+                  </Link>
+                </SpringButton>
+              ) : (
+                <SpringButton className="w-full sm:w-auto">
+                  <Link
+                    href="/curriculum"
+                    prefetch={false}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-surface-base hover:bg-surface-subtle border border-hairline hover:border-hairline-strong text-slate-700 dark:text-slate-200 font-semibold text-sm transition-colors shadow-apple-xs min-h-[44px]"
+                  >
+                    <Brain className="w-4 h-4 text-indigo-500 shrink-0" />
+                    <span>Start Learning Journey</span>
+                  </Link>
+                </SpringButton>
+              )}
+            </div>
+          </StaggerItem>
 
-          {/* Compact Trust / Value Indicators using real platform features */}
-          <div className="pt-4 sm:pt-6 border-t border-slate-200/90 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
+          {/* Compact Trust / Value Indicators */}
+          <StaggerItem>
+            <div className="pt-4 sm:pt-6 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
             <div className="space-y-0.5 sm:space-y-1 p-2 sm:p-0 rounded-xl bg-slate-50/70 sm:bg-transparent dark:bg-slate-800/40 sm:dark:bg-transparent">
               <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-slate-100">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
@@ -148,13 +172,14 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               </p>
             </div>
           </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
 
         {/* Right Side: Responsive AI Interactive Card (col-span-5) */}
         <div className="lg:col-span-5 relative w-full overflow-hidden sm:overflow-visible">
           <div className="relative mx-auto max-w-lg lg:max-w-none">
             {/* Main Interactive AI Showcase Card */}
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-md sm:shadow-xl space-y-3 sm:space-y-4">
+            <div className="rounded-2xl border border-hairline bg-surface-base p-4 sm:p-5 shadow-apple-md space-y-3 sm:space-y-4">
               {/* Card Header: Neural Net & Code Lab Status */}
               <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-1.5 sm:gap-2">
@@ -249,7 +274,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
             </div>
 
             {/* Desktop floating micro-badges (hidden on mobile to prevent overflow) */}
-            <div className="hidden sm:flex absolute -bottom-3 -left-4 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg items-center gap-2.5 backdrop-blur-md">
+            <div className="hidden sm:flex absolute -bottom-3 -left-4 p-2.5 rounded-xl bg-surface-elevated border border-hairline shadow-apple-md items-center gap-2.5">
               <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0">
                 <Database className="w-3.5 h-3.5" />
               </div>
@@ -263,7 +288,7 @@ export const HeroSection: React.FC<HeroSectionProps> = React.memo(({
               </div>
             </div>
 
-            <div className="hidden sm:flex absolute -top-3 -right-3 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg items-center gap-2.5 backdrop-blur-md">
+            <div className="hidden sm:flex absolute -top-3 -right-3 p-2.5 rounded-xl bg-surface-elevated border border-hairline shadow-apple-md items-center gap-2.5">
               <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
                 <Cpu className="w-3.5 h-3.5" />
               </div>

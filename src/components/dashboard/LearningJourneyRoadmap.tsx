@@ -20,6 +20,7 @@ import {
   CheckCircle2,
   Layers,
 } from 'lucide-react';
+import { Reveal, HoverCard } from '@/components/motion';
 
 type RoadmapCategory = 'ai-ml' | 'programming' | 'projects';
 
@@ -232,54 +233,54 @@ export const LearningJourneyRoadmap: React.FC = () => {
   return (
     <section id="learning-journey" className="space-y-8 scroll-mt-24">
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-subtle border border-hairline text-indigo-600 dark:text-indigo-400 text-xs font-semibold">
             <Compass className="w-3.5 h-3.5" />
-            <span>🧭 Interactive Learning Roadmap</span>
+            <span>Interactive Learning Roadmap</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+          <h2 className="type-h2 text-slate-900 dark:text-slate-100">
             The Complete Learning Journey
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed font-normal max-w-2xl">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 type-body font-normal max-w-2xl">
             A structured, non-fragmented journey from foundational mathematical equations to production AI systems, algorithms, and capstone deployments.
           </p>
         </div>
 
         {/* Category Filters */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-x-auto shrink-0">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-surface-subtle border border-hairline overflow-x-auto shrink-0">
           <button
             onClick={() => setActiveCategory('ai-ml')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
               activeCategory === 'ai-ml'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                ? 'bg-surface-base text-indigo-600 dark:text-indigo-400 shadow-apple-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <span>🤖 AI &amp; Machine Learning (10 Phases)</span>
+            <span>AI &amp; Machine Learning (10 Phases)</span>
           </button>
           <button
             onClick={() => setActiveCategory('programming')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
               activeCategory === 'programming'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                ? 'bg-surface-base text-indigo-600 dark:text-indigo-400 shadow-apple-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <span>💻 Programming &amp; DSA (3 Tracks)</span>
+            <span>Programming &amp; DSA (3 Tracks)</span>
           </button>
           <button
             onClick={() => setActiveCategory('projects')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
               activeCategory === 'projects'
-                ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
+                ? 'bg-surface-base text-indigo-600 dark:text-indigo-400 shadow-apple-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
           >
-            <span>🏆 Capstone Portfolios (4 Tiers)</span>
+            <span>Capstone Portfolios (4 Tiers)</span>
           </button>
         </div>
-      </div>
+      </Reveal>
 
       {/* Visual Roadmap Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
@@ -287,9 +288,9 @@ export const LearningJourneyRoadmap: React.FC = () => {
           const Icon = step.icon;
 
           return (
-            <div
+            <HoverCard
               key={step.title}
-              className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm hover:shadow-lg hover:border-indigo-500/60 dark:hover:border-indigo-500/60 transition-all duration-200 flex flex-col justify-between space-y-4 group"
+              className="rounded-2xl border border-hairline bg-surface-base p-5 shadow-apple-sm hover:shadow-apple-md hover:border-hairline-strong transition-colors duration-200 flex flex-col justify-between space-y-4 group"
             >
               <div className="space-y-3">
                 {/* Step pill and number */}
@@ -330,7 +331,7 @@ export const LearningJourneyRoadmap: React.FC = () => {
                 <span>Explore {step.phaseId}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
               </Link>
-            </div>
+            </HoverCard>
           );
         })}
       </div>

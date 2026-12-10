@@ -20,6 +20,15 @@ import {
 import { getOverallPlatformStats } from '@/data/learningPlatformConfig';
 import { IIT_CURRICULUM_STATS } from '@/data/iit';
 import {
+  Stagger,
+  StaggerItem,
+  FloatingText,
+  GradientText,
+  SpringButton,
+  HoverCard,
+  SectionTransition,
+} from '@/components/motion';
+import {
   MBBS_CURRICULUM_STATS,
   SCIENTIFIC_ANIMATIONS,
   HEART_STRUCTURES,
@@ -34,6 +43,10 @@ import {
 const PlatformFooter = dynamic(
   () => import('@/components/dashboard/PlatformFooter').then((m) => m.PlatformFooter),
   { ssr: true }
+);
+const GsapScrollEffects = dynamic(
+  () => import('@/components/motion/GsapScrollEffects').then((m) => m.GsapScrollEffects),
+  { ssr: false }
 );
 
 export const PlatformHomeOverview: React.FC = () => {
@@ -99,118 +112,145 @@ export const PlatformHomeOverview: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10 sm:space-y-14">
+    <SectionTransition className="min-h-screen bg-[var(--background)] text-[var(--foreground)] font-sans transition-colors duration-200">
+      <GsapScrollEffects scopeSelector="#landing-gsap-scope" />
+      <div id="landing-gsap-scope" className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12 sm:space-y-16">
         {/* 1. HERO: CONCISE IMPLEMENTED PLATFORM OVERVIEW */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-slate-50 to-indigo-50/50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-xl p-6 sm:p-10 lg:p-12">
-          <div className="hidden sm:block absolute -top-28 -left-24 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="hidden sm:block absolute -bottom-28 -right-24 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
+        <section className="relative overflow-hidden rounded-3xl surface-gradient-soft shadow-apple-lg p-6 sm:p-10 lg:p-12">
+          <div data-gsap-scroll-drift className="hidden sm:block absolute -top-32 -left-24 w-96 h-96 bg-indigo-500/[0.06] dark:bg-indigo-500/[0.1] rounded-full blur-2xl pointer-events-none" />
+          <div data-gsap-scroll-drift className="hidden sm:block absolute -bottom-32 -right-24 w-96 h-96 bg-teal-500/[0.06] dark:bg-teal-500/[0.09] rounded-full blur-2xl pointer-events-none" />
 
-          <div className="relative z-10 max-w-4xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
-              <Layers className="w-3.5 h-3.5" />
-              <span>AzurLearn Dual-Platform Learning Hub</span>
-            </div>
+          <Stagger immediate staggerDelay={0.07} className="relative z-10 max-w-4xl space-y-5">
+            <StaggerItem>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-semibold shadow-apple-xs">
+                <Layers className="w-3.5 h-3.5" />
+                <span>AzurLearn Multi-Academy Learning Hub</span>
+              </div>
+            </StaggerItem>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-              Interactive Learning Built for{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-cyan-500 to-teal-500 dark:from-indigo-400 dark:via-cyan-300 dark:to-emerald-300">
-                Engineering &amp; Medicine.
-              </span>
-            </h1>
+            <StaggerItem>
+              <h1 className="type-display text-slate-900 dark:text-white">
+                Interactive Learning Built for{' '}
+                <FloatingText amplitude={7} duration={6.5}>
+                  <GradientText variant="shared">
+                    Engineering &amp; Medicine.
+                  </GradientText>
+                </FloatingText>
+              </h1>
+            </StaggerItem>
 
-            <p className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-              Explore live code execution, ML simulations, and CS mastery in our{' '}
-              <strong className="text-indigo-600 dark:text-indigo-400">Engineering Platform</strong>, or launch real WebGL 3D anatomical models, physiological timeline animations, and MBBS revision workflows in our{' '}
-              <strong className="text-teal-600 dark:text-teal-400">Doctor Platform</strong>.
-            </p>
+            <StaggerItem>
+              <p className="text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 type-body max-w-3xl">
+                Explore live code execution, ML simulations, and CS mastery in our{' '}
+                <strong className="text-indigo-600 dark:text-indigo-400 font-semibold">Engineering Platform</strong>, launch real WebGL 3D anatomical models and MBBS revision workflows in our{' '}
+                <strong className="text-teal-600 dark:text-teal-400 font-semibold">Doctor Platform</strong>, or prepare for JEE Main &amp; Advanced in{' '}
+                <strong className="text-amber-600 dark:text-amber-400 font-semibold">IIT JEE Prep</strong>.
+              </p>
+            </StaggerItem>
 
             {/* Primary Platform Buttons */}
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
-              <Link
-                href="/engineering"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-all shadow-md shadow-indigo-600/25"
-              >
-                <Cpu className="w-4 h-4" />
-                <span>Engineering Platform</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <StaggerItem>
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+                <SpringButton>
+                  <Link
+                    href="/engineering"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors shadow-apple-sm"
+                  >
+                    <Cpu className="w-4 h-4" />
+                    <span>Engineering Platform</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </SpringButton>
 
-              <Link
-                href="/doctor"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm transition-all shadow-md shadow-teal-600/25"
-              >
-                <Stethoscope className="w-4 h-4" />
-                <span>Doctor Platform</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                <SpringButton>
+                  <Link
+                    href="/doctor"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm transition-colors shadow-apple-sm"
+                  >
+                    <Stethoscope className="w-4 h-4" />
+                    <span>Doctor Platform</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </SpringButton>
 
-              <Link
-                href="/iit"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition-all shadow-md shadow-amber-600/25"
-              >
-                <GraduationCap className="w-4 h-4" />
-                <span>IIT JEE Prep ({IIT_CURRICULUM_STATS.totalChapters} Ch)</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
+                <SpringButton>
+                  <Link
+                    href="/iit"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition-colors shadow-apple-sm"
+                  >
+                    <GraduationCap className="w-4 h-4" />
+                    <span>IIT JEE Prep ({IIT_CURRICULUM_STATS.totalChapters} Ch)</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </SpringButton>
+              </div>
+            </StaggerItem>
+          </Stagger>
 
           {/* Concise Verified Snapshot */}
-          <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-7 border-t border-slate-200/80 dark:border-slate-800">
-            <div className="rounded-2xl bg-white/85 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                Engineering Platform
-              </p>
-              <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">
-                {engineeringStats.totalModules} Modules
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {engineeringStats.totalLessons}+ lessons (AI/ML, DSA, Python, Java)
-              </p>
-            </div>
+          <Stagger staggerDelay={0.05} className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-7 border-t border-hairline">
+            <StaggerItem>
+              <div className="rounded-2xl bg-surface-base border border-hairline p-4 shadow-apple-xs h-full">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  Engineering Platform
+                </p>
+                <p className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+                  {engineeringStats.totalModules} Modules
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {engineeringStats.totalLessons}+ lessons (AI/ML, DSA, Python, Java)
+                </p>
+              </div>
+            </StaggerItem>
 
-            <div className="rounded-2xl bg-white/85 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
-                Doctor Platform
-              </p>
-              <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">
-                7 Real 3D Organs
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {totalGlbStructures} selectable GLB structures
-              </p>
-            </div>
+            <StaggerItem>
+              <div className="rounded-2xl bg-surface-base border border-hairline p-4 shadow-apple-xs h-full">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+                  Doctor Platform
+                </p>
+                <p className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+                  7 Real 3D Organs
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {totalGlbStructures} selectable GLB structures
+                </p>
+              </div>
+            </StaggerItem>
 
-            <div className="rounded-2xl bg-white/85 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
-                Interactive Mechanisms
-              </p>
-              <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">
-                {SCIENTIFIC_ANIMATIONS.length} Timelines
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Play/scrub/step sync + X-Ray &amp; Pins
-              </p>
-            </div>
+            <StaggerItem>
+              <div className="rounded-2xl bg-surface-base border border-hairline p-4 shadow-apple-xs h-full">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+                  Interactive Mechanisms
+                </p>
+                <p className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+                  {SCIENTIFIC_ANIMATIONS.length} Timelines
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Play/scrub/step sync + X-Ray &amp; Pins
+                </p>
+              </div>
+            </StaggerItem>
 
-            <div className="rounded-2xl bg-white/85 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800 p-4">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
-                MBBS Coverage Status
-              </p>
-              <p className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">
-                {MBBS_CURRICULUM_STATS.subjectsCount} NMC Subjects
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {MBBS_CURRICULUM_STATS.publishedTopicsCount} published interactive topics active
-              </p>
-            </div>
-          </div>
+            <StaggerItem>
+              <div className="rounded-2xl bg-surface-base border border-hairline p-4 shadow-apple-xs h-full">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                  MBBS Coverage Status
+                </p>
+                <p className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
+                  {MBBS_CURRICULUM_STATS.subjectsCount} NMC Subjects
+                </p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {MBBS_CURRICULUM_STATS.publishedTopicsCount} published interactive topics active
+                </p>
+              </div>
+            </StaggerItem>
+          </Stagger>
         </section>
 
         {/* 2. ENGINEERING, DOCTOR & IIT JEE PLATFORMS OVERVIEW */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="rounded-3xl border border-indigo-200/80 dark:border-indigo-900/60 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-5">
+        <Stagger staggerDelay={0.07} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <StaggerItem className="h-full">
+            <HoverCard className="h-full rounded-3xl border border-hairline hover:border-indigo-300 dark:hover:border-indigo-700/80 bg-surface-base p-6 sm:p-8 shadow-apple-sm hover:shadow-apple-md transition-colors flex flex-col justify-between gap-5">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center">
@@ -245,17 +285,21 @@ export const PlatformHomeOverview: React.FC = () => {
             </div>
 
             <div>
-              <Link
-                href="/engineering"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
-              >
-                <span>Engineering Platform</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <SpringButton>
+                <Link
+                  href="/engineering"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shadow-apple-xs"
+                >
+                  <span>Engineering Platform</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </SpringButton>
             </div>
-          </div>
+          </HoverCard>
+          </StaggerItem>
 
-          <div className="rounded-3xl border border-teal-200/80 dark:border-teal-900/60 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-5">
+          <StaggerItem className="h-full">
+          <HoverCard className="h-full rounded-3xl border border-hairline hover:border-teal-300 dark:hover:border-teal-700/80 bg-surface-base p-6 sm:p-8 shadow-apple-sm hover:shadow-apple-md transition-colors flex flex-col justify-between gap-5">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center">
@@ -290,17 +334,21 @@ export const PlatformHomeOverview: React.FC = () => {
             </div>
 
             <div>
-              <Link
-                href="/doctor"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-colors"
-              >
-                <span>Doctor Platform</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <SpringButton>
+                <Link
+                  href="/doctor"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition-colors shadow-apple-xs"
+                >
+                  <span>Doctor Platform</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </SpringButton>
             </div>
-          </div>
+          </HoverCard>
+          </StaggerItem>
 
-          <div className="rounded-3xl border border-amber-200/80 dark:border-amber-900/60 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-5">
+          <StaggerItem className="h-full">
+          <HoverCard className="h-full rounded-3xl border border-hairline hover:border-amber-300 dark:hover:border-amber-700/80 bg-surface-base p-6 sm:p-8 shadow-apple-sm hover:shadow-apple-md transition-colors flex flex-col justify-between gap-5">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-2xl bg-amber-600 text-white flex items-center justify-center">
@@ -335,64 +383,70 @@ export const PlatformHomeOverview: React.FC = () => {
             </div>
 
             <div>
-              <Link
-                href="/iit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-colors"
-              >
-                <span>IIT JEE Platform</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+              <SpringButton>
+                <Link
+                  href="/iit"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold transition-colors shadow-apple-xs"
+                >
+                  <span>IIT JEE Platform</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </SpringButton>
             </div>
-          </div>
-        </section>
+          </HoverCard>
+          </StaggerItem>
+        </Stagger>
 
         {/* 3. IMPLEMENTED HIGHLIGHTS FROM BOTH PLATFORMS */}
-        <section id="platform-tools" className="space-y-5 scroll-mt-20">
-          <div className="space-y-1">
+        <section id="platform-tools" className="space-y-6 scroll-mt-20">
+          <div data-gsap-reveal className="space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
               Implemented Capabilities
             </span>
-            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Key Implemented Features Across Both Platforms
+            <h2 className="type-h2 text-slate-900 dark:text-white">
+              Key Implemented Features Across All Wings
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <Stagger staggerDelay={0.05} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {featuredImplementedTools.map((item) => {
               const Icon = item.icon;
               return (
-                <Link
-                  key={item.title}
-                  href={item.href}
-                  className="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-indigo-400 dark:hover:border-teal-600 transition-all shadow-xs flex flex-col justify-between gap-3"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${item.accent}`}>
-                        <Icon className="w-4 h-4" />
+                <StaggerItem key={item.title} className="h-full">
+                  <HoverCard className="h-full">
+                    <Link
+                      href={item.href}
+                      className="group h-full rounded-2xl border border-hairline bg-surface-base p-5 hover:border-hairline-strong transition-colors shadow-apple-xs hover:shadow-apple-md flex flex-col justify-between gap-3"
+                    >
+                      <div className="space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${item.accent}`}>
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-surface-subtle border border-hairline text-slate-600 dark:text-slate-300">
+                            {item.wing}
+                          </span>
+                        </div>
+                        <h3 className="text-sm font-bold tracking-tight text-slate-900 dark:text-white">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 type-body">
+                          {item.description}
+                        </p>
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                        {item.wing}
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-teal-400">
+                        Open Feature <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                       </span>
-                    </div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-teal-400">
-                    Open Feature <ArrowRight className="w-3 h-3" />
-                  </span>
-                </Link>
+                    </Link>
+                  </HoverCard>
+                </StaggerItem>
               );
             })}
-          </div>
+          </Stagger>
         </section>
       </div>
 
       <PlatformFooter />
-    </div>
+    </SectionTransition>
   );
 };
