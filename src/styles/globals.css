@@ -4,52 +4,144 @@
 
 @layer base {
   :root {
-    --background: #f8fafc;
+    /* Neutral Apple / Modern-SaaS Base (Light) */
+    --background: #fbfbfd;
     --foreground: #0f172a;
+    --surface-base: #ffffff;
+    --surface-elevated: #ffffff;
+    --surface-subtle: #f5f5f7;
+    --surface-muted: #eef1f6;
+
     --card: #ffffff;
     --card-foreground: #0f172a;
-    --border: #e2e8f0;
-    --primary: #4f46e5;
-    --primary-foreground: #ffffff;
+
+    --border: rgba(15, 23, 42, 0.09);
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+
     --muted: #f1f5f9;
     --muted-foreground: #475569;
+
+    /* Shared Refined Accent */
+    --primary: #4f46e5;
+    --primary-foreground: #ffffff;
     --secondary-accent: #0ea5e9;
+
+    /* Default Wing Accent (Engineering / ML: Blue-Violet) */
+    --wing-accent: #4f46e5;
+    --wing-accent-2: #7c3aed;
+    --wing-accent-soft: rgba(79, 70, 229, 0.08);
+    --wing-accent-border: rgba(79, 70, 229, 0.22);
+
+    /* Layered Subtle Shadows (Light) */
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 2px 4px rgba(15, 23, 42, 0.04), 0 12px 28px -6px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 4px 8px rgba(15, 23, 42, 0.04), 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+
+    /* Fluid Typography Scale */
+    --text-display: clamp(2.15rem, 1.35rem + 3vw, 3.75rem);
+    --text-h1: clamp(1.75rem, 1.25rem + 2.1vw, 2.85rem);
+    --text-h2: clamp(1.4rem, 1.1rem + 1.25vw, 2.15rem);
+    --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
   }
 
   .dark {
-    --background: #090d16;
+    /* Neutral Apple / Modern-SaaS Base (Dark) */
+    --background: #07090f;
     --foreground: #f8fafc;
-    --card: #0f172a;
+    --surface-base: #0d111a;
+    --surface-elevated: #121826;
+    --surface-subtle: #0b0f18;
+    --surface-muted: #161d2d;
+
+    --card: #0d111a;
     --card-foreground: #f8fafc;
-    --border: #1e293b;
+
+    --border: rgba(248, 250, 252, 0.09);
+    --border-hairline: rgba(248, 250, 252, 0.08);
+    --border-strong: rgba(248, 250, 252, 0.18);
+
+    --muted: #161d2d;
+    --muted-foreground: #94a3b8;
+
     --primary: #6366f1;
     --primary-foreground: #ffffff;
-    --muted: #1e293b;
-    --muted-foreground: #94a3b8;
     --secondary-accent: #38bdf8;
+
+    --wing-accent: #6366f1;
+    --wing-accent-2: #8b5cf6;
+    --wing-accent-soft: rgba(99, 102, 241, 0.14);
+    --wing-accent-border: rgba(99, 102, 241, 0.28);
+
+    /* Layered Subtle Shadows (Dark) */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 16px 36px -8px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 6px 12px rgba(0, 0, 0, 0.5), 0 28px 56px -14px rgba(0, 0, 0, 0.65);
   }
 
-  /* JEE MASTER Cosmic Design Tokens */
+  /* Per-Wing Accent Scopes */
+  [data-wing="ml"] {
+    --wing-accent: #4f46e5;
+    --wing-accent-2: #7c3aed;
+    --wing-accent-soft: rgba(79, 70, 229, 0.09);
+    --wing-accent-border: rgba(79, 70, 229, 0.24);
+  }
+  .dark [data-wing="ml"] {
+    --wing-accent: #6366f1;
+    --wing-accent-2: #a78bfa;
+    --wing-accent-soft: rgba(99, 102, 241, 0.15);
+    --wing-accent-border: rgba(129, 140, 248, 0.28);
+  }
+
+  [data-wing="medverse"] {
+    --wing-accent: #0d9488;
+    --wing-accent-2: #e11d48;
+    --wing-accent-soft: rgba(13, 148, 136, 0.09);
+    --wing-accent-border: rgba(13, 148, 136, 0.24);
+  }
+  .dark [data-wing="medverse"] {
+    --wing-accent: #14b8a6;
+    --wing-accent-2: #fb7185;
+    --wing-accent-soft: rgba(20, 184, 166, 0.14);
+    --wing-accent-border: rgba(45, 212, 191, 0.28);
+  }
+
+  [data-wing="iit"] {
+    --wing-accent: #d97706;
+    --wing-accent-2: #ea580c;
+    --wing-accent-soft: rgba(217, 119, 6, 0.1);
+    --wing-accent-border: rgba(217, 119, 6, 0.26);
+  }
+  .dark [data-wing="iit"] {
+    --wing-accent: #f59e0b;
+    --wing-accent-2: #fb923c;
+    --wing-accent-soft: rgba(245, 158, 11, 0.14);
+    --wing-accent-border: rgba(251, 191, 36, 0.28);
+  }
+
+  /* JEE MASTER Cosmic Design Tokens (preserved + refined) */
   :root {
-    --jee-bg: #f8faff;
+    --jee-bg: #fbfbfd;
     --jee-surface: #ffffff;
-    --jee-elevated: #f1f5ff;
-    --jee-border: rgba(79, 140, 255, 0.18);
-    --jee-blue: #4f8cff;
-    --jee-purple: #a66bff;
-    --jee-text: #0b1020;
-    --jee-muted: #52607a;
+    --jee-elevated: #f5f5f7;
+    --jee-border: rgba(217, 119, 6, 0.18);
+    --jee-blue: #d97706;
+    --jee-purple: #ea580c;
+    --jee-text: #0f172a;
+    --jee-muted: #475569;
   }
 
   .dark {
-    --jee-bg: #070910;
-    --jee-surface: #10121f;
-    --jee-elevated: #171a2a;
-    --jee-border: rgba(166, 107, 255, 0.18);
-    --jee-blue: #4f8cff;
-    --jee-purple: #a66bff;
-    --jee-text: #f5f7ff;
-    --jee-muted: #9aa6bf;
+    --jee-bg: #07090f;
+    --jee-surface: #0d111a;
+    --jee-elevated: #121826;
+    --jee-border: rgba(245, 158, 11, 0.2);
+    --jee-blue: #f59e0b;
+    --jee-purple: #fb923c;
+    --jee-text: #f8fafc;
+    --jee-muted: #94a3b8;
   }
 }
 
@@ -57,24 +149,91 @@
   background-color: var(--jee-bg);
   color: var(--jee-text);
   background-image:
-    radial-gradient(ellipse 75% 42% at 50% -6%, rgba(79, 140, 255, 0.16), transparent 65%),
-    radial-gradient(ellipse 55% 35% at 85% 15%, rgba(166, 107, 255, 0.12), transparent 65%);
+    radial-gradient(ellipse 72% 40% at 50% -6%, rgba(245, 158, 11, 0.1), transparent 65%),
+    radial-gradient(ellipse 52% 32% at 88% 12%, rgba(234, 88, 12, 0.08), transparent 65%);
 }
 
 .jee-card {
   background-color: var(--jee-surface);
-  border-color: var(--jee-border);
+  border-color: var(--border-hairline);
+  box-shadow: var(--shadow-sm);
 }
 
 .jee-card-elevated {
   background-color: var(--jee-elevated);
-  border-color: var(--jee-border);
+  border-color: var(--border-hairline);
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-feature-settings: "rlig" 1, "calt" 1;
+  font-feature-settings: "rlig" 1, "calt" 1, "cv02" 1, "cv03" 1, "cv04" 1;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  /* Fluid Apple/SaaS Typography Utilities */
+  .type-display {
+    font-size: var(--text-display);
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+    font-weight: 800;
+  }
+
+  .type-h1 {
+    font-size: var(--text-h1);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    font-weight: 800;
+  }
+
+  .type-h2 {
+    font-size: var(--text-h2);
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+    font-weight: 700;
+  }
+
+  .type-h3 {
+    font-size: var(--text-h3);
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+
+  .type-body {
+    line-height: 1.68;
+  }
+
+  /* Refined Surface Helpers (1px borders, layered subtle shadows, faint gradients) */
+  .surface-card {
+    background-color: var(--surface-base);
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .surface-elevated {
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-md);
+  }
+
+  .surface-subtle {
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .surface-gradient-soft {
+    background-image: linear-gradient(
+      180deg,
+      var(--surface-base) 0%,
+      var(--surface-subtle) 100%
+    );
+    border: 1px solid var(--border-hairline);
+    box-shadow: var(--shadow-sm);
+  }
 }
 
 /* Custom scrollbars */
@@ -86,11 +245,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.4);
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.7);
+  background: rgba(148, 163, 184, 0.6);
 }
 
 /* KaTeX custom overrides for clean presentation */
@@ -106,6 +265,18 @@ body {
 
 .dark .katex-display {
   background-color: rgba(99, 102, 241, 0.08);
+}
+
+/* Gradient text CSS animation (GPU-friendly background-position) */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
 }
 
 /* Premium Motion & UI Animations */

@@ -8,7 +8,7 @@ import { PwaRegister } from '@/components/pwa/PwaRegister';
 
 const inter = Inter({
   subsets: ['latin'],
-  display: 'optional',
+  display: 'swap',
   variable: '--font-inter',
 });
 
@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#2563eb',
+  themeColor: '#4f46e5',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -69,7 +69,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans bg-slate-50 dark:bg-slate-950 min-h-screen text-slate-900 dark:text-slate-100`}>
+      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[var(--background)] text-[var(--foreground)] min-h-screen selection:bg-indigo-500/15 selection:text-indigo-700 dark:selection:bg-indigo-400/20 dark:selection:text-indigo-200`}>
         <AuthProvider>
           <DivisionProvider>
             <AppShell>{children}</AppShell>
